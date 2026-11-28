@@ -46,6 +46,8 @@ CSS = """<style>
 .gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
 .gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
 .gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
 .gt-casa .gc-bot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gt-casa .gc-bot a{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
 .gt-casa .gc-casa{background:linear-gradient(135deg,#ffe2a0,#f2c96b 55%,#d9a441);color:#2a1245;box-shadow:0 6px 18px rgba(242,201,107,.35)}
@@ -80,6 +82,9 @@ def bloco(pagina):
             '<p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p>'
             '<p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. '
             'Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p>'
+            # 28/11/2026 (ele): «adorei a assinatura — usa essa caligrafia como a minha assinatura digital em tudo no site»
+            '<div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" '
+            'width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div>'
             + jardim() +
             '<nav class="gc-portas">' + "".join(f'<a href="{u}"><i aria-hidden="true">{ic}</i><b>{t}</b><small>{d}</small></a>' for u, ic, t, d in portas) + '</nav>'
             '<div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a>'
