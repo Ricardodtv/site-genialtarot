@@ -93,7 +93,7 @@
   var h = '<a class="voltar" href="/">← genialtarot.com</a>'
     + '<div class="hero"><img src="' + esc(P.imagem) + '" alt="' + esc(P.titulo) + '" width="900" height="600"></div>'
     + '<h1>' + esc(P.titulo) + '</h1><p class="sub">' + esc(P.subtitulo) + '</p>'
-    + '<div class="contagem" aria-label="Tempo até ao fim da promoção"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>seg</small></div></div>'
+    + (P.fixo ? '' : '<div class="contagem" aria-label="Tempo até ao fim da promoção"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>seg</small></div></div>')
     + '<div class="itens">';
   P.itens.forEach(function (it, i) {
     h += '<div class="item"><span class="ic">' + icones[i % icones.length] + '</span><div><h3>' + esc(it.nome) + '</h3><p>' + esc(it.nota) + '</p></div>'
@@ -112,7 +112,7 @@
       + '<div class="lista-cid" id="lista-cid" role="listbox"></div></div><div class="ok" id="cidade-ok"></div>' : '')
     + (tok ? '' : '<label for="tel">WhatsApp <small>(opcional, só se houver alguma dúvida)</small></label><input id="tel" type="tel" maxlength="30" autocomplete="tel">')
     + '<button class="btn" type="submit">🖤 Quero aproveitar — ' + esc(P.preco) + '</button>'
-    + '<div class="erro" id="erro"></div><p class="seguro">🔒 Pagamento seguro com cartão (myPOS) · ⏳ termina a ' + new Date(P.fim).toLocaleString("pt-PT", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" }) + '</p></form>';
+    + '<div class="erro" id="erro"></div><p class="seguro">🔒 Pagamento seguro com cartão (myPOS)' + (P.fixo ? '' : ' · ⏳ termina a ' + new Date(P.fim).toLocaleString("pt-PT", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" })) + '</p></form>';
   app.innerHTML = h;
 
   var $ = function (x) { return document.getElementById(x); };
@@ -122,7 +122,7 @@
     $("cd-d").textContent = Math.floor(s / 86400); $("cd-h").textContent = ("0" + Math.floor(s % 86400 / 3600)).slice(-2);
     $("cd-m").textContent = ("0" + Math.floor(s % 3600 / 60)).slice(-2); $("cd-s").textContent = ("0" + s % 60).slice(-2);
   }
-  tique(); setInterval(tique, 1000);
+  if (!P.fixo) { tique(); setInterval(tique, 1000); }
 
   // a mesma lista de cidades do Mapa do Amor (cidades.json): os geradores do cerebro procuram lá a cidade, por isso escolhe-se da lista
   var CID = null, carregando = null, escolhida = null, opcoes = [], ativo = -1;

@@ -44,6 +44,22 @@ const PRODUTOS = [
   /* ================= PROMOÇÃO ================= */
 
 
+  /* 28/11/2026 (R-146, fase 2) — PACK FIXO a 35 € (ele). Só aparece a partir de 01/12 00:00, quando acaba o pack da Black Friday.
+     Leva à página /promo?p=pack-3-mapas (dados de nascimento + pagamento pela etiqueta myPOS de 35,00 €). */
+  {
+    nome: "🎁 Pack 3 Mapas – Ano 2027 + Mapa Astral + Mapa do Amor",
+    categoria: "Promoção",
+    preco: "35 €",
+    foto: "loja-portal.jpg",
+    descricao: "Os três mapas feitos à medida com os seus dados de nascimento: o Ano 2027 numerológico (com a Linha do Tempo mês a mês), o Mapa Astral completo com a sua Mandala e o Mapa do Amor e da Sedução. Em separado custam 50 €; no pack poupa 15 €. Chegam ao seu email.",
+    link: "",
+    pagina: "/promo?p=pack-3-mapas",
+    pagamentos: "💳 Cartão",
+    etiqueta: "PACK · POUPA 15 €",
+    cor: "rosa",
+    desde: "2026-12-01T00:00:00Z",
+  },
+
   /* 21/10/2026 — pedido dele: "na loja como primeiro preço a promoção do Mapa do Amor".
      Leva à página /mapa-amor (é lá que a pessoa põe os dados de nascimento e o email,
      sem os quais não há mapa para enviar). Cartão 10 € · MB WAY 10 € · PIX R$ 49,90. */

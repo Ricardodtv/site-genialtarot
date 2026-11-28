@@ -486,7 +486,8 @@ document.addEventListener("click", e => {
 function montarLoja() {
   const zona = document.getElementById("zona-loja");
   const nav = document.getElementById("nav-cat");
-  const lista = (typeof PRODUTOS !== "undefined" && Array.isArray(PRODUTOS)) ? PRODUTOS : [];
+  const lista = ((typeof PRODUTOS !== "undefined" && Array.isArray(PRODUTOS)) ? PRODUTOS : [])
+    .filter(p => !p.desde || Date.now() >= Date.parse(p.desde));   // 28/11/2026: produto com data de início (pack fixo a 01/12)
   if (window.BF) BF.aplica(lista);   // 27/11/2026 Black Friday: preço riscado + botão myPOS novo
   if (!lista.length) {
     zona.innerHTML = '<div class="vazio-loja">✦ A loja está a ser preparada — volte em breve. ✦</div>';

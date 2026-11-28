@@ -23,5 +23,23 @@ window.PROMOS = {
     ],
     pede: ["nascimento"],
     entra: ["/numerologia-2027?vip=1"]
+  },
+  /* 28/11/2026 (R-146, fase 2; ele: «o preço fora da black friday fica por 35 € do pack fixo»). Desconto VERDADEIRO:
+     os 3 em separado custam 25 + 15 + 10 = 50 €. Fixo = sem contagem nem data de fim à vista (nada de urgência falsa). */
+  "pack-3-mapas": {
+    titulo: "Pack 3 Mapas: o seu ano, o seu céu e o seu amor",
+    subtitulo: "Ano 2027 + Mapa Astral + Mapa do Amor, feitos à medida com os seus dados de nascimento",
+    inicio: "2026-12-01T00:00:00Z",
+    fim: "2027-12-31T23:59:59Z",
+    fixo: true,
+    valor: "35.00", preco: "35 €", antes: "50 €", poupa: "Poupa 15 €",
+    imagem: "/loja-portal.jpg",
+    itens: [
+      { nome: "Ano 2027 — Mapa Numerológico Completo", nota: "9 capítulos + Linha do Tempo: o que o seu número pessoal lhe traz, mês a mês", preco: "25 €", pedido: "numerologia-pedido", prefixo: "NUM-" },
+      { nome: "Mapa Astral completo", nota: "9 capítulos + a sua Mandala de nascimento", preco: "15 €", pedido: "mapa-astral-pedido", prefixo: "MAS-" },
+      { nome: "Mapa do Amor e da Sedução", nota: "9 capítulos sobre a forma como ama e seduz", preco: "10 €", pedido: "mapa-amor-pedido", prefixo: "MA-" }
+    ],
+    pede: ["nascimento"],
+    entra: []
   }
 };
