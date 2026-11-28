@@ -18,7 +18,7 @@
        font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
   .cx{width:100%;max-width:520px;background:rgba(36,16,61,.85);border:1px solid rgba(242,201,107,.35);border-radius:22px;padding:28px 22px;text-align:center;
       box-shadow:0 0 60px rgba(242,201,107,.12)}
-  img.m{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--ouro)}
+  img.m{width:140px;height:140px;box-shadow:0 0 34px rgba(242,201,107,.45);border-radius:50%;object-fit:cover;border:3px solid var(--ouro)}
   .k{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:3px;color:var(--ouro);margin:14px 0 4px}
   h1{font-size:24px;margin:0 0 6px;color:#fff}
   .rel{font:700 52px/1.1 system-ui,sans-serif;color:var(--ouro);margin:14px 0 2px;font-variant-numeric:tabular-nums}
@@ -38,18 +38,18 @@
 </head>
 <body>
 <main class="cx">
-  <img class="m" src="/mestre-roda.jpg" alt="Mestre Alberto" width="92" height="92">
-  <div class="k">O SEU ESTUDO ESTÁ A SER PROCESSADO</div>
-  <h1 id="tit">Estou a preparar o seu estudo</h1>
+  <img class="m" src="/mestre-roda.jpg" alt="Mestre Alberto" width="140" height="140">
+  <div class="k">O MESTRE ALBERTO ESTÁ A ESTUDAR O SEU PEDIDO</div>
+  <h1 id="tit">Neste momento, a atenção do Mestre Alberto está em si</h1>
   <div class="rel" id="rel">—</div>
   <div class="hora" id="hora"></div>
   <div class="barra"><i id="barra"></i></div>
   <ol id="fases">
     <li>Pagamento confirmado e pedido recebido</li>
-    <li>A calcular o céu do seu momento de nascimento</li>
-    <li>A estudar as posições, os aspetos e os números</li>
-    <li>A cruzar tudo e a escrever a sua leitura</li>
-    <li>A rever cada página com carinho</li>
+    <li>O Mestre Alberto calcula o céu do seu momento de nascimento</li>
+    <li>O Mestre Alberto estuda as posições, os aspetos e os números</li>
+    <li>O Mestre Alberto cruza tudo e escreve a sua leitura</li>
+    <li>O Mestre Alberto revê cada página com carinho</li>
     <li>Pronto: a caminho do seu email</li>
   </ol>
   <p class="nota" style="color:#f7f0fb">O Mestre Alberto vai rever tudo e precisa do seu tempo para se focar só em si.</p>
@@ -75,7 +75,7 @@
     var n = falta ? Math.min(fases.length - 2, Math.floor(frac * (fases.length - 1))) : fases.length - 1;
     fases.forEach(function (li, i) { li.className = i < n ? "feito" : i === n ? (falta ? "agora" : "feito") : ""; });
     if (!falta) {
-      document.getElementById("tit").textContent = "O seu estudo está concluído";
+      document.getElementById("tit").textContent = "O Mestre Alberto concluiu o seu estudo";
       document.getElementById("nota").textContent = "Está a chegar ao seu email neste momento. Se não o vir dentro de alguns minutos, espreite as promoções ou o lixo eletrónico.";
       return;
     }
