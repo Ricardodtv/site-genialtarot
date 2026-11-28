@@ -333,7 +333,7 @@ for t in TEMAS:
     aviso = f'<p style="font-size:.9rem;color:var(--suave)">⚠️ {E(t["aviso"])}</p>' if t.get("aviso") else ""
     if t.get("reza"): secs += EXCERTO(t["reza"])
     corpo = f"""  <section class="heroi">
-    <img class="foto-mestre" src="/mestre-r13.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="/mestre-roda.jpg" alt="Mestre Alberto" width="120" height="120" />
     <h1><span class="az">{E(t['h1'])}</span></h1>
     <p class="sub">{E(t['sub'])}</p>
     <a class="cta" href="{WA}">Falar com o Mestre Alberto</a>
@@ -379,7 +379,7 @@ for r in REZAS:
     aviso = f'<p style="font-size:.9rem;color:var(--suave)">⚠️ {E(r.get("aviso") or REZ["CUIDADO"])}</p>'
     outras = "".join(f'<a href="/{s}">{E(m)}</a>' for s, m in todas if s != r["slug"])
     corpo = f"""  <section class="heroi">
-    <img class="foto-mestre" src="/mestre-r13.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="/mestre-roda.jpg" alt="Mestre Alberto" width="120" height="120" />
     <h1><span class="az">{E(r['h1'])}</span></h1>
     <p class="sub">{E(r['sub'])}</p>
     <a class="cta" href="{WA}">Pedir esta reza ao Mestre Alberto</a>
@@ -513,7 +513,7 @@ if os.path.exists("rezas-textos-2.py"):
         aviso = f'<p style="font-size:.9rem;color:var(--suave)">⚠️ {E(r["aviso"])}</p>' if r.get("aviso") else ""
         outras = "".join(f'<a href="/{s}">{E(m)}</a>' for s, m in todas2 if s != r["slug"])
         corpo = f"""  <section class="heroi">
-    <img class="foto-mestre" src="/mestre-r13.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="/mestre-roda.jpg" alt="Mestre Alberto" width="120" height="120" />
     <h1><span class="az">{E(r['h1'])}</span></h1>
     <p class="sub">{E(r['sub'])}</p>
     <a class="cta" href="{WA}">Pedir esta oração ao Mestre Alberto</a>
@@ -787,7 +787,7 @@ if os.path.exists("rezas-textos-3.py"):
         aviso = f'<p style="font-size:.9rem;color:var(--suave)">⚠️ {E(r.get("aviso") or REZ["CUIDADO"])}</p>'
         outras = "".join(f'<a href="/{x["slug"]}">{E(x["menu"])}</a>' for x in REZAS3 if x is not r) + '<a href="/rezas-e-oracoes">🙏 Todas as rezas</a><a href="/benzimentos">✝️ Benzimentos</a>'
         corpo = f"""  <section class="heroi">
-    <img class="foto-mestre" src="/mestre-r13.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="/mestre-roda.jpg" alt="Mestre Alberto" width="120" height="120" />
     <h1><span class="az">{E(r['h1'])}</span></h1>
     <p class="sub">{E(r['sub'])}</p>
     <a class="cta" href="{WA}">Pedir esta reza ao Mestre Alberto</a>
