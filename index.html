@@ -1144,7 +1144,7 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
     <!-- ✨ 15/11/2026 (pedido dele: «colocar isso na primeira página sempre»): a porta para O Meu Dia. Quem já escolheu o signo
          vê o nome dele, se a carta de hoje está por virar e os dias seguidos (localStorage «gt_meudia», escrito em /o-meu-dia). -->
     <a class="meudia animate-fade-up" id="meudia" href="/o-meu-dia">
-      <img class="meudia-ico" id="meudia-ico" src="/o-meu-dia-icone-192.png" alt="" width="64" height="64" decoding="async">
+      <img class="meudia-ico" id="meudia-ico" src="/carta-do-dia-icone.webp" alt="" width="64" height="64" decoding="async">
       <span class="meudia-txt">
         <span class="meudia-eti">O Meu Dia</span>
         <b id="meudia-tit">O seu signo, a sua carta e a Lua de hoje</b>
@@ -1186,7 +1186,6 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
         var d = new Date(), hoje = E.dias && E.dias[f(d)], n = 0;
         if (!hoje) d.setDate(d.getDate() - 1);
         while (E.dias && E.dias[f(d)]) { n++; d.setDate(d.getDate() - 1); }
-        document.getElementById("meudia-ico").src = "/signos/" + String(E.signo).padStart(2, "0") + ".webp";
         document.getElementById("meudia-tit").textContent = N[E.signo] + ", o seu dia está pronto";
         document.getElementById("meudia-sub").textContent = (hoje && hoje.c != null ? "A carta de hoje já está virada." : "A sua carta de hoje está por virar.") +
           (n > 1 ? " " + n + " dias seguidos." : "");
