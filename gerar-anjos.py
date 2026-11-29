@@ -87,6 +87,17 @@ def pagina(cam, tit, des, corpo, ld=None, fim="", og="og-image.jpg", tipo="artic
 </html>
 """
 
+def heroi_anjo(n, tema, coro):
+    """29/11/2026 (ele): a imagem do anjo no lugar da asa (anjos/<slug>.webp, feita pela OpenAI); sem imagem fica a asa."""
+    s = slug(n)
+    if not os.path.exists(f"anjos/{s}.webp"): return heroi("Anjo " + n, f"{tema}")
+    cp = {"Serafins": "dos Serafins", "Querubins": "dos Querubins", "Tronos": "dos Tronos", "Dominações": "das Dominações", "Potestades": "das Potestades",
+          "Virtudes": "das Virtudes", "Principados": "dos Principados", "Arcanjos": "dos Arcanjos", "Anjos": "dos Anjos"}.get(coro, "")
+    alt = html.escape(f"Anjo {n}, anjo de {tema.split(' · ')[0].lower()}, do coro {cp} (imagem do Genial Tarot)", quote=True)
+    img = f'<img class="anjo-retrato" src="/anjos/{s}.webp" width="640" height="640" alt="{alt}" fetchpriority="high" decoding="async" style=\"display:block;width:min(17rem,78%);height:auto;aspect-ratio:1;margin:0 auto 1rem;border-radius:1.2rem;border:2px solid #f2c96b;box-shadow:0 0 26px rgba(242,201,107,.4),0 12px 30px #0009;object-fit:cover\">'
+    return heroi("Anjo " + n, tema).replace(ASA, img, 1)
+
+
 def heroi(h1, sub): return f'<section class="heroi">{ASA}<h1><span class="az">{h1}</span></h1><p class="sub">{sub}</p></section>'
 def grava(f, s):
     open(f, "w", encoding="utf8").write(s)
@@ -159,7 +170,7 @@ for i, (n, tema, ped, txt, gesto, ora) in enumerate(ANJOS):
     tamanhos.append((len(tit), len(des)))
     ant, seg = ANJOS[(i + 71) % 72][0], ANJOS[(i + 1) % 72][0]
     ir = "".join(f'<a href="/anjo/{slug(ANJOS[k][0])}">{ANJOS[k][0]}</a>' for k in range(i // 6 * 6, i // 6 * 6 + 6) if k != i)
-    corpo = f"""{heroi("Anjo " + n, f"{tema} · n.º {i+1} dos 72 Nomes")}
+    corpo = f"""{heroi_anjo(n, f"{tema} · n.º {i+1} dos 72 Nomes", coro)}
   <section class="cartao"><dl class="fic"><div><dt>Coro</dt><dd>{coro}</dd></div><div><dt>Signo</dt><dd>{g} {s}, {g0}° a {g0+5}°</dd></div><div><dt>Datas em 2027</dt><dd>{periodo(i)}</dd></div></dl>
     <p class="sub" style="font-size:.92rem;text-align:center;margin-top:.8rem">As datas seguem o grau real do Sol e podem mudar um dia de ano para ano.</p></section>
   <section class="cartao texto"><h2>{H2_ESPECIAL.get(n, "Quem é " + n)}</h2><p>{txt}</p><p>Na tradição dos 72 Nomes, pede-se a {n} ajuda para {ped}.</p>
@@ -173,7 +184,7 @@ for i, (n, tema, ped, txt, gesto, ora) in enumerate(ANJOS):
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": tit, "description": des, "inLanguage": "pt-PT", "mainEntityOfPage": f"{SITE}/anjo/{slug(n)}",
           "author": {"@type": "Person", "name": "Mestre Alberto"}, "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": SITE}},
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anjo da Guarda", "item": SITE + "/anjo-da-guarda"}, {"@type": "ListItem", "position": 2, "name": f"Anjo {n}", "item": f"{SITE}/anjo/{slug(n)}"}]}]}
-    grava(f"anjo/{slug(n)}.html", pagina("/anjo/" + slug(n), tit, des, corpo, ld))
+    grava(f"anjo/{slug(n)}.html", pagina("/anjo/" + slug(n), tit, des, corpo, ld, og=(f"anjos/{slug(n)}.jpg" if os.path.exists(f"anjos/{slug(n)}.jpg") else "og-image.jpg")))
 assert len({x[0] for x in ANJOS}) == 72
 print("título máx", max(t for t, _ in tamanhos), "descrição máx", max(d for _, d in tamanhos))
 
