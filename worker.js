@@ -1060,6 +1060,37 @@ const PRINCIPAL = {
       return Response.redirect("https://genialtarot.com" + url.pathname + url.search, 301);
     }
 
+    // 29/11/2026 (ele: «avança com a cópia das contas da Cloudflare»): cópia de segurança do que SÓ vive na Cloudflare —
+    // as tabelas dos 3 Durable Objects (contas, consultório, sala/chat), o KV CAPTURAS e a zona DNS. Só com a chave do painel
+    // (X-Chave = STATS_KEY), só POST. Quem a lê é o ~/copia-cloudflare.py do cerebro, que grava directo no cofre cifrado.
+    if (url.pathname.startsWith("/api/copia-seguranca/")) {
+      const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+      const J = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: h });
+      if (request.method !== "POST" || !env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false }, 403);
+      const parte = url.pathname.slice("/api/copia-seguranca/".length);
+      try {
+        if (parte === "kv") {
+          const l = await env.CAPTURAS.list({ limit: 200, cursor: url.searchParams.get("cursor") || undefined });
+          const chaves = [];
+          for (const k of l.keys) {
+            const v = await env.CAPTURAS.get(k.name, "arrayBuffer");
+            chaves.push({ nome: k.name, expira: k.expiration || null, meta: k.metadata || null, b64: v === null ? null : copiaB64(v) });
+          }
+          return J({ ok: true, chaves, cursor: l.list_complete ? null : l.cursor });
+        }
+        const DOS = { sala: [env.SALA, "sala"], consultorio: [env.CONSULTORIO, "consultorio"], contas: [env.CONTAS, "contas"] };
+        if (DOS[parte]) {
+          const [ns, nome] = DOS[parte];
+          return await ns.get(ns.idFromName(nome)).fetch(new Request("https://interno/__copia" + url.search, { headers: { "X-Chave": env.STATS_KEY } }));
+        }
+        if (parte === "dns") {
+          const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${env.CF_ZONE_ID}/dns_records/export`, { headers: { "Authorization": `Bearer ${env.CF_API_TOKEN}` } });
+          return J({ ok: r.ok, estado: r.status, texto: (await r.text()).slice(0, 200000) });
+        }
+        return J({ ok: false, erro: "parte" }, 404);
+      } catch (e) { return J({ ok: false, erro: String(e && e.message || e).slice(0, 300) }, 500); }
+    }
+
     // 06/11/2026 (ele, SEO): a Cloudflare manda /x.html para /x com 307 (temporário) e o Google ficou com o .html como canónica em 8 arcanos.
     // Quando a resposta dos ficheiros é esse 307, sai 301. Endereço .html que não exista segue o caminho normal (tabela antiga e página 404).
     if (url.pathname.endsWith(".html") && (request.method === "GET" || request.method === "HEAD")) {
@@ -2286,6 +2317,30 @@ function daSessao(v, paginas) {
 }
 // 24/11: acima disto (linhas lidas no dia UTC) a sala poupa; o limite grátis é 5 000 000
 const SALA_ALERTA = 3500000;
+// 29/11/2026: cópia de segurança das tabelas de um Durable Object (ver /api/copia-seguranca/ no fetch principal).
+// Sem «tabela» devolve a lista das tabelas e o esquema; com «tabela» devolve as linhas por ordem de rowid, às fatias.
+// Os BLOB (o áudio do consultório) vão em base64. Só responde com a chave do painel.
+function copiaB64(buf) {
+  const b = new Uint8Array(buf); let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function copiaDO(o, request) {
+  const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (!o.env || !o.env.STATS_KEY || request.headers.get("X-Chave") !== o.env.STATS_KEY) return new Response('{"ok":false}', { status: 403, headers: h });
+  const u = new URL(request.url), sql = o.ctx.storage.sql;
+  const tabelas = sql.exec("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'").toArray();
+  const t = u.searchParams.get("tabela");
+  if (!t) return new Response(JSON.stringify({ ok: true, tabelas }), { headers: h });
+  if (!tabelas.some((x) => x.name === t)) return new Response('{"ok":false,"erro":"tabela"}', { status: 404, headers: h });
+  const depois = Number(u.searchParams.get("depois")) || 0, n = Math.min(Math.max(Number(u.searchParams.get("n")) || 500, 1), 2000);
+  const linhas = sql.exec(`SELECT rowid AS __rowid, * FROM "${t}" WHERE rowid > ? ORDER BY rowid LIMIT ?`, depois, n).toArray().map((r) => {
+    for (const k in r) if (r[k] instanceof ArrayBuffer) r[k] = { __b64: copiaB64(r[k]) };
+    return r;
+  });
+  return new Response(JSON.stringify({ ok: true, linhas, fim: linhas.length < n }), { headers: h });
+}
+
 export class Sala extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -2338,6 +2393,7 @@ export class Sala extends DurableObject {
       new Date().toISOString().slice(0, 10), chave, n); } catch (e) {}
   }
   async fetch(request) {
+    if (new URL(request.url).pathname === "/__copia") return copiaDO(this, request);   // 29/11: cópia de segurança
     const u = new URL(request.url);
     const chave = request.method + " " + u.pathname + (u.pathname === "/api/vivo/painel" ? "?dias=" + (u.searchParams.get("dias") || "1") : "");
     this.cur = [];
@@ -2525,6 +2581,7 @@ export class Consultorio extends DurableObject {
   // 06/11 (ele): chat instantâneo. A ligação directa só avisa «há novidade» e cada lado vai logo buscá-la pelo /estado de sempre;
   // as perguntas de 3 em 3 segundos ficam como rede de segurança e continuam a medir quem está presente.
   async fetch(request) {
+    if (new URL(request.url).pathname === "/__copia") return copiaDO(this, request);   // 29/11: cópia de segurança
     const url = new URL(request.url);
     if (url.pathname === "/api/consultorio/ws") {
       if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return new Response("", { status: 426 });
@@ -2982,6 +3039,7 @@ export class Contas extends DurableObject {
   webSocketMessage() { /* a campainha só toca para lá; o vigia não manda nada */ }
   webSocketClose(ws) { try { ws.close(); } catch (e) {} }
   async fetch(request) {
+    if (new URL(request.url).pathname === "/__copia") return copiaDO(this, request);   // 29/11: cópia de segurança
     const url = new URL(request.url), p = url.pathname.replace("/api/conta/", ""), agora = Date.now();
     const J = (o, s, cookie) => {
       const h = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
