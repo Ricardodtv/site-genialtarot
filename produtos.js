@@ -263,7 +263,7 @@ const PRODUTOS = [
     nome: "💑 Consulta de Terapia de Casais Online – 1 Hora com Mestre Alberto ⏰",
     categoria: "Consultas",
     preco: "185 €",
-    foto: "terapia-casais.jpg",
+    foto: "terapia-casais-v2.jpg",
     descricao: "Uma hora dedicada aos dois. As cartas revelam o que une, o que desgasta e o que pode renascer na relação — com orientação franca e caminhos concretos para reencontrarem o equilíbrio.",
     link: "https://mypos.com/vmp/btn/B1CMBQSYWEW69",
     etiqueta: "VOLTE A AMAR", cor: "rosa", estrelas: 3,
