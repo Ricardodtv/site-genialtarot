@@ -122,7 +122,10 @@ HEAD = BASE.split("</head>")[0]
 ESTILOS = "\n".join(re.findall(r"(?s)<style>.*?</style>", HEAD))
 TOPO = re.search(r'(?s)<body.*?(?=<section class="heroi">)', BASE).group(0)
 CASA = re.search(r"(?s)<!-- gt-casa:inicio -->.*?<!-- gt-casa:fim -->", BASE).group(0)
-ASA = re.search(r'(?s)<svg class="asa".*?</svg>', BASE).group(0)
+# 29/11: anjo-da-guarda.html passou a ter um retrato no topo; a asa fica guardada aqui
+ASA_FIXA = '<svg class="asa" viewBox="0 0 240 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="120" cy="16" rx="24" ry="6"/><path d="M120 34C96 12 52 8 8 22c24 2 34 10 44 16-12 0-20 3-28 8 20 0 34 3 44 8-8 2-14 5-18 9 26 0 52-8 70-29Z"/><path d="M120 34c24-22 68-26 112-12-24 2-34 10-44 16 12 0 20 3 28 8-20 0-34 3-44 8 8 2 14 5 18 9-26 0-52-8-70-29Z"/></svg>'
+_m = re.search(r'(?s)<svg class="asa".*?</svg>', BASE)
+ASA = _m.group(0) if _m else ASA_FIXA
 EXTRA = """<style>
 .vs p{margin:.3rem 0;line-height:1.6}.vs sup{color:var(--ouro);font-weight:700;font-size:.72rem;margin-right:.35rem}
 .vs .eu{background:oklch(0.85 0.13 88 / .13);border-left:3px solid var(--ouro);padding:.35rem .7rem;border-radius:.4rem}

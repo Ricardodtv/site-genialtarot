@@ -344,14 +344,18 @@ FAQ_L = [("O que são os 72 anjos?", "São 72 nomes que a Cabala tirou de três 
 LD_L = {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Os 72 Anjos da Cabala: lista completa, datas e anjo de cada signo", "description": "A lista completa dos 72 anjos da Cabala, por signo e por ordem: o nome, o tema e as datas de cada um, para saber qual é o seu, com a oração de cada anjo.", "inLanguage": "pt-PT", "mainEntityOfPage": f"{SITE}/os-72-anjos",
           "author": {"@type": "Person", "name": "Mestre Alberto"}, "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": SITE}, "dateModified": datetime.date.today().isoformat()},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_L]}]}
-CORPO_L = f"""{EST_L}{heroi("Os 72 Anjos", "A lista completa: o anjo de cada signo, as suas datas e um pequeno resumo").replace(ASA, ASA + BUSCA)}
+# 29/11/2026 (ele, GT·0588): imagem dos 72 anjos no lugar da asa, por cima do título
+FIG72 = ('<figure style="width:min(52rem,100%);margin:.2rem auto 1rem;border-radius:1.4rem;overflow:hidden;border:1px solid var(--borda);box-shadow:0 24px 70px #000a,0 0 70px rgba(242,201,107,.22)">'
+         '<img src="/retratos/os-72-anjos-topo.webp" srcset="/retratos/os-72-anjos-topo-960.webp 960w, /retratos/os-72-anjos-topo.webp 1536w" sizes="(max-width:52rem) 100vw, 52rem" width="1536" height="1024" '
+         'alt="Os 72 Anjos da Cabala: uma roda celeste de anjos luminosos em anéis de ouro, azul e lavanda, com símbolos do zodíaco à volta e uma luz no centro" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto"></figure>') if os.path.exists("retratos/os-72-anjos-topo.webp") else ASA
+CORPO_L = f"""{EST_L}{heroi("Os 72 Anjos", "A lista completa: o anjo de cada signo, as suas datas e um pequeno resumo").replace(ASA, FIG72 + BUSCA, 1)}
   <section class="cartao" style="text-align:center"><p>Cada signo tem 30 graus e a cada 5 graus corresponde um anjo, por isso cada signo reúne 6 dos 72. Escolha o seu signo e toque num anjo para ler a história, a oração e um gesto para hoje.</p><div class="chips">{CHIPS}</div><p style="margin:.9rem 0 0"><a class="bt" href="/anjo-da-guarda">Descobrir o meu anjo pela data de nascimento</a></p></section>
 {BLOCOS}  <section class="cartao texto"><h2>Perguntas frequentes</h2>{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in FAQ_L)}</section>
   <section class="cartao">{AVISO}</section>
   <section class="cartao" style="text-align:center"><div class="ligas"><a href="/anjo-da-guarda">Anjo da Guarda</a><a href="/carta-do-anjo">Carta do Anjo</a><a href="/dia-do-anjo-da-guarda">Dia do Anjo da Guarda</a><a href="/anjo-de-portugal">Anjo de Portugal</a></div></section>
 """
 # 21/11/2026 (O-635): título/descrição com «da Cabala», «datas» e «por ordem»
-grava("os-72-anjos.html", pagina("/os-72-anjos", "Os 72 Anjos da Cabala: lista completa, datas e anjo de cada signo", "A lista completa dos 72 anjos da Cabala, por signo e por ordem: o nome, o tema e as datas de cada um, para saber qual é o seu, com a oração de cada anjo.", CORPO_L, ld=LD_L, fim=JS_L))
+grava("os-72-anjos.html", pagina("/os-72-anjos", "Os 72 Anjos da Cabala: lista completa, datas e anjo de cada signo", "A lista completa dos 72 anjos da Cabala, por signo e por ordem: o nome, o tema e as datas de cada um, para saber qual é o seu, com a oração de cada anjo.", CORPO_L, ld=LD_L, fim=JS_L, og=("retratos/os-72-anjos-og.jpg" if os.path.exists("retratos/os-72-anjos-og.jpg") else "og-image.jpg")))
 print("feito")
 # 12/11/2026: o texto próprio de cada anjo (bloco anjo-mais) volta a entrar depois de as 72 páginas serem refeitas
 import subprocess as _sp; _sp.run(["python3", "anjos-mais.py"], check=False)
