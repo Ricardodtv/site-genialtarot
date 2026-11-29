@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://genialtarot.com/sexta-feira-13" />
 <link rel="canonical" href="https://genialtarot.com/sexta-feira-13" />
 <meta property="og:image" content="https://genialtarot.com/sexta-feira-13-og.jpg" />
-<meta property="og:image:alt" content="Sexta-feira 13: gato preto sobre a Lua, com o número 13 em dourado" />
+<meta property="og:image:alt" content="Sexta-feira 13: gato preto de olhos dourados diante da Lua cheia, com o número 13 em ouro" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -92,6 +92,13 @@ h2{font-family:var(--titulo);font-weight:700;font-size:clamp(1.35rem,3.6vw,1.9re
 .mundo b{color:var(--ouro)}
 footer{text-align:center;color:var(--suave);font-size:.8rem;padding:2rem 1rem 3rem;position:relative;z-index:1}
 footer a{color:var(--suave)}
+.quadro13{position:relative;width:min(52rem,100%);margin:.4rem auto 0;border-radius:1.4rem;overflow:hidden;border:1px solid var(--borda);box-shadow:0 24px 70px #000a,0 0 60px oklch(0.85 0.13 88 / .18)}
+.quadro13 img{display:block;width:100%;height:auto}
+.quadro13 svg{position:absolute;inset:0;width:100%;height:100%}
+.quadro13 .olhos13{position:absolute;left:42.9688%;top:21.6797%;width:13.151%;height:8.0078%;opacity:0;animation:pisca13 5s infinite}
+@keyframes pisca13{0%,45%,53%,100%{opacity:0}47%,51%{opacity:1}}
+.cint{opacity:0;animation:cint 3.4s ease-in-out infinite}
+@keyframes cint{0%,100%{opacity:0}50%{opacity:.9}}
 .gato-anda{animation:anda 7s ease-in-out infinite;transform-origin:center}
 @keyframes anda{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .cauda{animation:cauda 2.6s ease-in-out infinite;transform-origin:268px 252px}
@@ -110,26 +117,14 @@ footer a{color:var(--suave)}
     <span class="selo">✦ O dia mais misterioso do calendário ✦</span>
     <h1>Sexta-feira <span class="n13">13</span></h1>
     <p class="sub">Medo, azar ou um portal de transformação? A verdadeira história do dia que põe o mundo inteiro de sobreaviso, e como pode virá-lo a seu favor.</p>
-    <!-- Ilustração própria (13/11/2026): gato preto sobre a Lua cheia, com o 13 em ouro -->
-    <svg class="ilustra" viewBox="0 0 480 340" role="img" aria-label="Gato preto sentado diante da Lua cheia, com o número 13 em ouro e estrelas">
-      <defs>
-        <radialGradient id="lua" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".65" stop-color="#f3d58e"/><stop offset="1" stop-color="#c99a3f"/></radialGradient>
-        <radialGradient id="halo" r="50%"><stop offset=".55" stop-color="#ffd978" stop-opacity=".35"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#d79b2c"/></linearGradient>
-      </defs>
-      <circle cx="240" cy="150" r="160" fill="url(#halo)"/>
-      <circle cx="240" cy="150" r="110" fill="url(#lua)"/>
-      <circle cx="205" cy="120" r="14" fill="#d9b468" opacity=".45"/><circle cx="275" cy="185" r="20" fill="#d9b468" opacity=".35"/><circle cx="270" cy="110" r="8" fill="#d9b468" opacity=".4"/>
-      <g fill="#ffe9a6"><path d="M70 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M410 90l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M395 250l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M90 230l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
-      <g class="gato-anda">
-        <path class="cauda" d="M268 300c40 5 62-20 56-48-4-18-22-22-24-8 8 2 12 10 8 20-6 14-24 22-46 20z" fill="#0b0408"/>
-        <path d="M190 320c-6-40 4-80 30-100l-8-38 26 22c8-2 16-2 24 0l26-22-8 38c26 20 36 60 30 100z" fill="#0b0408"/>
-        <g class="olho" style="transform-origin:229px 214px"><ellipse cx="229" cy="214" rx="7" ry="9" fill="#ffd34d"/><ellipse cx="229" cy="214" rx="2" ry="7" fill="#0b0408"/></g>
-        <g class="olho" style="transform-origin:259px 214px"><ellipse cx="259" cy="214" rx="7" ry="9" fill="#ffd34d"/><ellipse cx="259" cy="214" rx="2" ry="7" fill="#0b0408"/></g>
-      </g>
-      <text x="62" y="300" font-family="Cinzel,serif" font-weight="900" font-size="78" fill="url(#ouro)" opacity=".95">13</text>
-      <text x="345" y="300" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="#ffe9a6" opacity=".85">SEXTA</text>
-    </svg>
+    <!-- Ilustração nova (29/11/2026, pedido dele a partir da GT·0780): quadro pintado (OpenAI), com o gato a piscar e estrelas a cintilar por cima -->
+    <div class="quadro13">
+      <img src="/sexta13-gato.webp" srcset="/sexta13-gato-960.webp 960w, /sexta13-gato.webp 1536w" sizes="(max-width:52rem) 100vw, 52rem" width="1536" height="1024" alt="Gato preto de olhos dourados sentado diante da Lua cheia, com o número 13 em ouro, velas, rosas e uma carta de Tarot" fetchpriority="high" decoding="async">
+      <img class="olhos13" src="/sexta13-olhos.webp" width="202" height="82" alt="" aria-hidden="true" decoding="async">
+      <svg viewBox="0 0 1536 1024" aria-hidden="true">
+        <g fill="#fff3c4"><path class="cint" style="animation-delay:0s" transform="translate(352 200) scale(1.1)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="cint" style="animation-delay:1.3s" transform="translate(1288 170) scale(1)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="cint" style="animation-delay:2.1s" transform="translate(240 120) scale(0.8)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="cint" style="animation-delay:0.7s" transform="translate(1460 330) scale(0.9)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="cint" style="animation-delay:2.8s" transform="translate(1095 90) scale(0.7)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="cint" style="animation-delay:1.8s" transform="translate(560 60) scale(0.7)" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+      </svg>
+    </div>
     <div class="contador" id="contador"><b id="cont-t">…</b><span id="cont-s"></span></div>
   </section>
 
