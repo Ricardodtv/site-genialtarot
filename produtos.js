@@ -369,7 +369,7 @@ const PRODUTOS = [
     nome: "🚪 Ritual de Abertura de Caminhos – Pelo Mestre Alberto ✨",
     categoria: "Rituais",
     preco: "",
-    foto: "abertura-caminhos.jpg",
+    foto: "abertura-caminhos-v2.jpg",
     descricao: "Quando tudo parece travado — trabalho, amor, dinheiro — este ritual profundo, apoiado na tradição de São Cipriano, destranca as portas e devolve o movimento à sua vida. Trabalho completo com registo do processo.",
     pedirInfo: true,   // 07/11/2026 (ele): sem preço à vista, «Pedir informações» pelo WhatsApp
   },
