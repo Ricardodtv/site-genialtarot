@@ -142,6 +142,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .produto-ano .pag-amor { color: oklch(0.92 0.04 170); }
 .pag-amor { margin: .7rem 0 0; text-align: center; font-size: .82rem; color: oklch(0.88 0.06 350); }
 .grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; }
+.grelha-centro { grid-template-columns: repeat(auto-fit, minmax(17rem, 20.5rem)); justify-content: center; }   /* 29/11: os 2 baralhos ao centro */
 .produto { position: relative; display: flex; flex-direction: column; border: 1.5px solid oklch(0.82 0.11 85 / 0.4); border-radius: 1rem; background: var(--cartao); overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
 .produto:hover { transform: translateY(-5px); border-color: oklch(0.82 0.11 85 / 0.85); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 30px oklch(0.82 0.11 85 / 0.25); }
 .produto .foto { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; border-bottom: 1px solid oklch(0.82 0.11 85 / 0.25); }
@@ -604,7 +605,7 @@ function montarLoja() {
     }).join("");
     return `<h2 class="titulo-cat" id="${id}">${ICONES_CAT[c] || "✦"} ${esc(c)}</h2>
       <p class="sub-cat">${esc(FRASES_CAT[c] || "escolhido e preparado pelo Mestre Alberto")}</p>
-      <div class="grelha">${cartas}</div>`;
+      <div class="grelha${c === "Baralhos Oficiais" ? " grelha-centro" : ""}">${cartas}</div>`;
   }).join("");
 }
 // 🃏 29/11/2026 (ele): os baralhos oficiais aparecem ESGOTADOS, com o preço e um botão «Tenho interesse em comprar».
