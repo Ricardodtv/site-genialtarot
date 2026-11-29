@@ -1059,6 +1059,7 @@ _sp.run(["python3", "seo-descricoes.py"], check=False)
 _sp.run(["python3", "titulos-brasil.py"], check=False)   # 07/11/2026: nomes do Brasil nos títulos
 _sp.run(["python3", "datas-artigos.py"], check=False)
 _sp.run(["python3", "retratos.py"], check=False)    # 29/11/2026 (ele): retrato dos santos e salmos no topo    # 07/11/2026: datas reais nos artigos
+_sp.run(["python3", "montra-rezas.py"], check=False)    # 29/11/2026 (ele, GT·0705): cartões das rezas com imagem e por temas
 
 # 02/11/2026: as imagens de destaque voltam a entrar nas páginas que este gerador reescreveu (imagens-destaque.py)
 import subprocess as _sp
