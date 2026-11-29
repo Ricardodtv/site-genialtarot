@@ -387,7 +387,7 @@ const PRODUTOS = [
     nome: "💼 Ritual de Prosperidade para Empresas e Negócios 💰",
     categoria: "Rituais",
     preco: "",
-    foto: "ritual-prosperidade.jpg",
+    foto: "ritual-prosperidade-empresas.jpg",
     descricao: "Para empresários e negócios: um trabalho energético dedicado à sua empresa, para atrair clientes, destravar vendas e sustentar o crescimento. Energia, discrição e acompanhamento do Mestre.",
     pedirInfo: true,   // 07/11/2026 (ele): sem preço à vista, «Pedir informações» pelo WhatsApp
   },
