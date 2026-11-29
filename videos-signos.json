@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "O8sqCb6gHRU",
-   "t": "Horóscopo Fim de Semana Áries 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:18:51Z",
-   "dur": "PT10M9S"
-  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -14,12 +8,6 @@
   }
  },
  "touro": {
-  "dia": {
-   "id": "om7NDUR8Nw0",
-   "t": "TOURO HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:18:57Z",
-   "dur": "PT4M15S"
-  },
   "anual": {
    "id": "PBDNKmuCGjE",
    "t": "Previsão Anual 2026 Signo de Touro, 12 Meses",
@@ -28,12 +16,6 @@
   }
  },
  "gemeos": {
-  "dia": {
-   "id": "0Ior6r2XHTs",
-   "t": "Horóscopo Fim de Semana Gémeos 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:20:29Z",
-   "dur": "PT7M5S"
-  },
   "anual": {
    "id": "EdzVicTufXw",
    "t": "Previsão Anual 2026 Signo Gémeos, 12 Meses",
@@ -42,12 +24,6 @@
   }
  },
  "caranguejo": {
-  "dia": {
-   "id": "rMK_xiYHVQg",
-   "t": "CÂNCER (CARANGUEJO) HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:20:55Z",
-   "dur": "PT6M41S"
-  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -56,12 +32,6 @@
   }
  },
  "leao": {
-  "dia": {
-   "id": "nCYvSYjDIak",
-   "t": "Horóscopo Fim de Semana Leão 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:20:30Z",
-   "dur": "PT6M54S"
-  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -70,12 +40,6 @@
   }
  },
  "virgem": {
-  "dia": {
-   "id": "bsr3k00jQGk",
-   "t": "Horóscopo Fim de Semana Virgem 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:21:12Z",
-   "dur": "PT9M52S"
-  },
   "anual": {
    "id": "S63ep0UfuI0",
    "t": "Previsão Anual 2026, Signo Virgem Todos os Signos",
@@ -84,12 +48,6 @@
   }
  },
  "balanca": {
-  "dia": {
-   "id": "cghMfWDIDwE",
-   "t": "Horóscopo Fim de Semana Balança (Libra) 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:21:19Z",
-   "dur": "PT6M51S"
-  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -98,12 +56,6 @@
   }
  },
  "escorpiao": {
-  "dia": {
-   "id": "9iXNixUzUcw",
-   "t": "Horóscopo Fim de Semana Escorpião 28, 29 e 30 Novembro",
-   "d": "2026-11-27T16:21:35Z",
-   "dur": "PT7M3S"
-  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -112,12 +64,6 @@
   }
  },
  "sagitario": {
-  "dia": {
-   "id": "uHZCjvNauN4",
-   "t": "SAGITÁRIO HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:21:55Z",
-   "dur": "PT6M10S"
-  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -126,12 +72,6 @@
   }
  },
  "capricornio": {
-  "dia": {
-   "id": "f6WJptlUzy4",
-   "t": "CAPRICÓRNIO HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:22:16Z",
-   "dur": "PT4M26S"
-  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -140,12 +80,6 @@
   }
  },
  "aquario": {
-  "dia": {
-   "id": "In_1j6w9-hc",
-   "t": "AQUÁRIO HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:22:42Z",
-   "dur": "PT7M54S"
-  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -154,12 +88,6 @@
   }
  },
  "peixes": {
-  "dia": {
-   "id": "LCNm-wcsL7M",
-   "t": "PEIXES HORÓSCOPO FIM DE SEMANA 28, 29 e 30 Novembro | Mestre Alberto",
-   "d": "2026-11-27T16:23:16Z",
-   "dur": "PT3M33S"
-  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -167,5 +95,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-11-27T16:27"
+ "_": "2026-11-29T09:00"
 }
