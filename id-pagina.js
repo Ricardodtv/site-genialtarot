@@ -16,7 +16,12 @@
       var n = R[p]; if (!n) return;
       var d = document.createElement("div"); d.className = "gt-id"; d.textContent = "GT·" + ("000" + n).slice(-4);
       d.setAttribute("aria-hidden", "true");
-      var f = document.querySelector("footer"); (f || document.body).appendChild(d);
+      // o rodapé DA PÁGINA é o último <footer> que não está dentro de uma citação/oração (os anjos têm <footer> no
+      // <blockquote> da oração — 29/11 o código ia parar lá, a meio da página). Sem rodapé: no fim do <body>.
+      var fs = [].filter.call(document.querySelectorAll("footer"), function (x) { return !x.closest("blockquote, article, figure, aside, .gtm-menu"); });
+      var f = fs[fs.length - 1]; (f || document.body).appendChild(d);
+      // se o rodapé escolhido ficar escondido (ex.: a revista folheável mexe-lhe), o código vai para o fim do <body>
+      setTimeout(function () { if (!d.getClientRects().length || getComputedStyle(d).visibility === "hidden") document.body.appendChild(d); }, 1500);
     }).catch(function () {});
   }
 

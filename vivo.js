@@ -10,7 +10,7 @@
   if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gbf = document.createElement("script"); gbf.src = "/black-friday.js"; gbf.async = false; document.head.appendChild(gbf); var g13 = document.createElement("script"); g13.src = "/destaque.js"; g13.async = false; document.head.appendChild(g13); }   // 13/11 (ele): os destaques do site (destaque.js; o 1.º é a sexta-feira 13: véspera e dia), 8 s ao abrir cada página
   if (!/^\/(consultorio|o-teu-ceu|pagar|pesquisa)(\/|\.html|-sala|$)/.test(location.pathname) && document.querySelector(".topo .backlink, .voltar-barra .voltar, a.voltar")) { var gtp = document.createElement("script"); gtp.src = "/pesquisa-topo.js"; gtp.async = true; document.head.appendChild(gtp); }   // 16/11 (ele): «Pesquisar» no topo, ao lado do «genialtarot.com» (pesquisa-topo.js)
   // 29/11/2026, pedido dele: código discreto «GT·0417» no fundo + caminho «Início › …» no topo, em todas as páginas (id-pagina.js)
-  { var gid = document.createElement("script"); gid.src = "/id-pagina.js"; gid.async = true; document.head.appendChild(gid); }
+  { var gid = document.createElement("script"); gid.src = "/id-pagina.js?v=2"; gid.async = true; document.head.appendChild(gid); }
   // 27/11/2026, pedido dele (maquete aprovada no Telegram): o MENU ÚNICO em todas as páginas — menu.js (fora do início, consultório, app e pagamento, decide lá dentro)
   { var gtm = document.createElement("script"); gtm.src = "/menu.js"; gtm.async = false; document.head.appendChild(gtm); }
   // 16/11/2026, pedido dele: a chamada «Tire as suas Dúvidas» (WhatsApp) em todas as páginas, menos consultório, app e pagamento.
