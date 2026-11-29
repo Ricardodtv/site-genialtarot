@@ -20,6 +20,9 @@ def paginas():
     for s in SIG:
         if os.path.exists(f"salmos/{s}.html"): yield f"salmos/{s}.html", f"salmos-{s}"
     if os.path.exists("salmos.html"): yield "salmos.html", "salmos"
+    # 29/11/2026 (ele, GT·0684): as REZAS também podem ter imagem no topo — só as que têm /retratos/<nome-da-página>.webp
+    for f in glob.glob("reza-*.html") + glob.glob("oracao-*.html") + glob.glob("responso-*.html") + glob.glob("talhar-*.html"):
+        yield f, f[:-5]
 
 def alt(f, chave, s):
     h = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
@@ -35,7 +38,7 @@ for f, chave in paginas():
         if re.search(r'<section class="heroi">\s*<svg class="asa"', s):
             s = re.sub(r'(<section class="heroi">\s*)<svg class="asa".*?</svg>', lambda m: m.group(1) + img, s, count=1, flags=re.S)
         else:
-            s = re.sub(r'(<section class="heroi[^"]*">\s*)(<h1)', lambda m: m.group(1) + img + m.group(2), s, count=1)
+            s = re.sub(r'(<section class="heroi[^"]*">\s*(?:<img class="foto-mestre"[^>]*>\s*)?)(<h1)', lambda m: m.group(1) + img + m.group(2), s, count=1)   # 29/11: nas rezas há a foto do Mestre antes do título
     if os.path.exists(f"retratos/{chave}.jpg"):
         s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/og-image\.jpg"', r'\g<1>https://genialtarot.com/retratos/' + chave + '.jpg"', s)
     if s != s0: open(f, "w", encoding="utf-8").write(s); n += 1
