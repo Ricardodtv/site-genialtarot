@@ -156,7 +156,7 @@ for i, s in enumerate(S):
   </form>
   <section class="cartao hoje">
     <p class="ja-viu" id="ja-viu" hidden>🎬 Já viu o vídeo? Aqui está o que não coube nele 👇</p>
-    <h2>✨ Hoje para {E(s['pt'])}</h2>
+    <h2>✨ {E(s['pt'])} hoje: o horóscopo de hoje</h2>
     <div id="hoje"><p class="aviso">A carregar o céu de hoje…</p></div>
     <nav class="portas-signo" aria-label="O próximo passo">
       <a href="/carta-de-tarot"><i>🃏</i><span>Tire a sua carta de hoje</span></a>
@@ -687,7 +687,7 @@ if os.path.exists("compat-textos-a.py") and os.path.exists("compat-textos-b.py")
     <p class="sub">Compatibilidade no amor e na amizade · afinidade <span style="color:var(--ouro)">{"♥" * c['nota']}{"♡" * (5 - c['nota'])}</span></p>
   </section>
   <section class="cartao texto"><p>{E(c['resumo'])}</p>
-    <h2>No amor</h2><p>{E(c['amor'])}</p><h2>Na amizade</h2><p>{E(c['amizade'])}</p>
+    <h2>{E(nome)} no amor</h2><p>{E(c['amor'])}</p><h2>{E(nome)} na amizade</h2><p>{E(c['amizade'])}</p>
     <h2>Os desafios</h2><p>{E(c['desafios'])}</p><h2>O conselho</h2><p>{E(c['conselho'])}</p>
     <p style="color:var(--suave);font-size:.95rem">O signo solar é só uma parte do mapa. Para ver a relação a sério, compare os dois mapas no <a href="/mapa-do-casal">Mapa do Casal</a> ou na <a href="/compatibilidade">Compatibilidade</a> com as datas de nascimento.</p>
   </section>
@@ -986,7 +986,7 @@ if os.path.exists("decanatos-2027-textos.py"):
     D7 = {}; exec(open("decanatos-2027-textos.py", encoding="utf-8").read(), D7)
     for i, t in enumerate(D7["DECANATOS"]):
         s0 = S[i]
-        decs = "".join(f"<h2>{E(a)} · {E(b)}</h2><p><b>{E(c)}</b></p><p>{E(d)}</p>" for a, b, c, d in t["decs"])
+        decs = "".join(f"<h2>{ {'1': 'Primeiro', '2': 'Segundo', '3': 'Terceiro'}[a[0]]} decanato de {E(s0['pt'])} ({E(a.split()[0])}) · {E(b)}</h2><p><b>{E(c)}</b></p><p>{E(d)}</p>" for a, b, c, d in t["decs"])
         corpo = f"""  <section class="heroi"><img class="foto-mestre" src="/signos/{SIGIMG[i]}" alt="" width="120" height="120" />
     <h1><span class="az">Decanatos de {E(nm(s0))}</span></h1></section>
   <section class="cartao texto"><p>{E(t['intro'])}</p>{decs}</section>

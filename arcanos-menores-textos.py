@@ -20,7 +20,7 @@ MENORES = [
      "conselho": "Dê o primeiro passo hoje, mesmo que pequeno. A inspiração não espera para sempre por quem fica à porta."},
 
     {"slug": "carta-dois-de-paus", "nome": "Dois de Paus", "naipe": "paus", "img": "two-of-wands.webp",
-     "titulo": "Dois de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Dois de Paus (2 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Dois de Paus no Tarot: planear, escolher o caminho e olhar mais longe. Significado no amor, no trabalho e no dinheiro, invertida e conselho.",
      "palavras": ["planeamento", "decisão", "horizonte", "ambição"],
      "geral": "Um homem segura um pequeno globo nas mãos e olha o mar a partir das muralhas do seu castelo. Já tem alguma coisa conquistada, mas sente que o mundo é maior do que aquilo que conhece. O Dois de Paus é a carta do planeamento e da escolha: ficar no conforto ou arriscar a partida. Fala de ambição saudável e de olhar para o futuro com estratégia, em vez de agir por impulso. Há força e meios para avançar; o que falta é decidir para onde.",
@@ -30,7 +30,7 @@ MENORES = [
      "conselho": "Ponha os planos por escrito e marque uma data. Um horizonte sem caminho fica só bonito à janela."},
 
     {"slug": "carta-tres-de-paus", "nome": "Três de Paus", "naipe": "paus", "img": "three-of-wands.webp",
-     "titulo": "Três de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Três de Paus (3 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Três de Paus no Tarot: expansão, visão de futuro e os primeiros resultados a chegar. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["expansão", "visão", "progresso", "espera activa"],
      "geral": "De costas para nós, uma figura observa os barcos que navegam no horizonte. O trabalho já foi feito e agora espera o regresso. O Três de Paus mostra que aquilo que plantou começa a mexer-se: há progresso, horizontes que se alargam e a confiança de quem preparou bem o terreno. É também carta de viagens, de contactos com o estrangeiro e de oportunidades que vêm de longe. A carta pede-lhe que não fique só a olhar: quem espera com os olhos abertos está pronto para o próximo passo.",
@@ -40,7 +40,7 @@ MENORES = [
      "conselho": "Confie no que já semeou e mantenha os olhos no horizonte. O que está a caminho precisa de si atento, não ansioso."},
 
     {"slug": "carta-quatro-de-paus", "nome": "Quatro de Paus", "naipe": "paus", "img": "four-of-wands.webp",
-     "titulo": "Quatro de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Quatro de Paus (4 de Paus) no Tarot: significado no amor",
      "desc": "Quatro de Paus no Tarot: celebração, casa, estabilidade e alegria partilhada. O que significa no amor, no trabalho, invertida e o seu conselho.",
      "palavras": ["celebração", "lar", "estabilidade", "alegria"],
      "geral": "Quatro bastões enfeitados com flores formam um pórtico, e por baixo há gente a festejar. O Quatro de Paus é das cartas mais alegres do baralho: fala de conquistas celebradas, de casa, de família e de um momento de paz depois do esforço. É a etapa em que se pode respirar fundo e reconhecer o caminho feito. Muitas vezes anuncia festas, reencontros, mudanças de casa ou um marco importante. Lembra que também precisamos de tempo para agradecer e partilhar.",
@@ -50,7 +50,7 @@ MENORES = [
      "conselho": "Pare para celebrar o que já conseguiu e partilhe-o com quem gosta. A alegria também é alimento para a caminhada."},
 
     {"slug": "carta-cinco-de-paus", "nome": "Cinco de Paus", "naipe": "paus", "img": "five-of-wands.webp",
-     "titulo": "Cinco de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Cinco de Paus (5 de Paus) no Tarot: significado no amor",
      "desc": "Cinco de Paus no Tarot: competição, choque de vontades e conflitos do dia-a-dia. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["competição", "conflito", "rivalidade", "desafio"],
      "geral": "Cinco jovens agitam bastões uns contra os outros, sem que se perceba bem quem luta contra quem. O Cinco de Paus é a carta dos choques de vontades: discussões, competição, opiniões que não se entendem. Ninguém se fere a sério: é a agitação de quem quer ser ouvido ao mesmo tempo que os outros. Pode ser cansativo, mas também pode afiar as suas capacidades, se souber escolher as lutas que valem a pena. Muitas vezes, o que falta são regras para discordar com respeito.",
@@ -60,7 +60,7 @@ MENORES = [
      "conselho": "Escolha as batalhas que interessam e deixe cair as outras. Nem toda a provocação merece a sua energia."},
 
     {"slug": "carta-seis-de-paus", "nome": "Seis de Paus", "naipe": "paus", "img": "six-of-wands.webp",
-     "titulo": "Seis de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Seis de Paus (6 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Seis de Paus no Tarot: vitória, reconhecimento e confiança. Saiba o que significa no amor, no trabalho, ao contrário e qual o conselho da carta.",
      "palavras": ["vitória", "reconhecimento", "confiança", "sucesso"],
      "geral": "Um cavaleiro coroado de louros avança no meio da multidão que o aplaude. O Seis de Paus é a carta da vitória reconhecida: o esforço dá frutos e os outros vêem-no. Traz confiança, boas notícias e a sensação de estar no caminho certo. É um momento para assumir o mérito sem falsa modéstia, mas também sem perder a humildade de lembrar quem ajudou a chegar ali. Também pode indicar que a sua opinião ganha peso e que os outros começam a confiar em si. Saber receber o elogio é tão importante como merecê-lo.",
@@ -70,7 +70,7 @@ MENORES = [
      "conselho": "Aceite o reconhecimento com gratidão e siga em frente. O mérito é seu, mas o caminho continua."},
 
     {"slug": "carta-sete-de-paus", "nome": "Sete de Paus", "naipe": "paus", "img": "seven-of-wands.webp",
-     "titulo": "Sete de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Sete de Paus (7 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Sete de Paus no Tarot: defender a sua posição, coragem e firmeza perante a pressão. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["defesa", "firmeza", "coragem", "convicção"],
      "geral": "No alto de uma colina, uma figura defende-se de seis bastões que sobem contra ela. Está em vantagem, mas tem de lutar para não perder o lugar. O Sete de Paus fala de defender aquilo em que acredita, de manter a posição quando os outros pressionam. É uma carta de resistência e de convicção. Pede-lhe coragem para não ceder só porque é mais fácil. Muitas vezes aparece quando alguém começa a ter sucesso e, por isso mesmo, passa a ser contestado.",
@@ -80,7 +80,7 @@ MENORES = [
      "conselho": "Mantenha-se firme naquilo que é seu por direito. A convicção serena vale mais do que muita gritaria."},
 
     {"slug": "carta-oito-de-paus", "nome": "Oito de Paus", "naipe": "paus", "img": "eight-of-wands.webp",
-     "titulo": "Oito de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Oito de Paus (8 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Oito de Paus no Tarot: rapidez, notícias, movimento e viagens. Saiba o que significa no amor, no trabalho, ao contrário e o conselho da carta.",
      "palavras": ["rapidez", "notícias", "movimento", "viagem"],
      "geral": "Oito bastões atravessam o céu em voo, todos na mesma direcção, prontos a aterrar. Não há figuras, só movimento. O Oito de Paus é a carta da rapidez: as coisas desbloqueiam, as notícias chegam, as respostas aparecem de repente. Depois de um tempo parado, tudo acelera. Pode anunciar mensagens, telefonemas, viagens ou decisões tomadas num instante. Convém ter claro o rumo, porque, quando tudo se move ao mesmo tempo, é fácil perder o fio.",
@@ -90,7 +90,7 @@ MENORES = [
      "conselho": "Esteja pronto para responder quando a porta abrir. Quando a vida acelera, quem tem os planos em ordem aproveita."},
 
     {"slug": "carta-nove-de-paus", "nome": "Nove de Paus", "naipe": "paus", "img": "nine-of-wands.webp",
-     "titulo": "Nove de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Nove de Paus (9 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Nove de Paus no Tarot: resistência, persistência e a força de quem já passou por muito. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["resistência", "persistência", "cautela", "última etapa"],
      "geral": "Um homem com a cabeça ligada apoia-se num bastão e vigia, desconfiado, os outros oito que tem atrás de si. Já levou golpes, mas continua de pé. O Nove de Paus fala de resistência e de persistência: está perto do fim de uma prova, cansado, mas com experiência suficiente para não ser apanhado de surpresa. É carta de quem aprendeu com as feridas e por isso protege o que construiu. A desconfiança protege, mas em excesso também isola.",
@@ -100,7 +100,7 @@ MENORES = [
      "conselho": "Aguente mais um pouco, mas não sozinho. A força também está em reconhecer quando precisa de apoio."},
 
     {"slug": "carta-dez-de-paus", "nome": "Dez de Paus", "naipe": "paus", "img": "ten-of-wands.webp",
-     "titulo": "Dez de Paus no Tarot: significado no amor e no trabalho",
+     "titulo": "Dez de Paus (10 de Paus) no Tarot: significado no amor e trabalho",
      "desc": "Dez de Paus no Tarot: o peso das responsabilidades, o excesso de carga e o cansaço. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["sobrecarga", "responsabilidade", "esforço", "cansaço"],
      "geral": "Um homem carrega dez bastões nos braços, curvado, quase sem ver o caminho à frente. O destino está perto, mas o peso é enorme. O Dez de Paus é a carta da sobrecarga: responsabilidades a mais, tarefas acumuladas, a sensação de que tudo depende de si. Muitas vezes fomos nós a pegar em tudo. A carta não diz que vai falhar; diz que assim custa mais do que precisava. Há tarefas que pode partilhar, outras que pode adiar e algumas que nem eram suas. Rever a carga é o primeiro passo para voltar a respirar.",
@@ -161,7 +161,7 @@ MENORES = [
      "conselho": "Abra o coração sem medo de sentir. O amor que dá a si mesmo é a fonte de onde bebem todos os outros."},
 
     {"slug": "carta-dois-de-copas", "nome": "Dois de Copas", "naipe": "copas", "img": "two-of-cups.webp",
-     "titulo": "Dois de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Dois de Copas (2 de Copas) no Tarot: significado no amor",
      "desc": "Dois de Copas no Tarot: união, parceria, atracção e reciprocidade. Saiba o que significa no amor, no trabalho, ao contrário e o seu conselho.",
      "palavras": ["união", "parceria", "reciprocidade", "atracção"],
      "geral": "Um homem e uma mulher trocam taças e olham-se nos olhos, enquanto por cima deles surge o caduceu com uma cabeça de leão alada. O Dois de Copas é a carta do encontro entre iguais: atracção, respeito, entendimento. Pode ser amor, mas também amizade profunda, sociedade ou reconciliação. O que conta é a reciprocidade: os dois dão, os dois recebem, e ninguém fica a perder. Quando sai, há uma ligação verdadeira à vista ou a ganhar força. A carta lembra que as melhores uniões nascem quando cada um se mantém inteiro.",
@@ -171,7 +171,7 @@ MENORES = [
      "conselho": "Procure relações em que se sinta visto e respeitado. O amor verdadeiro é troca, não sacrifício."},
 
     {"slug": "carta-tres-de-copas", "nome": "Três de Copas", "naipe": "copas", "img": "three-of-cups.webp",
-     "titulo": "Três de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Três de Copas (3 de Copas) no Tarot: significado no amor",
      "desc": "Três de Copas no Tarot: amizade, celebração, convívio e alegria partilhada. Significado no amor, no trabalho, invertida e o conselho da carta.",
      "palavras": ["amizade", "celebração", "convívio", "comunidade"],
      "geral": "Três mulheres dançam em roda e erguem as taças num brinde, rodeadas de frutos da colheita. O Três de Copas é a carta da amizade e da celebração: encontros, festas, reencontros, gente que se apoia e se alegra junta. Fala da força da comunidade, daquelas pessoas que estão consigo nos bons e nos maus momentos. Pode anunciar casamentos, baptizados, aniversários ou simplesmente um tempo leve, de riso e partilha, que faz bem à alma. Lembra que ninguém faz o caminho sozinho e que a alegria também se cultiva.",
@@ -181,7 +181,7 @@ MENORES = [
      "conselho": "Cuide das suas amizades e celebre as pequenas vitórias com quem gosta. A alegria partilhada cresce."},
 
     {"slug": "carta-quatro-de-copas", "nome": "Quatro de Copas", "naipe": "copas", "img": "four-of-cups.webp",
-     "titulo": "Quatro de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Quatro de Copas (4 de Copas) no Tarot: significado no amor",
      "desc": "Quatro de Copas no Tarot: apatia, tédio, introspecção e oportunidades que passam. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["apatia", "introspecção", "insatisfação", "oportunidade ignorada"],
      "geral": "Um jovem está sentado debaixo de uma árvore, de braços cruzados, a olhar para três taças à sua frente. Ao lado, uma mão sai de uma nuvem e oferece-lhe uma quarta, mas ele nem repara. O Quatro de Copas fala de tédio, desinteresse e de uma insatisfação que não sabe bem de onde vem. Pode ser um tempo necessário de introspecção, mas também um aviso: enquanto olha para o que lhe falta, deixa passar o que lhe estão a oferecer.",
@@ -191,7 +191,7 @@ MENORES = [
      "conselho": "Levante os olhos e veja o que a vida lhe está a oferecer agora. A gratidão abre portas que o desânimo fecha."},
 
     {"slug": "carta-cinco-de-copas", "nome": "Cinco de Copas", "naipe": "copas", "img": "five-of-cups.webp",
-     "titulo": "Cinco de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Cinco de Copas (5 de Copas) no Tarot: significado no amor",
      "desc": "Cinco de Copas no Tarot: perda, desilusão, arrependimento e o que ainda resta. Significado no amor, no trabalho, invertida e o conselho.",
      "palavras": ["perda", "desilusão", "luto", "o que resta"],
      "geral": "Uma figura de capa negra olha, cabisbaixa, para três taças derramadas. Atrás dela, duas continuam de pé, mas ela ainda não as vê. O Cinco de Copas é a carta da tristeza por aquilo que se perdeu: uma relação, um plano, uma expectativa. A dor é real e merece ser vivida, e a carta não lhe pede que finja que está tudo bem. Mas mostra também a ponte ao fundo e as taças que ficaram: nem tudo está perdido, e o luto é um caminho por onde se passa.",
@@ -201,7 +201,7 @@ MENORES = [
      "conselho": "Chore o que tiver de chorar, mas depois vire-se. As duas taças de pé estão à sua espera."},
 
     {"slug": "carta-seis-de-copas", "nome": "Seis de Copas", "naipe": "copas", "img": "six-of-cups.webp",
-     "titulo": "Seis de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Seis de Copas (6 de Copas) no Tarot: significado no amor",
      "desc": "Seis de Copas no Tarot: nostalgia, infância, memórias e reencontros. O que significa no amor, no trabalho, ao contrário e qual o conselho.",
      "palavras": ["nostalgia", "infância", "inocência", "reencontro"],
      "geral": "Num pátio antigo, uma criança oferece a outra uma taça cheia de flores. O Seis de Copas é a carta da memória, da infância e da ternura simples. Fala de lembranças boas, de reencontros com pessoas do passado e de gestos de carinho sem segundas intenções. Também pode indicar regresso às origens, à terra natal ou à família. Traz conforto, mas pede atenção: recordar faz bem, viver no passado já não. Às vezes, a resposta que procura está em algo que já soube e esqueceu.",
@@ -211,7 +211,7 @@ MENORES = [
      "conselho": "Guarde com carinho o que o passado lhe ensinou, mas viva o presente. A criança que foi também quer ver o que vem a seguir."},
 
     {"slug": "carta-sete-de-copas", "nome": "Sete de Copas", "naipe": "copas", "img": "seven-of-cups.webp",
-     "titulo": "Sete de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Sete de Copas (7 de Copas) no Tarot: significado no amor",
      "desc": "Sete de Copas no Tarot: ilusões, fantasia, muitas escolhas e pouca clareza. Significado no amor, no trabalho, invertida e conselho da carta.",
      "palavras": ["ilusão", "escolhas", "fantasia", "confusão"],
      "geral": "Uma figura olha para sete taças que flutuam nas nuvens, cada uma com uma visão diferente: um castelo, jóias, uma coroa de louros, uma serpente, um dragão, uma cabeça e uma figura velada. O Sete de Copas é a carta das muitas possibilidades e da pouca clareza. Sonhar é bom, mas aqui o perigo é perder-se em fantasias ou escolher pelo brilho e não pela verdade. Nem tudo o que parece é, e nem tudo o que deseja lhe faz bem. A carta pede discernimento: olhar cada opção com honestidade e perguntar o que ela realmente exige de si.",
@@ -221,7 +221,7 @@ MENORES = [
      "conselho": "Escolha uma taça e olhe-a de perto antes de beber. A clareza nasce de ver as coisas como são."},
 
     {"slug": "carta-oito-de-copas", "nome": "Oito de Copas", "naipe": "copas", "img": "eight-of-cups.webp",
-     "titulo": "Oito de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Oito de Copas (8 de Copas) no Tarot: significado no amor",
      "desc": "Oito de Copas no Tarot: partir, deixar para trás e procurar sentido. Saiba o que significa no amor, no trabalho, invertida e o conselho da carta.",
      "palavras": ["partida", "desapego", "procura", "mudança interior"],
      "geral": "Debaixo de uma lua que observa, uma figura de capa vermelha afasta-se de oito taças bem arrumadas e sobe em direcção às montanhas. Não há tragédia: as taças estão inteiras. Simplesmente, já não chegam. O Oito de Copas é a carta de quem percebe que algo deixou de fazer sentido e decide partir em busca de mais verdade. É uma decisão corajosa e muitas vezes silenciosa, que custa, mas que abre caminho a uma vida mais inteira.",
@@ -231,7 +231,7 @@ MENORES = [
      "conselho": "Ouça a voz que lhe pede mais. Partir não é falhar; às vezes é a única forma de se reencontrar."},
 
     {"slug": "carta-nove-de-copas", "nome": "Nove de Copas", "naipe": "copas", "img": "nine-of-cups.webp",
-     "titulo": "Nove de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Nove de Copas (9 de Copas) no Tarot: significado no amor",
      "desc": "Nove de Copas no Tarot: desejo realizado, satisfação, prazer e bem-estar. O que significa no amor, no trabalho, ao contrário e o conselho.",
      "palavras": ["desejo realizado", "satisfação", "prazer", "gratidão"],
      "geral": "Um homem bem vestido senta-se de braços cruzados, satisfeito, diante de nove taças dispostas em arco atrás de si. É a chamada carta dos desejos: o Nove de Copas anuncia contentamento, conforto e a realização daquilo que se pediu. Fala de bem-estar emocional e material, de saborear os prazeres da vida e de sentir que as coisas correram bem. A única cautela é não confundir satisfação com acomodação ou vaidade. Este é um bom momento para reconhecer quanto já conseguiu e para se permitir aproveitar sem culpa. A gratidão torna o bem-estar mais duradouro.",
@@ -241,7 +241,7 @@ MENORES = [
      "conselho": "Agradeça o que conquistou e permita-se aproveitar. Saborear a vida também é uma forma de sabedoria."},
 
     {"slug": "carta-dez-de-copas", "nome": "Dez de Copas", "naipe": "copas", "img": "ten-of-cups.webp",
-     "titulo": "Dez de Copas no Tarot: significado no amor e no trabalho",
+     "titulo": "Dez de Copas (10 de Copas) no Tarot: significado no amor",
      "desc": "Dez de Copas no Tarot: harmonia familiar, felicidade duradoura e amor partilhado. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["família", "harmonia", "felicidade", "realização emocional"],
      "geral": "Um casal abraçado ergue os braços para um arco-íris onde brilham dez taças, enquanto duas crianças dançam ao lado e uma casa os espera ao fundo. O Dez de Copas é a imagem da felicidade emocional plena: família unida, lar acolhedor, paz no coração. Fala de um amor que se constrói dia após dia, sem precisar de ser perfeito. É uma das cartas mais positivas do baralho, sobretudo em perguntas sobre casa, família e relações duradouras. Lembra que a verdadeira riqueza está nos laços e na paz de espírito.",
@@ -302,7 +302,7 @@ MENORES = [
      "conselho": "Diga a verdade com coragem e com cuidado. A clareza é uma espada: use-a para libertar, não para ferir."},
 
     {"slug": "carta-dois-de-espadas", "nome": "Dois de Espadas", "naipe": "espadas", "img": "two-of-swords.webp",
-     "titulo": "Dois de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Dois de Espadas (2 de Espadas) no Tarot: significado no amor",
      "desc": "Dois de Espadas no Tarot: impasse, indecisão e uma escolha que se evita. O que significa no amor, no trabalho, ao contrário e o conselho.",
      "palavras": ["impasse", "indecisão", "bloqueio", "negação"],
      "geral": "Uma mulher de olhos vendados está sentada à beira-mar com duas espadas cruzadas sobre o peito. Atrás dela, a água está calma e a lua crescente brilha. O Dois de Espadas é a carta do impasse: há uma decisão a tomar, mas prefere não ver. Protege-se, fecha-se, tenta manter a paz à força de não mexer em nada. A carta não a critica, porque às vezes precisamos de um tempo antes de escolher. Mas lembra que a venda, mais cedo ou mais tarde, tem de cair, e que adiar também é uma escolha.",
@@ -312,7 +312,7 @@ MENORES = [
      "conselho": "Tire a venda e olhe para as duas opções de frente. Uma decisão consciente traz mais paz do que um impasse sem fim."},
 
     {"slug": "carta-tres-de-espadas", "nome": "Três de Espadas", "naipe": "espadas", "img": "three-of-swords.webp",
-     "titulo": "Três de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Três de Espadas (3 de Espadas) no Tarot: significado no amor",
      "desc": "Três de Espadas no Tarot: desgosto, mágoa, tristeza e a dor que precisa de ser sentida. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["desgosto", "mágoa", "tristeza", "verdade dolorosa"],
      "geral": "Um coração vermelho é atravessado por três espadas, debaixo de um céu cinzento e de chuva. É das imagens mais directas do baralho: o Três de Espadas fala de dor emocional, de desgosto, de palavras que magoam e de verdades difíceis de ouvir. A carta reconhece a dor sem castigar ninguém: dói, e é legítimo que doa. A chuva que cai também limpa. Muitas vezes, depois de esta carta sair, a pessoa percebe finalmente aquilo que precisava de perceber para seguir em frente.",
@@ -322,7 +322,7 @@ MENORES = [
      "conselho": "Permita-se sentir a dor sem se culpar por ela. O coração cicatriza melhor quando não é obrigado a fingir."},
 
     {"slug": "carta-quatro-de-espadas", "nome": "Quatro de Espadas", "naipe": "espadas", "img": "four-of-swords.webp",
-     "titulo": "Quatro de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Quatro de Espadas (4 de Espadas) no Tarot: significado no amor",
      "desc": "Quatro de Espadas no Tarot: descanso, pausa, recuperação e silêncio interior. Saiba o que significa no amor, no trabalho, invertida e conselho.",
      "palavras": ["descanso", "pausa", "recuperação", "meditação"],
      "geral": "Num túmulo de igreja, a figura de um cavaleiro repousa de mãos postas, com três espadas penduradas na parede e uma deitada ao seu lado. Um vitral colorido ilumina a cena. O Quatro de Espadas é a carta do descanso necessário: depois de uma luta ou de um período intenso, o corpo e a mente pedem pausa. É tempo de recuperar. Pode indicar férias, convalescença, retiro ou simplesmente uns dias para pôr a cabeça em ordem. A carta lembra que há batalhas que só se ganham depois de dormir bem.",
@@ -332,7 +332,7 @@ MENORES = [
      "conselho": "Pare, respire e descanse sem culpa. A pausa é parte do caminho, não um desvio dele."},
 
     {"slug": "carta-cinco-de-espadas", "nome": "Cinco de Espadas", "naipe": "espadas", "img": "five-of-swords.webp",
-     "titulo": "Cinco de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Cinco de Espadas (5 de Espadas) no Tarot: significado no amor",
      "desc": "Cinco de Espadas no Tarot: conflito, vitória sem honra e orgulho ferido. O que significa no amor, no trabalho, ao contrário e o conselho.",
      "palavras": ["conflito", "orgulho", "vitória vazia", "tensão"],
      "geral": "Um homem de sorriso trocista recolhe espadas do chão, enquanto dois outros se afastam, derrotados, junto ao mar. O céu está agitado. O Cinco de Espadas fala de conflitos em que alguém ganha, mas a que custo. É a vitória que deixa o ambiente envenenado, a discussão em que se teve razão e se perdeu a pessoa. Pode mostrá-lo do lado do vencedor ou do vencido. Em qualquer dos casos, a carta pergunta: valeu a pena? Às vezes, sair de cena com dignidade é a maior vitória possível.",
@@ -342,7 +342,7 @@ MENORES = [
      "conselho": "Pergunte-se o que quer mais: ter razão ou ter paz. Há batalhas que se ganham a perder e outras que se perdem a ganhar."},
 
     {"slug": "carta-seis-de-espadas", "nome": "Seis de Espadas", "naipe": "espadas", "img": "six-of-swords.webp",
-     "titulo": "Seis de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Seis de Espadas (6 de Espadas) no Tarot: significado no amor",
      "desc": "Seis de Espadas no Tarot: transição, mudança e deixar para trás as águas agitadas. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["transição", "travessia", "mudança", "alívio"],
      "geral": "Um barqueiro conduz uma mulher e uma criança, encolhidas, para a outra margem, onde se vê uma cidade. A água está calma e as seis espadas viajam espetadas no barco. O Seis de Espadas é a carta da travessia: sair de uma fase difícil rumo a dias mais tranquilos. Há tristeza no ar, mas também alívio e esperança. Pode indicar mudanças de casa, de cidade ou de país, e também uma mudança interior. O barco já está em movimento e a pior parte ficou para trás.",
@@ -352,7 +352,7 @@ MENORES = [
      "conselho": "Confie na travessia, mesmo que ainda não veja bem a outra margem. Leve consigo só o que precisa."},
 
     {"slug": "carta-sete-de-espadas", "nome": "Sete de Espadas", "naipe": "espadas", "img": "seven-of-swords.webp",
-     "titulo": "Sete de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Sete de Espadas (7 de Espadas) no Tarot: significado no amor",
      "desc": "Sete de Espadas no Tarot: estratégia, segredos, engano e jogo de cintura. O que significa no amor, no trabalho, invertida e o seu conselho.",
      "palavras": ["estratégia", "segredo", "engano", "astúcia"],
      "geral": "Um homem afasta-se a passos largos de um acampamento, levando cinco espadas nos braços e deixando duas espetadas no chão, com um ar de quem sabe o que está a fazer. O Sete de Espadas é a carta da astúcia e do segredo. Pode falar de estratégia inteligente, de quem age com discrição para conseguir o que quer. Mas também pode indicar mentiras, traições ou alguém que tenta fugir às consequências. Pede-lhe atenção: ao que os outros escondem, e ao que você próprio pode estar a esconder de si mesmo.",
@@ -362,7 +362,7 @@ MENORES = [
      "conselho": "Use a inteligência, mas com honestidade. O que se constrói às escondidas raramente aguenta a luz do dia."},
 
     {"slug": "carta-oito-de-espadas", "nome": "Oito de Espadas", "naipe": "espadas", "img": "eight-of-swords.webp",
-     "titulo": "Oito de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Oito de Espadas (8 de Espadas) no Tarot: significado no amor",
      "desc": "Oito de Espadas no Tarot: sentir-se preso, medo, limites que estão na cabeça. Significado no amor, no trabalho, invertida e conselho da carta.",
      "palavras": ["prisão interior", "medo", "limitação", "vitimização"],
      "geral": "Uma mulher de olhos vendados e corpo atado está rodeada por oito espadas espetadas no chão. Mas as cordas estão soltas e há espaço entre as espadas para passar. O Oito de Espadas fala de sentir-se preso, sem saída, quando grande parte da prisão está nos pensamentos. O medo, a culpa ou a opinião dos outros podem paralisar mais do que qualquer parede. A boa notícia desta carta é exactamente essa: se a prisão é mental, a chave também está consigo.",
@@ -372,7 +372,7 @@ MENORES = [
      "conselho": "Questione os pensamentos que o prendem. Muitas vezes basta um passo para perceber que o caminho estava aberto."},
 
     {"slug": "carta-nove-de-espadas", "nome": "Nove de Espadas", "naipe": "espadas", "img": "nine-of-swords.webp",
-     "titulo": "Nove de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Nove de Espadas (9 de Espadas) no Tarot: significado no amor",
      "desc": "Nove de Espadas no Tarot: ansiedade, preocupação, noites sem dormir e medos. O que significa no amor, no trabalho, invertida e o conselho.",
      "palavras": ["ansiedade", "preocupação", "insónia", "medo"],
      "geral": "Uma pessoa está sentada na cama, a meio da noite, com o rosto entre as mãos. Na parede escura, nove espadas alinham-se por cima dela. O Nove de Espadas é a carta da ansiedade e das preocupações que crescem de madrugada. Fala de medos, culpas e cenários catastróficos que a cabeça constrói sozinha. Repare que as espadas estão na parede, não a ferir ninguém: muitas vezes o sofrimento vem mais do pensamento do que dos factos. A carta pede que não carregue isso sozinho.",
@@ -382,7 +382,7 @@ MENORES = [
      "conselho": "Partilhe o que o tira do sono com alguém de confiança. Os medos encolhem quando são ditos em voz alta."},
 
     {"slug": "carta-dez-de-espadas", "nome": "Dez de Espadas", "naipe": "espadas", "img": "ten-of-swords.webp",
-     "titulo": "Dez de Espadas no Tarot: significado no amor e no trabalho",
+     "titulo": "Dez de Espadas (10 de Espadas) no Tarot: significado no amor",
      "desc": "Dez de Espadas no Tarot: fim doloroso, bater no fundo e o amanhecer que vem depois. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["fim", "bater no fundo", "libertação", "recomeço"],
      "geral": "Um homem jaz no chão com dez espadas cravadas nas costas, debaixo de um céu negro. Mas, ao fundo, o horizonte começa a amarelar: está a nascer o dia. O Dez de Espadas é a carta do fim que não deixa dúvidas, de bater no fundo. Assusta à primeira vista, mas a sua mensagem é de alívio: não dá para descer mais, e a partir daqui só se pode subir. É o fecho de uma situação que já se arrastava. Dói, mas acaba, e é isso que permite recomeçar.",
@@ -443,7 +443,7 @@ MENORES = [
      "conselho": "Agarre a oportunidade com as duas mãos e trate-a com paciência. As coisas boas crescem devagar, mas crescem."},
 
     {"slug": "carta-dois-de-ouros", "nome": "Dois de Ouros", "naipe": "ouros", "img": "two-of-pentacles.webp",
-     "titulo": "Dois de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Dois de Ouros (2 de Ouros) no Tarot: significado no amor",
      "desc": "Dois de Ouros no Tarot: equilíbrio, gestão de prioridades e adaptação à mudança. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["equilíbrio", "adaptação", "prioridades", "flexibilidade"],
      "geral": "Um jovem dança enquanto faz malabarismo com duas moedas, ligadas por uma fita em forma de infinito. Atrás dele, dois barcos sobem e descem nas ondas. O Dois de Ouros é a carta de quem gere várias coisas ao mesmo tempo: trabalho e família, contas e desejos, compromissos que se cruzam. Pede flexibilidade e bom humor para lidar com os altos e baixos. Por agora, consegue manter o equilíbrio, mas convém não acrescentar mais bolas ao ar. A vida está em movimento e pede jogo de cintura.",
@@ -453,7 +453,7 @@ MENORES = [
      "conselho": "Organize-se e defina prioridades, com leveza. Não precisa de fazer tudo ao mesmo tempo para fazer tudo bem."},
 
     {"slug": "carta-tres-de-ouros", "nome": "Três de Ouros", "naipe": "ouros", "img": "three-of-pentacles.webp",
-     "titulo": "Três de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Três de Ouros (3 de Ouros) no Tarot: significado no amor",
      "desc": "Três de Ouros no Tarot: trabalho em equipa, competência e reconhecimento do esforço. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["equipa", "competência", "colaboração", "aprendizagem"],
      "geral": "Dentro de uma igreja, um artesão de pé num banco trabalha numa arcada, enquanto um monge com os planos na mão e uma figura de capa e capuz o observam. O Três de Ouros é a carta do trabalho bem feito e da colaboração: cada um traz o seu saber e o resultado é maior do que a soma das partes. Fala de competência, de reconhecimento pelo que sabe fazer e de projectos que avançam porque há bons alicerces. Também pode indicar formação, aprendizagem de um ofício ou a primeira vez que o seu valor é notado por quem importa.",
@@ -463,7 +463,7 @@ MENORES = [
      "conselho": "Faça o seu trabalho com brio e conte com os outros. As grandes obras nunca foram feitas por uma pessoa só."},
 
     {"slug": "carta-quatro-de-ouros", "nome": "Quatro de Ouros", "naipe": "ouros", "img": "four-of-pentacles.webp",
-     "titulo": "Quatro de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Quatro de Ouros (4 de Ouros) no Tarot: significado no amor",
      "desc": "Quatro de Ouros no Tarot: segurança, poupança, controlo e medo de perder. Saiba o que significa no amor, no trabalho, invertida e conselho.",
      "palavras": ["segurança", "poupança", "controlo", "apego"],
      "geral": "Um homem coroado está sentado com uma moeda agarrada ao peito, outra sobre a cabeça e duas debaixo dos pés. Atrás dele, a cidade. O Quatro de Ouros é a carta da segurança e do controlo: guardar, poupar, proteger o que se tem. Tem um lado sensato, porque saber gerir e ter reservas é importante. Mas também fala de apego e de medo de perder, que podem fechar a pessoa ao mundo. Agarrar com força demasiada também impede de receber. A carta pergunta-lhe: está a proteger ou a prender?",
@@ -473,7 +473,7 @@ MENORES = [
      "conselho": "Proteja o que tem, sem fechar as mãos ao que a vida lhe quer dar. A segurança verdadeira nasce da confiança."},
 
     {"slug": "carta-cinco-de-ouros", "nome": "Cinco de Ouros", "naipe": "ouros", "img": "five-of-pentacles.webp",
-     "titulo": "Cinco de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Cinco de Ouros (5 de Ouros) no Tarot: significado no amor",
      "desc": "Cinco de Ouros no Tarot: dificuldade, aperto, exclusão e ajuda à mão. Saiba o que significa no amor, no trabalho, ao contrário e conselho.",
      "palavras": ["dificuldade", "carência", "exclusão", "pedir ajuda"],
      "geral": "Na neve, duas figuras pobres e feridas passam por baixo de um vitral iluminado, sem reparar que ali dentro há abrigo. O Cinco de Ouros fala de tempos difíceis: aperto financeiro, problemas de saúde, sensação de estar à margem ou sozinho. É uma carta dura, mas não fatal: lembra que a ajuda existe, muitas vezes mesmo ao lado, e que é preciso levantar os olhos para a ver. O orgulho ou a vergonha podem impedir-nos de bater à porta. Estes momentos passam, sobretudo quando não os enfrentamos sozinhos.",
@@ -483,7 +483,7 @@ MENORES = [
      "conselho": "Peça ajuda sem vergonha e aceite a que lhe estendem. Há sempre uma luz acesa, mesmo nos invernos mais longos."},
 
     {"slug": "carta-seis-de-ouros", "nome": "Seis de Ouros", "naipe": "ouros", "img": "six-of-pentacles.webp",
-     "titulo": "Seis de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Seis de Ouros (6 de Ouros) no Tarot: significado no amor",
      "desc": "Seis de Ouros no Tarot: generosidade, partilha, dar e receber com equilíbrio. O que significa no amor, no trabalho, invertida e conselho.",
      "palavras": ["generosidade", "partilha", "equilíbrio", "gratidão"],
      "geral": "Um homem bem vestido segura uma balança numa mão e, com a outra, dá moedas a duas pessoas ajoelhadas. O Seis de Ouros é a carta do dar e receber: generosidade, ajuda, partilha justa. Pode mostrá-lo do lado de quem dá ou de quem recebe, e ambos têm dignidade. A balança lembra que a verdadeira generosidade é equilibrada: não humilha quem recebe nem esgota quem dá. Também pode indicar um empréstimo, uma doação, um apoio que chega no momento certo ou a vontade de retribuir o que lhe deram.",
@@ -493,7 +493,7 @@ MENORES = [
      "conselho": "Dê com o coração aberto e aceite com gratidão. A generosidade é mais bonita quando é justa para os dois lados."},
 
     {"slug": "carta-sete-de-ouros", "nome": "Sete de Ouros", "naipe": "ouros", "img": "seven-of-pentacles.webp",
-     "titulo": "Sete de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Sete de Ouros (7 de Ouros) no Tarot: significado no amor",
      "desc": "Sete de Ouros no Tarot: paciência, avaliação, colheita que demora e perseverança. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["paciência", "avaliação", "perseverança", "investimento"],
      "geral": "Um agricultor apoia-se na enxada e olha para as sete moedas que crescem na planta à sua frente. Trabalhou muito e agora pára para avaliar. O Sete de Ouros é a carta da paciência e da reflexão a meio do caminho: o que plantou está a crescer, mas ainda não está pronto para colher. É altura de olhar para os resultados com honestidade, perceber se vale a pena continuar e ajustar o que for preciso. Lembra que as coisas sólidas levam tempo e que a pressa raramente faz bons frutos.",
@@ -503,7 +503,7 @@ MENORES = [
      "conselho": "Tenha paciência com o que está a crescer e honestidade para avaliar o caminho. Cada estação tem o seu tempo."},
 
     {"slug": "carta-oito-de-ouros", "nome": "Oito de Ouros", "naipe": "ouros", "img": "eight-of-pentacles.webp",
-     "titulo": "Oito de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Oito de Ouros (8 de Ouros) no Tarot: significado no amor",
      "desc": "Oito de Ouros no Tarot: dedicação, aperfeiçoamento, estudo e trabalho constante. Saiba o que significa no amor, no trabalho, invertida e conselho.",
      "palavras": ["dedicação", "aperfeiçoamento", "trabalho", "disciplina"],
      "geral": "Um artesão, sentado à sua bancada, grava cuidadosamente uma moeda, enquanto outras seis já acabadas estão expostas ao lado. A cidade fica ao longe, porque ele está concentrado no ofício. O Oito de Ouros é a carta da dedicação e do aperfeiçoamento: aprender, praticar, repetir até fazer bem. Fala de disciplina, de amor pelo trabalho e de competências que se constroem com tempo. Pode indicar uma formação, um novo emprego ou a fase em que finalmente domina aquilo que faz. A excelência mora nos pormenores.",
@@ -513,7 +513,7 @@ MENORES = [
      "conselho": "Dedique-se com paciência ao que quer dominar. O talento abre a porta, mas é a prática que o leva longe."},
 
     {"slug": "carta-nove-de-ouros", "nome": "Nove de Ouros", "naipe": "ouros", "img": "nine-of-pentacles.webp",
-     "titulo": "Nove de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Nove de Ouros (9 de Ouros) no Tarot: significado no amor",
      "desc": "Nove de Ouros no Tarot: independência, conforto, autoconfiança e conquista própria. Significado no amor, no trabalho, invertida e conselho.",
      "palavras": ["independência", "conforto", "autossuficiência", "elegância"],
      "geral": "Uma mulher elegante passeia num jardim de vinhas carregadas, com um falcão pousado na mão enluvada. À sua volta, nove moedas. O Nove de Ouros é a carta da independência e do conforto conquistado com esforço próprio. Fala de autoconfiança, de bom gosto, de saber aproveitar o que construiu sem depender de ninguém. É também a disciplina, simbolizada pelo falcão domado: o prazer que vem depois do trabalho bem feito. Quando sai, mostra que está a colher o que semeou e que merece desfrutá-lo.",
@@ -523,7 +523,7 @@ MENORES = [
      "conselho": "Desfrute do que conquistou com o seu esforço. A liberdade mais bonita é a que se construiu com as próprias mãos."},
 
     {"slug": "carta-dez-de-ouros", "nome": "Dez de Ouros", "naipe": "ouros", "img": "ten-of-pentacles.webp",
-     "titulo": "Dez de Ouros no Tarot: significado no amor e no trabalho",
+     "titulo": "Dez de Ouros (10 de Ouros) no Tarot: significado no amor",
      "desc": "Dez de Ouros no Tarot: família, herança, estabilidade duradoura e legado. O que significa no amor, no trabalho, ao contrário e o conselho.",
      "palavras": ["legado", "família", "estabilidade", "prosperidade duradoura"],
      "geral": "Debaixo de um arco, um ancião de manto bordado está sentado, enquanto um casal conversa perto dele e uma criança faz festas a um cão branco. Dez moedas formam a árvore da vida sobre a cena. O Dez de Ouros é a carta da prosperidade que dura: família, casa, património, tradição e aquilo que passa de geração em geração. Fala de estabilidade construída ao longo do tempo e de raízes fortes. Mais do que riqueza, é segurança partilhada e o legado que deixamos a quem vem depois.",

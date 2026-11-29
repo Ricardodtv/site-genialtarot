@@ -81,4 +81,14 @@ FAQ = {
   ('Quem é o anjo Seheiah?',
    'Seheiah é o 28.º dos 72 anjos da tradição cabalística e pertence ao coro das Dominações. É ligado à vida longa: pede-se-lhe ajuda para viver com prudência e paz, com bom senso no dia a dia. Não promete anos de vida; lembra o valor de os viver com cuidado. É o anjo de quem faz anos por volta de 8 a 12 de agosto.'),
  ],
+ "anjo/lehahiah": [   # 29/11/2026 (pesquisa acima da posição 10 na aba Google)
+  ("Quem é o anjo Lehahiah?", "Lehahiah é o 34.º dos 72 anjos da tradição cabalística e pertence ao coro das Potestades. É o anjo da obediência serena: pede-se-lhe ajuda para manter a calma nas discussões, em casa ou no trabalho, e para não precisar de ganhar todas as discussões."),
+  ("Quem tem Lehahiah como Anjo da Guarda?", "Na tradição dos 72 Nomes, Lehahiah é o anjo de quem nasceu com o Sol entre os 15° e os 20° de Virgem, por volta de 8 a 12 de setembro. As datas seguem o grau real do Sol e podem mudar um dia de ano para ano, por isso vale a pena confirmar pela data de nascimento em «Descobrir o meu anjo»."),
+  ("Como se reza ao anjo Lehahiah?", "Com calma e em poucas palavras: peça-lhe serenidade para a conversa difícil e leia o versículo da tradição, o Salmo 131, versículo 3, na numeração da Bíblia de Almeida. Numa tradição muito divulgada, a Lehahiah cabem os minutos das 11:00 às 11:20, mas pode rezar-lhe a qualquer hora."),
+ ],
+ "anjo/mebahel": [   # 29/11/2026 (pesquisa acima da posição 10 na aba Google)
+  ("Quem é o anjo Mebahel?", "Mebahel é o 14.º dos 72 anjos da tradição cabalística e pertence ao coro dos Querubins. É o anjo da verdade e da justiça: pede-se-lhe coragem para defender o que é certo e para dizer a verdade sem agressão."),
+  ("Quem tem Mebahel como Anjo da Guarda?", "Na tradição dos 72 Nomes, Mebahel é o anjo de quem nasceu com o Sol entre os 5° e os 10° de Gémeos, por volta de 26 a 31 de maio. As datas seguem o grau real do Sol e podem mudar um dia de ano para ano, por isso vale a pena confirmar pela data de nascimento em «Descobrir o meu anjo»."),
+  ("Como se reza ao anjo Mebahel?", "Diga-lhe com simplicidade o que precisa de defender e leia o versículo da tradição, o Salmo 9, versículo 9, na numeração da Bíblia de Almeida. Numa tradição muito divulgada, a Mebahel cabem os minutos das 04:20 às 04:40, mas pode rezar-lhe a qualquer hora."),
+ ],
 }

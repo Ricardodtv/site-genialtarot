@@ -574,4 +574,9 @@ FAQ = {
   ("O que significa o Seis de Espadas no amor?",
    "Num casal, mostra os dois a ultrapassar uma crise e a procurar paz. Para quem está só, indica que está a afastar-se de uma relação ou de um passado doloroso para se preparar para algo mais sereno."),
  ],
+ "cartas-do-tarot-reconciliacao": [   # 29/11/2026 (pesquisa acima da posição 10 na aba Google)
+  ("O Tarot diz se vamos reconciliar?", "O Tarot não decide pela outra pessoa: mostra o momento da relação, o que ainda une os dois e o que está a impedir o reencontro. Numa tiragem sobre voltar, cartas como o Dois de Copas, o Seis de Copas ou O Julgamento indicam abertura; a resposta final depende sempre da vontade de ambos."),
+  ("Que cartas do Tarot indicam reconciliação no amor?", "As que mais se associam à reconciliação são o Dois de Copas (sentimento outra vez correspondido), o Seis de Copas (saudade e regresso de alguém do passado), O Julgamento (segunda oportunidade), A Temperança (paciência e diálogo) e A Estrela (esperança depois de um tempo difícil)."),
+  ("Como fazer uma tiragem de Tarot para saber se vamos voltar?", "Concentre-se numa pergunta clara, por exemplo «o que preciso de saber sobre a nossa reconciliação?», e tire três cartas: o que aconteceu, o que existe agora entre os dois e o caminho possível. Leia-as juntas, sem se prender a uma só carta."),
+ ],
 }
