@@ -8,14 +8,16 @@
   var p = location.pathname.replace(/^\/+/, "").replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/+$/, "");
   if (p === "index") p = "";
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var css = ".gt-id{display:block;text-align:center;font:500 10px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;opacity:.38;margin:.6rem auto 4.6rem;padding:0;color:inherit;user-select:all}" ;
+  var css = ".gt-id{display:block;text-align:center;font:500 10px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;opacity:.38;margin:.6rem auto 4.6rem;padding:0;color:inherit;user-select:all}.gt-id .gt-dir{display:block;font:400 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.2px;margin-bottom:.35rem;user-select:text}.gt-id a{color:inherit}" ;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function codigo() {
     fetch("/codigos-paginas.json").then(function (r) { return r.json(); }).then(function (R) {
       var n = R[p]; if (!n) return;
-      var d = document.createElement("div"); d.className = "gt-id"; d.textContent = "GT·" + ("000" + n).slice(-4);
-      d.setAttribute("aria-hidden", "true");
+      var d = document.createElement("div"); d.className = "gt-id";
+      // 29/11/2026 (pedido dele, proteção contra cópia): frase de direitos de autor por cima do código, com ligação aos termos
+      d.innerHTML = '<span class="gt-dir">© ' + new Date().getFullYear() + ' Genial Tarot · Mestre Alberto · Todos os direitos reservados · <a href="/termos#direitos-de-autor">Direitos de autor</a></span>' + "GT·" + ("000" + n).slice(-4);
+      
       // o rodapé DA PÁGINA é o último <footer> que não está dentro de uma citação/oração (os anjos têm <footer> no
       // <blockquote> da oração — 29/11 o código ia parar lá, a meio da página). Sem rodapé: no fim do <body>.
       var fs = [].filter.call(document.querySelectorAll("footer"), function (x) { return !x.closest("blockquote, article, figure, aside, .gtm-menu"); });
