@@ -476,3 +476,6 @@ if __name__ == "__main__":
         print(f"páginas: 1 + 12 signos + {len(SALMOS)} salmos; salmo-do-dia.js")
         print("título máx", max(tamanhos), "\ndescrição máx", max(tamanhos, key=lambda x: x[1]))
     ligacoes()
+
+# 29/11/2026 (ele): o retrato de cada salmo no topo da página (retratos.py, idempotente)
+import subprocess as _spr; _spr.run(["python3", "retratos.py"], check=False)
