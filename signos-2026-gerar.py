@@ -122,7 +122,7 @@ html = cabeca + estilo + "\n" + f'<script type="application/ld+json">\n{json.dum
 <div class="caixa">
   <header class="topo"><a class="backlink" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>genialtarot.com</a></header>
   <section class="heroi">
-    <img class="foto-mestre" src="mestre-diario.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="mestre-horoscopo.jpg" alt="Mestre Alberto" width="120" height="120" />
     <div><span class="selo">✦ Os 12 signos ✦ 2026</span></div>
     <h1>Os <span class="az">Signos</span> em 2026</h1>
     <p class="sub">O que o céu verdadeiro de 2026 trouxe a cada signo, os melhores signos do ano e o que ainda falta até dezembro.</p>

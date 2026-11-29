@@ -64,7 +64,7 @@ def pagina(slug, tit, desc, ogt, crumb, corpo, faq, scripts):
 
 
 HEROI = lambda selo, h1, sub: f'''  <section class="heroi">
-    <img class="foto-mestre" src="mestre-diario.jpg" alt="Mestre Alberto" width="120" height="120" />
+    <img class="foto-mestre" src="mestre-horoscopo.jpg" alt="Mestre Alberto" width="120" height="120" />
     <div><span class="selo">{selo}</span></div>
     <h1>{h1}</h1>
     <p class="sub">{sub}</p>
