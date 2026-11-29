@@ -51,6 +51,7 @@ def exemplo(n):
 
 def pagina(n):
     x = t.T[n]; url = f"{SITE}/ano-pessoal-{n}-{ANO}"
+    og = f"retratos/ano-pessoal-{n}-{ANO}-og.jpg" if os.path.exists(f"retratos/ano-pessoal-{n}-{ANO}-og.jpg") else "og-image.jpg"
     titulo = f"Ano Pessoal {n} em 2027: {TITULO[n].lower()} na Numerologia"
     desc = f"O que significa o Ano Pessoal {n} em 2027: amor, trabalho e dinheiro, o desafio do ano, os meses mais fortes e como calcular. {x['chave'].capitalize()}."
     faq = x["faq"] + [t.FAQ_CALCULO]
@@ -69,7 +70,12 @@ def pagina(n):
             {"@type": "ListItem", "position": 3, "name": f"Ano Pessoal {n}", "item": url}]}]}
     outros = "".join(f'<a href="/ano-pessoal-{k}-{ANO}">Ano Pessoal {k}<br><small>{e(TITULO[k])}</small></a>' if k != n else "" for k in range(1, 10))
     tabela = "".join(f'<div{" class=\"forte\"" if v == n else ""}><b>{nome}</b>{v} · {e(MES[v])}</div>' for nome, v in meses)
-    corpo = f"""<section class="heroi"><span class="selo">Numerologia 2027</span><h1><span class="az">Ano Pessoal {n} em 2027</span></h1>
+    # 29/11/2026 (ele, GT·0087): imagem própria de cada número no topo da página, por cima do título
+    topo = f"retratos/ano-pessoal-{n}-{ANO}-topo"
+    fig = (f'<figure style="width:min(52rem,100%);margin:.2rem auto 1rem;border-radius:1.4rem;overflow:hidden;border:1px solid var(--borda);box-shadow:0 24px 70px #000a,0 0 70px rgba(242,201,107,.22)">'
+           f'<img src="/{topo}.webp" srcset="/{topo}-960.webp 960w, /{topo}.webp 1536w" sizes="(max-width:52rem) 100vw, 52rem" width="1536" height="1024" '
+           f'alt="Ano Pessoal {n} em {ANO}: o número {n} em ouro, {e(TITULO[n].lower())}" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto"></figure>') if os.path.exists(topo + ".webp") else ""
+    corpo = f"""<section class="heroi">{fig}<span class="selo">Numerologia 2027</span><h1><span class="az">Ano Pessoal {n} em 2027</span></h1>
   <p class="sub">{e(TITULO[n])}: {e(x['chave'])}.</p></section>
   <section class="cartao texto">
     <p class="chave" style="font-family:var(--serifa);font-size:1.3rem;color:var(--ouro)">{e(MOTIVACAO[n])}</p>
@@ -128,7 +134,7 @@ def pagina(n):
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="{url}" />
-<meta property="og:image" content="{SITE}/og-image.jpg" />
+<meta property="og:image" content="{SITE}/{og}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
