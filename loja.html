@@ -379,6 +379,25 @@ footer .assin { font-family: var(--font-display); font-size: 1rem; color: var(--
   <p class="legal-links" style="margin-top:.7rem;font-size:.85rem;opacity:.75;"><a href="privacidade.html" style="color:inherit;">Política de Privacidade</a> · <a href="termos.html" style="color:inherit;">Termos de Serviço</a></p>
 </footer>
 
+<style>
+/* 29/11/2026: baralhos oficiais esgotados */
+.produto-esgotado .esg-foto{position:relative;overflow:hidden}
+.produto-esgotado .esg-faixa{position:absolute;top:26px;right:-58px;transform:rotate(35deg);width:230px;text-align:center;padding:.42rem 0;
+ background:linear-gradient(135deg,#c0182f,#8e0f22);color:#fff;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;
+ box-shadow:0 6px 18px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(0,0,0,.3)}
+.produto-esgotado .esg-nota{text-align:center;font-size:.88rem;opacity:.85;margin:.3rem 0 .8rem}
+.produto-esgotado .btn-interesse{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}
+.int-caixa{max-width:440px;text-align:left}
+.int-caixa .int-txt{font-size:.93rem;line-height:1.5;margin:.4rem 0 1rem}
+.int-caixa label{display:block;font-size:.9rem;margin:0 0 .7rem;font-weight:600}
+.int-caixa input:not([type=checkbox]),.int-caixa select{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.6rem .7rem;border-radius:10px;
+ border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.95);color:#222;font:inherit}
+.int-caixa .int-check{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;font-size:.86rem;line-height:1.4}
+.int-caixa .int-check input{margin-top:.2rem;flex:none;width:18px;height:18px}
+.int-caixa .int-erro{color:#ff8a8a;font-size:.88rem;min-height:1.1em;margin:.2rem 0 .5rem}
+.int-caixa button[type=submit]{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}
+.int-caixa .int-ok{font-size:1.05rem;text-align:center;padding:1rem 0}
+</style>
 <script src="produtos.js"></script>
 <script src="pix.js"></script>
 <script src="/black-friday.js"></script><!-- 27/11/2026 Black Friday -->
@@ -389,8 +408,9 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 /* Sempre que trocar fotos com o MESMO nome, suba este número (2 → 3 → 4...)
    para os telemóveis deixarem de mostrar a foto antiga guardada em memória. */
 const VERSAO_FOTOS = "7";
-const ICONES_CAT = { "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Cursos": "📚" };
+const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Cursos": "📚" };
 const FRASES_CAT = {
+  "Baralhos Oficiais": "os baralhos oficiais do Mestre Alberto, em edição impressa",
   "Promoção": "o seu céu, revelado pelo Mestre Alberto",
   "Consultas": "orientação dedicada, olhos nos olhos com o destino",
   "Rituais": "trabalhos realizados com devoção, um a um",
@@ -404,7 +424,7 @@ const FRASES_CAT = {
    O worker serve /loja-brasil e /loja-portugal com este ficheiro e marca <html data-loja>; a etiqueta «Loja Online» vai a /ir-loja,
    que escolhe pelo país (BR → Brasil, PT → Portugal, outro ou desconhecido → Mundo). */
 const LOJA = document.documentElement.dataset.loja || ((location.pathname.replace(/\.html$/, "").match(/loja-(brasil|portugal)$/) || [])[1]) || "mundo";
-const ORDEM_CAT = ["Promoção", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Cursos"];
+const ORDEM_CAT = ["Promoção", "Baralhos Oficiais", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Cursos"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function linkCompra(p) {
@@ -507,7 +527,7 @@ function montarLoja() {
   const cats = [...base, ...extras, ...(porCat["Cursos"] ? ["Cursos"] : [])];
 
   const idCat = c => "cat-" + c.toLowerCase().replace(/\s+/g, "-");
-  const LINHAS_NAV = [["Promoção"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Cursos"]];
+  const LINHAS_NAV = [["Promoção"], ["Baralhos Oficiais"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Cursos"]];
   const previstas = LINHAS_NAV.flat();
   const filas = LINHAS_NAV.map(l => l.filter(c => porCat[c]));
   filas[2] = [...filas[2], ...cats.filter(c => !previstas.includes(c))];
@@ -529,6 +549,7 @@ function montarLoja() {
       const foto = p.foto
         ? `<img class="foto" src="${esc(srcFoto)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;foto-simbolo&quot;>${ICONES_CAT[c] || "✦"}</div>'" />`
         : `<div class="foto-simbolo">${ICONES_CAT[c] || "✦"}</div>`;
+      if (p.esgotado) return cartaEsgotado(p, foto);   // 29/11/2026: baralhos oficiais esgotados -> lista de espera
       // 07/11/2026 (ele): os rituais não se vendem de primeira: sem preço, conversa primeiro pelo WhatsApp.
       if (p.pedirInfo) return `<article class="produto">
         ${p.destaque ? '<span class="selo-pop">✦ Popular ✦</span>' : ""}
@@ -586,6 +607,64 @@ function montarLoja() {
       <div class="grelha">${cartas}</div>`;
   }).join("");
 }
+// 🃏 29/11/2026 (ele): os baralhos oficiais aparecem ESGOTADOS, com o preço e um botão «Tenho interesse em comprar».
+// O formulário (nome, email, WhatsApp, país, qual baralho, caixa das novidades) vai ao /notify como «interesse-baralho»:
+// o cerebro cria/junta a ficha e põe o código na lista de espera. Quando chegarem, cada um é avisado por email e WhatsApp.
+function cartaEsgotado(p, foto) {
+  return `<article class="produto produto-esgotado">
+    <div class="esg-foto">${foto}<span class="esg-faixa">Esgotado</span></div>
+    <div class="corpo">
+      <h3>${esc(p.nome)}</h3>
+      <p class="desc">${esc(p.descricao)}</p>
+      <div class="rodape-p" style="justify-content:center"><span class="preco">${esc(p.preco)}</span></div>
+      <p class="esg-nota">✦ Nova edição em breve · quem deixar o contacto é avisado primeiro ✦</p>
+      <button type="button" class="btn-adquirir btn-interesse" data-baralho="${esc(p.baralho || p.nome)}">🙋 Tenho interesse em comprar</button>
+    </div>
+  </article>`;
+}
+function abrirInteresse(baralho) {
+  let f = document.getElementById("int-fundo");
+  if (!f) {
+    f = document.createElement("div"); f.id = "int-fundo"; f.className = "pix-fundo";
+    f.addEventListener("click", ev => { if (ev.target === f || ev.target.closest(".pix-fechar")) f.classList.remove("aberto"); });
+    document.body.appendChild(f);
+  }
+  const opc = ["Tarot GT (78 cartas)", "Baralho Cigano GT (36 cartas)", "Os dois baralhos"];
+  f.innerHTML = `<div class="pix-caixa int-caixa" role="dialog" aria-modal="true">
+    <button type="button" class="pix-fechar" aria-label="Fechar">×</button>
+    <h4>🃏 Quero ser avisado(a)</h4>
+    <p class="int-txt">Os baralhos oficiais estão esgotados. Deixe o seu contacto e avisamo-lo(a) por email e WhatsApp assim que a nova edição chegar, antes de abrir ao público.</p>
+    <form id="int-form" novalidate>
+      <label>Qual baralho?<select name="baralho">${opc.map(o => `<option${o.startsWith(baralho.split(" (")[0]) ? " selected" : ""}>${o}</option>`).join("")}</select></label>
+      <label>Nome<input name="nome" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>WhatsApp <small>(com o indicativo, ex. +351 ou +55)</small><input name="tel" type="tel" autocomplete="tel" placeholder="+351 9xx xxx xxx"></label>
+      <label>País<select name="pais"><option>Portugal</option><option>Brasil</option><option>Outro país</option></select></label>
+      <label class="int-check"><input type="checkbox" name="novidades"> Quero também entrar na Lista VIP e receber promoções e novidades por email (pode sair quando quiser)</label>
+      <p class="int-erro" id="int-erro" role="alert"></p>
+      <button type="submit" class="btn-adquirir">✨ Avisem-me quando chegar</button>
+    </form>
+    <div id="int-feito" hidden><p class="int-ok">✅ Obrigado! Está na lista de espera. Será dos primeiros a saber.</p></div>
+  </div>`;
+  f.classList.add("aberto");
+  f.querySelector("#int-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const fm = ev.target, v = n => (fm.elements[n].value || "").trim(), erro = m => { f.querySelector("#int-erro").textContent = m; };
+    const nome = v("nome"), email = v("email"), tel = v("tel");
+    if (nome.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) return erro("Escreva o seu nome, por favor.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return erro("Escreva um email válido: é por lá que o avisamos.");
+    if (tel && tel.replace(/\D/g, "").length < 9) return erro("O número de WhatsApp parece incompleto.");
+    const b = fm.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "A registar…";
+    try {
+      const r = await fetch("/notify", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "interesse-baralho", data: { name: nome, email, phone: tel, country: v("pais"), baralho: v("baralho"),
+          area: "🃏 Interesse: " + v("baralho"), novidades: fm.elements.novidades.checked } }) });
+      if (!r.ok) throw new Error(r.status);
+    } catch (e) { b.disabled = false; b.textContent = "✨ Avisem-me quando chegar"; return erro("Não consegui registar agora. Tente outra vez daqui a um minuto."); }
+    fm.hidden = true; f.querySelector("#int-feito").hidden = false;
+  });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest(".btn-interesse"); if (b) abrirInteresse(b.dataset.baralho); });
 // 🇧🇷 12/11/2026: na loja do Brasil cada produto paga-se só por PIX, com o preço em reais.
 function cartaBrasil(p, foto) {
   const d = pixDados(p), promo = pixPromo(), e = d && (promo ? d.promo : d.normal);

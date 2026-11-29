@@ -114,6 +114,19 @@ function buildMessage(type, d = {}) {
       `🎂 Nascimento: ${clean(d.date_of_birth)}`,
     ].join("\n");
   }
+  // 29/11/2026 (ele): «Tenho interesse em comprar» num baralho oficial esgotado (loja) — é uma CAPTURA (ficha + lista de espera)
+  if (type === "interesse-baralho") {
+    return [
+      `🃏 INTERESSE NUM BARALHO — ${clean(d.baralho, 30)} — Genialtarot`,
+      "",
+      `👤 Nome: ${clean(d.name)}`,
+      `📧 Email: ${clean(d.email)}${d.novidades ? " · 📬 aceita novidades" : ""}`,
+      d.phone ? `📱 WhatsApp: ${clean(d.phone, 40)}` : null,
+      d.country ? `📍 ${clean(d.country, 40)}` : null,
+      "",
+      "⏳ Fica na lista de espera: avisar por email e WhatsApp quando os baralhos chegarem.",
+    ].filter((l) => l !== null).join("\n");
+  }
   // 21/10/2026: amostra grátis de um mapa (Mapa do Amor, Mapa Astral, Ano 2027) — é uma CAPTURA (cria/acrescenta ficha)
   if (type === "mapa-captura") {
     return [
