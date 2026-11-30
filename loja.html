@@ -205,7 +205,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* 30/11/2026 (R-148): pedido MB WAY — o cliente deixa o número e recebe o pedido na aplicação */
 .caixa-pag .mbw-pede { display: grid; gap: .45rem; margin: .5rem 0 .2rem; }
 .caixa-pag .mbw-pede input { font: inherit; font-size: 1.15rem; padding: .6rem .7rem; border: 2px solid #d4002a; border-radius: .6rem; color: #1d1d2b; background: #fff; width: 100%; box-sizing: border-box; }
-.caixa-pag .mbw-pede button { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: .7rem 1rem; background: #d4002a; color: #fff; cursor: pointer; }
+.caixa-pag .mbw-pede button { display: flex; align-items: center; justify-content: center; gap: .45rem; font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: .7rem 1rem; background: #d4002a; color: #fff; cursor: pointer; }
 .caixa-pag .mbw-pede button:disabled { opacity: .6; }
 .caixa-pag .mbw-msg { font-size: .85rem; margin: .2rem 0 0; }
 .caixa-pag .mbw-ok { background: #e9f8ef; border-radius: .6rem; padding: .7rem; font-weight: 600; }
@@ -742,7 +742,7 @@ function caixaPaginaHtml(p) {
   return `<div class="caixa-pag">
       <div class="cp-tit">Formas de pagamento · <span>${v}</span></div>
       <a class="cp-btn cp-cartao" href="${u}">💳 Cartão, Google Pay ou Apple Pay · ${v}</a>
-      <a class="cp-btn cp-mbway-l" href="${u}">📱 MB WAY · ${v}</a>
+      <a class="cp-btn cp-mbway-l" href="${u}"><span class="mbway-badge"><img src="mbway.png" alt="MB WAY" /></span> MB WAY · ${v}</a>
       ${LOJA === "portugal" ? "" : `<a class="cp-btn cp-pixv" href="${u}">🇧🇷 PIX (Brasil)</a>`}
       <p class="cp-nota">Primeiro preencha os seus dados na página do mapa; o pagamento escolhe-se no fim.</p>
     </div>`;
@@ -752,11 +752,11 @@ function caixaPagHtml(p) {
   return `<p class="via-cartao">💳 <b>Cartão, Google Pay ou Apple Pay</b> no botão acima</p>
     <div class="caixa-pag">
       <div class="cp-tit">Outras formas de pagamento · <span>${v}</span></div>
-      <button type="button" class="cp-mbway">📱 MB WAY · ${v}</button>
+      <button type="button" class="cp-mbway"><span class="mbway-badge"><img src="mbway.png" alt="MB WAY" /></span> MB WAY · ${v}</button>
       <div class="cp-info"><b>Receba o pedido de ${v} na sua aplicação MB WAY</b> e aceite-o com o seu PIN.
         <form class="mbw-pede" data-produto="${esc(p.nome)}" data-valor="${v}">
           <input type="tel" inputmode="tel" autocomplete="tel" name="tel" placeholder="O seu número MB WAY (9xx xxx xxx)" required />
-          <button type="submit">📱 Pedir pagamento MB WAY · ${v}</button>
+          <button type="submit"><span class="mbway-badge"><img src="mbway.png" alt="MB WAY" /></span> Pedir pagamento · ${v}</button>
           <p class="mbw-msg" hidden></p>
         </form>
         <div class="mbw-ou">Ou, se preferir, envie ${v} por MB WAY para:<div class="num">914 920 427</div>e mande o comprovante:
@@ -780,7 +780,7 @@ document.addEventListener("submit", async e => {
     f.elements.tel.hidden = true; b.hidden = true;
     diz("✅ Recebido! Dentro de poucos minutos chega-lhe à aplicação MB WAY um pedido de " + f.dataset.valor + ". Abra o MB WAY e aceite com o seu PIN. (Entre as 22h e as 9h o pedido segue logo de manhã.)", true);
   } catch (err) {
-    b.disabled = false; b.textContent = "📱 Pedir pagamento MB WAY · " + f.dataset.valor;
+    b.disabled = false; b.innerHTML = '<span class="mbway-badge"><img src="mbway.png" alt="MB WAY" /></span> Pedir pagamento · ' + f.dataset.valor;
     diz("Não consegui enviar agora. Tente outra vez, ou use o número abaixo.");
   }
 });
