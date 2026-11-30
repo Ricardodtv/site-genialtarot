@@ -986,8 +986,12 @@ function amanhaSignoRw(url, x, C, s, hoje, base, iso) {
   const y = x.s[s], nm = H_NOMES[s], sl = H_SLUGS[s], br = AM.COM_BR[s] ? AM.COM_BR[s].slice(nm.length + 2, -1) : "";
   const dia = `${base.getUTCDate()} de ${H_MESES[base.getUTCMonth()]}`, semana = H_SEMANA[base.getUTCDay()], sem = semana.toLowerCase();
   const sLua = (s + y.h - 1) % 12;
-  const titulo = `${nm} amanhã: horóscopo de ${dia}${br ? ` (${br})` : ""} · Mestre Alberto`;
-  const desc = `${nm}${br ? ` (${br})` : ""} amanhã, ${sem}, ${dia}: ${hPor(y.k)} Amor, dinheiro, trabalho, energia, o melhor momento e a carta do dia, no céu calculado.`;
+  // 30/11/2026 (O-733, sim dele): o título tinha 67–71 letras e a descrição passava das 160 — o Google cortava os dois.
+  // Agora começa pela pesquisa («horóscopo gêmeos amanhã») e cabe; a descrição encolhe se a frase do dia for comprida.
+  const titulo = `Horóscopo de ${nm}${br ? ` (${br})` : ""} amanhã, ${dia}`;
+  let desc = `${nm}${br ? ` (${br})` : ""} amanhã, ${sem}, ${dia}: ${hPor(y.k)} Amor, dinheiro, trabalho, energia, o melhor momento e a carta do dia, no céu calculado.`;
+  if (desc.length > 160) desc = `${nm}${br ? ` (${br})` : ""} amanhã, ${dia}: ${hPor(y.k)} Amor, dinheiro, trabalho e a carta do dia.`;
+  if (desc.length > 160) desc = `${nm} amanhã, ${dia}: ${hPor(y.k)} Amor, dinheiro e trabalho.`;
   // a leitura de um planeta pela casa solar deste signo
   const pl = (n) => {
     const k = AM_P.find((p) => p[0] === n)[1], q = st[k], hc = amCasa(q.s, s);
