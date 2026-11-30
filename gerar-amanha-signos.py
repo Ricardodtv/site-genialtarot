@@ -108,6 +108,20 @@ CSS_MAIS = """<style>
 .am-mom li { padding: .7rem .9rem; border-radius: .9rem; background: oklch(0.20 0.06 272 / .85); border: 1px solid var(--borda); color: var(--lavanda); }
 .am-mom li b { color: var(--ouro); }
 </style>"""
+# 30/11/2026, pedido dele: o mesmo estilo «místico» do horóscopo semanal (imagem do signo por baixo do círculo + cartões
+# violeta com a roda dourada). O CSS vem do ~/horoscopo-semanal-signos.py (CSS_MISTICO e CSS_PL_MISTICO), para ficarem iguais.
+_HS = open("/home/ricardo/horoscopo-semanal-signos.py", encoding="utf-8").read()
+CSS_MIST = "".join(re.search(n + r' = """(.*?)"""', _HS, re.S).group(1) for n in ("CSS_MISTICO", "CSS_PL_MISTICO")) + """<style>
+.mistico.am h3{text-align:center;letter-spacing:.1em}
+.mistico.am h3::before,.mistico.am h3::after{content:" ✦ ";color:var(--ouro);opacity:.7}
+.mistico.am .am-carta h3{text-align:left}.mistico.am .am-carta h3::before,.mistico.am .am-carta h3::after{content:none}
+.mistico .pl{font-family:var(--titulo);color:var(--ouro);letter-spacing:.08em;margin-top:.6rem}
+.mistico .am-mom li{background:linear-gradient(120deg,oklch(0.24 0.09 295 / .85),oklch(0.17 0.06 278 / .85));border:1px solid oklch(0.65 0.12 300 / .45);box-shadow:inset 0 1px 0 #ffffff12,0 6px 20px #0005}
+.mistico .am-carta img{box-shadow:0 0 30px oklch(0.55 0.2 300 / .45),0 10px 30px #0008;border-color:oklch(0.85 0.13 88 / .7)}
+.mistico h2{background:linear-gradient(90deg,oklch(0.9 0.1 90),oklch(0.78 0.15 70),oklch(0.92 0.08 95));-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>"""
+ALT_SEMANA = re.search(r"ALT_SEMANA = (\[.*?\])\n", _HS, re.S).group(1)
+ALT_SEMANA = eval(ALT_SEMANA)
 
 
 # 21/11/2026 (O-634, ordem dele): «signo carneiro amanhã» pos. 28,5 e «carneiro amanhã» pos. 11 → perguntas frequentes
@@ -137,6 +151,8 @@ def pagina(s):
     oposto = (s + 6) % 12
     reg, elem, modo = P.REGENTE[s]
     faq_ld, faq_sec = faq_am(s)
+    quadro = (f'\n    <img class="quadro-semana" src="/signos-semana/{sl}.webp" alt="{ESC(nm)} amanhã: {ALT_SEMANA[s]}" width="1200" height="800" fetchpriority="high" />'
+              if os.path.exists(f"signos-semana/{sl}.webp") else "")
     reserva = f'<p>O texto de amanhã para {ESC(nm)} está na <a href="/horoscopo-de-amanha#s{s}">página do horóscopo de amanhã</a>.</p>'
     return f"""<!doctype html>
 <html lang="pt">
@@ -161,6 +177,7 @@ def pagina(s):
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 {CSS}
 {CSS_MAIS}
+{CSS_MIST}
 </head>
 <body>
 <div class="estrelas" aria-hidden="true"></div>
@@ -170,16 +187,16 @@ def pagina(s):
   </header>
   <section class="heroi">
     <img class="gli" src="/signos/{s:02d}.webp" alt="O signo de {ESC(nm)}" width="120" height="120" />
-    <div><span class="selo" id="am-selo">{SIMB[s]}&#xFE0E; Amanhã</span></div>
+    <div><span class="selo" id="am-selo">{SIMB[s]}&#xFE0E; Amanhã</span></div>{quadro}
     <h1 id="am-h1"><span class="az">{ESC(nm)}</span> amanhã{f" <small>({nb[len(nm) + 2:-1]})</small>" if s in COM_BR else ""}</h1>
     <p class="sub">Meu Querido Jardim de Almas! O dia de amanhã de {ESC(nm)}, lido no céu verdadeiro: o amor, o dinheiro, o trabalho, a energia, o melhor momento do dia e a carta que o baralho traz.</p>
   </section>
-  <section class="cartao am" id="am-resumo">{reserva}</section>
-  <section class="cartao am" id="am-areas"><h2>Amor, dinheiro, trabalho e energia</h2>{reserva}</section>
-  <section class="cartao am" id="am-momento"><h2>O melhor momento de amanhã</h2>{reserva}</section>
-  <section class="cartao am" id="am-carta"><h2>A carta de amanhã para {ESC(nm)}</h2><p>Tire a sua no <a href="/tarot-gratis">Tarot Grátis</a>.</p></section>
-  <section class="cartao am" id="am-ceu"><h2>O céu de amanhã</h2><p>As posições dos planetas estão na <a href="/horoscopo-de-amanha">página do horóscopo de amanhã</a> e no <a href="/ceu-de-hoje">Céu de Hoje</a>.</p></section>
-  <section class="cartao am">
+  <section class="cartao am semana mistico" id="am-resumo">{reserva}</section>
+  <section class="cartao am semana mistico" id="am-areas"><h2>Amor, dinheiro, trabalho e energia</h2>{reserva}</section>
+  <section class="cartao am semana mistico" id="am-momento"><h2>O melhor momento de amanhã</h2>{reserva}</section>
+  <section class="cartao am semana mistico" id="am-carta"><h2>A carta de amanhã para {ESC(nm)}</h2><p>Tire a sua no <a href="/tarot-gratis">Tarot Grátis</a>.</p></section>
+  <section class="cartao am semana mistico" id="am-ceu"><h2>O céu de amanhã</h2><p>As posições dos planetas estão na <a href="/horoscopo-de-amanha">página do horóscopo de amanhã</a> e no <a href="/ceu-de-hoje">Céu de Hoje</a>.</p></section>
+  <section class="cartao am semana mistico">
     <h2>{ESC(nm)}: o signo por trás do dia</h2>
     <p>{ESC(nm)} é um signo de {elem}: {ESC(P.ELEMENTO[elem])}. {ESC(P.MODO_FRASE[modo])}. O astro que o rege é {ESC(T.ASTRO[reg][0] if reg in T.ASTRO else reg)}, e por isso o lugar onde ele anda pesa mais no seu dia do que nos outros signos.</p>
     <p>Este horóscopo é o do signo solar. As casas contam-se a partir de {ESC(nm)}: o mesmo céu toca áreas diferentes da vida em cada signo, e é isso que faz o dia de {ESC(nm)} diferente do dos outros onze. Se conhece o seu Ascendente, leia também o desse signo.</p>

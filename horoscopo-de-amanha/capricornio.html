@@ -115,6 +115,40 @@ footer a { color: inherit; }
 .am-mom li { padding: .7rem .9rem; border-radius: .9rem; background: oklch(0.20 0.06 272 / .85); border: 1px solid var(--borda); color: var(--lavanda); }
 .am-mom li b { color: var(--ouro); }
 </style>
+<style>
+.heroi img.quadro-semana{display:block;width:100%;max-width:46rem;height:auto!important;aspect-ratio:3/2;object-fit:cover;margin:1.1rem auto .4rem;border-radius:1.3rem;border:1px solid oklch(0.85 0.13 88 / .55);box-shadow:0 0 0 6px oklch(0.20 0.07 272 / .8),0 0 0 7px oklch(0.85 0.13 88 / .25),0 18px 50px #000a,0 0 60px oklch(0.55 0.2 300 / .35)}
+.semana.mistico{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,oklch(0.38 0.14 300 / .55),transparent 60%),radial-gradient(ellipse at 50% 110%,oklch(0.35 0.12 40 / .35),transparent 55%),linear-gradient(170deg,oklch(0.24 0.09 285),oklch(0.15 0.06 275));border:1px solid oklch(0.85 0.13 88 / .5);box-shadow:0 20px 60px #000a,0 0 40px oklch(0.55 0.2 300 / .25),inset 0 1px 0 #ffffff1a}
+.semana.mistico::before{content:"";position:absolute;z-index:-1;left:50%;top:-9rem;width:26rem;height:26rem;margin-left:-13rem;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23f2c96b' stroke-width='.6'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='50'/%3E%3Cpath d='M100 4v192M4 100h192M32 32l136 136M168 32L32 168M52 17l96 166M148 17L52 183M17 52l166 96M17 148l166-96'/%3E%3Cpath d='M100 20l69 120H31z'/%3E%3Cpath d='M100 180L31 60h138z'/%3E%3C/svg%3E") center/contain no-repeat;animation:roda-semana 120s linear infinite}
+.semana.mistico::after{content:"";position:absolute;inset:.55rem;border:1px solid oklch(0.85 0.13 88 / .22);border-radius:1rem;pointer-events:none}
+@keyframes roda-semana{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.semana.mistico::before{animation:none}}
+.mistico .ene{font-size:1.6rem;letter-spacing:.25em;text-shadow:0 0 12px oklch(0.85 0.13 88 / .8),0 0 28px oklch(0.75 0.15 75 / .5)}
+.mistico .ene span{display:block;margin:.35rem 0 0;font-family:var(--titulo);font-size:.82rem;letter-spacing:.32em;color:oklch(0.85 0.06 300);text-shadow:none}
+.mistico .ene span::before,.mistico .ene span::after{content:" ✦ ";color:var(--ouro)}
+.mistico .chave{font-size:1.75rem;background:linear-gradient(90deg,oklch(0.9 0.1 90),oklch(0.78 0.15 70),oklch(0.92 0.08 95));-webkit-background-clip:text;background-clip:text;color:transparent;margin:.7rem 0 .2rem}
+.mistico .orla{text-align:center;color:var(--ouro);opacity:.8;letter-spacing:.6em;font-size:.9rem;margin:0 0 .9rem}
+.mistico .dias span{background:oklch(0.18 0.06 285 / .8);border-color:oklch(0.65 0.12 300 / .55)}
+.mistico .dias .bom{background:linear-gradient(135deg,oklch(0.85 0.13 88 / .22),oklch(0.85 0.13 88 / .06));border-color:oklch(0.85 0.13 88 / .7);box-shadow:0 0 18px oklch(0.85 0.13 88 / .3)}
+.mistico .dica{position:relative;background:linear-gradient(135deg,oklch(0.30 0.11 300 / .7),oklch(0.20 0.07 280 / .7));border:1px solid oklch(0.85 0.13 88 / .45);border-left:3px solid var(--ouro);box-shadow:0 0 24px oklch(0.55 0.2 300 / .25)}
+.mistico .dica b{font-family:var(--titulo);letter-spacing:.2em}
+</style><style>
+.proprio.mistico h2{background:linear-gradient(90deg,oklch(0.9 0.1 90),oklch(0.78 0.15 70),oklch(0.92 0.08 95));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proprio.mistico>p:first-of-type{text-align:center;font-style:italic}
+.proprio.mistico h3{text-align:center;letter-spacing:.12em}
+.proprio.mistico h3::before,.proprio.mistico h3::after{content:" ✦ ";color:var(--ouro);opacity:.7}
+.mistico .pl-casa li{position:relative;padding:.8rem .9rem .8rem 3.6rem;background:linear-gradient(120deg,oklch(0.24 0.09 295 / .85),oklch(0.17 0.06 278 / .85));border:1px solid oklch(0.65 0.12 300 / .45);box-shadow:inset 0 1px 0 #ffffff12,0 6px 20px #0005;transition:border-color .3s,box-shadow .3s}
+.mistico .pl-casa li:hover{border-color:oklch(0.85 0.13 88 / .7);box-shadow:0 0 22px oklch(0.85 0.13 88 / .25)}
+.mistico .pl-casa li i{position:absolute;left:.75rem;top:.8rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:1.25rem;color:var(--ouro);border:1px solid oklch(0.85 0.13 88 / .6);background:radial-gradient(circle,oklch(0.85 0.13 88 / .18),transparent 70%);text-shadow:0 0 10px oklch(0.85 0.13 88 / .8)}
+.mistico .pl-casa li b{font-family:var(--titulo);letter-spacing:.08em}
+</style><style>
+.mistico.am h3{text-align:center;letter-spacing:.1em}
+.mistico.am h3::before,.mistico.am h3::after{content:" ✦ ";color:var(--ouro);opacity:.7}
+.mistico.am .am-carta h3{text-align:left}.mistico.am .am-carta h3::before,.mistico.am .am-carta h3::after{content:none}
+.mistico .pl{font-family:var(--titulo);color:var(--ouro);letter-spacing:.08em;margin-top:.6rem}
+.mistico .am-mom li{background:linear-gradient(120deg,oklch(0.24 0.09 295 / .85),oklch(0.17 0.06 278 / .85));border:1px solid oklch(0.65 0.12 300 / .45);box-shadow:inset 0 1px 0 #ffffff12,0 6px 20px #0005}
+.mistico .am-carta img{box-shadow:0 0 30px oklch(0.55 0.2 300 / .45),0 10px 30px #0008;border-color:oklch(0.85 0.13 88 / .7)}
+.mistico h2{background:linear-gradient(90deg,oklch(0.9 0.1 90),oklch(0.78 0.15 70),oklch(0.92 0.08 95));-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
 </head>
 <body>
 <div class="estrelas" aria-hidden="true"></div>
@@ -125,15 +159,16 @@ footer a { color: inherit; }
   <section class="heroi">
     <img class="gli" src="/signos/09.webp" alt="O signo de Capricórnio" width="120" height="120" />
     <div><span class="selo" id="am-selo">♑&#xFE0E; Amanhã</span></div>
+    <img class="quadro-semana" src="/signos-semana/capricornio.webp" alt="Capricórnio amanhã: a cabra dourada no cimo da montanha" width="1200" height="800" fetchpriority="high" />
     <h1 id="am-h1"><span class="az">Capricórnio</span> amanhã</h1>
     <p class="sub">Meu Querido Jardim de Almas! O dia de amanhã de Capricórnio, lido no céu verdadeiro: o amor, o dinheiro, o trabalho, a energia, o melhor momento do dia e a carta que o baralho traz.</p>
   </section>
-  <section class="cartao am" id="am-resumo"><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
-  <section class="cartao am" id="am-areas"><h2>Amor, dinheiro, trabalho e energia</h2><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
-  <section class="cartao am" id="am-momento"><h2>O melhor momento de amanhã</h2><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
-  <section class="cartao am" id="am-carta"><h2>A carta de amanhã para Capricórnio</h2><p>Tire a sua no <a href="/tarot-gratis">Tarot Grátis</a>.</p></section>
-  <section class="cartao am" id="am-ceu"><h2>O céu de amanhã</h2><p>As posições dos planetas estão na <a href="/horoscopo-de-amanha">página do horóscopo de amanhã</a> e no <a href="/ceu-de-hoje">Céu de Hoje</a>.</p></section>
-  <section class="cartao am">
+  <section class="cartao am semana mistico" id="am-resumo"><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
+  <section class="cartao am semana mistico" id="am-areas"><h2>Amor, dinheiro, trabalho e energia</h2><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
+  <section class="cartao am semana mistico" id="am-momento"><h2>O melhor momento de amanhã</h2><p>O texto de amanhã para Capricórnio está na <a href="/horoscopo-de-amanha#s9">página do horóscopo de amanhã</a>.</p></section>
+  <section class="cartao am semana mistico" id="am-carta"><h2>A carta de amanhã para Capricórnio</h2><p>Tire a sua no <a href="/tarot-gratis">Tarot Grátis</a>.</p></section>
+  <section class="cartao am semana mistico" id="am-ceu"><h2>O céu de amanhã</h2><p>As posições dos planetas estão na <a href="/horoscopo-de-amanha">página do horóscopo de amanhã</a> e no <a href="/ceu-de-hoje">Céu de Hoje</a>.</p></section>
+  <section class="cartao am semana mistico">
     <h2>Capricórnio: o signo por trás do dia</h2>
     <p>Capricórnio é um signo de Terra: confia no que se pode tocar e constrói devagar. Como signo cardinal, é dos que abrem caminho. O astro que o rege é Saturno, e por isso o lugar onde ele anda pesa mais no seu dia do que nos outros signos.</p>
     <p>Este horóscopo é o do signo solar. As casas contam-se a partir de Capricórnio: o mesmo céu toca áreas diferentes da vida em cada signo, e é isso que faz o dia de Capricórnio diferente do dos outros onze. Se conhece o seu Ascendente, leia também o desse signo.</p>
@@ -179,12 +214,14 @@ footer a { color: inherit; }
 .gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
 .gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
 .gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
 .gt-casa .gc-bot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gt-casa .gc-bot a{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
 .gt-casa .gc-casa{background:linear-gradient(135deg,#ffe2a0,#f2c96b 55%,#d9a441);color:#2a1245;box-shadow:0 6px 18px rgba(242,201,107,.35)}
 .gt-casa .gc-wa{background:rgba(37,211,102,.16);color:#d8ffe6;border:1px solid rgba(37,211,102,.55)}
 .gt-casa .gc-bot a:hover{filter:brightness(1.08)}
-</style><div class="gc-cx"><div class="gc-in"><img class="gc-foto" src="/mestre-avatar.jpg" srcset="/mestre-avatar.jpg 1x, /mestre-avatar@2x.jpg 2x" width="92" height="92" alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async"><div class="gc-sel">✦ Genial Tarot ✦</div><p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p><p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p><a class="gc-jardim" href="/comunidade"><span class="gj-t">🌸 O nosso jardim de almas</span><b class="gj-n">263 794</b><span class="gj-r">👥 220,3 mil nos grupos · ▶️ 26,9 mil no YouTube · 📘 9,1 mil no Facebook · 🎵 5,7 mil no TikTok · 📸 1,8 mil no Instagram</span></a><nav class="gc-portas"><a href="/tarot-gratis"><i aria-hidden="true">🃏</i><b>Tarot Grátis</b><small>Tire as suas cartas agora</small></a><a href="/horoscopo-do-dia"><i aria-hidden="true">🔮</i><b>Horóscopo de Hoje</b><small>O seu signo, com o céu real</small></a><a href="/signos-do-zodiaco"><i aria-hidden="true">♈︎</i><b>Os 12 Signos</b><small>Personalidade, amor e datas</small></a><a href="/sonhos"><i aria-hidden="true">🌙</i><b>Sonhos</b><small>O que o seu sonho quer dizer</small></a></nav><div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a><a class="gc-wa" href="https://wa.me/351914920427" rel="noopener">💬 Marcar consulta</a></div></div></div></aside>
+</style><div class="gc-cx"><div class="gc-in"><img class="gc-foto" src="/mestre-avatar.jpg" srcset="/mestre-avatar.jpg 1x, /mestre-avatar@2x.jpg 2x" width="92" height="92" alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async"><div class="gc-sel">✦ Genial Tarot ✦</div><p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p><p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p><div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div><a class="gc-jardim" href="/comunidade"><span class="gj-t">🌸 O nosso jardim de almas</span><b class="gj-n">265 506</b><span class="gj-r">👥 220,4 mil nos grupos · ▶️ 27,1 mil no YouTube · 📘 9,2 mil no Facebook · 🎵 5,8 mil no TikTok · 📸 3 mil no Instagram</span></a><nav class="gc-portas"><a href="/tarot-gratis"><i aria-hidden="true">🃏</i><b>Tarot Grátis</b><small>Tire as suas cartas agora</small></a><a href="/horoscopo-do-dia"><i aria-hidden="true">🔮</i><b>Horóscopo de Hoje</b><small>O seu signo, com o céu real</small></a><a href="/signos-do-zodiaco"><i aria-hidden="true">♈︎</i><b>Os 12 Signos</b><small>Personalidade, amor e datas</small></a><a href="/sonhos"><i aria-hidden="true">🌙</i><b>Sonhos</b><small>O que o seu sonho quer dizer</small></a></nav><div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a><a class="gc-wa" href="https://wa.me/351914920427" rel="noopener">💬 Marcar consulta</a></div></div></div></aside>
 <!-- gt-casa:fim -->
 <footer>
   Genial Tarot · Mestre Alberto · Leituras simbólicas, não substituem aconselhamento profissional.<br>
