@@ -219,6 +219,20 @@ function buildMessage(type, d = {}) {
       `🌐 Página: ${clean(d.pagina, 80)}${d.origem ? " · veio de " + clean(d.origem, 64) : ""}`,
     ].filter((l) => l !== null).join("\n");
   }
+  // 30/11/2026 (ele, R-148): «Pagar com MB WAY» na loja SEM plataforma — o cliente deixa o número e ELE faz o «Pedir dinheiro»
+  // na aplicação MB WAY dele. Aqui só o aviso (Telegram); o alarme forte no Fold vem do ~/compras-aviso/mbway.py (HA).
+  if (type === "mbway-pedido") {
+    return [
+      `📱 PEDIR MB WAY — ${clean(d.valor, 20)} — Genialtarot`,
+      "",
+      `📞 Número: ${clean(d.phone, 20)}`,
+      `🛒 ${clean(d.produto, 120)}`,
+      d.name ? `👤 ${clean(d.name, 80)}` : null,
+      "",
+      "👉 Abra o MB WAY → «Pedir dinheiro» → este número e este valor.",
+      "Quando o dinheiro entrar, diga «pago» ao Claude.",
+    ].filter((l) => l !== null).join("\n");
+  }
   if (type === "rating") {
     const stars = "⭐".repeat(Math.max(1, Math.min(5, Number(d.rating) || 0)));
     return `${stars} AVALIAÇÃO — Genialtarot\n\n👤 ${clean(d.name)}\n🎯 Área: ${clean(d.area)}\n Nota: ${clean(d.rating)}/5`;
@@ -1108,6 +1122,16 @@ const PRINCIPAL = {
       return Response.redirect("https://genialtarot.com" + url.pathname + url.search, 301);
     }
 
+    // 30/11/2026 (R-148): o cerebro (~/compras-aviso/mbway.py) vem buscar os pedidos MB WAY por fazer — lê e limpa.
+    if (url.pathname === "/api/mbway-pendentes") {
+      const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+      if (request.method !== "POST" || !env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY || !env.CAPTURAS)
+        return new Response(JSON.stringify({ ok: false }), { status: 403, headers: h });
+      const lista = (await env.CAPTURAS.get("mbway-pendentes", "json")) || [];
+      if (lista.length) await env.CAPTURAS.delete("mbway-pendentes");
+      return new Response(JSON.stringify({ ok: true, pedidos: lista }), { headers: h });
+    }
+
     // 29/11/2026 (ele: «avança com a cópia das contas da Cloudflare»): cópia de segurança do que SÓ vive na Cloudflare —
     // as tabelas dos 3 Durable Objects (contas, consultório, sala/chat), o KV CAPTURAS e a zona DNS. Só com a chave do painel
     // (X-Chave = STATS_KEY), só POST. Quem a lê é o ~/copia-cloudflare.py do cerebro, que grava directo no cofre cifrado.
@@ -1493,6 +1517,24 @@ const PRINCIPAL = {
           }
         } catch (e) { /* a conversão nunca estraga a captura */ }
 
+        // 30/11/2026 (R-148): o pedido MB WAY entra também na lista «mbway-pendentes», que o cerebro lê de 30 em 30 s
+        // (/api/mbway-pendentes) para tocar o ALARME no Fold. Só números portugueses de telemóvel (o MB WAY é português).
+        if (type === "mbway-pedido") {
+          let tel = String((data && data.phone) || "").replace(/\D/g, "").replace(/^(00)?351(?=9\d{8}$)/, "");
+          if (!/^9[1236]\d{7}$/.test(tel)) return new Response(JSON.stringify({ ok: false, erro: "numero" }), { status: 400, headers: { "Content-Type": "application/json" } });
+          data.phone = tel.replace(/^(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
+          try {
+            if (env.CAPTURAS) {
+              const lista = (await env.CAPTURAS.get("mbway-pendentes", "json")) || [];
+              if (lista.length < 20) {
+                lista.push({ id: Date.now().toString(36), quando: new Date().toISOString(), tel: data.phone,
+                  valor: String(data.valor || "").slice(0, 20), produto: String(data.produto || "").slice(0, 120) });
+                await env.CAPTURAS.put("mbway-pendentes", JSON.stringify(lista), { expirationTtl: 7 * 864e2 });
+              }
+            }
+          } catch (e) { /* o Telegram segue na mesma */ }
+        }
+
         // ── REDE DE SEGURANCA (16/08/2026) ───────────────────────────────
         // Guarda a captura numa fila da Cloudflare ANTES de qualquer outra
         // coisa. O cerebro vai la busca-la de minuto a minuto, cria a ficha
@@ -1500,7 +1542,7 @@ const PRINCIPAL = {
         // ⚠️ POR ACRESCIMO: nao substitui o Telegram nem o Supabase. Se esta
         // parte falhar, o resto segue na mesma -- por isso o try/catch mudo.
         try {
-          if (env.CAPTURAS) {
+          if (env.CAPTURAS && type !== "mbway-pedido") {   // 30/11: o pedido MB WAY não é captura (só número); vai para «mbway-pendentes»
             const cf2 = request.cf || {};
             const chave = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
             await env.CAPTURAS.put(chave, JSON.stringify({

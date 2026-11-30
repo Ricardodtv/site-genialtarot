@@ -202,6 +202,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .caixa-pag .cp-info { display: none; margin-top: .6rem; border-radius: .8rem; background: #fff; color: #1d1d2b; padding: .8rem; font-size: .88rem; line-height: 1.45; }
 .caixa-pag .cp-info.ver { display: block; animation: surgir .3s ease-out; }
 .caixa-pag .cp-info .num { font-size: 1.5rem; font-weight: 800; letter-spacing: .04em; color: #d4002a; }
+/* 30/11/2026 (R-148): pedido MB WAY — o cliente deixa o número e recebe o pedido na aplicação */
+.caixa-pag .mbw-pede { display: grid; gap: .45rem; margin: .5rem 0 .2rem; }
+.caixa-pag .mbw-pede input { font: inherit; font-size: 1.15rem; padding: .6rem .7rem; border: 2px solid #d4002a; border-radius: .6rem; color: #1d1d2b; background: #fff; width: 100%; box-sizing: border-box; }
+.caixa-pag .mbw-pede button { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: .7rem 1rem; background: #d4002a; color: #fff; cursor: pointer; }
+.caixa-pag .mbw-pede button:disabled { opacity: .6; }
+.caixa-pag .mbw-msg { font-size: .85rem; margin: .2rem 0 0; }
+.caixa-pag .mbw-ok { background: #e9f8ef; border-radius: .6rem; padding: .7rem; font-weight: 600; }
+.caixa-pag .mbw-ou { margin-top: .7rem; padding-top: .6rem; border-top: 1px dashed #ccc; font-size: .8rem; }
+.caixa-pag .mbw-ou .num { font-size: 1.1rem; }
 .caixa-pag .cp-info a { display: inline-block; margin-top: .5rem; border-radius: 999px; background: #25D366; color: #fff; padding: .5rem 1rem; font-weight: 700; text-decoration: none; }
 .alt-linha { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--texto); padding: 0.35rem 0; }
 .alt-linha + .alt-linha { border-top: 1px solid oklch(0.82 0.11 85 / 0.15); }
@@ -744,11 +753,37 @@ function caixaPagHtml(p) {
     <div class="caixa-pag">
       <div class="cp-tit">Outras formas de pagamento · <span>${v}</span></div>
       <button type="button" class="cp-mbway">📱 MB WAY · ${v}</button>
-      <div class="cp-info">Envie <b>${v}</b> por MB WAY para:<div class="num">914 920 427</div>Depois envie o comprovante pelo WhatsApp:<br>
-        <a href="${wa("Olá Mestre Alberto, paguei " + p.preco + " por MB WAY: " + p.nome + ". Segue o comprovante.")}" target="_blank" rel="noopener noreferrer">💬 Enviar comprovante</a></div>
+      <div class="cp-info"><b>Receba o pedido de ${v} na sua aplicação MB WAY</b> e aceite-o com o seu PIN.
+        <form class="mbw-pede" data-produto="${esc(p.nome)}" data-valor="${v}">
+          <input type="tel" inputmode="tel" autocomplete="tel" name="tel" placeholder="O seu número MB WAY (9xx xxx xxx)" required />
+          <button type="submit">📱 Pedir pagamento MB WAY · ${v}</button>
+          <p class="mbw-msg" hidden></p>
+        </form>
+        <div class="mbw-ou">Ou, se preferir, envie ${v} por MB WAY para:<div class="num">914 920 427</div>e mande o comprovante:
+        <a href="${wa("Olá Mestre Alberto, paguei " + p.preco + " por MB WAY: " + p.nome + ". Segue o comprovante.")}" target="_blank" rel="noopener noreferrer">💬 Enviar comprovante</a></div></div>
       <a class="cp-btn cp-transf" href="${wa("Olá Mestre Alberto, quero pagar por transferência bancária (" + p.preco + "): " + p.nome)}" target="_blank" rel="noopener noreferrer">🏦 Transferência bancária · ${v}</a>
     </div>`;
 }
+// 30/11/2026 (ele, R-148): o cliente deixa o número; o Mestre Alberto recebe um alarme e envia o pedido «Pedir dinheiro» do MB WAY.
+document.addEventListener("submit", async e => {
+  const f = e.target.closest(".mbw-pede"); if (!f) return;
+  e.preventDefault();
+  const msg = f.querySelector(".mbw-msg"), b = f.querySelector("button");
+  const dig = f.elements.tel.value.replace(/\D/g, "").replace(/^(00)?351(?=9\d{8}$)/, "");
+  const diz = (txt, ok) => { msg.hidden = false; msg.className = "mbw-msg" + (ok ? " mbw-ok" : ""); msg.textContent = txt; };
+  if (!/^9[1236]\d{7}$/.test(dig)) return diz("Escreva um número de telemóvel português com 9 algarismos (o MB WAY só funciona com números de Portugal).");
+  b.disabled = true; b.textContent = "A enviar…";
+  try {
+    const r = await fetch("/notify", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "mbway-pedido", data: { phone: dig, valor: f.dataset.valor, produto: f.dataset.produto, area: "📱 MB WAY: " + f.dataset.produto } }) });
+    if (!r.ok) throw new Error(r.status);
+    f.elements.tel.hidden = true; b.hidden = true;
+    diz("✅ Recebido! Dentro de poucos minutos chega-lhe à aplicação MB WAY um pedido de " + f.dataset.valor + ". Abra o MB WAY e aceite com o seu PIN. (Entre as 22h e as 9h o pedido segue logo de manhã.)", true);
+  } catch (err) {
+    b.disabled = false; b.textContent = "📱 Pedir pagamento MB WAY · " + f.dataset.valor;
+    diz("Não consegui enviar agora. Tente outra vez, ou use o número abaixo.");
+  }
+});
 document.addEventListener("click", e => {
   const b = e.target.closest(".cp-mbway");
   if (b) b.nextElementSibling.classList.toggle("ver");
