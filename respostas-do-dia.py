@@ -15,7 +15,7 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 DIAS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 # (nome PT, nome BR ou None, glifo, mês-início, dia-início) — as datas que a própria página usa
 SIG = [("Capricórnio", None, "♑", 12, 22), ("Aquário", None, "♒", 1, 20), ("Peixes", None, "♓", 2, 19), ("Carneiro", "Áries", "♈", 3, 21),
-       ("Touro", None, "♉", 4, 20), ("Gémeos", "Gêmeos", "♊", 5, 21), ("Caranguejo", "Câncer", "♋", 6, 21), ("Leão", None, "♌", 7, 23),
+       ("Touro", None, "♉", 4, 20), ("Gémeos", None, "♊", 5, 21), ("Caranguejo", "Câncer", "♋", 6, 21), ("Leão", None, "♌", 7, 23),
        ("Virgem", None, "♍", 8, 23), ("Balança", "Libra", "♎", 9, 23), ("Escorpião", None, "♏", 10, 23), ("Sagitário", None, "♐", 11, 22)]
 
 

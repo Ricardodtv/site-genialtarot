@@ -12,7 +12,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 SIG = [("capricornio", "Capricórnio", None, "♑", (12, 22), (1, 19)), ("aquario", "Aquário", None, "♒", (1, 20), (2, 18)),
        ("peixes", "Peixes", None, "♓", (2, 19), (3, 20)), ("carneiro", "Carneiro", "Áries", "♈", (3, 21), (4, 19)),
-       ("touro", "Touro", None, "♉", (4, 20), (5, 20)), ("gemeos", "Gémeos", "Gêmeos", "♊", (5, 21), (6, 20)),
+       ("touro", "Touro", None, "♉", (4, 20), (5, 20)), ("gemeos", "Gémeos", None, "♊", (5, 21), (6, 20)),
        ("caranguejo", "Caranguejo", "Câncer", "♋", (6, 21), (7, 22)), ("leao", "Leão", None, "♌", (7, 23), (8, 22)),
        ("virgem", "Virgem", None, "♍", (8, 23), (9, 22)), ("balanca", "Balança", "Libra", "♎", (9, 23), (10, 22)),
        ("escorpiao", "Escorpião", None, "♏", (10, 23), (11, 21)), ("sagitario", "Sagitário", None, "♐", (11, 22), (12, 21))]
