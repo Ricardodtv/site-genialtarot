@@ -123,6 +123,25 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @keyframes sublinha-pisca { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 .sirene { display: inline-block; animation: girar-sirene 1.6s linear infinite; }
 @keyframes girar-sirene { to { transform: rotate(360deg); } }
+/* 30/11/2026 (ele, GT·0474): menu rápido em grelha de mosaicos iguais */
+.nav-cat .nav-grelha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; width: 100%; }
+@media (max-width: 720px) { .nav-cat .nav-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; } }
+.nav-cat a.nav-t { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; text-align: center; text-decoration: none;
+  min-height: 6.4rem; padding: .85rem .6rem; border-radius: 1.1rem; border: 1px solid oklch(0.82 0.11 85 / 0.35);
+  background: linear-gradient(180deg, oklch(0.25 0.06 270 / .85), oklch(0.19 0.05 265 / .85)); color: var(--ouro-suave);
+  box-shadow: 0 6px 18px -8px #000a; transition: transform .2s, border-color .2s, box-shadow .2s; font-size: 1rem; }
+.nav-cat a.nav-t:hover, .nav-cat a.nav-t:focus-visible { transform: translateY(-3px); border-color: oklch(0.85 0.13 88); box-shadow: 0 10px 24px -8px oklch(0.85 0.13 88 / .45); background: linear-gradient(180deg, oklch(0.28 0.07 270 / .95), oklch(0.21 0.05 265 / .95)); }
+.nav-t .nt-i { font-size: 1.7rem; line-height: 1; filter: drop-shadow(0 2px 6px #0008); }
+.nav-t .nt-n { font-weight: 700; font-size: 1rem; line-height: 1.2; color: oklch(0.93 0.05 88); }
+.nav-t .nt-q { font-size: .76rem; color: var(--mudo); letter-spacing: .02em; }
+@media (max-width: 720px) { .nav-cat a.nav-t { min-height: 5.2rem; padding: .7rem .4rem; } .nav-t .nt-i { font-size: 1.45rem; } .nav-t .nt-n { font-size: .93rem; } }
+.nav-cat a.nav-t.nav-promo { background: linear-gradient(160deg, oklch(0.55 0.21 0 / .95), oklch(0.40 0.17 350 / .95)); border-color: oklch(0.85 0.12 350); color: #fff; box-shadow: 0 0 20px oklch(0.65 0.22 0 / .35); }
+.nav-cat a.nav-t.nav-promo .nt-n { color: #fff; } .nav-cat a.nav-t.nav-promo .nt-q { color: #ffe3ee; }
+.nav-cat a.nav-t.nav-emerg { font-size: 1rem !important; padding: .85rem .6rem !important; border-color: oklch(0.62 0.2 25 / 0.8) !important; background: linear-gradient(180deg, oklch(0.32 0.1 25 / 0.9), oklch(0.22 0.07 20 / 0.9)) !important; box-shadow: 0 0 18px oklch(0.62 0.22 27 / 0.3); }
+.nav-cat a.nav-t.nav-emerg .nt-n { color: oklch(0.93 0.05 40); }
+.nav-cat a.nav-t.nav-emerg::after, .nav-cat a.nav-t.nav-consultas::after { left: auto; right: .7rem; top: .7rem; bottom: auto; width: .55rem; height: .55rem; border-radius: 50%; }
+.nav-cat a.nav-t.nav-consultas { border-color: oklch(0.85 0.13 88 / .7); }
+@media (prefers-reduced-motion: reduce) { .nav-cat a.nav-t::after { animation: none; } }
 
 /* ===== Secções e cartas de produto ===== */
 .zona { position: relative; z-index: 5; max-width: 62rem; margin: 0 auto; padding: 0 1rem; }
@@ -535,12 +554,15 @@ function montarLoja() {
   if (!document.getElementById("lojas-3")) nav.insertAdjacentHTML("beforebegin", `<div id="lojas-3" style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.2rem auto .9rem;font-size:.9rem">`
     + [["mundo", "/loja", "🌍 Loja Mundo"], ["brasil", "/loja-brasil", "🇧🇷 Brasil · PIX"], ["portugal", "/loja-portugal", "🇵🇹 Portugal"]].map(([k, u, n]) =>
       `<a href="${u}" style="text-decoration:none;padding:.35rem .85rem;border-radius:999px;font-weight:700;${k === LOJA ? "background:linear-gradient(135deg,#ffe2a0,#f2c96b);color:#2a1245" : "color:#f2c96b;border:1px solid rgba(242,201,107,.5)"}">${n}</a>`).join("") + `</div>`);
-  nav.innerHTML = filas.filter(l => l.length).map(linha =>
-    `<div class="nav-linha">` + linha.map(c => {
-      const classes = c === "Promoção" ? "nav-promo" : c === "Emergências" ? "nav-emerg" : c === "Consultas" ? "nav-consultas" : "";
-      const icone = c === "Emergências" ? '<span class="sirene">🚨</span>' : (ICONES_CAT[c] || "✦");
-      return `<a class="${classes}" href="#${idCat(c)}">${icone} ${esc(c)}</a>`;
-    }).join("") + `</div>`).join("");
+  // 30/11/2026 (ele, GT·0474): o menu rápido «mais profissional e bem adaptado para computador e telemóvel» — em vez da
+  // pirâmide de botões de tamanhos diferentes, uma grelha de mosaicos iguais (ícone, nome, nº de produtos): 4 por linha no
+  // computador, 2 no telemóvel. A Promoção, as Emergências e as Consultas mantêm a sua cor de destaque.
+  nav.innerHTML = `<div class="nav-grelha">` + filas.flat().map(c => {
+    const classes = c === "Promoção" ? "nav-promo" : c === "Emergências" ? "nav-emerg" : c === "Consultas" ? "nav-consultas" : "";
+    const n = porCat[c].length;
+    return `<a class="nav-t ${classes}" href="#${idCat(c)}"><span class="nt-i" aria-hidden="true">${ICONES_CAT[c] || "✦"}</span>`
+      + `<span class="nt-n">${esc(c)}</span><span class="nt-q">${n} ${n === 1 ? "produto" : "produtos"}</span></a>`;
+  }).join("") + `</div>`;
 
   zona.innerHTML = cats.map(c => {
     const id = "cat-" + c.toLowerCase().replace(/\s+/g, "-");
