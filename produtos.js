@@ -204,6 +204,21 @@ const PRODUTOS = [
   /* 10/10/2026 — o degrau de entrada barato (ponto 3 do plano do funil).
      Pedido dele: "coloca essa opção na loja logo do início". Sem link de cartão
      ainda (falta criar o botão no myPOS): o "Comprar Aqui" abre o WhatsApp. */
+  /* 30/11/2026 (ele): «Tarot à Mesa» — o Mestre vai a um jantar, festa ou restaurante e lê o Tarot à mesa, pessoa a pessoa.
+     Sem preço à vista até ele o decidir: «Pedir Informações» pelo WhatsApp (o padrão dos rituais, 07/11).
+     Imagem gerada com o gpt-image-2 a partir das 3 fotos reais dele (versão B; a A está em ~/imagens-site-27nov/tarot-mesa/). */
+  {
+    nome: "🃏 Tarot à Mesa – O Mestre Alberto na Sua Festa ou Jantar 🥂",
+    categoria: "Consultas",
+    preco: "",
+    foto: "tarot-a-mesa-loja.jpg",
+    descricao: "Um jantar de amigas, um aniversário, uma festa da empresa ou uma noite especial num restaurante: o Mestre Alberto senta-se à mesa com o seu grupo, estende o pano das cartas e lê o Tarot a cada pessoa, uma a uma, enquanto todos ouvem e se divertem. Uma experiência diferente, que fica na memória de todos. Peça já as informações para a sua data.",
+    pedirInfo: true,
+    etiqueta: "NOVO · PARA GRUPOS",
+    cor: "violeta",
+    estrelas: 3,
+  },
+
   {
     nome: "🎧 1 Pergunta Respondida em Áudio no WhatsApp – Pelo Mestre Alberto 🔮",
     categoria: "Consultas",
