@@ -44,7 +44,32 @@ CSS = """<style>
 .rz-txt{padding:.85rem 1rem 1rem;display:block}
 .rz-txt b{display:block;font-size:1.02rem;line-height:1.3}
 .rz-txt small{display:block;color:var(--suave);margin-top:.35rem;font-size:.88rem;line-height:1.4}
+.rz-et{position:absolute;left:.5rem;top:.5rem;display:flex;flex-wrap:wrap;gap:.3rem;z-index:1}
+.rz-et span{font:700 .72rem/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:.32rem .55rem;border-radius:999px;box-shadow:0 2px 8px #0007;white-space:nowrap}
+.rz-et .e-gratis{background:#1f7a4d;color:#fff}.rz-et .e-mestre{background:linear-gradient(135deg,#ffe9a6,#e2a93a);color:#2a0c18}
+.rz-et .e-membros{background:#6b2fb3;color:#fff}.rz-et .e-venda{background:#c0392b;color:#fff}
+.rz-legenda{text-align:center;color:var(--suave);font-size:.9rem;margin:0 0 1.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.1rem}
+.rz-legenda span{display:inline-flex;align-items:center;gap:.35rem}.rz-legenda i{font-style:normal;width:.7rem;height:.7rem;border-radius:50%;display:inline-block}
 </style>"""
+
+# 30/11/2026 (ponto 7 da análise imacursos, «faz todos os pontos»): ETIQUETAS DE ACESSO nos cartões, para a pessoa saber
+# antes de clicar o que encontra lá dentro. Lidas da própria página da reza, nunca supostas:
+#   📖 Grátis (excerto)  → a página mostra «Um excerto da reza»          · 📖 Grátis → lê-se tudo na página
+#   🙏 O Mestre faz      → a página tem «O Mestre Alberto faz esta …»   (por marcação, consultório ou à distância)
+# 👑 Membros / 🛒 À venda só quando existirem de facto (plano de assinatura e venda de rezas a 5 € esperam pelo OK dele):
+# basta acrescentar aqui, ex. ACESSO["reza-mau-olhado"] = ["venda"].
+ACESSO = {}
+NOME_ET = {"gratis": "📖 Grátis", "gratis-excerto": "📖 Grátis · excerto", "mestre": "🙏 O Mestre faz",
+           "membros": "👑 Membros", "venda": "🛒 À venda"}
+CLASSE_ET = {"gratis": "e-gratis", "gratis-excerto": "e-gratis", "mestre": "e-mestre", "membros": "e-membros", "venda": "e-venda"}
+
+def etiquetas(slug):
+    if slug in ACESSO: return ACESSO[slug]
+    try: t = open(slug + ".html", encoding="utf-8").read()
+    except OSError: return []
+    et = ["gratis-excerto" if "Um excerto da reza" in t else "gratis"]
+    if re.search(r"O Mestre Alberto faz est[ae] (reza|oração|oracao|responso|benzedura)", t): et.append("mestre")
+    return et
 
 
 def cartoes(s):
@@ -76,10 +101,13 @@ for chave, tit, ico, slugs in GRUPOS:
         vistos.add(x); t, sub = d[x]; im = imagem(x)
         n_img += bool(im)
         fig = f'<img src="{im}" alt="{html.escape(t)}" loading="lazy" width="640" height="400">' if im else f'<i aria-hidden="true">{ico}</i>'
-        cs.append(f'<a class="rz-c" href="/{x}"><span class="rz-img">{fig}</span><span class="rz-txt"><b>{html.escape(t)}</b>'
+        et = "".join(f'<span class="{CLASSE_ET[e]}">{NOME_ET[e]}</span>' for e in etiquetas(x))
+        cs.append(f'<a class="rz-c" href="/{x}"><span class="rz-img">{f'<span class="rz-et">{et}</span>' if et else ''}{fig}</span><span class="rz-txt"><b>{html.escape(t)}</b>'
                   + (f'<small>{html.escape(sub)}</small>' if sub else '') + '</span></a>')
     if cs: blocos.append(f'<div id="{chave}"><h2 class="rz-grupo">{ico} {tit}</h2><div class="rz-grelha">{"".join(cs)}</div></div>')
-novo = f'<section class="rz-montra-sec">{CSS}<div class="rz-montra">{"".join(blocos)}</div></section><!--/rz-->'
+LEGENDA = ('<p class="rz-legenda"><span><i style="background:#1f7a4d"></i>📖 Grátis: lê aqui a tradição e a reza (ou um excerto)</span>'
+           '<span><i style="background:#e2a93a"></i>🙏 O Mestre faz: no consultório em Fafe ou à distância, por marcação</span></p>')
+novo = f'<section class="rz-montra-sec">{CSS}{LEGENDA}<div class="rz-montra">{"".join(blocos)}</div></section><!--/rz-->'
 s = s[:m.start()] + novo + s[m.end():]
 open(F, "w", encoding="utf-8").write(s)
 print(f"montra-rezas: {len(vistos)} cartões em {len(blocos)} temas, {n_img} com imagem")

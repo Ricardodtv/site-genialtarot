@@ -43,7 +43,7 @@
       texto: "As luas, o céu do mês, os 12 signos, o seu Mês Pessoal e a carta do Mestre. Folheie como uma revista.",
       botao: "Abrir a revista →",
       link: function () { var a = this.alvo(); return "/revista-" + ["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][a.getMonth()] + "-" + a.getFullYear() + "?de=site&c=destaque-revista"; },
-      imagem: "/revista-capa-mini.webp", imagemMini: "/revista-capa-mini.webp", marca: "N.º" },
+      imagem: "/revista-capa-mini.webp", imagemMini: "/revista-capa-mini.webp", bola: "/revista-capa-bola.webp", marca: "N.º" },
     { id: "sexta13", pagina: /^\/sexta-feira-13(\.html)?$/,
       activo: function () {
         var f = q.get("sexta13"); if (f === "hoje" || f === "amanha") { this.modo = f; return true; }
@@ -57,6 +57,15 @@
       botao: "Descobrir o mistério →",
       link: function () { return "/sexta-feira-13?de=site&c=destaque-" + this.modo; },
       arte: GATO, marca: "13" }
+    /* 30/11/2026 (ele): o círculo em baixo à esquerda tem de estar SEMPRE a destacar algo do site, com uma imagem vistosa do tema.
+       Este é o de reserva: aparece só quando nenhum dos de cima está activo (é o último da lista). Trocar à vontade. */
+    ,{ id: "mapas78", pagina: /^\/(leia-o-tarot-sem-decorar|loja)(\.html)?$/,
+      activo: function () { return true; },
+      titulo: "Leia o Tarot Sem Decorar",
+      texto: "Os 78 mapas das cartas do Mestre Alberto: cada carta num mapa para ler e imprimir. PDF a 14,90 €.",
+      botao: "Ver os 78 mapas →",
+      link: "/leia-o-tarot-sem-decorar?de=site&c=destaque-mapas78",
+      imagem: "/mapas-78-loja-mini.webp", imagemMini: "/mapas-78-loja-mini.webp", bola: "/mapas-78-bola.webp", marca: "78", semGrande: true }
     /* exemplo para o futuro:
     ,{ id: "natal", activo: function () { return hoje >= "2026-12-20" && hoje <= "2026-12-25"; }, titulo: "…", texto: "…", botao: "Ver →", link: "/…", arte: "<svg…>" } */
   ];
@@ -96,6 +105,9 @@
     + 'background:radial-gradient(circle at 30% 20%,#5c1748,#12050f);border:1.5px solid rgba(255,217,120,.7);box-shadow:0 8px 26px -6px rgba(160,40,110,.9);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.6,1)}'
     + '.dst-bola.ve{transform:scale(1);animation:dstp 2.4s ease-out infinite}'
     + '.dst-bola svg{width:46px;height:46px}'
+    + '.dst-bola.dst-bola-img{width:74px;height:74px;border:2px solid #ffd978;box-shadow:0 0 0 3px rgba(255,217,120,.18),0 10px 30px -6px rgba(190,90,255,.9)}'
+    + '.dst-bola.dst-bola-img img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}'
+    + '.dst-bola.dst-bola-img b{right:-2px;top:-2px}'
     + '.dst-bola b{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:linear-gradient(135deg,#ffe9a6,#e2a93a);color:#2a0c18;font:900 11px/22px Cinzel,serif;text-align:center}'
     + '@keyframes dste{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}'
     + '@media (max-width:560px){.dst-grande{flex-direction:column;text-align:center}.dst-grande svg{width:6.5rem;height:6.5rem}}'
@@ -132,7 +144,7 @@
     }, 1000);
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var link = val(D.link, D);
-    if (inicio) {
+    if (inicio && !D.semGrande) {   // 30/11: o de reserva não ocupa o topo da página inicial
       var g = document.createElement("a"); g.href = link; g.className = "dst dst-grande" + (D.classe ? " " + D.classe : "");
       g.innerHTML = conteudo(true) + (D.marca ? '<span class="dn" aria-hidden="true">' + D.marca + '</span>' : "");
       var heroi = document.querySelector("section.hero"), ant = D.antes && document.querySelector(D.antes);
@@ -142,7 +154,10 @@
     var f = document.createElement("a"); f.href = link; f.className = "dst dst-flut" + (D.classe ? " " + D.classe : "") + (fechado ? " sai" : "");
     f.innerHTML = conteudo() + '<button class="dstx" aria-label="Fechar">×</button><span class="dtempo"></span>';
     var b = document.createElement("button"); b.className = "dst-bola" + (D.classe ? " " + D.classe : ""); b.setAttribute("aria-label", val(D.titulo, D));
-    b.innerHTML = D.arte + (D.marca ? "<b>" + D.marca + "</b>" : "");
+    // 30/11/2026: sem desenho (arte), a bola mostra a imagem do tema, redonda — antes escrevia «undefined» (bug visto por ele)
+    var bimg = D.bola || D.imagemMini;
+    if (!D.arte && bimg) b.className += " dst-bola-img";
+    b.innerHTML = (D.arte || (bimg ? '<img src="' + bimg + '" alt="" width="72" height="72" decoding="async">' : "✦")) + (D.marca ? "<b>" + D.marca + "</b>" : "");
     document.body.appendChild(f); document.body.appendChild(b);
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }

@@ -14,6 +14,8 @@
   // 27/11/2026, pedido dele (maquete aprovada no Telegram): o MENU ÚNICO em todas as páginas — menu.js (fora do início, consultório, app e pagamento, decide lá dentro)
   { var gtm = document.createElement("script"); gtm.src = "/menu.js"; gtm.async = false; document.head.appendChild(gtm); }
   // 16/11/2026, pedido dele: a chamada «Tire as suas Dúvidas» (WhatsApp) em todas as páginas, menos consultório, app e pagamento.
+  // 30/11/2026 (ponto 5 da análise imacursos): código de origem «(ref. SECÇÃO · GT·NNNN)» em todas as mensagens de WhatsApp para o Mestre
+  { var gwo = document.createElement("script"); gwo.src = "/wa-origem.js"; gwo.async = true; document.head.appendChild(gwo); }
   if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var gdw = document.createElement("script"); gdw.src = "/duvidas-wa.js"; gdw.async = true; document.head.appendChild(gdw); }
   var A = "/api/vivo", sid;
   // 17/11/2026 (ele: «contar visitas só a partir de um número de segundos aceitável»): medir AO MILISSEGUNDO o tempo com a

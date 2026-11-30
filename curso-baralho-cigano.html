@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Curso de Baralho Cigano online — com o Mestre Alberto</title>
+<meta name="description" content="Curso de Baralho Cigano online com o Mestre Alberto: as 36 cartas, as combinações e a Mesa Real, do zero até às suas leituras. Lista de espera aberta." />
+<meta name="theme-color" content="#1e1640" />
+<link rel="icon" href="/favicon.ico" />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://genialtarot.com/curso-baralho-cigano" />
+<meta property="og:title" content="Curso de Baralho Cigano online — com o Mestre Alberto" />
+<meta property="og:description" content="Curso de Baralho Cigano online com o Mestre Alberto: as 36 cartas, as combinações e a Mesa Real, do zero até às suas leituras. Lista de espera aberta." />
+<meta property="og:image" content="https://genialtarot.com/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://genialtarot.com/curso-baralho-cigano" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_PT" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/arcano.css" />
+<link rel="stylesheet" href="/arcano.css" />
+<style>
+  /* 04/11/2026 (R-122): o mesmo lilás e ouro da área de Hipnose */
+
+  .heroi { text-align: center; padding: 1.6rem 0 .4rem; }
+  .heroi .etiqueta { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: oklch(0.2 0.05 285); background: var(--gradient-gold); border-radius: 999px; padding: .3rem .9rem; }
+  .heroi h1 { font-family: "Cinzel", var(--font-display); font-size: clamp(1.9rem, 6.5vw, 2.9rem); line-height: 1.12; margin: .7rem 0 .5rem; }
+  .heroi .sub { font-family: var(--font-display); font-size: clamp(1.15rem, 3vw, 1.4rem); color: oklch(0.92 0.04 300); max-width: 34rem; margin: 0 auto; line-height: 1.45; }
+  .selos { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1rem 0 0; }
+  .selos span { border: 1px solid var(--border); border-radius: 999px; padding: .35rem .8rem; font-size: .82rem; background: oklch(0.23 0.06 290 / .6); }
+  .heroi .botoes { max-width: 32rem; margin: 1.3rem auto 0; }
+  .sentido a { color: oklch(0.88 0.11 88); text-decoration: underline; text-underline-offset: 3px; }
+  .sentido ul { margin: .7rem 0 0 1.15rem; line-height: 1.75; color: oklch(0.92 0.02 300); }
+  .mitos { display: grid; gap: .7rem; margin-top: .9rem; }
+  .mito { border-radius: 1rem; padding: .8rem .95rem; background: oklch(0.19 0.05 290 / .7); border: 1px solid var(--border); }
+  .mito b { display: block; font-size: .95rem; }
+  .mito .falso { color: oklch(0.78 0.14 25); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-right: .3rem; }
+  .mito p { margin-top: .35rem !important; font-size: .95rem; line-height: 1.6 !important; }
+  .mito .verdade { color: oklch(0.80 0.15 150); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-right: .3rem; }
+  .passos { list-style: none; counter-reset: p; margin-top: .9rem; display: grid; gap: .6rem; }
+  .passos li { counter-increment: p; position: relative; padding: .7rem .9rem .7rem 3.1rem; border-radius: 1rem; background: oklch(0.19 0.05 290 / .7); border: 1px solid var(--border); line-height: 1.6; font-size: .95rem; }
+  .passos li::before { content: counter(p); position: absolute; left: .75rem; top: .7rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 800; font-size: .9rem; color: oklch(0.2 0.05 285); background: var(--gradient-gold); }
+  .passos b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+  .temas { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .9rem; }
+  @media (min-width: 640px) { .temas { grid-template-columns: repeat(3, 1fr); } }
+  .temas span { text-align: center; border-radius: 1rem; padding: .75rem .5rem; background: oklch(0.19 0.05 290 / .7); border: 1px solid var(--border); font-size: .9rem; font-weight: 600; }
+  .temas i { display: block; font-style: normal; font-size: 1.5rem; margin-bottom: .2rem; }
+  .aviso-saude { margin-top: 1.5rem; border-radius: 1.1rem; padding: 1rem 1.1rem; background: oklch(0.30 0.08 230 / .45); border: 1px solid oklch(0.75 0.10 230 / .6); line-height: 1.65; }
+  .aviso-saude strong { display: block; font-family: var(--font-display); font-size: 1.2rem; margin-bottom: .2rem; }
+  .promo { margin-top: 1.5rem; text-align: center; border-radius: 1.3rem; padding: 1.2rem 1.1rem; border: 1px dashed oklch(0.82 0.13 85 / .8);
+    background: radial-gradient(120% 90% at 50% 0%, oklch(0.82 0.13 85 / .18), transparent 60%), oklch(0.23 0.06 290 / .72); }
+  .promo .etiqueta { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: oklch(0.18 0.05 160);
+    background: linear-gradient(135deg, oklch(0.75 0.19 145), oklch(0.62 0.17 160)); border-radius: 999px; padding: .25rem .8rem; }
+  .promo p { margin-top: .6rem; font-family: var(--font-display); font-size: 1.25rem; }
+  .pergunta { border-bottom: 1px solid var(--border); padding: .75rem 0; }
+  .pergunta summary { cursor: pointer; font-weight: 700; list-style: none; position: relative; padding-right: 1.6rem; }
+  .pergunta summary::-webkit-details-marker { display: none; }
+  .pergunta summary::after { content: "+"; position: absolute; right: .2rem; top: -.1rem; color: var(--gold); font-size: 1.3rem; }
+  .pergunta[open] summary::after { content: "−"; }
+  .pergunta p { margin-top: .45rem !important; }
+  .gt-videos { margin-top: 1.5rem !important; padding: 0 !important; }
+  .gt-videos h2 { font-size: 1.45rem; }
+
+  .foto-heroi { width: 9.5rem; height: 9.5rem; margin: 0 auto .9rem; border-radius: 50%; object-fit: cover; display: block;
+    border: 3px solid oklch(0.82 0.13 85); box-shadow: 0 0 0 6px oklch(0.82 0.13 85 / .18), 0 0 50px oklch(0.6 0.2 305 / .55); }
+  .cartoes { display: grid; gap: .7rem; margin-top: .9rem; }
+  @media (min-width: 640px) { .cartoes { grid-template-columns: 1fr 1fr; } }
+  .cartao-r { border-radius: 1rem; padding: .85rem 1rem; background: oklch(0.19 0.05 290 / .7); border: 1px solid var(--border); line-height: 1.6; }
+  .cartao-r b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  .cartao-r i { font-style: normal; font-size: 1.4rem; }
+  .linha-tempo { list-style: none; margin-top: 1rem; display: grid; gap: .8rem; }
+  .linha-tempo li { display: grid; grid-template-columns: 4.2rem 1fr; gap: .8rem; align-items: start; }
+  .linha-tempo .ano { font-family: "Cinzel", var(--font-display); font-weight: 700; font-size: 1.15rem; text-align: center; border-radius: .8rem;
+    padding: .45rem 0; color: oklch(0.2 0.05 285); background: var(--gradient-gold); }
+  .linha-tempo .marco { border-radius: 1rem; padding: .75rem .95rem; background: oklch(0.19 0.05 290 / .7); border: 1px solid var(--border); line-height: 1.6; }
+  .linha-tempo .marco b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  .copiar { margin-top: .8rem; border-radius: 1rem; padding: .85rem 1rem; background: oklch(0.15 0.04 290 / .8); border: 1px dashed var(--border); line-height: 1.65; font-size: .95rem; }
+  .copiar small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
+  .preco-grande { font-family: "Cinzel", var(--font-display); font-size: 2.2rem !important; margin-top: .4rem !important; }
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Course",
+   "@id": "https://genialtarot.com/curso-baralho-cigano#curso",
+   "name": "Curso de Baralho Cigano — com o Mestre Alberto",
+   "description": "Aprenda a ler as 36 cartas do Baralho Cigano do zero: o sentido de cada carta, as combinações e a Mesa Real, com o Mestre Alberto, que desenhou o seu próprio Baralho Cigano GT.",
+   "url": "https://genialtarot.com/curso-baralho-cigano",
+   "inLanguage": "pt",
+   "image": "https://genialtarot.com/og-image.jpg",
+   "provider": {
+    "@type": "Organization",
+    "name": "Genial Tarot",
+    "url": "https://genialtarot.com/"
+   },
+   "author": {
+    "@id": "https://genialtarot.com/sobre#mestre"
+   },
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Online",
+    "instructor": {
+     "@id": "https://genialtarot.com/sobre#mestre"
+    }
+   },
+   "teaches": [
+    "As 36 cartas",
+    "As combinações",
+    "A Mesa Real",
+    "As tiragens do dia a dia"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Preciso de saber Tarot para aprender o Baralho Cigano?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. São baralhos diferentes: o Baralho Cigano tem 36 cartas com imagens do dia a dia e aprende-se do zero."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Qual é a diferença entre o Tarot e o Baralho Cigano?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O Tarot tem 78 cartas e fala muito do caminho interior; o Baralho Cigano tem 36 e é mais direto, ótimo para perguntas concretas. Veja a página Tarot Cigano."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quando abre o curso e quanto custa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As datas e o preço são anunciados primeiro a quem estiver na lista de espera, antes de abrir ao público."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Posso fazer o curso a partir do Brasil?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim. O curso é online e pode ser feito a partir de Portugal, do Brasil ou de qualquer outro país."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://genialtarot.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Curso de Baralho Cigano",
+     "item": "https://genialtarot.com/curso-baralho-cigano"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  /* 30/11/2026: listas de espera, planos lado a lado e etiquetas de acesso (paginas-imacursos-gerar.py) */
+  .em-breve { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#fff;
+    background:linear-gradient(135deg,#8a3ffc,#5b21b6); border-radius:999px; padding:.3rem .9rem; margin-left:.3rem; }
+  .btn-espera { display:block; width:100%; max-width:32rem; margin:1.1rem auto 0; padding:.95rem 1.2rem; border:0; border-radius:999px; cursor:pointer;
+    font:800 1.05rem/1.2 Inter,system-ui,sans-serif; color:#2a0c18; background:linear-gradient(135deg,#ffe9a6,#e2a93a); box-shadow:0 8px 24px rgba(226,169,58,.35); }
+  .btn-espera small { display:block; font-weight:600; font-size:.8rem; opacity:.8; margin-top:.2rem; }
+  .planos { display:grid; gap:1rem; margin-top:1rem; grid-template-columns:1fr; }
+  @media (min-width:680px) { .planos { grid-template-columns:1fr 1fr; } }
+  .plano { position:relative; border-radius:1.3rem; padding:1.3rem 1.1rem 1.1rem; background:oklch(0.21 0.06 290 / .8); border:1px solid var(--border); display:flex; flex-direction:column; }
+  .plano.forte { border:2px solid oklch(0.85 0.13 88); box-shadow:0 0 0 4px oklch(0.85 0.13 88 / .12), 0 14px 40px -12px oklch(0.85 0.13 88 / .45); }
+  .plano .fita { position:absolute; top:-.75rem; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.7rem; font-weight:800; letter-spacing:.12em;
+    text-transform:uppercase; color:oklch(0.2 0.05 285); background:var(--gradient-gold); border-radius:999px; padding:.3rem .8rem; }
+  .plano h3 { font-family:"Cinzel",var(--font-display); text-align:center; font-size:1.35rem; margin:.2rem 0 .1rem; }
+  .plano .preco-p { text-align:center; font-family:var(--font-display); font-size:1.15rem; color:oklch(0.88 0.11 88); margin:.2rem 0 .7rem; }
+  .plano ul { list-style:none; margin:0; padding:0; display:grid; gap:.45rem; flex:1; }
+  .plano li { padding-left:1.6rem; position:relative; line-height:1.5; font-size:.95rem; }
+  .plano li::before { content:"✦"; position:absolute; left:.2rem; color:oklch(0.85 0.13 88); }
+  .plano .btn-espera { margin-top:1rem; }
+  .duvidas-r { display:grid; gap:.6rem; margin-top:.9rem; }
+  .duvidas-r div { border-radius:1rem; padding:.75rem .95rem; background:oklch(0.19 0.05 290 / .7); border:1px solid var(--border); line-height:1.55; font-size:.95rem; }
+  .duvidas-r b { display:block; }
+  .prova { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin:1rem 0 0; }
+  .prova a, .prova span { text-decoration:none; color:inherit; border:1px solid var(--border); border-radius:999px; padding:.4rem .85rem; font-size:.85rem; background:oklch(0.23 0.06 290 / .6); }
+  .prova b { color:oklch(0.88 0.11 88); }
+</style>
+</head>
+<body class="indice">
+
+<div class="voltar-barra">
+  <a class="voltar" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>genialtarot.com</span></a>
+</div>
+
+<main class="container">
+
+  <header class="heroi">
+    <img class="foto-heroi" src="/mestre-principal-v2.jpg" alt="Mestre Alberto, professor do Curso de Baralho Cigano" width="152" height="152" />
+    <span class="etiqueta">Baralho Cigano · 36 cartas</span><span class="em-breve">Em preparação</span>
+    <h1 class="text-gold-gradient">Curso de Baralho Cigano online</h1>
+    <p class="sub">Aprenda a ler as 36 cartas do Baralho Cigano do zero: o sentido de cada carta, as combinações e a Mesa Real, com o Mestre Alberto, que desenhou o seu próprio Baralho Cigano GT.</p>
+    <div class="selos"><span>🎓 Com o Mestre Alberto</span><span>💻 Online, de qualquer país</span><span>⏳ Lista de espera aberta</span></div>
+    <button type="button" class="btn-espera" data-espera="Curso de Baralho Cigano">⏳ Quero entrar na lista de espera<small>avisamos primeiro quem lá estiver</small></button>
+    <div class="prova"><a href="/comunidade">👥 <b>220,4 mil</b> nos grupos dos signos</a><a href="/comunidade">▶️ <b>27,1 mil</b> no YouTube</a><span>🎓 desde <b>2012</b> a ensinar Tarot</span><a href="/comunidade">✔ números contados a 30/11/2026</a></div>
+  </header>
+
+  <section class="sentido">
+    <h2><span class="selo">✨</span> O que vai aprender</h2>
+    <div class="cartoes"><div class="cartao-r"><i>🃏</i><b>As 36 cartas</b>O que cada carta diz no amor, no trabalho e na saúde, do Cavaleiro à Cruz.</div><div class="cartao-r"><i>🔗</i><b>As combinações</b>Como as cartas se leem juntas: a carta ao lado muda o sentido da outra.</div><div class="cartao-r"><i>👑</i><b>A Mesa Real</b>A grande tiragem das 36 cartas, casa a casa, para ver a vida inteira de uma vez.</div><div class="cartao-r"><i>🔮</i><b>As tiragens do dia a dia</b>Tiragens de 3, 5 e 9 cartas para perguntas concretas.</div></div>
+  </section>
+
+  <section class="sentido">
+    <h2><span class="selo">📜</span> O programa</h2>
+    <ol class="passos"><li><b>As cartas, uma a uma</b>Os 36 símbolos e o que querem dizer em cada área da vida.</li><li><b>As cartas umas com as outras</b>Pares e trios: a gramática do Baralho Cigano.</li><li><b>As tiragens curtas</b>Perguntas concretas com 3, 5 e 9 cartas.</li><li><b>A Mesa Real</b>As 36 casas, a carta da pessoa e as linhas que a rodeiam.</li><li><b>As suas leituras</b>Prática com tiragens reais até ler por si, com segurança.</li></ol>
+    <p style="margin-top:.8rem;opacity:.85">O formato das aulas, as datas e o preço são anunciados primeiro a quem estiver na lista de espera.</p>
+  </section>
+
+  <section class="sentido">
+    <h2><span class="selo">🙋</span> Para quem é</h2>
+    <ul><li>Quem nunca pegou num Baralho Cigano e quer aprender do zero.</li><li>Quem já lê <a href="/arcanos">Tarot</a> e quer juntar o Cigano às suas leituras.</li><li>Quem tem o <a href="/tarot-cigano">Baralho Cigano</a> em casa e não sabe por onde começar.</li></ul>
+  </section>
+
+  <div class="promo">
+    <span class="etiqueta">Curso de Baralho Cigano</span>
+    <p>Ainda não abriu. Quem está na lista de espera sabe primeiro as datas e o preço, antes de abrir ao público.</p>
+    <button type="button" class="btn-espera" data-espera="Curso de Baralho Cigano">⏳ Quero entrar na lista de espera<small>avisamos primeiro quem lá estiver</small></button>
+    <div class="botoes" style="max-width:32rem;margin:.8rem auto 0"><a class="btn btn-wa" href="https://wa.me/351914920427?text=Ol%C3%A1%20Mestre%20Alberto%2C%20tenho%20uma%20pergunta%20sobre%20o%20Curso%20de%20Baralho%20Cigano." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l.36.572-1 3.654 3.745-.985zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01a1.094 1.094 0 0 0-.793.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg> Tenho uma pergunta</a></div>
+  </div>
+
+  <div class="gt-opinioes" data-servico="Curso de Baralho Cigano"></div>
+
+  <section class="sentido">
+    <h2><span class="selo">🎓</span> Já pode começar pelo Tarot</h2>
+    <p>O <a href="/curso-de-tarot"><strong>Curso de Tarot</strong></a> está aberto: três meses, do zero, em aulas individuais por videochamada.
+       E tem o <a href="/leia-o-tarot-sem-decorar">«Leia o Tarot Sem Decorar»</a> para estudar ao seu ritmo.</p>
+  </section>
+
+  <section class="sentido">
+    <h2><span class="selo">❓</span> Perguntas frequentes</h2>
+    <details class="pergunta"><summary>Preciso de saber Tarot para aprender o Baralho Cigano?</summary><p>Não. São baralhos diferentes: o Baralho Cigano tem 36 cartas com imagens do dia a dia e aprende-se do zero.</p></details><details class="pergunta"><summary>Qual é a diferença entre o Tarot e o Baralho Cigano?</summary><p>O Tarot tem 78 cartas e fala muito do caminho interior; o Baralho Cigano tem 36 e é mais direto, ótimo para perguntas concretas. Veja a página <a href="/tarot-cigano">Tarot Cigano</a>.</p></details><details class="pergunta"><summary>Quando abre o curso e quanto custa?</summary><p>As datas e o preço são anunciados primeiro a quem estiver na lista de espera, antes de abrir ao público.</p></details><details class="pergunta"><summary>Posso fazer o curso a partir do Brasil?</summary><p>Sim. O curso é online e pode ser feito a partir de Portugal, do Brasil ou de qualquer outro país.</p></details>
+  </section>
+
+<!-- gt-casa:inicio -->
+<aside class="gt-casa" aria-label="Genial Tarot — o site do Mestre Alberto"><style>
+.gt-casa{max-width:900px;margin:2.6rem auto 1.6rem;padding:0 14px;font-family:inherit}
+.gt-casa .gc-cx{position:relative;border-radius:22px;padding:1.6rem 1.4rem 1.4rem;overflow:hidden;color:#f7f0fb;text-align:center;
+ background:radial-gradient(120% 90% at 50% 0%,rgba(242,201,107,.20),transparent 60%),linear-gradient(160deg,#2a1245 0%,#1a0b30 55%,#120722 100%);
+ border:1px solid rgba(242,201,107,.45);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 0 40px rgba(242,201,107,.06)}
+.gt-casa .gc-cx::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(242,201,107,.16) 80%,transparent 90%);animation:gc-gira 14s linear infinite;pointer-events:none}
+@keyframes gc-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gt-casa .gc-cx::before{animation:none}}
+.gt-casa .gc-in{position:relative}
+.gt-casa .gc-foto{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #f2c96b;box-shadow:0 0 0 6px rgba(242,201,107,.15),0 8px 24px rgba(0,0,0,.4);display:block;margin:0 auto .7rem}
+.gt-casa .gc-sel{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#f2c96b;opacity:.9}
+.gt-casa .gc-tit{font-family:Cinzel,Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3.6vw,1.75rem);margin:.35rem 0 .45rem;color:#ffe2a0;line-height:1.25}
+.gt-casa .gc-txt{margin:0 auto 1.1rem;max-width:560px;color:#e7dcf3;line-height:1.55;font-size:1rem}
+.gt-casa .gc-portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 1.1rem}
+.gt-casa .gc-portas a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.8rem .6rem;border-radius:14px;text-decoration:none;color:#f7f0fb;
+ background:rgba(255,255,255,.06);border:1px solid rgba(242,201,107,.22);transition:transform .2s,background .2s,border-color .2s}
+.gt-casa .gc-portas a:hover,.gt-casa .gc-portas a:focus-visible{transform:translateY(-3px);background:rgba(242,201,107,.13);border-color:#f2c96b}
+.gt-casa .gc-portas i{font-style:normal;font-size:1.6rem;line-height:1.2}
+.gt-casa .gc-portas b{font-size:.98rem;color:#ffe2a0}
+.gt-casa .gc-portas small{font-size:.8rem;color:#bfaed3}
+.gt-casa .gc-jardim{display:block;margin:0 auto 1.1rem;max-width:620px;padding:.75rem 1rem;border-radius:16px;text-decoration:none;color:#f7f0fb;
+ background:linear-gradient(135deg,rgba(242,201,107,.16),rgba(142,90,216,.18));border:1px solid rgba(242,201,107,.55);transition:transform .2s}
+.gt-casa .gc-jardim:hover{transform:translateY(-2px)}
+.gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
+.gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
+.gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
+.gt-casa .gc-bot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gt-casa .gc-bot a{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+.gt-casa .gc-casa{background:linear-gradient(135deg,#ffe2a0,#f2c96b 55%,#d9a441);color:#2a1245;box-shadow:0 6px 18px rgba(242,201,107,.35)}
+.gt-casa .gc-wa{background:rgba(37,211,102,.16);color:#d8ffe6;border:1px solid rgba(37,211,102,.55)}
+.gt-casa .gc-bot a:hover{filter:brightness(1.08)}
+</style><div class="gc-cx"><div class="gc-in"><img class="gc-foto" src="/mestre-avatar.jpg" srcset="/mestre-avatar.jpg 1x, /mestre-avatar@2x.jpg 2x" width="92" height="92" alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async"><div class="gc-sel">✦ Genial Tarot ✦</div><p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p><p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p><div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div><a class="gc-jardim" href="/comunidade"><span class="gj-t">🌸 O nosso jardim de almas</span><b class="gj-n">265 506</b><span class="gj-r">👥 220,4 mil nos grupos · ▶️ 27,1 mil no YouTube · 📘 9,2 mil no Facebook · 🎵 5,8 mil no TikTok · 📸 3 mil no Instagram</span></a><nav class="gc-portas"><a href="/tarot-gratis"><i aria-hidden="true">🃏</i><b>Tarot Grátis</b><small>Tire as suas cartas agora</small></a><a href="/horoscopo-do-dia"><i aria-hidden="true">🔮</i><b>Horóscopo de Hoje</b><small>O seu signo, com o céu real</small></a><a href="/signos-do-zodiaco"><i aria-hidden="true">♈︎</i><b>Os 12 Signos</b><small>Personalidade, amor e datas</small></a><a href="/sonhos"><i aria-hidden="true">🌙</i><b>Sonhos</b><small>O que o seu sonho quer dizer</small></a></nav><div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a><a class="gc-wa" href="https://wa.me/351914920427" rel="noopener">💬 Marcar consulta</a></div></div></div></aside>
+<!-- gt-casa:fim -->
+<footer class="rodape">
+    <a href="/">&#8592; Voltar a genialtarot.com</a>
+    <p class="aviso">O Tarot é uma ferramenta de reflexão e autoconhecimento. As decisões continuam a ser suas.</p>
+    <p class="legal-links" style="margin-top:.7rem;font-size:.85rem;opacity:.75;"><a href="/privacidade" style="color:inherit;">Política de Privacidade</a> · <a href="/termos" style="color:inherit;">Termos de Serviço</a></p>
+</footer>
+
+</main>
+<script src="/vip-faixa.js" defer></script>
+<script src="/opinioes.js" defer></script>
+<script src="/lista-espera.js" defer></script>
+<script src="/opinioes.js" defer></script>
+<script src="/vivo.js" defer></script>
+</body>
+</html>

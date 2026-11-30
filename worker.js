@@ -127,6 +127,37 @@ function buildMessage(type, d = {}) {
       "⏳ Fica na lista de espera: avisar por email e WhatsApp quando os baralhos chegarem.",
     ].filter((l) => l !== null).join("\n");
   }
+  // 30/11/2026 (análise imacursos, pontos 1 e 3): lista de espera GENÉRICA — cursos novos e o plano de assinatura
+  // (lista-espera.js). É uma CAPTURA (ficha + linha em «Listas de espera.jsonl», só com o código). d.item diz qual.
+  if (type === "lista-espera") {
+    return [
+      `⏳ LISTA DE ESPERA — ${clean(d.item, 60)} — Genialtarot`,
+      "",
+      `👤 Nome: ${clean(d.name)}`,
+      `📧 Email: ${clean(d.email)}${d.novidades ? " · 📬 aceita novidades" : ""}`,
+      d.phone ? `📱 WhatsApp: ${clean(d.phone, 40)}` : null,
+      d.country ? `📍 ${clean(d.country, 40)}` : null,
+      d.plano ? `📋 Plano preferido: ${clean(d.plano, 40)}` : null,
+      "",
+      "⏳ Avisar por email (e WhatsApp, se deixou) quando abrir.",
+    ].filter((l) => l !== null).join("\n");
+  }
+  // 30/11/2026 (análise imacursos, ponto 2): opinião de um cliente para publicar no site (opinioes.js). NÃO se publica
+  // sozinha: fica por aprovar no cofre e só ele a aprova (opinioes.py). Só com a caixa do consentimento marcada.
+  if (type === "opiniao") {
+    const n = Math.max(1, Math.min(5, Number(d.nota) || 0));
+    return [
+      `💬 OPINIÃO PARA O SITE — ${"⭐".repeat(n)} — ${clean(d.servico, 60)} — Genialtarot`,
+      "",
+      `👤 ${clean(d.name)} (publica-se como «${clean(d.publico, 40)}»)`,
+      `📧 Email: ${clean(d.email)}`,
+      d.country ? `📍 ${clean(d.country, 40)}` : null,
+      `💬 «${clean(d.texto, 900)}»`,
+      `✅ Consentimento para publicar: ${d.consentimento ? "sim" : "NÃO"}`,
+      "",
+      "⏳ Fica por aprovar: python3 ~/opinioes.py",
+    ].filter((l) => l !== null).join("\n");
+  }
   // 21/10/2026: amostra grátis de um mapa (Mapa do Amor, Mapa Astral, Ano 2027) — é uma CAPTURA (cria/acrescenta ficha)
   if (type === "mapa-captura") {
     return [
