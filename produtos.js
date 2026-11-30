@@ -205,15 +205,19 @@ const PRODUTOS = [
      Pedido dele: "coloca essa opção na loja logo do início". Sem link de cartão
      ainda (falta criar o botão no myPOS): o "Comprar Aqui" abre o WhatsApp. */
   /* 30/11/2026 (ele): «Tarot à Mesa» — o Mestre vai a um jantar, festa ou restaurante e lê o Tarot à mesa, pessoa a pessoa.
-     Sem preço à vista até ele o decidir: «Pedir Informações» pelo WhatsApp (o padrão dos rituais, 07/11).
+     30/11 (ele): ligado à página /tarot-a-mesa, com o preço que lá está (200 € até 12, +25 €/pessoa, sinal 50 €) e botão de contacto.
      Imagem gerada com o gpt-image-2 a partir das 3 fotos reais dele (versão B; a A está em ~/imagens-site-27nov/tarot-mesa/). */
   {
-    nome: "🃏 Tarot à Mesa – O Mestre Alberto na Sua Festa ou Jantar 🥂",
+    nome: "🃏 Tarot à Mesa – O Tarot Vai ao Vosso Jantar ou Festa 🥂",
     categoria: "Consultas",
-    preco: "",
+    preco: "200 €",
+    precoNota: "até 12 pessoas · cada pessoa a mais 25 € · deslocação incluída até 30 km de Fafe",
     foto: "tarot-a-mesa-loja.jpg",
-    descricao: "Um jantar de amigas, um aniversário, uma festa da empresa ou uma noite especial num restaurante: o Mestre Alberto senta-se à mesa com o seu grupo, estende o pano das cartas e lê o Tarot a cada pessoa, uma a uma, enquanto todos ouvem e se divertem. Uma experiência diferente, que fica na memória de todos. Peça já as informações para a sua data.",
-    pedirInfo: true,
+    descricao: "Jantar de Natal, aniversário, despedida de solteira, amigos ou empresa: o Mestre Alberto vai ao restaurante ou a sua casa e monta um cantinho à parte. Um a um, cada convidado senta-se, faz a sua pergunta em privado e tira três cartas (cerca de 10 minutos) e leva a sua carta para 2027. A data fica guardada com um sinal de 50 €, descontado no fim.",
+    pagina: "/tarot-a-mesa",
+    contacto: true,
+    soPortugal: true,
+    mensagem: "Olá Mestre Alberto, quero o Tarot à Mesa para um jantar de grupo.",
     etiqueta: "NOVO · PARA GRUPOS",
     cor: "violeta",
     estrelas: 3,

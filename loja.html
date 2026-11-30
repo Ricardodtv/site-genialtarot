@@ -574,6 +574,25 @@ function montarLoja() {
         : `<div class="foto-simbolo">${ICONES_CAT[c] || "✦"}</div>`;
       if (p.esgotado) return cartaEsgotado(p, foto);   // 29/11/2026: baralhos oficiais esgotados -> lista de espera
       // 07/11/2026 (ele): os rituais não se vendem de primeira: sem preço, conversa primeiro pelo WhatsApp.
+      // 30/11/2026 (ele): serviço com página própria e preço já acertado nela (ex.: Tarot à Mesa → /tarot-a-mesa):
+      // preço à vista + «Marcar pelo WhatsApp» + «Ver como funciona». Sem caixa de pagamento (a página pede um sinal, combinado no WhatsApp).
+      if (p.contacto) {
+        if (LOJA === "brasil" && p.soPortugal) return "";
+        const fotoLig = foto.replace(/^\s*<img/, `<a href="${esc(p.pagina)}" style="display:block"><img`) + (p.pagina ? "</a>" : "");
+        return `<article class="produto">
+        ${p.etiqueta ? `<span class="selo-wrap"><span class="estrelas-top">${"⭐".repeat(Math.max(0, Math.min(5, Number(p.estrelas) || 0)))}</span><span class="selo-pop selo-${p.cor || "violeta"}">✦ ${esc(p.etiqueta)} ✦</span></span>` : ""}
+        ${p.pagina ? fotoLig : foto}
+        <div class="corpo">
+          <h3>${esc(p.nome)}</h3>
+          <p class="desc">${esc(p.descricao)}</p>
+          <div class="rodape-p" style="justify-content:center;flex-direction:column;gap:.15rem"><span class="preco">${esc(p.preco)}</span>${p.precoNota ? `<small style="opacity:.85;text-align:center">${esc(p.precoNota)}</small>` : ""}</div>
+          <div class="rodape-p" style="justify-content:center;flex-direction:column;gap:.55rem">
+            <a class="btn-adquirir" href="https://wa.me/351914920427?text=${encodeURIComponent(p.mensagem || ("Olá Mestre Alberto, gostaria de marcar: " + p.nome))}" target="_blank" rel="noopener noreferrer">💬 Marcar pelo WhatsApp</a>
+            ${p.pagina ? `<a href="${esc(p.pagina)}" style="color:var(--ouro);font-weight:700;text-decoration:underline;text-underline-offset:3px">Ver como funciona →</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+      }
       if (p.pedirInfo) return `<article class="produto">
         ${p.destaque ? '<span class="selo-pop">✦ Popular ✦</span>' : ""}
         ${foto}
