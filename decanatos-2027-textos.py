@@ -47,7 +47,7 @@ DECANATOS = [
    ["3.º decanato", "12 a 22 de agosto (aprox.)", "Carneiro e Marte", "É o Leão mais combativo e independente. Você tem iniciativa, força de vontade e não gosta de pedir licença para avançar. Defende os seus com unhas e dentes e não foge a um desafio. A sua prova é aprender a ouvir antes de reagir."]]},
 
  {"slug": "virgem",
-  "titulo": "Decanatos de Virgem: os três tipos de Virgem e as suas datas",
+  "titulo": "Decanatos de Virgem: 1.º, 2.º e 3.º decanato e as suas datas",  # 30/11 O-745, molde de Leão/Touro
   "desc": "Os três decanatos de Virgem: datas aproximadas, regentes pela triplicidade e o modo de ser de cada tipo de Virgem, do analítico ao prático e ao persistente.",
   "intro": "Os decanatos dividem cada signo em três partes de dez graus, e ajudam a perceber porque é que nem todas as Virgens se parecem: umas mais analíticas, outras mais ambiciosas, outras mais serenas e terrenas. Neste site seguimos a triplicidade: o 1.º decanato pertence ao próprio signo, o 2.º ao signo seguinte do mesmo elemento e o 3.º ao terceiro; há ainda o sistema caldeu, que segue outra ordem. As datas são aproximadas e variam um dia conforme o ano.",
   "decs": [
@@ -112,7 +112,7 @@ DECANATOS = [
 
 PAGINAS_2027 = [
  {"slug": "mercurio-retrogrado-2027",
-  "titulo": "Mercúrio retrógrado em 2027: as três datas e o que fazer",
+  "titulo": "Mercúrio Retrógrado 2027: as datas dos 3 períodos e o que fazer",  # 30/11 O-748: «mercúrio retrógrado 2027» pos. 10,8
   "desc": "Mercúrio retrógrado em 2027: as datas dos três períodos, os signos por onde passa e conselhos práticos para atravessar cada fase com calma e bom senso.",
   "intro": "Três vezes por ano, Mercúrio parece andar para trás no céu. Não anda, claro: é um efeito de perspectiva, porque a Terra o ultrapassa na sua órbita. Mas na tradição astrológica estes períodos pedem revisão, paciência e atenção redobrada à comunicação, aos contratos, às viagens e à tecnologia. Em 2027, Mercúrio fica retrógrado três vezes, e em cada uma recua de um signo para o anterior, o que dá a cada período dois tons diferentes.",
   "periodos": [

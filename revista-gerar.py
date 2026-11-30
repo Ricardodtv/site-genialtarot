@@ -99,8 +99,8 @@ cm = cartas.get(f"{ANO}-{MES:02d}")
 # Todo o texto está no HTML (o Google lê tudo); o revista-folhear.js só esconde as outras páginas e dá o virar.
 # Sem JavaScript, as páginas aparecem umas por baixo das outras.
 mes_t = NOME_MES.capitalize()
-TITULO = f"Revista Genial · {mes_t} {ANO}: o céu, as luas, os signos e os números do mês"
-DESC = f"A revista do mês do Genial Tarot: as luas de {NOME_MES} com hora de Portugal e do Brasil, o céu calculado, os 12 signos, o seu Mês Pessoal, os famosos do mês e a carta do Mestre Alberto."
+TITULO = f"Revista Genial · {mes_t} {ANO}: o céu, as luas e os signos"  # 30/11 O-754: ≤65 car.
+DESC = f"A revista de {NOME_MES} do Genial Tarot: as luas com hora de Portugal e do Brasil, o céu calculado, os 12 signos e o seu Mês Pessoal."  # 30/11 O-754: ≤160
 partes = lambda L, n: [L[i:i + n] for i in range(0, len(L), n)] or [[]]
 PAGS = []                                       # (id, título da página, título no índice ou None, html)
 def pag(id_, tit, html_, indice=True): PAGS.append((id_, tit, tit if indice else None, html_))
@@ -221,6 +221,12 @@ arq = re.sub(r"<title>.*?</title>", "<title>Revista Genial — todas as ediçõe
 arq = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Todas as edições da Revista Genial, a revista do mês do Genial Tarot: o céu, as luas, os signos e os números de cada mês."', arq)
 arq = arq.replace(f'href="{URL}"', f'href="{SITE}/revista"').replace(f'content="{URL}"', f'content="{SITE}/revista"')
 arq = re.sub(r'<script type="application/ld\+json">.*?</script>', "", arq, flags=re.S)
+# 30/11/2026 (O-757): o arquivo ficava sem dados estruturados → CollectionPage com a lista das edições
+_ld_arq = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Revista Genial — todas as edições", "url": f"{SITE}/revista", "inLanguage": "pt",
+           "description": "Todas as edições da Revista Genial, a revista do mês do Genial Tarot: o céu, as luas, os signos e os números de cada mês.",
+           "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": SITE},
+           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{s_}", "name": f"Revista Genial · {MESES[m_ - 1].capitalize()} {a_}"} for i, (a_, m_, s_) in enumerate(eds)]}}
+arq = arq.replace("</head>", '<script type="application/ld+json">' + json.dumps(_ld_arq, ensure_ascii=False) + "</script>\n</head>", 1)
 arq += f"""<body><div class="estrelas" aria-hidden="true"></div><div class="caixa"><header class="topo"><a class="backlink" href="/">genialtarot.com</a></header>
 <section class="heroi"><span class="selo">Revista do mês</span><h1><span class="az">Revista Genial</span></h1><p class="sub">Uma edição por mês, três dias antes de o mês começar: o céu, as luas, os 12 signos, os números e a carta do Mestre Alberto. Abre num separador só para ela.</p></section>
 <section class="cartao"><div class="eds">{lista}</div></section>

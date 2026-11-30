@@ -140,9 +140,13 @@ def faq_am(s):
 def pagina(s):
     nm, nb, sl = NOMES[s], COM_BR.get(s, NOMES[s]), SLUG[s]
     url = f"{SITE}/horoscopo-de-amanha/{sl}"
-    tit = f"{nm} amanhã: horóscopo de amanhã para {nb} | Mestre Alberto"
-    des = (f"O horóscopo de amanhã para {nb}: amor, dinheiro, trabalho, energia, o melhor momento do dia e a carta de amanhã, "
-           f"lidos no céu calculado. Renova-se todos os dias. Mestre Alberto.")
+    # 30/11/2026 (O-733): título com 72 car. e descrição com 188 (o Google cortava-os). Agora começa pela pesquisa
+    # («horóscopo gêmeos amanhã», «horóscopo de amanhã gemeos») e cabe nos 65/160.
+    tit = next(t for t in (f"Horóscopo de {nb} amanhã: amor, dinheiro e trabalho", f"Horóscopo de {nm} amanhã: amor, dinheiro e trabalho",
+                           f"Horóscopo de {nm} amanhã") if len(t) <= 65)
+    des = (f"O horóscopo de amanhã para {nb}: amor, dinheiro, trabalho, o melhor momento do dia e a carta de amanhã, "
+           f"lidos no céu calculado. Muda todos os dias.")
+    if len(des) > 160: des = des.replace(f"para {nb}:", f"para {nm}:")
     migalhas = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Horóscopo de amanhã", "item": SITE + "/horoscopo-de-amanha"},

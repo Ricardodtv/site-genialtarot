@@ -53,7 +53,7 @@ for bloco in re.findall(r"\{[^{}]*?destaque:\s*true[^{}]*?\}", open("produtos.js
 
 # ---------- o texto ----------
 TITULO = f"A Carta da Semana · {fd(seg)} a {fd(dom)} de {dom.year}"
-DESC = f"A newsletter do Genial Tarot para a semana de {fd(seg)} a {fd(dom)}: o céu da semana, os 12 signos com o melhor dia e a dica, os famosos que fazem anos e as novidades do Mestre Alberto."
+DESC = f"A newsletter do Genial Tarot de {fd(seg)} a {fd(dom)}: o céu da semana, os 12 signos com o melhor dia e a dica de cada um."  # 30/11 O-755: ≤160
 ceu = "".join(f"<li>{por(l)}</li>" for l in W["ceu"]) or "<li>Uma semana calma no céu: sem Luas Nova ou Cheia nem planetas a mudar de signo.</li>"
 signos = "".join(
     f'<article class="cs-sg"><a class="cab" href="/horoscopo-semanal#s{i}"><img src="/signos/{i:02d}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{e(SIG[i])}</b><span class="est" aria-label="Energia {y["e"]} de 5">{est(y["e"])}</span></span></a>'
@@ -131,10 +131,14 @@ def pagina(titulo, desc, url, corpo_, ld_):
 {FIM}"""
 open(f"{SLUG}.html", "w", encoding="utf-8").write(pagina(TITULO, DESC, URL, corpo, ld))
 # ---------- o arquivo /carta-da-semana ----------
+# 30/11/2026 (O-751): o arquivo ia sem dados estruturados → CollectionPage com a lista das cartas (definida abaixo)
 cartas = sorted((f[16:26] for f in glob.glob("carta-da-semana-????-??-??.html")), reverse=True)
 lista = "".join(f'<a class="cs-cx" href="/carta-da-semana-{d}"><span><small>✉️ Semana de</small><b>{fd(datetime.date.fromisoformat(d))} a {fd(datetime.date.fromisoformat(d) + datetime.timedelta(days=6))}</b><span>{d[:4]}</span></span></a>' for d in cartas)
+_ld_cs = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "A Carta da Semana — a newsletter do Genial Tarot", "url": f"{SITE}/carta-da-semana", "inLanguage": "pt",
+          "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": SITE},
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/carta-da-semana-{d}"} for i, d in enumerate(cartas)]}}
 arq = f"""<section class="cs-capa"><div class="cs-sel">✉️ Genial Tarot</div><h1>A Carta da Semana</h1><p class="cs-ola">Todos os domingos, a carta para a semana que começa: o céu, os 12 signos, o melhor dia e a dica de cada um.</p>
   {f'<p><a class="cta" href="/{SLUG}">Ler a carta desta semana</a></p>' if cartas else ""}</section>
   <section class="cartao texto"><h2>Todas as cartas</h2><div class="cs-dois">{lista}</div></section>"""
-open("carta-da-semana.html", "w", encoding="utf-8").write(pagina("A Carta da Semana — a newsletter do Genial Tarot", "Todas as Cartas da Semana do Genial Tarot: o céu da semana, os 12 signos, o melhor dia e a dica de cada um, todos os domingos.", f"{SITE}/carta-da-semana", arq, None))
+open("carta-da-semana.html", "w", encoding="utf-8").write(pagina("A Carta da Semana — a newsletter do Genial Tarot", "Todas as Cartas da Semana do Genial Tarot: o céu da semana, os 12 signos, o melhor dia e a dica de cada um, todos os domingos.", f"{SITE}/carta-da-semana", arq, _ld_cs))
 print(f"{SLUG}.html · {len(W['ceu'])} no céu, {len(fam)} famosos, {len(noticias)} notícias, revista={rev}, loja={'sim' if loja else 'não'} · carta-da-semana.html ({len(cartas)})")

@@ -82,8 +82,8 @@ if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
 # ── /horoscopo-de-amanha
 am = hoje + datetime.timedelta(days=1); dam = f"{DIAS[am.weekday()]}, {am.day} de {MESES[am.month - 1]}"
 f = "horoscopo-de-amanha.html"; s = open(f, encoding="utf-8").read(); a = s
-s = titulo(s, f"Horóscopo de Amanhã ({am.day} de {MESES[am.month - 1]}): os 12 signos | Mestre Alberto")
-s = desc(s, f"Horóscopo amanhã, {dam}, para os 12 signos, calculado a partir do céu real: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica.")
+s = titulo(s, f"Horóscopo de Amanhã ({am.day} de {MESES[am.month - 1]}): os 12 signos")  # 30/11 O-720: sem a marca, ≤65 car.
+s = desc(s, f"Horóscopo amanhã, {dam}, para os 12 signos, calculado no céu real: a Lua, os aspetos dos planetas, o melhor momento e uma dica.")  # 30/11 O-720: ≤160
 if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
 
 print("respostas-do-dia:", ", ".join(mudou) or "nada mudou")
