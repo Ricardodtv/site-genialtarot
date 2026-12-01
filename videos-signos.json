@@ -42,6 +42,12 @@
   }
  },
  "caranguejo": {
+  "dia": {
+   "id": "ebbOxYZp7yU",
+   "t": "Horóscopo Diário Caranguejo (Câncer) 1 e 2 Dezembro",
+   "d": "2026-12-01T16:53:52Z",
+   "dur": "PT5M11S"
+  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -151,7 +157,7 @@
   "dia": {
    "id": "urQj94l2ZTk",
    "t": "Horóscopo Diário Peixes 1 e 2 Dezembro",
-   "d": "2026-12-01T16:34:01Z",
+   "d": "2026-12-01T16:35:13Z",
    "dur": "PT4M23S"
   },
   "anual": {
@@ -161,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-01T16:34"
+ "_": "2026-12-01T16:54"
 }
