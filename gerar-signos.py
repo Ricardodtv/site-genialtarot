@@ -665,6 +665,9 @@ for _f in sorted(glob.glob("faq-textos*.py")):
     except Exception as _e: print("⚠️ ficou de fora (ainda a ser escrito ou com erro):", _f, _e); continue
     FAQ.update(_d.get("FAQ", {}))
 
+PAR_ESPECIAL = {   # 01/12/2026 (O-769, ordem dele pelo painel): 21 apar., 0 cliques, pos. 8,2 — a nota 2/5 no título afastava; fica na página
+    "compatibilidade-balanca-e-capricornio": ("Balança e Capricórnio combinam? Amor, desafios e conselho",
+        "Libra e Capricórnio admiram-se: o charme de um, a ambição do outro. Como se dão no amor e na amizade, onde vão discutir e o conselho para o casal durar.")}
 def pagina(slug, titulo, desc, img, migalhas, corpo):
     url = f"{SITE}/{slug}"
     ld = {"@context": "https://schema.org", "@graph": [
@@ -704,6 +707,7 @@ if os.path.exists("compat-textos-a.py") and os.path.exists("compat-textos-b.py")
         _par = f"{_br(a['pt'])} com {a['pt']}" if i == j else f"{_br(a['pt'])} e {_br(b['pt'])}"
         _des = f"{_par}: afinidade {c['nota']} em 5. Como se dão no amor e na amizade, onde vão discutir e o conselho do Mestre Alberto para ficarem bem."
         if len(_des) > 158: _des = f"{_par}: afinidade {c['nota']} em 5. O amor, a amizade, onde vão discutir e o conselho do Mestre Alberto."
+        if cslug(i, j) in PAR_ESPECIAL: _tit, _des = PAR_ESPECIAL[cslug(i, j)]   # 01/12/2026 (O-769): pares com aparições e 0 cliques
         pagina(cslug(i, j), _tit, _des, f"{SITE}/signos/{SIGIMG[i]}", [("Compatibilidade entre signos", "/compatibilidade-entre-signos")], corpo)
     grelha = "".join(f'<section class="cartao" style="margin-bottom:1rem"><h2>{GLIFO[i]}︎ {E(nm(S[i]))}</h2><div class="ligas">' + "".join(f'<a href="/{cslug(i, k)}">{E(S[i]["pt"])} e {E(S[k]["pt"])}</a>' for k in range(12)) + "</div></section>" for i in range(12))
     corpo = f"""  <section class="heroi"><h1><span class="az">Compatibilidade entre Signos</span></h1>

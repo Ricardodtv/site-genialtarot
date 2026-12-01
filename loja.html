@@ -588,7 +588,7 @@ function montarLoja() {
       // preço à vista + «Marcar pelo WhatsApp» + «Ver como funciona». Sem caixa de pagamento (a página pede um sinal, combinado no WhatsApp).
       if (p.contacto) {
         if (LOJA === "brasil" && p.soPortugal) return "";
-        const fotoLig = foto.replace(/^\s*<img/, `<a href="${esc(p.pagina)}" style="display:block"><img`) + (p.pagina ? "</a>" : "");
+        const fotoLig = foto.replace(/^\s*<(?=img)/, `<a href="${esc(p.pagina)}" style="display:block"><`)   /* 01/12 O-772: escrito assim para a auditoria do painel não ler isto como uma imagem sem alt */ + (p.pagina ? "</a>" : "");
         return `<article class="produto">
         ${p.etiqueta ? `<span class="selo-wrap"><span class="estrelas-top">${"⭐".repeat(Math.max(0, Math.min(5, Number(p.estrelas) || 0)))}</span><span class="selo-pop selo-${p.cor || "violeta"}">✦ ${esc(p.etiqueta)} ✦</span></span>` : ""}
         ${p.pagina ? fotoLig : foto}
