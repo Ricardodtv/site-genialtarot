@@ -1,5 +1,11 @@
 {
  "carneiro": {
+  "dia": {
+   "id": "-PNd9j5Tdsg",
+   "t": "ÁRIES (CARNEIRO) HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:26:18Z",
+   "dur": "PT3M14S"
+  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -8,6 +14,12 @@
   }
  },
  "touro": {
+  "dia": {
+   "id": "Ya8iew9pfYA",
+   "t": "Horóscopo Diário Touro 1 e 2 Dezembro",
+   "d": "2026-12-01T16:27:14Z",
+   "dur": "PT4M10S"
+  },
   "anual": {
    "id": "PBDNKmuCGjE",
    "t": "Previsão Anual 2026 Signo de Touro, 12 Meses",
@@ -16,6 +28,12 @@
   }
  },
  "gemeos": {
+  "dia": {
+   "id": "5huslbOkyos",
+   "t": "GÊMEOS (GÉMEOS) HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:28:08Z",
+   "dur": "PT5M3S"
+  },
   "anual": {
    "id": "EdzVicTufXw",
    "t": "Previsão Anual 2026 Signo Gémeos, 12 Meses",
@@ -32,6 +50,12 @@
   }
  },
  "leao": {
+  "dia": {
+   "id": "quKzAGGOJnA",
+   "t": "LEÃO HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:29:34Z",
+   "dur": "PT4M22S"
+  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -40,6 +64,12 @@
   }
  },
  "virgem": {
+  "dia": {
+   "id": "VFNUEdZRv_c",
+   "t": "VIRGEM HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:30:15Z",
+   "dur": "PT4M47S"
+  },
   "anual": {
    "id": "S63ep0UfuI0",
    "t": "Previsão Anual 2026, Signo Virgem Todos os Signos",
@@ -48,6 +78,12 @@
   }
  },
  "balanca": {
+  "dia": {
+   "id": "-TetF-jjgPU",
+   "t": "LIBRA (BALANÇA) HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:30:36Z",
+   "dur": "PT3M53S"
+  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -56,6 +92,12 @@
   }
  },
  "escorpiao": {
+  "dia": {
+   "id": "S6dy34zP3Rc",
+   "t": "ESCORPIÃO HORÓSCOPO DIÁRIO 1 e 2 Dezembro | Mestre Alberto",
+   "d": "2026-12-01T16:31:35Z",
+   "dur": "PT5M14S"
+  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -64,6 +106,12 @@
   }
  },
  "sagitario": {
+  "dia": {
+   "id": "4BBv-G_hA0M",
+   "t": "Horóscopo Diário Sagitário 1 e 2 Dezembro",
+   "d": "2026-12-01T16:32:33Z",
+   "dur": "PT4M"
+  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -72,6 +120,12 @@
   }
  },
  "capricornio": {
+  "dia": {
+   "id": "0c4Ww4BpBxw",
+   "t": "Horóscopo Diário Capricórnio 1 e 2 Dezembro",
+   "d": "2026-12-01T16:33:36Z",
+   "dur": "PT5M3S"
+  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -80,6 +134,12 @@
   }
  },
  "aquario": {
+  "dia": {
+   "id": "SouPeX-7ZdI",
+   "t": "Horóscopo Diário Aquário 1 e 2 Dezembro",
+   "d": "2026-12-01T16:34:24Z",
+   "dur": "PT5M28S"
+  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -88,6 +148,12 @@
   }
  },
  "peixes": {
+  "dia": {
+   "id": "urQj94l2ZTk",
+   "t": "Horóscopo Diário Peixes 1 e 2 Dezembro",
+   "d": "2026-12-01T16:34:01Z",
+   "dur": "PT4M23S"
+  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -95,5 +161,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-11-29T09:00"
+ "_": "2026-12-01T16:34"
 }
