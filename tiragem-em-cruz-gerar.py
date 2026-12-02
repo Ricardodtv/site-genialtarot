@@ -342,6 +342,7 @@ PAGINA = f"""<!doctype html>
 {MUSICA}
 <script src="/vip-faixa.js" defer></script>
 <script src="/vivo.js" defer></script>
+<script src="/tiragem-viva.js" defer></script>
 </body>
 </html>
 """
