@@ -93,6 +93,27 @@ loja = loja[:4]
 # ---------- a carta do mês (só depois do directo) ----------
 cartas = json.load(open("revista-cartas.json")) if os.path.exists("revista-cartas.json") else {}
 cm = cartas.get(f"{ANO}-{MES:02d}")
+# 02/12/2026 (ele): «a carta do mês deve sair logo que a revista é lançada, independentemente da data».
+# Se a edição ainda não tem carta, tira-se UMA das 22 do baralho dele (ao acaso, secrets) e grava-se em revista-cartas.json
+# — fica fixa para sempre, nunca se volta a tirar. O texto NÃO se inventa: é o «Em pé» da página do arcano no site.
+# Se ele disser outra carta (a do directo), escreve-se por cima no revista-cartas.json e manda essa.
+if not cm:
+    import secrets
+    arc = sorted(glob.glob("arcano-[0-2][0-9]-*.html"))
+    if len(arc) == 22:
+        f = arc[secrets.randbelow(22)]; a = open(f, encoding="utf-8").read()
+        limpa = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+        _l = limpa; limpa = lambda x: re.sub(r"\s+([,.;:!?)»])", r"\1", re.sub(r"([(«])\s+", r"\1", _l(x)))
+        nome = limpa(re.search(r"<h1[^>]*>(.*?)</h1>", a, re.S).group(1))
+        i = a.find("Em pé</h2>"); par = re.findall(r"<p[^>]*>(.*?)</p>", a[i:i + 6000], re.S)
+        texto = next((limpa(x) for x in par if len(limpa(x)) > 120), "")
+        ch = re.search(r'<div class="chaves">(.*?)</div>', a, re.S)
+        if nome and texto:
+            cm = {"carta": nome, "texto": texto, "pagina": f[:-5], "imagem": f"/cartas/{f[7:-5]}.webp",
+                  "chaves": limpa(re.sub(r"</[^>]+>", " · ", ch.group(1))).strip(" ·") if ch else "",
+                  "origem": f"tirada ao acaso ao lançar a revista ({datetime.date.today().isoformat()})"}
+            cartas[f"{ANO}-{MES:02d}"] = cm
+            json.dump(cartas, open("revista-cartas.json", "w"), ensure_ascii=False, indent=1)
 
 # ================= a página: uma REVISTA que se folheia (27/11, ele: «capa e as pessoas poderem andar pelas páginas
 # como se fosse mesmo uma revista») =================
@@ -106,7 +127,9 @@ PAGS = []                                       # (id, título da página, títu
 def pag(id_, tit, html_, indice=True): PAGS.append((id_, tit, tit if indice else None, html_))
 
 # --- as rubricas ---
-carta_h = (f'<p class="chave">{e(cm["carta"])}</p><p>{e(cm.get("texto", ""))}</p>' + (f'<p class="pergunta"><b>A pergunta para levar o mês inteiro</b>{e(cm["pergunta"])}</p>' if cm.get("pergunta") else "")
+carta_h = ((f'<div class="verso"><a href="/{e(cm["pagina"])}"><img src="{e(cm["imagem"])}" alt="{e(cm["carta"])}, a carta de {NOME_MES}" loading="lazy"></a></div>' if cm.get("imagem") else "") +
+            f'<p class="chave">{e(cm["carta"])}</p>' + (f'<p><b>{e(cm["chaves"])}</b></p>' if cm.get("chaves") else "") + f'<p>{e(cm.get("texto", ""))}</p>' +
+            (f'<p><a href="/{e(cm["pagina"])}">Tudo sobre {e(cm["carta"])} →</a></p>' if cm.get("pagina") else "") + (f'<p class="pergunta"><b>A pergunta para levar o mês inteiro</b>{e(cm["pergunta"])}</p>' if cm.get("pergunta") else "")
            if cm else f'<p class="chave">Revelada no directo de 1 de {NOME_MES}</p><p>No primeiro directo do mês, o Mestre Alberto tira a carta que dá o tom a {NOME_MES} para todos. A carta, a leitura e uma pergunta de <a href="/tarot-terapeutico">Tarot terapêutico</a> para levar o mês inteiro entram nesta página logo a seguir.</p><div class="verso"><img src="/cartas/verso-gt.webp" alt="O verso do baralho do Mestre Alberto: a carta do mês ainda por revelar" loading="lazy"></div>')
 video_h = f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{e(cm["video"])}" title="O vídeo do mês" allowfullscreen loading="lazy"></iframe></div>' if cm and cm.get("video") else ""
 pag("carta", "🃏 A carta do mês", carta_h + video_h)
