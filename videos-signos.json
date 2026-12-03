@@ -143,7 +143,7 @@
   "dia": {
    "id": "iEW0xPQ9nC0",
    "t": "Horóscopo Diário Aquário 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:06Z",
+   "d": "2026-12-03T14:59:50Z",
    "dur": "PT6M10S"
   },
   "anual": {
@@ -157,8 +157,8 @@
   "dia": {
    "id": "1FIQpEXxO0U",
    "t": "Horóscopo Diário Peixes 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:20Z",
-   "dur": "P0D"
+   "d": "2026-12-03T14:59:55Z",
+   "dur": "PT5M50S"
   },
   "anual": {
    "id": "60VId99VP8Y",
@@ -167,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-03T14:59"
+ "_": "2026-12-03T15:06"
 }
