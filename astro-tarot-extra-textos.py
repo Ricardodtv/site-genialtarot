@@ -350,8 +350,8 @@ CARTAS_TEMA = [
 
  {"slug": "cartas-do-tarot-reconciliacao",
   "nome": "As cartas do Tarot da reconciliação",
-  "titulo": "As cartas do Tarot da reconciliação e do regresso de um amor",
-  "desc": "As cartas do Tarot que falam de reconciliação, perdão e regresso: do Seis de Copas ao Julgamento, o que cada uma indica numa tiragem sobre voltar.",
+  "titulo": "Tarot da reconciliação: as 7 cartas do regresso e do perdão",   # 04/12 (O-804): «tarot reconciliação» pos. 10, 0 cliques
+  "desc": "Que cartas do Tarot falam de reconciliação? Do Seis de Copas ao Julgamento, as 7 cartas do perdão e do regresso e o que indicam numa tiragem sobre voltar.",
   "intro": "Quando uma relação se afastou, seja um amor, uma amizade ou um familiar, a pergunta mais comum é se há caminho de volta. Algumas cartas do Tarot falam de perdão, de saudade e de reencontro. Estas são as que mais se associam à reconciliação, com o que costumam indicar.",
   "cartas": [
     ["Seis de Copas", "É a carta da saudade, das memórias partilhadas e das pessoas do passado. Indica muitas vezes o regresso de alguém ou o reavivar de um laço antigo."],

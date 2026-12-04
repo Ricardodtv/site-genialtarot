@@ -166,11 +166,16 @@ for i, (n, tema, ped, txt, gesto, ora) in enumerate(ANJOS):
         des = f"{n}, anjo n.º {i+1} dos 72 Nomes: {tema[0].lower()+tema[1:]}. Veja as datas em {s}, o coro e uma oração para {ped}."
         if len(des) > 158: des = f"{n}, anjo n.º {i+1} dos 72 Nomes: {tema[0].lower()+tema[1:]}. Veja as datas em {s}, o coro e uma oração."
     else:
-        tit = f"Anjo {n}: oração, Salmo {sal} e se é o seu anjo da guarda" if sal else f"Anjo {n}: a oração e se é o seu anjo da guarda"
-        _sl = f", o Salmo {sal}" if sal else ""
-        des = f"É o seu anjo se faz anos de {periodo(i)}. A oração a {n} para {ped}{_sl}, o coro e um gesto simples para hoje."
-        if len(des) > 158: des = f"É o seu anjo se faz anos de {periodo(i)}. A oração a {n} para {ped}{_sl} e um gesto para hoje."
-        if len(des) > 158: des = f"É o seu anjo se faz anos de {periodo(i)}. A oração a {n}{_sl}, o coro e um gesto simples para hoje."
+        # 04/12/2026 (O-800/O-805, aba Google: aladiah pos. 8–10 e nelchael pos. 7,6 com 0 cliques): o molde de 19/11 não
+        # dizia quem é o anjo nem o que significa, que é o que se procura com «anjo <nome>». Agora: significado + oração +
+        # datas no título, e a descrição abre com «Quem é o anjo <nome>» e o tema. Os de TIT_ESPECIAL/DES_ESPECIAL ficam.
+        tit = f"Anjo {n}: significado, oração, Salmo {sal} e datas" if sal else f"Anjo {n}: significado, oração e datas"
+        _sl = f" e o Salmo {sal}" if sal else ""
+        _te = tema[0].lower() + tema[1:]
+        des = f"Quem é o anjo {n}, n.º {i+1} dos 72 Nomes ({_te}). É o seu anjo se faz anos de {periodo(i)}. A oração para {ped}{_sl}."
+        if len(des) > 158: des = f"Quem é o anjo {n}, n.º {i+1} dos 72 ({_te}). É o seu anjo se faz anos de {periodo(i)}. A oração para {ped}{_sl}."
+        if len(des) > 158: des = f"Quem é o anjo {n}, n.º {i+1} dos 72 Nomes. É o seu anjo se faz anos de {periodo(i)}. A oração para {ped}{_sl}."
+        if len(des) > 158: des = f"Quem é o anjo {n}, n.º {i+1} dos 72 ({_te}). É o seu anjo se faz anos de {periodo(i)}. A oração{_sl}."
     des = DES_ESPECIAL.get(n, des)   # 17/11/2026 (O-514/O-517): descrições com «quem é o anjo …» e o salmo
     tamanhos.append((len(tit), len(des)))
     ant, seg = ANJOS[(i + 71) % 72][0], ANJOS[(i + 1) % 72][0]

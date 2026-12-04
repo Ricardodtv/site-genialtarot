@@ -169,7 +169,7 @@ PAGINAS["curso-baralho-cigano"] = dict(
 
 # ── Astrologia ─────────────────────────────────────────────────────────────────────────────────────────────────────
 PAGINAS["curso-de-astrologia"] = dict(
-    titulo="Curso de Astrologia online — ler o mapa astral, com o Mestre Alberto",
+    titulo="Curso de Astrologia online: aprenda a ler o seu mapa astral",   # 04/12 (O-798): ≤65 car., termo principal à frente; o noindex fica até ao OK dele
     desc="Curso de Astrologia online com o Mestre Alberto: signos, planetas, casas e aspetos, até ler o seu próprio mapa astral e os trânsitos. Lista de espera aberta.",
     og="mapa-astral-og.jpg", migalha="Curso de Astrologia",
     gera=lambda: curso("curso-de-astrologia", "Curso de Astrologia",
