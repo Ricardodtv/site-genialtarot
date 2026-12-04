@@ -106,12 +106,6 @@
   }
  },
  "sagitario": {
-  "dia": {
-   "id": "E7hvsPXqk80",
-   "t": "Horóscopo Diário Sagitário 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:29Z",
-   "dur": "PT3M9S"
-  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -120,12 +114,6 @@
   }
  },
  "capricornio": {
-  "dia": {
-   "id": "orw8z9i5dsM",
-   "t": "Horóscopo Diário Capricórnio 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:25Z",
-   "dur": "PT3M4S"
-  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -134,12 +122,6 @@
   }
  },
  "aquario": {
-  "dia": {
-   "id": "iEW0xPQ9nC0",
-   "t": "Horóscopo Diário Aquário 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:50Z",
-   "dur": "PT6M10S"
-  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -148,12 +130,6 @@
   }
  },
  "peixes": {
-  "dia": {
-   "id": "1FIQpEXxO0U",
-   "t": "Horóscopo Diário Peixes 3 e 4 Dezembro",
-   "d": "2026-12-03T14:59:55Z",
-   "dur": "PT5M50S"
-  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -161,5 +137,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-04T17:06"
+ "_": "2026-12-04T18:59"
 }
