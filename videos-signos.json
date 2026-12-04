@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "8BhH4wlwkLA",
-   "t": "ÁRIES (CARNEIRO) HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:57:44Z",
-   "dur": "PT4M27S"
-  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -15,10 +9,10 @@
  },
  "touro": {
   "dia": {
-   "id": "-eFw-j_AOzQ",
-   "t": "Horóscopo Diário Touro 3 e 4 Dezembro",
-   "d": "2026-12-03T14:57:38Z",
-   "dur": "PT2M37S"
+   "id": "5mNd64XltZI",
+   "t": "Horóscopo Fim de Semana Touro 5, 6 e 7 Dezembro",
+   "d": "2026-12-04T16:46:26Z",
+   "dur": "PT4M9S"
   },
   "anual": {
    "id": "PBDNKmuCGjE",
@@ -29,10 +23,10 @@
  },
  "gemeos": {
   "dia": {
-   "id": "lUGsUnqI4dA",
-   "t": "GÊMEOS (GÉMEOS) HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:58:09Z",
-   "dur": "PT5M23S"
+   "id": "KBRVCfs7ogM",
+   "t": "GÊMEOS (GÉMEOS) HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
+   "d": "2026-12-04T16:47:02Z",
+   "dur": "PT6M9S"
   },
   "anual": {
    "id": "EdzVicTufXw",
@@ -43,10 +37,10 @@
  },
  "caranguejo": {
   "dia": {
-   "id": "CI2G9Ap_Qf8",
-   "t": "Horóscopo Diário Caranguejo (Câncer) 3 e 4 Dezembro",
-   "d": "2026-12-03T14:58:31Z",
-   "dur": "PT6M1S"
+   "id": "lGbXjYu6PCg",
+   "t": "Horóscopo Fim de Semana Caranguejo (Câncer) 5, 6 e 7 Dezembro",
+   "d": "2026-12-04T16:48:14Z",
+   "dur": "PT6M32S"
   },
   "anual": {
    "id": "G_Ox4x7wl_M",
@@ -57,10 +51,10 @@
  },
  "leao": {
   "dia": {
-   "id": "L9LEwkFH4qo",
-   "t": "LEÃO HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:58:25Z",
-   "dur": "PT3M10S"
+   "id": "Q-WN-aWyuzA",
+   "t": "LEÃO HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
+   "d": "2026-12-04T16:48:57Z",
+   "dur": "PT5M56S"
   },
   "anual": {
    "id": "dto1ayURroc",
@@ -71,10 +65,10 @@
  },
  "virgem": {
   "dia": {
-   "id": "Mebb4e_PkD0",
-   "t": "VIRGEM HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:58:45Z",
-   "dur": "PT4M22S"
+   "id": "TPVrbw5Zb3o",
+   "t": "VIRGEM HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
+   "d": "2026-12-04T16:49:15Z",
+   "dur": "PT4M39S"
   },
   "anual": {
    "id": "S63ep0UfuI0",
@@ -85,10 +79,10 @@
  },
  "balanca": {
   "dia": {
-   "id": "sVRrQgWbVRQ",
-   "t": "LIBRA (BALANÇA) HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:58:56Z",
-   "dur": "PT4M47S"
+   "id": "co0BG-5-DBA",
+   "t": "LIBRA (BALANÇA) HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
+   "d": "2026-12-04T16:50:10Z",
+   "dur": "PT7M2S"
   },
   "anual": {
    "id": "_596jwAtBl0",
@@ -99,10 +93,10 @@
  },
  "escorpiao": {
   "dia": {
-   "id": "T80lW5D9wHM",
-   "t": "ESCORPIÃO HORÓSCOPO DIÁRIO 3 e 4 Dezembro | Mestre Alberto",
-   "d": "2026-12-03T14:59:08Z",
-   "dur": "PT5M46S"
+   "id": "-q6xouVtJ4A",
+   "t": "ESCORPIÃO HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
+   "d": "2026-12-04T16:51:10Z",
+   "dur": "PT6M38S"
   },
   "anual": {
    "id": "vDhtOX8kixs",
@@ -167,5 +161,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-03T15:06"
+ "_": "2026-12-04T17:06"
 }
