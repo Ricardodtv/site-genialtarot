@@ -82,8 +82,10 @@ if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
 # ── /horoscopo-de-amanha
 am = hoje + datetime.timedelta(days=1); dam = f"{DIAS[am.weekday()]}, {am.day} de {MESES[am.month - 1]}"
 f = "horoscopo-de-amanha.html"; s = open(f, encoding="utf-8").read(); a = s
-s = titulo(s, f"Horóscopo de Amanhã ({am.day} de {MESES[am.month - 1]}): os 12 signos")  # 30/11 O-720: sem a marca, ≤65 car.
-s = desc(s, f"Horóscopo amanhã, {dam}, para os 12 signos, calculado no céu real: a Lua, os aspetos dos planetas, o melhor momento e uma dica.")  # 30/11 O-720: ≤160
+# 05/12 (ele aprovou): título e descrição FIXOS outra vez, como antes de 27/11 (estava no top 10). Trocar o título todos os dias
+# coincidiu com a queda 10 → 44 (medido 05/12). A data continua no texto da página, não no título.
+s = titulo(s, "Horóscopo de Amanhã: os 12 signos para amanhã | Mestre Alberto")
+s = desc(s, "O horóscopo de amanhã para os 12 signos, calculado a partir do céu real: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica. Grátis.")
 if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
 
 print("respostas-do-dia:", ", ".join(mudou) or "nada mudou")
