@@ -139,7 +139,7 @@ PLANETAS = [
   "simbolo": "A Lua representa o seu mundo emocional, as necessidades mais íntimas e aquilo que o(a) faz sentir seguro(a). É a parte de si que reage antes de pensar, que sente antes de explicar. Fala da mãe ou de quem cuidou de si, da infância, da memória e dos hábitos que repete quase sem dar por isso. Se o Sol é quem você quer ser, a Lua é aquilo de que precisa para estar bem.",
   "no_mapa": "Lê-se pelo signo, que mostra a forma como sente e como procura conforto, e pela casa, que mostra onde precisa de segurança emocional. Uma Lua em Touro, por exemplo, acalma-se com estabilidade e coisas boas, e uma Lua em Gémeos acalma-se a conversar. As fases da Lua no nascimento também acrescentam nuances à leitura.",
   "rege": "A Lua rege Caranguejo (Câncer) e a Casa 4, a casa do lar, da família e das raízes. É o astro que mais fala do sítio onde você se sente protegido(a) e das pessoas que considera família.",
-  "ciclo": "A Lua dá a volta ao zodíaco em cerca de 27 dias e um terço, ficando apenas dois dias e meio em cada signo. É o astro mais rápido do mapa, e por isso o humor colectivo muda tantas vezes ao longo do mês."},
+  "ciclo": "A Lua dá a volta ao zodíaco em cerca de 27 dias e um terço, ficando apenas dois dias e meio em cada signo. É o astro mais rápido do mapa, e por isso o humor colectivo muda tantas vezes ao longo do mês. As fases contam-se de outra maneira: de uma Lua Nova à seguinte passam cerca de 29 dias e meio, e cada Lua Nova acontece no signo onde está o Sol nesse mês; a Lua Cheia cai sempre no signo oposto."},
 
  {"slug": "planeta-mercurio",
   "nome": "Mercúrio",
