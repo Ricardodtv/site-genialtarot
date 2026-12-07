@@ -1,33 +1,33 @@
 {
  "grupos": {
-  "valor": 220449,
-  "data": "2026-11-30",
+  "valor": 220546,
+  "data": "2026-12-07",
   "nota": "12 grupos dos signos"
  },
  "youtube": {
-  "valor": 27069,
-  "data": "2026-11-30",
+  "valor": 27106,
+  "data": "2026-12-07",
   "nota": "exacto (Analytics, atrasa ~3 dias)"
  },
  "paginas": {
   "valor": 2688,
-  "data": "2026-11-30",
+  "data": "2026-12-07",
   "nota": "Genial Tarot + Genialtarot"
  },
  "instagram": {
-  "valor": 2973,
-  "data": "2026-11-30",
+  "valor": 3072,
+  "data": "2026-12-07",
   "nota": ""
  },
  "tiktok": {
-  "valor": 5827,
-  "data": "2026-11-30",
+  "valor": 5840,
+  "data": "2026-12-07",
   "nota": ""
  },
  "perfil": {
   "valor": 6500,
-  "data": "2026-11-30",
+  "data": "2026-12-07",
   "nota": "o Facebook mostra arredondado (6,5 mil seguidores)"
  },
- "total": 265506
+ "total": 265752
 }
