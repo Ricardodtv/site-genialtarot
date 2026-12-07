@@ -406,8 +406,8 @@ corpo = f"""  <section class="heroi">
     <a class="cta" href="{WA}">Falar com o Mestre Alberto</a>
   </section>
   <section><div class="doze">{grelha}</div></section>
-  <section class="cartao texto"><p style="font-size:.9rem;color:var(--suave)">⚠️ {E(REZ["CUIDADO"])} Perante qualquer sintoma físico, procure sempre um profissional de saúde.</p>
-  <div class="ligas"><a href="/benzimentos">✝️ Benzimentos</a><a href="/rituais">🕯️ Rituais</a><a href="/tarot-por-tema">🃏 Tarot por tema</a><a href="/tarologo-fafe">📍 Consultório em Fafe</a><a href="/os-72-anjos">👼 Os 72 Anjos: a oração de cada um</a></div></section>
+  <section class="cartao texto"><p>Quem reza com a Bíblia encontra nos <a href="/salmos">Salmos</a> outra forma de pedir proteção e conforto. Há um salmo para cada signo, ligado aos 72 anjos, e o texto completo de salmos como o <a href="/salmos/salmo-91">Salmo 91</a>, o salmo da proteção, e o <a href="/salmos/salmo-121">Salmo 121</a>, que se reza antes de uma viagem e nos momentos de aflição.</p><p style="font-size:.9rem;color:var(--suave)">⚠️ {E(REZ["CUIDADO"])} Perante qualquer sintoma físico, procure sempre um profissional de saúde.</p>
+  <div class="ligas"><a href="/benzimentos">✝️ Benzimentos</a><a href="/rituais">🕯️ Rituais</a><a href="/tarot-por-tema">🃏 Tarot por tema</a><a href="/tarologo-fafe">📍 Consultório em Fafe</a><a href="/os-72-anjos">👼 Os 72 Anjos: a oração de cada um</a><a href="/salmos">📖 Salmos</a></div></section>
 """
 open("rezas-e-oracoes.html", "w", encoding="utf-8").write(cabeca(titulo, desc, url, SITE + "/og-image.jpg", ld, APROVADO) + corpo + RODAPE)
 print(len(REZAS), "rezas + a montra /rezas-e-oracoes")
