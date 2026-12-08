@@ -24,12 +24,6 @@
   }
  },
  "caranguejo": {
-  "dia": {
-   "id": "lGbXjYu6PCg",
-   "t": "Horóscopo Fim de Semana Caranguejo (Câncer) 5, 6 e 7 Dezembro",
-   "d": "2026-12-04T16:48:14Z",
-   "dur": "PT6M32S"
-  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -38,12 +32,6 @@
   }
  },
  "leao": {
-  "dia": {
-   "id": "Q-WN-aWyuzA",
-   "t": "LEÃO HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
-   "d": "2026-12-04T16:48:57Z",
-   "dur": "PT5M56S"
-  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -52,12 +40,6 @@
   }
  },
  "virgem": {
-  "dia": {
-   "id": "TPVrbw5Zb3o",
-   "t": "VIRGEM HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
-   "d": "2026-12-04T16:49:15Z",
-   "dur": "PT4M39S"
-  },
   "anual": {
    "id": "S63ep0UfuI0",
    "t": "Previsão Anual 2026, Signo Virgem Todos os Signos",
@@ -66,12 +48,6 @@
   }
  },
  "balanca": {
-  "dia": {
-   "id": "co0BG-5-DBA",
-   "t": "LIBRA (BALANÇA) HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
-   "d": "2026-12-04T16:50:10Z",
-   "dur": "PT7M2S"
-  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -125,5 +101,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-07T09:00"
+ "_": "2026-12-08T09:00"
 }
