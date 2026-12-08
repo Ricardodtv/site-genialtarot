@@ -1,5 +1,11 @@
 {
  "carneiro": {
+  "dia": {
+   "id": "Tix3612BwMw",
+   "t": "Horóscopo Diário Áries 8 e 9 Dezembro",
+   "d": "2026-12-08T15:15:54Z",
+   "dur": "PT3M46S"
+  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -8,6 +14,12 @@
   }
  },
  "touro": {
+  "dia": {
+   "id": "CDqoEvzclrM",
+   "t": "Horóscopo Diário Touro 8 e 9 Dezembro",
+   "d": "2026-12-08T15:16:22Z",
+   "dur": "PT2M45S"
+  },
   "anual": {
    "id": "PBDNKmuCGjE",
    "t": "Previsão Anual 2026 Signo de Touro, 12 Meses",
@@ -16,6 +28,12 @@
   }
  },
  "gemeos": {
+  "dia": {
+   "id": "fZrWMeaxW1o",
+   "t": "Horóscopo Diário Gémeos 8 e 9 Dezembro",
+   "d": "2026-12-08T15:16:52Z",
+   "dur": "PT5M"
+  },
   "anual": {
    "id": "EdzVicTufXw",
    "t": "Previsão Anual 2026 Signo Gémeos, 12 Meses",
@@ -24,6 +42,12 @@
   }
  },
  "caranguejo": {
+  "dia": {
+   "id": "YxHvY5Ey2XQ",
+   "t": "Horóscopo Diário Caranguejo (Câncer) 8 e 9 Dezembro",
+   "d": "2026-12-08T15:17:00Z",
+   "dur": "PT4M30S"
+  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -32,6 +56,12 @@
   }
  },
  "leao": {
+  "dia": {
+   "id": "SfZzWLcDXzM",
+   "t": "Horóscopo Diário Leão 8 e 9 Dezembro",
+   "d": "2026-12-08T15:17:16Z",
+   "dur": "PT4M37S"
+  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -40,6 +70,12 @@
   }
  },
  "virgem": {
+  "dia": {
+   "id": "eYtXNWHQoFs",
+   "t": "Horóscopo Diário Virgem 8 e 9 Dezembro",
+   "d": "2026-12-08T15:17:27Z",
+   "dur": "PT4M28S"
+  },
   "anual": {
    "id": "S63ep0UfuI0",
    "t": "Previsão Anual 2026, Signo Virgem Todos os Signos",
@@ -48,6 +84,12 @@
   }
  },
  "balanca": {
+  "dia": {
+   "id": "Mr_R2QRl2ec",
+   "t": "Horóscopo Diário Balança (Libra) 8 e 9 Dezembro",
+   "d": "2026-12-08T15:17:35Z",
+   "dur": "PT4M12S"
+  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -57,10 +99,10 @@
  },
  "escorpiao": {
   "dia": {
-   "id": "-q6xouVtJ4A",
-   "t": "ESCORPIÃO HORÓSCOPO FIM DE SEMANA 5, 6 e 7 Dezembro | Mestre Alberto",
-   "d": "2026-12-04T16:51:10Z",
-   "dur": "PT6M38S"
+   "id": "Ujia8NT-Msk",
+   "t": "Horóscopo Diário Escorpião 8 e 9 Dezembro",
+   "d": "2026-12-08T15:17:45Z",
+   "dur": "PT4M8S"
   },
   "anual": {
    "id": "vDhtOX8kixs",
@@ -70,6 +112,12 @@
   }
  },
  "sagitario": {
+  "dia": {
+   "id": "sj-aye6oExc",
+   "t": "Horóscopo Diário Sagitário 8 e 9 Dezembro",
+   "d": "2026-12-08T15:18:12Z",
+   "dur": "PT5M48S"
+  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -78,6 +126,12 @@
   }
  },
  "capricornio": {
+  "dia": {
+   "id": "KwHv68_EApM",
+   "t": "Horóscopo Diário Capricórnio 8 e 9 Dezembro",
+   "d": "2026-12-08T15:18:20Z",
+   "dur": "PT4M4S"
+  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -86,6 +140,12 @@
   }
  },
  "aquario": {
+  "dia": {
+   "id": "o30E-TRWI28",
+   "t": "Horóscopo Diário Aquário 8 e 9 Dezembro",
+   "d": "2026-12-08T15:18:04Z",
+   "dur": "PT4M24S"
+  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -94,6 +154,12 @@
   }
  },
  "peixes": {
+  "dia": {
+   "id": "3O7JV2-bPJA",
+   "t": "Horóscopo Diário Peixes 8 e 9 Dezembro",
+   "d": "2026-12-08T15:18:19Z",
+   "dur": "P0D"
+  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -101,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-08T09:00"
+ "_": "2026-12-08T15:18"
 }
