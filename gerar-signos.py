@@ -629,6 +629,10 @@ if os.path.exists("ascendente-lua-textos.py"):
                 {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
                     {"@type": "ListItem", "position": 2, "name": "Os 12 Signos", "item": SITE + "/signos-do-zodiaco"}, {"@type": "ListItem", "position": 3, "name": h1, "item": url}]}]}
             secs = "".join(f"<h2>{E(h)}</h2><p>{E(t[c])}</p>" for h, c in campos)
+            if tipo == "lua-em":  # ronda SEO 08/12: ligações no texto à Lua Nova e à Lua Cheia
+                secs += (f'<p>A Lua fica em {E(s0["pt"])} cerca de dois dias e meio de cada vez e volta a este signo todos os meses. '
+                         f'Uma vez por ano é aqui que acontece a <a href="/lua-nova">Lua Nova</a> (quando o Sol também está em {E(s0["pt"])}) e, '
+                         f'cerca de seis meses depois, a <a href="/lua-cheia">Lua Cheia</a>, com o Sol no signo oposto.</p>')
             corpo = f"""  <section class="heroi">
     <img class="foto-mestre" src="/signos/{SIGIMG[i]}" alt="{E(h1)}" width="120" height="120" />
     <h1><span class="az">{GLIFO[i]}︎ {E(h1)}</span></h1>
