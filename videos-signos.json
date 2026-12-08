@@ -143,7 +143,7 @@
   "dia": {
    "id": "o30E-TRWI28",
    "t": "Horóscopo Diário Aquário 8 e 9 Dezembro",
-   "d": "2026-12-08T15:18:04Z",
+   "d": "2026-12-08T15:18:42Z",
    "dur": "PT4M24S"
   },
   "anual": {
@@ -157,8 +157,8 @@
   "dia": {
    "id": "3O7JV2-bPJA",
    "t": "Horóscopo Diário Peixes 8 e 9 Dezembro",
-   "d": "2026-12-08T15:18:19Z",
-   "dur": "P0D"
+   "d": "2026-12-08T15:18:52Z",
+   "dur": "PT4M6S"
   },
   "anual": {
    "id": "60VId99VP8Y",
@@ -167,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-08T15:18"
+ "_": "2026-12-08T15:24"
 }
