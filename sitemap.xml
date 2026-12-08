@@ -41,7 +41,7 @@
   <url><loc>https://genialtarot.com/anjo/lauviah</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/laviah</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/lecabel</loc><lastmod>2026-11-21</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/anjo/lehahiah</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/anjo/lehahiah</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/lelahel</loc><lastmod>2026-11-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/leuviah</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/mahasiah</loc><lastmod>2026-11-21</lastmod><priority>0.6</priority></url>
@@ -51,7 +51,7 @@
   <url><loc>https://genialtarot.com/anjo/mehiel</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/melahel</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/menadel</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/anjo/mihael</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/anjo/mihael</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/mikhael</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/mitzrael</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/mumiah</loc><lastmod>2026-11-15</lastmod><priority>0.6</priority></url>
@@ -61,7 +61,7 @@
   <url><loc>https://genialtarot.com/anjo/nithael</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/nithaiah</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/omael</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/anjo/pahaliah</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/anjo/pahaliah</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/poyel</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/rehael</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/anjo/reiyel</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
@@ -346,7 +346,7 @@
   <url><loc>https://genialtarot.com/decanatos-virgem</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/desbloqueios</loc><lastmod>2026-11-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/dia-do-anjo-da-guarda</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://genialtarot.com/eclipses-2027</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://genialtarot.com/eclipses-2027</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/efemerides</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/elemento-agua</loc><lastmod>2026-11-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/elemento-ar</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -398,8 +398,8 @@
   <url><loc>https://genialtarot.com/horoscopo-2027-gemeos</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/horoscopo-2027-leao</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/horoscopo-2027-peixes</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://genialtarot.com/horoscopo-2027-sagitario</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://genialtarot.com/horoscopo-2027-touro</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://genialtarot.com/horoscopo-2027-sagitario</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://genialtarot.com/horoscopo-2027-touro</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/horoscopo-2027-virgem</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/horoscopo-2027</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/horoscopo-chines-boi</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
@@ -631,7 +631,7 @@
   <url><loc>https://genialtarot.com/radiestesia</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/responso-limpar-a-casa</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/responso-santo-antonio</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://genialtarot.com/retrogrados-2027</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://genialtarot.com/retrogrados-2027</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/retrogrados</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/revista-dezembro-2026</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/revista</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -706,14 +706,14 @@
   <url><loc>https://genialtarot.com/salmos/salmo-35</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-37</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-38</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-40</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-54</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-40</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-54</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-6</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-7</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-71</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-7</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-71</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-8</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-80</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://genialtarot.com/salmos/salmo-88</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-80</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://genialtarot.com/salmos/salmo-88</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-9</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-90</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://genialtarot.com/salmos/salmo-91</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
@@ -910,7 +910,7 @@
   <url><loc>https://genialtarot.com/tarot-com-inteligencia-artificial</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/tarot-de-marselha</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/tarot-dinheiro</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://genialtarot.com/tarot-do-amor</loc><lastmod>2026-11-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://genialtarot.com/tarot-do-amor</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/tarot-dos-gatos</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/tarot-e-autoconhecimento</loc><lastmod>2026-11-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://genialtarot.com/tarot-familia</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
