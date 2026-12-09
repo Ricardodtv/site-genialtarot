@@ -22,9 +22,36 @@ SITE = "https://genialtarot.com"; SLUG = "simpatias-de-ano-novo"; URL = f"{SITE}
 SIG = ["Carneiro (Áries)", "Touro", "Gémeos (Gêmeos)", "Caranguejo (Câncer)", "Leão", "Virgem", "Balança (Libra)", "Escorpião", "Sagitário", "Capricórnio", "Aquário", "Peixes"]
 SLG = ["carneiro", "touro", "gemeos", "caranguejo", "leao", "virgem", "balanca", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]
 FASE = ["Lua Nova", "Lua Crescente", "Lua Cheia", "Lua Minguante"]
+# 09/12/2026 (ele: «todos os anos se renovam para os anos seguintes»): o ano-alvo é a PRÓXIMA virada. Até ao Dia de Reis
+# (6 de janeiro) a página fica com a virada que acabou de passar; a partir de 7 de janeiro passa para a seguinte.
+# O endereço é sempre o mesmo (/simpatias-de-ano-novo); o timer simpatias-ano-novo (7 de janeiro) refaz e publica.
+_hoje = datetime.datetime.now(ZoneInfo("Europe/Lisbon")).date()
+ANO = _hoje.year if (_hoje.month, _hoje.day) <= (1, 6) else _hoje.year + 1
+import sys
+if "--ano" in sys.argv: ANO = int(sys.argv[sys.argv.index("--ano") + 1])   # só para ensaiar
+# Regente do ano: ordem caldaica, como na /cor-do-ano-2027 (2024 Saturno, 2025 Júpiter, 2026 Marte, 2027 Sol…).
+# Cor só onde a página da cor do ano a dá (fontes citadas lá); nos outros anos diz-se o regente, sem inventar cor.
+_ORD = ["Saturno", "Júpiter", "Marte", "Sol", "Vénus", "Mercúrio", "Lua"]
+REG = _ORD[(ANO - 2024) % 7]
+COR_REG = {"Marte": "vermelho", "Sol": "dourado ou amarelo", "Lua": "prata"}.get(REG)
+def _equinocio(ano):
+    """instante em que o Sol passa 0° (entra em Carneiro), por bissecção entre 18 e 23 de março"""
+    f = lambda t: (swe.calc_ut(swe.julday(t.year, t.month, t.day, t.hour + t.minute / 60 + t.second / 3600), swe.SUN)[0][0] + 180) % 360 - 180
+    a, b = datetime.datetime(ano, 3, 18, tzinfo=datetime.timezone.utc), datetime.datetime(ano, 3, 23, tzinfo=datetime.timezone.utc)
+    for _ in range(40):
+        m = a + (b - a) / 2
+        if f(m) < 0: a = m
+        else: b = m
+    return b
+EQ = _equinocio(ANO)
+COR_PAG = f"cor-do-ano-{ANO}" if os.path.exists(f"cor-do-ano-{ANO}.html") else "cor-do-ano-2027"
+def _lig(base, txt):   # liga à página do ano se existir; senão à mais recente que houver
+    for a in (ANO, ANO - 1, 2027):
+        if os.path.exists(f"{base}-{a}.html"): return f'<a href="/{base}-{a}">{txt} {a}</a>'
+    return txt
 
 def lua(tz):
-    t = datetime.datetime(2027, 1, 1, 0, 0, tzinfo=ZoneInfo(tz)).astimezone(datetime.timezone.utc)
+    t = datetime.datetime(ANO, 1, 1, 0, 0, tzinfo=ZoneInfo(tz)).astimezone(datetime.timezone.utc)
     jd = swe.julday(t.year, t.month, t.day, t.hour + t.minute / 60)
     m = swe.calc_ut(jd, swe.MOON)[0][0] % 360; s = swe.calc_ut(jd, swe.SUN)[0][0] % 360; e = (m - s) % 360
     return int(m // 30), int(e // 90), round((1 - math.cos(math.radians(e))) / 2 * 100)
@@ -34,14 +61,26 @@ TRAD_FASE = {0: "um começo em silêncio: boa altura para escrever as intençõe
              1: "o que se planta agora cresce: boa altura para pedir e começar",
              2: "a Lua mais forte do mês: boa altura para agradecer e celebrar",
              3: "a altura de deixar ir: largar o que pesa, limpar a casa e fazer as pazes com o ano que acaba"}
-TRAD_SIG = {6: "Balança é o signo das relações e do equilíbrio. Um bom pedido para esta virada é paz em casa, entendimento a dois e justiça nos assuntos pendentes."}
-lua_txt = (f"Na meia-noite de 31 de dezembro de 2026 para 1 de janeiro de 2027, a Lua está em <b>{FASE[LX[1]]}</b>, no signo de "
+TRAD_SIG = {  # o signo da Lua na virada: o pedido que combina com ele (tradição astrológica dos signos)
+ 0: "Carneiro é o signo da coragem e dos começos. Um bom pedido para esta virada é força para arrancar com o que ficou adiado.",
+ 1: "Touro é o signo da estabilidade e do conforto. Um bom pedido para esta virada é segurança no dinheiro e paz em casa.",
+ 2: "Gémeos é o signo da palavra e dos contactos. Um bom pedido para esta virada é boas notícias, estudos e conversas que se resolvem.",
+ 3: "Caranguejo é o signo da casa e da família. Um bom pedido para esta virada é união na família e um lar tranquilo.",
+ 4: "Leão é o signo do coração e da alegria. Um bom pedido para esta virada é confiança em si e reconhecimento pelo que faz.",
+ 5: "Virgem é o signo do cuidado e da ordem. Um bom pedido para esta virada é organização, rotina saudável e trabalho bem feito.",
+ 6: "Balança é o signo das relações e do equilíbrio. Um bom pedido para esta virada é paz em casa, entendimento a dois e justiça nos assuntos pendentes.",
+ 7: "Escorpião é o signo da transformação. Um bom pedido para esta virada é largar mágoas antigas e renascer por dentro.",
+ 8: "Sagitário é o signo da fé e dos horizontes. Um bom pedido para esta virada é viagens, estudos e esperança no futuro.",
+ 9: "Capricórnio é o signo do esforço e das metas. Um bom pedido para esta virada é trabalho estável e objetivos cumpridos.",
+ 10: "Aquário é o signo das amizades e das ideias novas. Um bom pedido para esta virada é bons amigos e liberdade para mudar.",
+ 11: "Peixes é o signo da fé e da intuição. Um bom pedido para esta virada é proteção espiritual e paz de espírito."}
+lua_txt = (f"Na meia-noite de 31 de dezembro de {ANO - 1} para 1 de janeiro de {ANO}, a Lua está em <b>{FASE[LX[1]]}</b>, no signo de "
            f"<a href=\"/lua-em-{SLG[LX[0]]}\">{E(SIG[LX[0]])}</a>, com {LX[2]} % do disco iluminado"
            + (", tanto em Portugal como no Brasil." if mesma else f" em Portugal; no Brasil, à meia-noite de Brasília, está em {FASE[BR[1]]} em {E(SIG[BR[0]])}.")
            + f" Na tradição lunar, é {TRAD_FASE[LX[1]]}. " + E(TRAD_SIG.get(LX[0], "")))
 
-tit = "Simpatias de Ano Novo 2027: dinheiro, amor e a cor da roupa"
-desc = "Simpatias de Ano Novo do Brasil e de Portugal para o dinheiro, o amor e o trabalho: uvas, romã, lentilha, louro, a cor da roupa de 2027 e o banho de ervas."
+tit = f"Simpatias de Ano Novo {ANO}: dinheiro, amor e a cor da roupa"
+desc = f"Simpatias de Ano Novo do Brasil e de Portugal para o dinheiro, o amor e o trabalho: uvas, romã, lentilha, louro, a cor da roupa de {ANO} e o banho de ervas."
 SIMP = [
  ("🍇 As 12 uvas (ou passas)", "dinheiro e um ano inteiro de sorte",
   "À meia-noite, come-se uma uva por cada badalada, doze ao todo, uma por cada mês do ano. Em Portugal são as passas; no Brasil, as uvas frescas. Por cada uma, pense num desejo para o mês. Há quem guarde as sementes num papel, dentro da carteira, até ao fim do ano."),
@@ -70,9 +109,11 @@ ERVAS = [("Arruda", "proteção e limpeza"), ("Alecrim", "alegria e clareza"), (
 faq = [
  ("Quais são as simpatias de Ano Novo mais feitas?", "As mais conhecidas são as 12 uvas (ou passas) à meia-noite, as sementes de romã na carteira, a lentilha na primeira refeição do ano, a folha de louro na carteira, a roupa da cor do desejo e, no Brasil, saltar sete ondas. Em Portugal, sobe-se a uma cadeira e desce-se com o pé direito."),
  ("Quantas uvas se comem na passagem de ano?", "Doze, uma por cada badalada da meia-noite e por cada mês do ano. Por cada uva pensa-se num desejo para esse mês."),
- ("Que cor de roupa usar no Ano Novo de 2027?", "O branco é o clássico da paz. Para o dinheiro, amarelo ou dourado, que é também a cor do Sol, o regente astrológico de 2027 a partir do equinócio de março. Para o amor, rosa ou vermelho."),
+ (f"Que cor de roupa usar no Ano Novo de {ANO}?", "O branco é o clássico da paz. Para o dinheiro, amarelo ou dourado; para o amor, rosa ou vermelho. "
+  + (f"Na astrologia, o regente de {ANO} é {REG}, e a cor de {REG} é {COR_REG}." if COR_REG else f"Na astrologia, o regente de {ANO} é {REG}.")),
  ("As simpatias de Ano Novo funcionam?", "São tradições antigas, passadas de família em família. A força está na intenção e no gesto de começar o ano a cuidar do que deseja. Não substituem o trabalho de cada dia nem ajuda médica, jurídica ou financeira."),
- ("Em que fase está a Lua na passagem de ano de 2027?", "Em Lua Minguante, no signo de Balança (Libra), em Portugal e no Brasil. Na tradição, é altura de deixar ir o que pesa, limpar a casa e fazer as pazes." if (LX[1] == 3 and LX[0] == 6 and mesma) else "Veja a secção sobre a Lua nesta página, com a fase calculada para Portugal e para o Brasil."),
+ (f"Em que fase está a Lua na passagem de ano de {ANO}?", (f"Em {FASE[LX[1]]}, no signo de {SIG[LX[0]]}, em Portugal e no Brasil." if mesma else
+  f"Em Portugal, em {FASE[LX[1]]} no signo de {SIG[LX[0]]}; no Brasil, em {FASE[BR[1]]} no signo de {SIG[BR[0]]}.") + f" Na tradição lunar, é {TRAD_FASE[LX[1]]}."),
 ]
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "Article", "headline": tit, "description": desc, "image": f"{SITE}/og-image.jpg", "inLanguage": "pt",
@@ -104,26 +145,26 @@ EST = """<style>
 cab = cab.replace("</head>", '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + "\n</script>\n" + EST + "\n</head>", 1)
 corpo = f"""
   <section class="heroi">
-    <h1><span class="az">Simpatias de Ano Novo para 2027</span></h1>
+    <h1><span class="az">Simpatias de Ano Novo para {ANO}</span></h1>
     <p class="sub">As simpatias da passagem de ano mais feitas no Brasil e em Portugal, para o dinheiro, o amor e o trabalho, a cor da roupa e o banho de ervas.</p>
   </section>
   <section class="cartao texto"><h2>🌙 A Lua da passagem de ano</h2><div class="lua-virada"><p>{lua_txt}</p></div>
     <p>A meia-noite chega primeiro a Portugal: quando em Lisboa já é 1 de janeiro, no Brasil (hora de Brasília) ainda são 21 horas de 31 de dezembro. Faça as simpatias à sua meia-noite, onde estiver.</p></section>
   <section class="cartao texto"><h2>As simpatias, uma a uma</h2><div class="simp">{"".join(f'<div><h3>{E(a)}</h3><p class="para">Para: {E(b)}</p><p>{E(c)}</p></div>' for a, b, c in SIMP)}</div></section>
-  <section class="cartao texto"><h2>Que cor de roupa usar no Ano Novo de 2027</h2><p>A cor da roupa da virada, e da roupa interior, é a simpatia mais simples de todas: veste-se a cor do desejo para o ano que chega.</p>
+  <section class="cartao texto"><h2>Que cor de roupa usar no Ano Novo de {ANO}</h2><p>A cor da roupa da virada, e da roupa interior, é a simpatia mais simples de todas: veste-se a cor do desejo para o ano que chega.</p>
     <ul>{"".join(f"<li><b>{E(c)}</b>: {E(s)}.</li>" for c, s in CORES)}</ul>
-    <p>Na astrologia, 2027 é o ano do Sol, e a cor do Sol é o <b>dourado</b> ou o amarelo. O regente só muda no equinócio de março, como se explica na página da <a href="/cor-do-ano-2027">cor do ano 2027</a>, mas muita gente já entra no ano vestida de dourado.</p></section>
+    <p>Na astrologia, {ANO} é o ano de <b>{REG}</b>{f", e a cor de {REG} é o <b>{COR_REG}</b>" if COR_REG else ""}. O regente só muda no equinócio de março ({EQ.astimezone(ZoneInfo("Europe/Lisbon")).day} de março de {ANO}), como se explica na página da <a href="/{COR_PAG}">cor do ano</a>{", mas muita gente já entra no ano vestida dessa cor" if COR_REG else ""}.</p></section>
   <section class="cartao texto"><h2>O banho de ervas da virada</h2><p>No fim da tarde de 31 de dezembro, ferva dois litros de água, desligue o lume e junte as ervas da sua intenção. Tape e deixe amornar. Depois do banho normal, deite a água do pescoço para baixo, a pensar no que quer deixar no ano velho e no que quer levar para o novo. Não se bebe, e quem tiver a pele sensível ou alergias deve escolher só pétalas de rosa.</p>
     <ul>{"".join(f"<li><b>{E(e)}</b>: {E(s)}.</li>" for e, s in ERVAS)}</ul>
     <p>Três ou sete ervas chegam. O que sobrar vai para a terra de um vaso ou de um jardim, não para o lixo.</p></section>
-  <section class="cartao texto"><h2>Para entrar em 2027 com o pé direito</h2><p>Depois da virada, veja o que o céu prepara para o seu signo no <a href="/horoscopo-2027">Horóscopo 2027</a> e o seu <a href="/numerologia-2027">número pessoal de 2027</a>. Se quiser um ritual feito com intenção, os <a href="/rituais">rituais do Mestre Alberto</a> estão no site.</p>
+  <section class="cartao texto"><h2>Para entrar em {ANO} com o pé direito</h2><p>Depois da virada, veja o que o céu prepara para o seu signo no {_lig("horoscopo", "Horóscopo")} e o seu número pessoal na {_lig("numerologia", "Numerologia")}. Se quiser um ritual feito com intenção, os <a href="/rituais">rituais do Mestre Alberto</a> estão no site.</p>
     <p>As simpatias são tradições populares e práticas simbólicas: não garantem resultados nem substituem ajuda médica, jurídica ou financeira.</p></section>
   <section class="cartao texto"><h2>Perguntas frequentes</h2>{"".join(f"<h3>{E(q)}</h3><p>{E(r)}</p>" for q, r in faq)}</section>
-  <section class="cartao" style="text-align:center"><h2>Para continuar</h2><div class="ligas"><a href="/horoscopo-2027">🔮 Horóscopo 2027</a><a href="/cor-do-ano-2027">🎨 A cor do ano 2027</a><a href="/numerologia-2027">🔢 Numerologia 2027</a><a href="/rituais">🕯️ Rituais</a><a href="/lua-para-cortar-o-cabelo">🌙 A Lua de hoje</a></div></section>
+  <section class="cartao" style="text-align:center"><h2>Para continuar</h2><div class="ligas">{_lig("horoscopo", "🔮 Horóscopo")}<a href="/{COR_PAG}">🎨 A cor do ano</a>{_lig("numerologia", "🔢 Numerologia")}<a href="/rituais">🕯️ Rituais</a><a href="/lua-para-cortar-o-cabelo">🌙 A Lua de hoje</a></div></section>
 """
 open(f"{SLUG}.html", "w", encoding="utf-8").write(cab + corpo + rod)
 
-CART = ('<!-- simpatias-ano-novo -->\n<section class="cartao" style="text-align:center;max-width:760px;margin:1.5rem auto"><h2>🎆 Simpatias de Ano Novo para 2027</h2>'
+CART = (f'<!-- simpatias-ano-novo -->\n<section class="cartao" style="text-align:center;max-width:760px;margin:1.5rem auto"><h2>🎆 Simpatias de Ano Novo para {ANO}</h2>'
         '<div class="ligas"><a href="/simpatias-de-ano-novo">Uvas, romã, lentilha, louro, a cor da roupa e o banho de ervas da virada</a></div></section>\n<!-- /simpatias-ano-novo -->\n')
 for f in ("rituais.html", "cor-do-ano-2027.html"):
     t = open(f, encoding="utf-8").read(); a = t
@@ -132,4 +173,18 @@ for f in ("rituais.html", "cor-do-ano-2027.html"):
     if i < 0: i = t.rfind("<footer")
     if i > 0: t = t[:i] + CART + t[i:]
     if t != a: open(f, "w", encoding="utf-8").write(t)
-print("simpatias-ano-novo: Lua", FASE[LX[1]], SIG[LX[0]], LX[2], "%", "(igual no Brasil)" if mesma else "(diferente no Brasil)")
+print("simpatias-ano-novo:", ANO, REG, COR_REG, "· Lua", FASE[LX[1]], SIG[LX[0]], LX[2], "%", "(igual no Brasil)" if mesma else "(diferente no Brasil)")
+
+# --publicar (timer simpatias-ano-novo, 7 de janeiro): grava e envia, como o respostas-do-dia.py
+if "--publicar" in sys.argv and "--ano" not in sys.argv:
+    import subprocess
+    g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=300)
+    g("add", f"{SLUG}.html", "rituais.html", "cor-do-ano-2027.html")
+    if g("diff", "--cached", "--quiet").returncode:
+        g("commit", "-q", "-m", f"Simpatias de Ano Novo: a página passa para {ANO} (automático)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+        for _ in range(3):
+            if g("push", "-q").returncode == 0: break
+            r = g("pull", "--rebase", "-q")
+            if r.returncode: g("rebase", "--abort")
+        else:
+            subprocess.run(["bash", "/home/ricardo/.claude/telegram-service/notify.sh", "⚠️ simpatias-ano-novo: o push falhou"])
