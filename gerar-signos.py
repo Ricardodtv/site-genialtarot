@@ -1078,6 +1078,7 @@ _sp.run(["python3", "respostas-do-dia.py"], check=False)
 _sp.run(["/home/ricardo/.venv-astro/bin/python", "signo-por-mes.py"], check=False)    # 09/12/2026 (ele): 12 páginas «Signo de quem nasce em <mês>»    # 30/11/2026: título/resposta com a data em /aniversarios e /horoscopo-de-amanha
 _sp.run(["python3", "qual-signo-combina.py"], check=False)    # 09/12/2026 (ele): 12 páginas «Qual signo combina com <signo>?» + cartões
 _sp.run(["/home/ricardo/.venv-astro/bin/python", "lua-cabelo.py"], check=False)    # 09/12/2026 (ele): /lua-para-cortar-o-cabelo + cartões em /lua e /ceu-de-hoje
+_sp.run(["python3", "cartas-ciganas-gerar.py"], check=False)    # 09/12/2026 (ele): 36 páginas das cartas do Baralho Cigano GT + cartão em /tarot-cigano
 
 # 02/11/2026: as imagens de destaque voltam a entrar nas páginas que este gerador reescreveu (imagens-destaque.py)
 import subprocess as _sp

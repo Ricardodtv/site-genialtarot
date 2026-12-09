@@ -1,0 +1,1478 @@
+[
+ {
+  "n": 1,
+  "nome": "Cavaleiro",
+  "nome_br": null,
+  "essencia": "O Cavaleiro abre o baralho a galope. Na tradição cigana, é a primeira carta a entrar no jogo e traz consigo aquilo que vem de fora: uma notícia, uma visita, um recado que corre de boca em boca. O cavalo dá-lhe velocidade, e por isso o que ele anuncia costuma acontecer em pouco tempo.\n\nNa leitura, olhe sempre para a carta que está ao lado dele, porque o Cavaleiro diz que algo chega mas não diz o quê. Pode também representar uma pessoa nova, muitas vezes jovem e cheia de energia, que entra na sua vida sem pedir licença. Perto do início da tiragem, mostra que o assunto já está em andamento.",
+  "amor": "Numa relação, o Cavaleiro traz movimento: um plano a dois, uma conversa que destrava o que estava parado, às vezes uma viagem curta. Para quem está sem par, é uma das cartas mais animadoras, porque fala de alguém que aparece de repente ou de uma mensagem que já não se esperava. Responda com calma, mas não deixe a porta fechada por orgulho.",
+  "trabalho": "Respostas a candidaturas, telefonemas de clientes, convites para reuniões fora do lugar habitual. O Cavaleiro pede rapidez de reação, porque a oportunidade que ele traz não fica muito tempo à espera. No dinheiro, indica movimento: entra e sai com facilidade. Se espera um pagamento, a carta sugere que o processo avança, mas convém confirmar os detalhes antes de contar com ele.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "O Cavaleiro empurra as coisas para a frente. A resposta tende para o sim, sobretudo quando a pergunta é sobre notícias ou contactos."
+  },
+  "combinacoes": [
+   {
+    "com": 27,
+    "texto": "Uma notícia por escrito, um documento ou uma mensagem que chega depressa."
+   },
+   {
+    "com": 3,
+    "texto": "Uma viagem próxima, ou notícias que vêm de longe."
+   },
+   {
+    "com": 24,
+    "texto": "Alguém que se aproxima com intenções de carinho, ou uma declaração de afeto."
+   },
+   {
+    "com": 6,
+    "texto": "Uma notícia confusa ou incompleta, que pede confirmação antes de qualquer reação."
+   }
+  ],
+  "conselho": "Hoje, responda às mensagens pendentes e deixe espaço na agenda para o imprevisto.",
+  "faq": [
+   {
+    "q": "O Cavaleiro representa um homem?",
+    "r": "Pode representar, sobretudo um homem jovem ou uma pessoa com muita energia. Na maioria das tiragens, porém, fala de um acontecimento, como uma notícia ou uma visita. As cartas vizinhas ajudam a perceber se se trata de alguém ou de uma situação."
+   },
+   {
+    "q": "Quanto tempo demora o que o Cavaleiro anuncia?",
+    "r": "Na tradição cigana, é uma carta rápida, que fala de dias ou de poucas semanas. Se estiver ao lado de cartas lentas, como a Montanha ou a Árvore, o ritmo abranda."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "nome": "Trevo",
+  "nome_br": null,
+  "essencia": "O Trevo é a planta que se encontra por acaso no meio da erva, e é desse modo que a sorte dele aparece: sem aviso e em pequena dose. A tradição cigana lê-o como alívio depois de um aperto, uma ajuda inesperada, um sorriso no momento certo.\n\nO traço principal do Trevo é a brevidade. A oportunidade existe, mas dura pouco, por isso a carta pede reflexos rápidos. Junto de cartas difíceis, diminui o peso delas e mostra que o problema tem saída. Junto de cartas boas, acrescenta leveza e humor. Também pode indicar jogos, apostas pequenas e situações em que o acaso tem uma palavra a dizer.",
+  "amor": "Para casais, o Trevo traz dias leves: um passeio, uma risada partilhada, uma pausa nas discussões. Aproveite, porque a carta não garante que dure. Para quem procura alguém, fala de um encontro casual e divertido, um namorico que pode alegrar a estação. Viva-o sem pressa de lhe dar nome e veja depois, com as outras cartas, se há base para mais.",
+  "trabalho": "Uma vaga que abre e fecha no mesmo dia, um cliente que aparece por acaso, uma ideia que resolve um problema antigo. O Trevo pede que diga sim depressa quando a oportunidade for boa. No dinheiro, indica um ganho pequeno ou uma despesa que acaba por ser menor do que temia. Esta carta não serve de apoio a investimentos grandes nem a riscos com o dinheiro que faz falta.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim, por pouco tempo. Se a resposta depender de agir já, as possibilidades são boas."
+  },
+  "combinacoes": [
+   {
+    "com": 31,
+    "texto": "Uma sorte maior do que o habitual, com sucesso e alegria."
+   },
+   {
+    "com": 34,
+    "texto": "Um ganho de dinheiro inesperado, quase sempre de valor modesto."
+   },
+   {
+    "com": 8,
+    "texto": "Uma fase difícil que termina com alívio."
+   },
+   {
+    "com": 20,
+    "texto": "Um encontro feliz num evento, ou sorte que chega através de outras pessoas."
+   }
+  ],
+  "conselho": "Repare nas pequenas oportunidades de hoje e aceite a ajuda que aparecer.",
+  "faq": [
+   {
+    "q": "O Trevo é uma carta de sorte no jogo?",
+    "r": "Pode ser, porque fala de acaso e de pequenas sortes. Como é uma sorte breve e de pequena dimensão, a tradição desaconselha arriscar muito com base nesta carta."
+   },
+   {
+    "q": "O Trevo anula uma carta negativa?",
+    "r": "Anular, não anula, mas alivia. Ao lado da Montanha ou da Cruz, mostra que a dificuldade tem uma brecha e que pode surgir uma ajuda."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "nome": "Navio",
+  "nome_br": null,
+  "essencia": "Um barco à vela, pronto a sair do porto. O Navio é a carta das partidas e da vontade de ver o que existe para lá do horizonte. Para os ciganos, povo de estrada, sempre teve um lugar especial: fala de viagens, de mudanças de ares e de tudo o que vem de longe.\n\nNa tiragem, indica distância, seja de quilómetros ou de sentimentos. Também é lido como comércio e trocas, porque os navios levavam mercadorias entre países. Quando aparece, convém perguntar o que está a ficar para trás e o que se procura do outro lado. Por vezes, revela apenas um desejo de mudança que ainda não saiu do papel.",
+  "amor": "Em casais que vivem longe um do outro, o Navio mostra o esforço de manter a ligação viva e a saudade que fica entre as visitas. Também pode falar de uma relação que precisa de ar novo, talvez de uma viagem a dois. Para quem está sem par, aponta para alguém de outra cidade ou de outro país, ou para um encontro que acontece fora da rotina.",
+  "trabalho": "Empresas com clientes no estrangeiro, importação, turismo, transportes e trabalho à distância estão no território desta carta. Pode indicar uma proposta noutra cidade ou a vontade de mudar de ramo. No dinheiro, o Navio fala de transferências, de valores que vêm de fora e de negócios que levam tempo a dar retorno, porque a mercadoria ainda está em viagem.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "O Navio indica movimento lento. A resposta tende para o sim, mas pede paciência ou uma mudança de lugar."
+  },
+  "combinacoes": [
+   {
+    "com": 4,
+    "texto": "Mudança de casa, ou o regresso ao lar depois de um tempo fora."
+   },
+   {
+    "com": 34,
+    "texto": "Negócios com o estrangeiro e dinheiro que vem de longe."
+   },
+   {
+    "com": 25,
+    "texto": "Um compromisso com alguém que está longe, ou um contrato com outro país."
+   },
+   {
+    "com": 32,
+    "texto": "Saudade, ou uma viagem sonhada há muito tempo."
+   }
+  ],
+  "conselho": "Permita-se olhar para além da rotina: um passeio curto ou uma conversa com alguém que vive longe pode trazer outro ponto de vista.",
+  "faq": [
+   {
+    "q": "O Navio significa sempre viagem?",
+    "r": "Nem sempre. Pode falar de distância emocional, de saudade ou de um desejo de mudança. As cartas à volta mostram se a viagem é física."
+   },
+   {
+    "q": "O Navio fala de emigração?",
+    "r": "Pode falar, sobretudo junto da Casa, da Cegonha ou da Âncora. Nesses casos, indica a vontade de construir a vida noutro lugar e o tempo que essa decisão leva a amadurecer."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "nome": "Casa",
+  "nome_br": null,
+  "essencia": "A Casa é o ponto fixo do baralho. Representa as quatro paredes onde se vive, e também a família, os hábitos e aquilo que dá sensação de abrigo. Na leitura cigana, é uma carta favorável, porque fala de chão firme.\n\nQuando sai, a pergunta costuma estar ligada a assuntos domésticos: obras, comprar ou alugar, a convivência com os familiares. Se as cartas próximas forem pesadas, mostra que o problema está dentro de portas. Se forem leves, confirma estabilidade. A Casa também pode representar a própria pessoa que consulta, o seu corpo e o seu espaço íntimo, o lugar de onde parte para tudo o resto.",
+  "amor": "Para quem vive uma relação, a Casa fala de vida partilhada, de rotinas que dão conforto e, por vezes, da decisão de morar juntos. Também mostra como a família influencia o casal. Para quem está sem par, sugere que alguém pode chegar através do círculo familiar ou dos vizinhos, e lembra que primeiro convém sentir-se bem no próprio espaço.",
+  "trabalho": "Empresas familiares, trabalho a partir de casa, imobiliário e decoração estão no território desta carta. Indica um emprego estável, onde se sabe com o que se conta. No dinheiro, a Casa aconselha prudência e fala de bens duradouros: poupança, pagamento da habitação, despesas do lar. É boa altura para organizar as contas da família e rever o orçamento do mês.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "A Casa responde com um sim tranquilo, sobretudo quando a pergunta é sobre estabilidade, família ou um imóvel."
+  },
+  "combinacoes": [
+   {
+    "com": 17,
+    "texto": "Mudança de casa, obras ou uma renovação no lar."
+   },
+   {
+    "com": 35,
+    "texto": "Segurança duradoura, ficar no mesmo lugar por muito tempo."
+   },
+   {
+    "com": 23,
+    "texto": "Desgaste familiar, ou problemas na casa que se vão acumulando."
+   },
+   {
+    "com": 24,
+    "texto": "Um lar feliz, com amor em família."
+   }
+  ],
+  "conselho": "Dedique uns minutos a pôr ordem no seu espaço; um canto arrumado ajuda a pensar com mais calma.",
+  "faq": [
+   {
+    "q": "A Casa pode falar de compra de imóvel?",
+    "r": "Pode, sobretudo ao lado do Anel, da Chave ou dos Peixes. Mostra que o tema está em cima da mesa; a decisão e os prazos dependem das outras cartas e de uma boa análise das contas."
+   },
+   {
+    "q": "A Casa representa a família de origem?",
+    "r": "Pode representar tanto a família de onde a pessoa vem como a que construiu. A Árvore e os Lírios, por perto, reforçam a ideia de raízes e de família alargada."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "nome": "Árvore",
+  "nome_br": null,
+  "essencia": "Raízes fundas, tronco grosso, folhas que se renovam todos os anos. A Árvore é a carta do que cresce devagar e se mantém de pé. Na tradição cigana, liga-se à vitalidade, aos antepassados e àquilo que se herda da família, no carácter e nas histórias.\n\nAo aparecer, lembra que certos assuntos não se resolvem de um dia para o outro. Pede tempo, rega e cuidado. Também é lida como um convite a olhar pelo bem-estar: dormir, comer com calma, descansar. Se a pergunta envolver saúde, a Árvore aconselha uma visita ao médico e não substitui essa conversa. Ao lado de cartas positivas, fala de solidez e de bases firmes.",
+  "amor": "Para casais, a Árvore descreve um laço com raízes, construído ao longo dos anos, que aguenta as tempestades. Pode ser um momento de cuidar um do outro com mais atenção. Para quem está sem par, mostra que um sentimento precisa de tempo para crescer e que pode nascer de uma amizade antiga. Vale a pena olhar primeiro para si e para o que lhe faz bem.",
+  "trabalho": "É a carta da carreira construída passo a passo: estudos longos, projetos de anos, um emprego onde se cresce devagar. Áreas ligadas à natureza, ao cuidado e ao bem-estar também ficam sob esta carta. No dinheiro, aconselha investimentos pacientes e poupança regular. O retorno chega ao ritmo das estações, por isso não adianta arrancar a planta para ver se já tem raiz.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "A resposta é positiva a longo prazo. Se a pergunta for sobre algo imediato, a Árvore pede mais tempo."
+  },
+  "combinacoes": [
+   {
+    "com": 36,
+    "texto": "Cansaço que pede descanso e cuidado; se houver queixas, é hora de falar com o médico."
+   },
+   {
+    "com": 31,
+    "texto": "Vitalidade em alta e boa energia para os projetos."
+   },
+   {
+    "com": 4,
+    "texto": "Raízes familiares, tradições e a herança da família."
+   },
+   {
+    "com": 13,
+    "texto": "Algo novo que cresce sobre bases boas."
+   }
+  ],
+  "conselho": "Dê ao seu corpo o que ele pede hoje: água, uma pausa, um pouco de ar livre.",
+  "faq": [
+   {
+    "q": "A Árvore fala de doença?",
+    "r": "Na tradição, a Árvore representa a vitalidade e a forma como cuidamos de nós. Ao lado de cartas pesadas, pode sugerir cansaço ou necessidade de atenção ao corpo, mas nunca serve de diagnóstico. Qualquer preocupação com a saúde deve ser levada a um médico."
+   },
+   {
+    "q": "A Árvore é uma carta lenta?",
+    "r": "É uma das cartas mais lentas do baralho. Fala de meses ou de anos, de coisas que precisam de amadurecer antes de dar fruto."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "nome": "Nuvens",
+  "nome_br": null,
+  "essencia": "Nuvens escuras de um lado, céu limpo do outro: é assim que muitas versões do baralho desenham esta carta. Na tradição cigana, o lado para onde as nuvens pesam ajuda a ler a tiragem. As cartas que ficam do lado escuro são as mais afetadas pela confusão, e as do lado claro mostram por onde vem a clareza.\n\nAs Nuvens falam de incerteza, de pensamentos às voltas e de informação incompleta. São passageiras por natureza: o vento muda e o céu abre. Quando surgem, a melhor atitude é esperar por mais dados antes de agir e desconfiar das conclusões tiradas à pressa.",
+  "amor": "Numa relação, as Nuvens mostram mal-entendidos, ciúmes sem fundamento ou um sentimento que nenhum dos dois consegue pôr em palavras. Falar com calma desfaz grande parte da neblina. Para quem está sem par, indicam que alguém lhe agrada mas ainda não se percebe a intenção dessa pessoa. Antes de entregar o coração, espere que as coisas fiquem mais claras.",
+  "trabalho": "Reestruturações por anunciar, chefes que mudam de ideias, projetos sem objetivos definidos. As Nuvens desaconselham assinar contratos ou mudar de emprego enquanto falta informação. No dinheiro, pedem atenção a contas confusas, letras pequenas e promessas vagas. Peça tudo por escrito, faça perguntas e adie as decisões grandes até o cenário clarear.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "Por agora, não. Falta informação para uma resposta segura; volte a perguntar quando a situação estiver mais clara."
+  },
+  "combinacoes": [
+   {
+    "com": 31,
+    "texto": "A confusão desfaz-se e a clareza chega depois da dúvida."
+   },
+   {
+    "com": 14,
+    "texto": "Um engano disfarçado, alguém que esconde as intenções."
+   },
+   {
+    "com": 26,
+    "texto": "Um segredo que gera confusão, ou informação que ainda está escondida."
+   },
+   {
+    "com": 12,
+    "texto": "Conversas confusas, boatos e nervosismo."
+   }
+  ],
+  "conselho": "Se a cabeça estiver confusa, adie as decisões importantes; escreva as dúvidas num papel e deixe-as assentar.",
+  "faq": [
+   {
+    "q": "As Nuvens são uma carta má?",
+    "r": "São uma carta de alerta. Indicam dúvida passageira e pedem cautela, e a própria imagem mostra um céu que acaba por abrir."
+   },
+   {
+    "q": "Para que lado ficam as Nuvens na tiragem?",
+    "r": "Em muitos baralhos, um lado da carta é mais escuro. As cartas desse lado sofrem mais com a confusão, e as do lado claro apontam para a saída."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "nome": "Serpente",
+  "nome_br": "Cobra",
+  "essencia": "A Serpente (Cobra) avança em zigue-zague, nunca em linha reta. Por isso, na tradição cigana, é a carta dos desvios, das complicações e dos caminhos que se alongam. Representa também a inteligência fria, a capacidade de se adaptar e de ver o que escapa aos outros.\n\nMuitas vezes, a carta descreve uma pessoa, frequentemente uma mulher, que mexe com a situação: uma rival, uma conselheira astuta, alguém que sabe mais do que diz. Tem ainda uma face sensual, ligada ao desejo e à atração. Na leitura, a Serpente pede prudência e olho vivo. O objetivo pode ser alcançado, mas por uma estrada mais comprida.",
+  "amor": "Em relações estabelecidas, a Serpente pode apontar ciúmes, uma terceira pessoa ou jogos de poder entre os dois. Também fala de uma atração intensa, difícil de controlar. Para quem está sem par, mostra alguém sedutor, que desperta muito interesse mas talvez traga complicações. Observe os atos dessa pessoa mais do que as palavras e não entre em competições.",
+  "trabalho": "Rivalidade entre colegas, intrigas no local de trabalho, processos burocráticos que dão voltas. A Serpente também protege quem trabalha com estratégia, diplomacia ou negociações difíceis, porque valoriza a inteligência. No dinheiro, pede cuidado com contratos complicados e com quem promete ganhos fáceis. Leia tudo duas vezes e conte com mais tempo do que o previsto.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "A tendência é para o não, ou para um sim que chega por caminhos complicados e com atraso."
+  },
+  "combinacoes": [
+   {
+    "com": 29,
+    "texto": "Uma mulher astuta, uma rival ou uma conselheira com muita experiência."
+   },
+   {
+    "com": 25,
+    "texto": "Um compromisso com complicações, por vezes um triângulo amoroso."
+   },
+   {
+    "com": 24,
+    "texto": "Um desejo forte que complica o coração, com ciúme à mistura."
+   },
+   {
+    "com": 22,
+    "texto": "Desvios e rodeios: o caminho escolhido dá mais voltas do que parecia."
+   }
+  ],
+  "conselho": "Hoje, ouça mais do que fala e guarde para si os planos que ainda estão a meio.",
+  "faq": [
+   {
+    "q": "A Serpente representa sempre uma mulher?",
+    "r": "Nem sempre. Em muitas leituras fala de uma mulher experiente ou rival, mas pode representar qualquer pessoa astuta, ou simplesmente uma situação cheia de voltas."
+   },
+   {
+    "q": "A Serpente indica traição?",
+    "r": "Pode sugerir falta de lealdade, sobretudo ao lado do Anel ou do Cão. Antes de concluir, veja as cartas à volta e procure provas; muitas vezes a carta fala apenas de complicações e de atrasos."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "nome": "Caixão",
+  "nome_br": null,
+  "essencia": "Na tradição cigana, o Caixão fala de transformação. É a caixa onde se guarda o que terminou para que o novo possa entrar, e nunca deve ser lido como morte física. A imagem assusta à primeira vista, mas o sentido é o de um encerramento.\n\nRepresenta o cansaço e a sensação de que algo já não tem força para continuar. Quando aparece, mostra um ciclo a fechar: uma fase da vida, um hábito, uma relação, um projeto. Esse fecho custa e, ao mesmo tempo, liberta espaço. A carta pede que se aceite o fim em vez de o arrastar. As cartas que vêm depois indicam o que pode nascer dessa mudança, e por isso convém lê-las com atenção.",
+  "amor": "Para quem está numa relação, o Caixão mostra um ponto de viragem. Pode ser o fim de uma fase difícil, ou o sinal de que a relação precisa de mudar muito para continuar. Para quem está sem par, ajuda a fechar a porta a uma história antiga que ainda pesa. Dê tempo ao coração antes de abrir espaço a outra pessoa.",
+  "trabalho": "Projetos que terminam, um contrato que não é renovado, uma função que deixou de fazer sentido. O Caixão também pode indicar uma pausa forçada para recuperar forças. No dinheiro, aconselha cortar despesas que já não servem e fechar dívidas antigas. É altura de arrumar e encerrar, para que a próxima fase comece com menos peso.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "O Caixão responde que não, ou que o assunto da pergunta já cumpriu o seu ciclo."
+  },
+  "combinacoes": [
+   {
+    "com": 13,
+    "texto": "Um recomeço depois de um fim."
+   },
+   {
+    "com": 17,
+    "texto": "Uma transformação que traz melhoria."
+   },
+   {
+    "com": 4,
+    "texto": "O fim de uma fase no lar, ou a saída de uma casa."
+   },
+   {
+    "com": 31,
+    "texto": "Renovação: a energia volta depois de um período de cansaço."
+   }
+  ],
+  "conselho": "Escolha hoje uma coisa pequena que já não lhe serve e deixe-a ir.",
+  "faq": [
+   {
+    "q": "O Caixão significa morte?",
+    "r": "Não. No Baralho Cigano, o Caixão fala de fins de ciclo, de cansaço e de transformação. Nunca deve ser interpretado como morte física."
+   },
+   {
+    "q": "O Caixão pode ter um sentido positivo?",
+    "r": "Pode. Ao lado de cartas difíceis, mostra que esse problema chega ao fim. Também indica o momento de largar o que pesa para dar lugar ao que é novo."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "nome": "Buquê",
+  "nome_br": "Flores, Ramo",
+  "essencia": "Um ramo de flores oferecido: é difícil pensar em imagem mais simpática. O Buquê (Flores) é uma das cartas mais alegres do baralho cigano e fala de tudo o que se recebe com um sorriso. Pode ser um presente, um elogio, um convite para uma festa ou um gesto de gentileza de alguém inesperado.\n\nNa leitura, embeleza as cartas que estão ao lado e suaviza as que são pesadas. Também representa a beleza, o gosto pelas artes e o cuidado com a aparência. Quando surge, lembra que o reconhecimento existe e que vale a pena aceitá-lo sem falsa modéstia. Algumas leituras ligam-no ainda à gratidão.",
+  "amor": "Para casais, o Buquê traz carinho, surpresas e atenção às pequenas coisas: flores, um jantar, uma palavra doce. É um bom momento para celebrar datas especiais. Para quem está sem par, fala de admiração, de alguém que repara em você e o demonstra com gentileza. Um convite pode trazer um encontro agradável. Aceite os elogios sem desconfiar logo de início.",
+  "trabalho": "Reconhecimento pelo trabalho feito, um elogio da chefia, um ambiente agradável entre colegas. É também a carta de quem trabalha com beleza, flores, estética, moda ou eventos. No dinheiro, pode indicar um bónus, um presente em dinheiro ou um pagamento que chega com boa vontade. Aproveite a boa imagem do momento para apresentar ideias.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim, e com alegria. O Buquê dá à pergunta uma resposta favorável e agradável."
+  },
+  "combinacoes": [
+   {
+    "com": 24,
+    "texto": "Uma declaração de afeto, amor demonstrado com gestos bonitos."
+   },
+   {
+    "com": 20,
+    "texto": "Uma festa, uma celebração com muita gente."
+   },
+   {
+    "com": 25,
+    "texto": "Um pedido de compromisso ou a celebração de uma união."
+   },
+   {
+    "com": 28,
+    "texto": "Um homem gentil, ou um presente que vem de um homem."
+   }
+  ],
+  "conselho": "Faça hoje um gesto gentil sem esperar nada em troca, e aceite com gosto o que lhe oferecerem.",
+  "faq": [
+   {
+    "q": "O que significa o Buquê numa tiragem de amor?",
+    "r": "Indica carinho, admiração e gestos de atenção. Ao lado do Coração ou do Anel, reforça a ideia de um sentimento sincero que se mostra de forma bonita."
+   },
+   {
+    "q": "O Buquê também pode falar de uma mulher?",
+    "r": "Em algumas leituras representa uma mulher bonita ou gentil. Na maior parte das vezes, fala de presentes, convites e alegria."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "nome": "Foice",
+  "nome_br": null,
+  "essencia": "A Foice serve para ceifar o trigo, e por isso tem dois lados: o corte e a colheita. Na tradição cigana é uma carta rápida, que fala de decisões tomadas de repente, de acontecimentos que interrompem o que estava em curso e de separações. Também pede cuidado com gestos impulsivos e com objetos cortantes.\n\nAo ler, olhe para a carta que fica do lado da lâmina, porque é essa que sofre o corte. Ao lado de cartas de trabalho e de dinheiro, a Foice pode mostrar a hora de colher o resultado de um esforço longo. O tempo dela é curto e o efeito é imediato, por isso raramente fala de processos lentos.",
+  "amor": "Numa relação, pode indicar uma decisão brusca, uma discussão que corta o diálogo ou uma separação. Também pode ser o momento de cortar um hábito que magoa os dois. Para quem está sem par, mostra uma atração súbita, ou a coragem de cortar de vez com uma história passada. Antes de agir por impulso, conte até dez.",
+  "trabalho": "Cortes de pessoal, cancelamentos, mudanças de planos anunciadas sem aviso. Ao mesmo tempo, a Foice favorece a colheita: receber o prémio de um projeto, fechar um negócio que estava maduro. No dinheiro, indica cortes de despesas ou uma decisão financeira rápida. Pondere bem antes de cortar algo que ainda pode dar fruto.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "Se a pergunta é sobre começar algo, a resposta tende para o não. Se é sobre terminar ou colher resultados, a Foice diz que sim, e depressa."
+  },
+  "combinacoes": [
+   {
+    "com": 25,
+    "texto": "Um compromisso que se rompe, ou um contrato cancelado."
+   },
+   {
+    "com": 24,
+    "texto": "Um desgosto amoroso ou um sentimento cortado de repente."
+   },
+   {
+    "com": 34,
+    "texto": "Um corte no dinheiro, ou a colheita financeira de um esforço."
+   },
+   {
+    "com": 11,
+    "texto": "Uma discussão forte que corta a relação ou o diálogo."
+   }
+  ],
+  "conselho": "Decida o que tem de ser decidido, mas deixe passar a irritação antes de agir.",
+  "faq": [
+   {
+    "q": "A Foice indica separação?",
+    "r": "Pode indicar, sobretudo ao lado do Anel ou do Coração. Também fala de cortes necessários e de colheita; as cartas à volta mostram de que lado da lâmina está a situação."
+   },
+   {
+    "q": "A Foice fala de cirurgia?",
+    "r": "Algumas leituras tradicionais fazem essa associação, mas o Baralho Cigano não serve para diagnósticos. Qualquer dúvida sobre saúde deve ser esclarecida com um médico."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "nome": "Chicote",
+  "nome_br": null,
+  "essencia": "O Chicote é feito de tiras trançadas e fala de movimento repetido: bater, voltar, bater outra vez. Na tradição cigana representa discussões, tensão e situações que se repetem como um ciclo difícil de quebrar. Também se liga à energia física, ao exercício e a uma força que precisa de ser bem orientada.\n\nNa leitura, mostra onde há atrito e onde há palavras duras. Pode indicar críticas, debates e um ambiente agitado. Ao lado de cartas de afeto, ganha um tom de paixão intensa. A carta pede que se olhe para os padrões que se repetem e se pergunte o que está a alimentar o conflito, para conseguir sair dele.",
+  "amor": "Em casais, o Chicote revela discussões que voltam sempre ao mesmo tema, tensão acumulada ou uma paixão muito física. Vale a pena perceber o que está por trás de cada discussão. Para quem está sem par, pode indicar atração intensa e rápida, ou o hábito de repetir o mesmo tipo de relação. Respeite os seus limites e afaste-se de qualquer situação de agressão.",
+  "trabalho": "Pressão de prazos, tarefas repetitivas, discussões em reuniões, críticas das chefias. O Chicote também favorece trabalhos físicos e quem precisa de disciplina e treino. No dinheiro, pode indicar desacordos sobre contas ou dívidas cobradas com insistência. Ponha as regras por escrito e evite responder a quente quando o assunto é dinheiro.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "Tende para o não, porque a situação está carregada de tensão. Um sim só aparece depois de muita insistência."
+  },
+  "combinacoes": [
+   {
+    "com": 12,
+    "texto": "Uma discussão acesa, com troca de palavras duras."
+   },
+   {
+    "com": 24,
+    "texto": "Uma paixão intensa, ou um conflito dentro do amor."
+   },
+   {
+    "com": 4,
+    "texto": "Discussões em família ou tensão dentro de casa."
+   },
+   {
+    "com": 15,
+    "texto": "Pressão de alguém com autoridade."
+   }
+  ],
+  "conselho": "Antes de responder a uma provocação hoje, respire fundo e guarde a resposta para mais tarde.",
+  "faq": [
+   {
+    "q": "O Chicote fala de violência?",
+    "r": "Fala sobretudo de discussões e de tensão. Se a tiragem e a sua vida mostrarem sinais de agressão, a prioridade é procurar ajuda e proteger-se."
+   },
+   {
+    "q": "O Chicote pode ser positivo?",
+    "r": "Pode. Fala de energia, de disciplina e de exercício físico, e ao lado de cartas de amor descreve uma paixão viva."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "nome": "Pássaros",
+  "nome_br": null,
+  "essencia": "Dois pássaros pousados num ramo, a conversar sem parar. Na tradição cigana, esta carta representa a palavra falada: telefonemas, conversas, visitas curtas, rumores. Como os pássaros andam muitas vezes aos pares, também pode falar de um casal ou de dois irmãos.\n\nO lado menos fácil da carta é o nervosismo. Pássaros agitados lembram pensamentos que não param, preocupação e ansiedade antes de um acontecimento. Na leitura, mostra se há diálogo ou apenas ruído, e as cartas vizinhas dão o tom da conversa. Junto de cartas alegres, fala de boas notícias contadas de viva voz; junto de cartas pesadas, de boatos.",
+  "amor": "Numa relação, os Pássaros pedem diálogo: falar do que incomoda antes que vire ansiedade. Também mostram trocas de mensagens carinhosas e conversas longas. Para quem está sem par, falam de conversas animadas com alguém novo, de um encontro combinado ao telefone ou de um namoro que começa pelas palavras. Repare se as palavras combinam com as atitudes.",
+  "trabalho": "Reuniões, entrevistas, telefonemas, negociações. A carta favorece quem trabalha com a voz, com vendas ou com atendimento. Também avisa para conversas de corredor e para a tendência de falar mais do que se deve. No dinheiro, indica negociações de preços e acordos verbais. Confirme sempre por escrito o que ficou combinado de viva voz.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "Depende da conversa. A resposta sai de um diálogo que ainda falta ter."
+  },
+  "combinacoes": [
+   {
+    "com": 25,
+    "texto": "Uma conversa sobre compromisso, ou a negociação de um contrato."
+   },
+   {
+    "com": 6,
+    "texto": "Preocupação, ansiedade e pensamentos que não param."
+   },
+   {
+    "com": 20,
+    "texto": "Falatório em público, ou uma conversa em grupo."
+   },
+   {
+    "com": 33,
+    "texto": "Uma conversa que resolve o assunto."
+   }
+  ],
+  "conselho": "Telefone hoje a quem lhe faz falta e, se a ansiedade apertar, faça uma pausa longe do telefone.",
+  "faq": [
+   {
+    "q": "Os Pássaros representam um casal?",
+    "r": "Em muitas leituras, sim, sobretudo um casal mais velho ou duas pessoas muito ligadas. Noutras, falam apenas de conversas e contactos."
+   },
+   {
+    "q": "Os Pássaros indicam ansiedade?",
+    "r": "É um dos sentidos da carta. Quando surgem com as Nuvens ou com os Ratos, indicam preocupação e pensamentos acelerados, e pedem momentos de silêncio e de descanso."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "nome": "Criança",
+  "nome_br": null,
+  "essencia": "A Criança é a carta do começo. Traz a curiosidade de quem vê o mundo pela primeira vez, a franqueza e a confiança sem cálculo. Na tradição cigana, representa tudo o que ainda é pequeno: um plano que nasce, uma relação recente, uma fase em que se aprende.\n\nPode também falar de uma criança real, de um filho, de um neto ou do desejo de ter filhos, sobretudo se aparecer ao lado da Cegonha. Às vezes descreve a parte de nós que precisa de brincar e de se sentir protegida. O seu conselho é olhar o assunto com olhos novos e aceitar que qualquer início pede cuidado.",
+  "amor": "Para casais, a Criança pode indicar um recomeço, uma fase de redescobrir o outro com leveza, ou o tema dos filhos. Para quem está sem par, fala de um namoro no início, de sentimentos sinceros e de alguma ingenuidade. Avance com confiança e devagar, deixando a relação crescer sem a carregar de expectativas logo nos primeiros encontros.",
+  "trabalho": "Um emprego novo, um curso, um projeto pequeno que pode crescer. A Criança favorece quem trabalha com crianças, ensino ou atividades criativas. Também mostra falta de experiência, por isso é tempo de fazer perguntas e aprender com quem sabe. No dinheiro, aponta para valores pequenos e começos modestos. Comece com o que tem e vá ajustando.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim, embora seja um sim pequeno e ainda no início: o assunto precisa de cuidado para crescer."
+  },
+  "combinacoes": [
+   {
+    "com": 17,
+    "texto": "Um nascimento, ou uma mudança que abre um novo começo."
+   },
+   {
+    "com": 18,
+    "texto": "Uma amizade nova e sincera."
+   },
+   {
+    "com": 26,
+    "texto": "Aprendizagem e estudos que começam."
+   },
+   {
+    "com": 4,
+    "texto": "Uma casa nova, ou a família com crianças."
+   }
+  ],
+  "conselho": "Experimente hoje algo novo, mesmo que seja pequeno, com a curiosidade de quem aprende.",
+  "faq": [
+   {
+    "q": "A Criança anuncia uma gravidez?",
+    "r": "Pode tocar no tema, sobretudo ao lado da Cegonha, mas o Baralho Cigano não confirma gravidezes. Na maior parte das leituras, fala de começos e de projetos novos."
+   },
+   {
+    "q": "A Criança representa uma pessoa?",
+    "r": "Pode representar um filho, um neto ou uma pessoa jovem. Também pode descrever alguém de natureza inocente e sincera, seja qual for a idade."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "nome": "Raposa",
+  "nome_br": null,
+  "essencia": "A Raposa vive de astúcia. Na tradição cigana, é a carta da esperteza, do cálculo e da desconfiança. Quando aparece, convida a olhar com mais atenção, porque alguma coisa ou alguém pode não estar a mostrar o rosto verdadeiro.\n\nA Raposa tem também um lado útil. Representa a capacidade de se defender, de pensar em estratégia e de trabalhar por conta própria. Para muitos leitores, é a carta do emprego, porque fala do esforço diário para garantir o sustento. Na leitura, a sua posição indica onde está o risco de engano. Perto da carta que representa quem consulta, pede que reveja as próprias escolhas antes de culpar os outros.",
+  "amor": "Numa relação, a Raposa aponta para segredos, meias verdades ou alguém que joga com os sentimentos do outro. Pode também mostrar desconfiança sem motivo. Para quem está sem par, alerta para pessoas encantadoras que escondem intenções. Conheça a pessoa com tempo, faça perguntas e confie no que observa ao longo das semanas.",
+  "trabalho": "Colegas que puxam o tapete, propostas com armadilhas, concorrência desleal. Ao mesmo tempo, a Raposa favorece quem trabalha por conta própria e quem precisa de estratégia. No dinheiro, pede cuidado redobrado com golpes, investimentos milagrosos e contas mal explicadas. Verifique a origem de cada proposta antes de entregar dados ou dinheiro.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "A resposta tende para o não, ou para a necessidade de confirmar tudo antes de avançar."
+  },
+  "combinacoes": [
+   {
+    "com": 18,
+    "texto": "Um falso amigo, alguém próximo que não merece toda a confiança."
+   },
+   {
+    "com": 27,
+    "texto": "Um documento duvidoso ou uma mensagem enganadora."
+   },
+   {
+    "com": 34,
+    "texto": "Um golpe financeiro, ou dinheiro de origem pouco clara."
+   },
+   {
+    "com": 28,
+    "texto": "Um homem que não mostra tudo o que pensa ou faz."
+   }
+  ],
+  "conselho": "Antes de aceitar uma proposta hoje, faça uma pergunta a mais e confirme a fonte.",
+  "faq": [
+   {
+    "q": "A Raposa significa traição?",
+    "r": "Pode indicar engano ou falta de lealdade, e também fala de desconfiança e de estratégia. As cartas à volta mostram se o perigo está nos outros ou na própria desconfiança."
+   },
+   {
+    "q": "Por que razão a Raposa fala de emprego?",
+    "r": "Em várias escolas de leitura, a Raposa representa o trabalho diário e o esforço para garantir o sustento. Por isso, numa pergunta sobre trabalho, nem sempre é um sinal negativo."
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "nome": "Urso",
+  "nome_br": null,
+  "essencia": "Grande, pesado e protetor das crias: o Urso representa a força que impõe respeito. Na tradição cigana, é a carta da autoridade, do poder e de quem tem a última palavra, seja um chefe ou uma figura protetora da família.\n\nO Urso lembra também que a força em excesso sufoca. Pode indicar alguém possessivo, ciumento ou dominador. Liga-se ainda a assuntos de dinheiro, a reservas guardadas e à gestão de bens. Na leitura, mostra quem manda na situação e se essa força protege ou pesa. Ao lado de cartas positivas, é apoio sólido e presença em quem se pode confiar nos momentos difíceis.",
+  "amor": "Numa relação, o Urso mostra proteção e cuidado, que podem resvalar para o ciúme e o controlo. Convém perceber onde acaba o cuidado e começa a posse. Para quem está sem par, fala de alguém mais velho ou com posição social, que transmite segurança. Escolha uma pessoa que respeite o seu espaço e a sua liberdade.",
+  "trabalho": "Chefias, pessoas influentes, investidores. O Urso favorece cargos de liderança e quem tem pessoas a seu cargo. No dinheiro, é uma das cartas mais fortes do baralho: fala de reservas, de património e de poupanças bem geridas. Também pede atenção a abusos de poder. Procure o apoio de quem tem influência e mantenha a sua independência.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim, sobretudo se a pergunta envolver dinheiro ou o apoio de alguém com autoridade."
+  },
+  "combinacoes": [
+   {
+    "com": 34,
+    "texto": "Finanças sólidas e dinheiro bem guardado."
+   },
+   {
+    "com": 19,
+    "texto": "Autoridade de uma instituição, ou uma chefia numa grande empresa ou no Estado."
+   },
+   {
+    "com": 29,
+    "texto": "Uma mulher forte, ou uma mãe muito protetora."
+   },
+   {
+    "com": 7,
+    "texto": "Alguém com muita influência e astúcia, que convém conhecer bem."
+   }
+  ],
+  "conselho": "Hoje, faça valer a sua opinião com firmeza e calma, sem levantar a voz.",
+  "faq": [
+   {
+    "q": "O Urso representa o chefe?",
+    "r": "É uma das leituras mais comuns. Pode ser o chefe, ou qualquer pessoa com autoridade sobre o assunto, como um pai, uma mãe ou alguém influente."
+   },
+   {
+    "q": "O Urso fala de dinheiro?",
+    "r": "Sim. Em muitas escolas é a carta das finanças e das reservas. Ao lado dos Peixes, reforça a ideia de estabilidade financeira."
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "nome": "Estrela",
+  "nome_br": null,
+  "essencia": "Uma estrela que brilha no céu escuro sempre guiou os viajantes. No baralho cigano, a Estrela tem esse mesmo papel: mostra o rumo certo, traz esperança e indica proteção espiritual. Costuma aparecer quando se precisa de fé num bom desfecho.\n\nNa leitura, ilumina as cartas à volta e mostra que o desejo tem possibilidade de se realizar, desde que haja persistência. Também fala de inspiração, de criatividade e de intuição. Pode indicar visibilidade e reconhecimento público, sobretudo ao lado do Jardim. A carta pede que se confie na própria orientação interior e que se dê atenção aos sinais que vão surgindo no dia a dia.",
+  "amor": "Para casais, a Estrela traz harmonia e a sensação de que o caminho a dois tem sentido. É um bom momento para sonhar juntos e fazer planos. Para quem está sem par, mostra que o desejo de encontrar alguém pode concretizar-se. A carta pede abertura e confiança, sem desistir de procurar uma relação à altura do que sente.",
+  "trabalho": "Projetos criativos e carreiras ligadas à imagem, à internet, à astrologia ou à arte ganham com esta carta. A Estrela mostra visibilidade, boas ideias e orientação clara. No dinheiro, indica que as escolhas bem pensadas podem ter bom resultado. Aproveite a inspiração para preparar os próximos passos e mostrar o seu trabalho a mais gente.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim. A Estrela é das respostas mais favoráveis do baralho e pede apenas confiança e persistência."
+  },
+  "combinacoes": [
+   {
+    "com": 20,
+    "texto": "Sucesso público e reconhecimento de muita gente."
+   },
+   {
+    "com": 8,
+    "texto": "Esperança renovada depois de um fim ou de uma perda."
+   },
+   {
+    "com": 26,
+    "texto": "Estudos espirituais e conhecimento que inspira."
+   },
+   {
+    "com": 32,
+    "texto": "Intuição forte e reconhecimento pelo talento."
+   }
+  ],
+  "conselho": "Pense hoje no que deseja de verdade e dê um passo concreto nessa direção.",
+  "faq": [
+   {
+    "q": "A Estrela é uma carta de proteção?",
+    "r": "Na tradição cigana, sim. Fala de proteção espiritual e de orientação, e muitas pessoas a veem como sinal de que não estão a caminhar sem rumo."
+   },
+   {
+    "q": "A Estrela fala de sonhos que se realizam?",
+    "r": "Fala de desejos com possibilidade de se cumprir, quando há esforço e persistência. A carta dá esperança, e o caminho continua a depender das escolhas feitas no dia a dia."
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "nome": "Cegonha",
+  "nome_br": null,
+  "essencia": "A Cegonha regressa todos os anos ao mesmo ninho, depois de longas viagens. Na tradição cigana, é a carta da mudança para melhor e da renovação. Traz ar novo, uma fase diferente e a sensação de que as coisas começam a mexer.\n\nPode falar de mudança de casa, de cidade, de emprego ou de hábitos. Também está ligada a nascimentos, em sentido literal ou simbólico, sobretudo perto da Criança. Na leitura, mostra uma situação em transformação, e essa transformação tende a ser favorável. Pede que se aceite a mudança com flexibilidade e que se largue o que já não acompanha o novo ritmo.",
+  "amor": "Numa relação, a Cegonha pode marcar uma etapa nova: ir viver juntos, mudar de casa, renovar a forma de estar a dois. Para quem está sem par, fala de alguém que surge com a mudança, talvez num lugar novo, ou de uma mudança de atitude que abre o coração. Dê espaço ao que se está a renovar.",
+  "trabalho": "Mudança de funções, transferência para outro departamento ou outra cidade, regresso a uma área que se tinha deixado. A Cegonha favorece transições e promoções. No dinheiro, mostra melhorias graduais, por exemplo uma reorganização das contas que traz alívio. Esteja disponível para mudar a forma de trabalhar e aprender novas ferramentas.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim, com mudança. A resposta é favorável, desde que aceite que as coisas não fiquem como estão."
+  },
+  "combinacoes": [
+   {
+    "com": 4,
+    "texto": "Mudança de casa ou obras no lar."
+   },
+   {
+    "com": 13,
+    "texto": "Um nascimento, ou um recomeço cheio de vida."
+   },
+   {
+    "com": 3,
+    "texto": "Uma mudança para longe, às vezes para outro país."
+   },
+   {
+    "com": 25,
+    "texto": "Uma fase nova na relação, ou a renovação de um compromisso."
+   }
+  ],
+  "conselho": "Mude hoje um pequeno hábito, como o caminho que faz todos os dias, e repare no que isso traz.",
+  "faq": [
+   {
+    "q": "A Cegonha fala de gravidez?",
+    "r": "Pode falar, sobretudo ao lado da Criança, mas não confirma nada por si só. Na maior parte das leituras, indica mudanças e renovação."
+   },
+   {
+    "q": "A Cegonha indica mudança de casa?",
+    "r": "É um dos significados mais conhecidos. Ao lado da Casa, a ideia de mudança de residência ou de obras fica reforçada."
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "nome": "Cão",
+  "nome_br": "Cachorro",
+  "essencia": "O Cão (Cachorro) é o companheiro que fica ao lado nos dias bons e nos maus. Na tradição cigana, simboliza a amizade verdadeira, a lealdade e a confiança. Muitas vezes representa uma pessoa concreta: um amigo de longa data, um familiar próximo, um colega com quem se pode contar.\n\nNa leitura, o Cão mostra onde está o apoio. Ao lado de cartas positivas, reforça a ajuda que vem de quem gosta de nós. Ao lado de cartas de engano, como a Raposa ou a Serpente, pede que se observe se essa lealdade é real. Também pode falar de animais de estimação e do carinho que trazem à casa.",
+  "amor": "Para casais, o Cão descreve um parceiro leal e uma relação baseada em companheirismo e confiança. Pode indicar uma fase tranquila e de muita cumplicidade. Para quem está sem par, aponta para uma amizade que pode transformar-se em amor, ou para alguém do círculo de amigos. Repare em quem já está por perto há algum tempo.",
+  "trabalho": "Um colega de confiança, um sócio fiel, um mentor que dá a mão. O Cão favorece o trabalho em grupo e as profissões de serviço, de ajuda e de cuidado com animais. No dinheiro, indica ajuda de amigos ou empréstimos entre pessoas próximas. Combine tudo com clareza para que o dinheiro não estrague a amizade.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sim. O Cão responde de forma positiva, sobretudo quando a pergunta envolve a ajuda ou a lealdade de alguém."
+  },
+  "combinacoes": [
+   {
+    "com": 24,
+    "texto": "Uma amizade que se transforma em amor."
+   },
+   {
+    "com": 34,
+    "texto": "Ajuda financeira de uma pessoa amiga."
+   },
+   {
+    "com": 3,
+    "texto": "Um amigo que vive longe, ou uma amizade à distância."
+   },
+   {
+    "com": 15,
+    "texto": "Um protetor leal, o apoio firme de alguém influente."
+   }
+  ],
+  "conselho": "Mande hoje uma mensagem a uma pessoa amiga e agradeça-lhe a presença.",
+  "faq": [
+   {
+    "q": "O Cão representa uma pessoa específica?",
+    "r": "Muitas vezes, sim: um amigo, um familiar ou um colega leal. As cartas à volta ajudam a perceber de quem se trata."
+   },
+   {
+    "q": "O Cão pode indicar uma amizade que vira namoro?",
+    "r": "Pode, sobretudo ao lado do Coração ou do Anel. Indica que a confiança construída na amizade é uma boa base para um sentimento mais profundo."
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "nome": "Torre",
+  "nome_br": null,
+  "essencia": "A Torre ergue-se sozinha acima da paisagem. Quem está lá em cima vê longe, mas fica separado do movimento da rua. Na tradição cigana, esta carta fala das estruturas grandes da vida: o Estado, os tribunais, os hospitais, as empresas com muitos andares e regras próprias.\n\nTambém fala de isolamento, umas vezes escolhido, outras imposto. Ao ler a Torre, veja as cartas que a rodeiam. Junto de cartas leves, mostra alguém que precisa de recolhimento para pensar com calma. Perto de cartas pesadas, aponta para um afastamento que já dura há demasiado tempo e que pede atenção.",
+  "amor": "Numa relação, a Torre mostra um dos dois fechado em si, presente em casa mas longe nos pensamentos. Vale a pena perguntar o que esse silêncio protege, sem forçar a conversa. Para quem está sem par, a carta pode indicar um tempo de independência que faz bem, desde que não se transforme num muro. Às vezes aponta também para alguém mais velho ou com uma posição de destaque.",
+  "trabalho": "É a carta dos lugares com hierarquia: função pública, bancos, grandes empresas, processos que passam por vários gabinetes. Pede paciência com prazos e respostas lentas, e cuidado com os papéis. No dinheiro, fala de impostos e de assuntos com entidades oficiais, que convém tratar com tempo e de forma organizada. Para quem trabalha por conta própria, pode indicar uma fase mais solitária, com pouco apoio de fora.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "A Torre responde devagar. Tende para o sim quando o assunto depende de uma instituição e você tem os papéis em ordem; é mais difícil quando a pergunta é sobre aproximar pessoas."
+  },
+  "combinacoes": [
+   {
+    "com": 26,
+    "texto": "Informação guardada numa instituição, como um processo, um arquivo ou um estudo académico."
+   },
+   {
+    "com": 27,
+    "texto": "Um documento oficial, uma notificação ou a resposta de um serviço público."
+   },
+   {
+    "com": 15,
+    "texto": "Uma autoridade dentro de uma grande organização, como uma direção ou uma chefia de topo."
+   },
+   {
+    "com": 8,
+    "texto": "Um isolamento prolongado, ou uma instituição que fecha as portas."
+   }
+  ],
+  "conselho": "Reserve um momento só para si, longe do barulho, e olhe para o assunto com distância antes de decidir.",
+  "faq": [
+   {
+    "q": "A Torre quer dizer solidão para sempre?",
+    "r": "Não. A carta mostra um período de recolhimento ou de distância, e a duração desse período depende das cartas à volta. Muitas vezes é apenas a necessidade de pensar com calma antes de voltar a aproximar-se dos outros."
+   },
+   {
+    "q": "A Torre pode falar de justiça ou de tribunais?",
+    "r": "Pode, sobretudo quando aparece junto da Carta, do Livro ou do Urso. Nesses casos fala de processos que seguem as regras da instituição e que costumam demorar mais do que se esperava."
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "nome": "Jardim",
+  "nome_br": null,
+  "essencia": "Imagine um parque cheio de gente num domingo à tarde: famílias, conversas, encontros por acaso. O Jardim representa esse espaço partilhado, onde cada um se mostra aos outros. Na leitura cigana, é a carta do público, dos grupos e das festas, e hoje também das redes sociais.\n\nQuando sai numa tiragem, o assunto deixa de ser privado. Há outras pessoas a ver, a comentar ou a participar. Por isso a carta pede atenção à imagem que você passa e às companhias que escolhe. Rodeado de cartas boas, o Jardim anuncia convívio e boas relações; junto de cartas difíceis, pode avisar de falatório.",
+  "amor": "Para quem tem companhia, o Jardim pede que a relação saia de casa: jantares com amigos, passeios, festas de família. O casal ganha quando convive. Pode também indicar que a vida a dois anda exposta demais aos olhares dos outros. Para quem está sem par, é uma das cartas mais favoráveis para conhecer alguém, seja num casamento, num grupo de amigos, numa atividade em comum ou pela internet.",
+  "trabalho": "Favorece tudo o que depende de clientes e de visibilidade: comércio, atendimento ao público, eventos, ensino, redes sociais. É um bom momento para mostrar o seu trabalho e alargar contactos. No dinheiro, os ganhos podem vir de muitas pessoas ao mesmo tempo, mais do que de um único negócio. Atenção aos gastos com saídas e convívios, que num mês agitado somam depressa.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sobretudo em perguntas que envolvem outras pessoas, encontros ou divulgação. A resposta fica mais clara se você não ficar à espera em casa."
+  },
+  "combinacoes": [
+   {
+    "com": 24,
+    "texto": "Um sentimento que nasce num encontro social ou entre amigos."
+   },
+   {
+    "com": 12,
+    "texto": "Conversas em grupo, comentários e, às vezes, falatório."
+   },
+   {
+    "com": 27,
+    "texto": "Um convite para uma festa, um evento ou uma cerimónia."
+   },
+   {
+    "com": 16,
+    "texto": "Reconhecimento público e visibilidade, por exemplo nas redes sociais."
+   }
+  ],
+  "conselho": "Aceite o convite que tem andado a adiar e deixe que outras pessoas façam parte do seu dia.",
+  "faq": [
+   {
+    "q": "O Jardim pode indicar um casamento?",
+    "r": "Pode falar da festa e dos convidados, mas sozinho não fala de compromisso. Quando aparece junto do Anel (Aliança), a leitura de uma cerimónia com muita gente fica mais forte."
+   },
+   {
+    "q": "O Jardim pode avisar de falatório?",
+    "r": "Sim, quando cai perto dos Pássaros, da Serpente (Cobra) ou da Raposa. Nesse caso convém guardar para si os assuntos mais íntimos até a situação acalmar."
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "nome": "Montanha",
+  "nome_br": null,
+  "essencia": "Uma montanha no meio do caminho não se empurra. Contorna-se, sobe-se devagar ou espera-se pelo tempo certo. A carta mostra esse peso: um bloqueio grande, que não sai do lugar só porque você tem pressa.\n\nNa tradição cigana, a Montanha fala de atrasos, de resistências e às vezes de uma pessoa difícil, fria ou teimosa. Para a ler bem, procure perceber de onde vem o obstáculo. Do lado da pergunta pode estar alguém que se opõe. Ao lado de cartas boas, o bloqueio tende a ser vencido com esforço. Com cartas pesadas por perto, o atraso pode ser longo e pede planos alternativos.",
+  "amor": "Numa relação, aparece quando há um assunto que não se resolve: orgulho, uma família que não aceita, a distância, um silêncio que se arrasta. Pede conversa franca e paciência dos dois lados. Para quem está sem par, a carta mostra dificuldade em abrir-se ou encontros que não avançam. Às vezes o obstáculo está nas exigências que você faz, e vale a pena olhar para isso com honestidade.",
+  "trabalho": "Projetos parados, licenças que não saem, um chefe que não cede, uma promoção que tarda. A carta pede persistência e um plano B. No dinheiro, fala de pagamentos atrasados e de dívidas que custam a desaparecer; convém fazer contas realistas e não contar com dinheiro que ainda não entrou. Dividir o objetivo em etapas menores ajuda a manter o rumo.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "Pelo menos por agora. A Montanha indica que a resposta está bloqueada ou atrasada, e que vale a pena perguntar de novo mais tarde."
+  },
+  "combinacoes": [
+   {
+    "com": 33,
+    "texto": "O obstáculo tem solução, e a saída aparece depois de algum esforço."
+   },
+   {
+    "com": 22,
+    "texto": "Um caminho fechado obriga a escolher outra direção."
+   },
+   {
+    "com": 14,
+    "texto": "Alguém está a pôr entraves de propósito, sem se mostrar."
+   },
+   {
+    "com": 31,
+    "texto": "Depois de um período difícil, o bloqueio dá lugar a resultados."
+   }
+  ],
+  "conselho": "Não force hoje a porta que está fechada; avance no que está ao seu alcance e volte ao resto com calma.",
+  "faq": [
+   {
+    "q": "A Montanha é uma carta negativa?",
+    "r": "É uma carta de dificuldade. Mostra que o assunto vai exigir mais tempo e mais esforço do que você esperava, e as cartas à volta dizem se o caminho se abre depois."
+   },
+   {
+    "q": "Quanto tempo dura o atraso da Montanha?",
+    "r": "As cartas não dão datas certas. Ao lado de cartas rápidas, como o Cavaleiro ou a Foice, o bloqueio costuma passar mais depressa; ao lado da Âncora ou da Árvore, tende a demorar."
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "nome": "Caminhos",
+  "nome_br": null,
+  "essencia": "Duas estradas partem do mesmo ponto e cada uma leva a um lugar diferente. Os Caminhos lembram que há mais de uma saída e que a decisão está nas suas mãos. Na tradição cigana, é a carta das escolhas, das alternativas e da liberdade de mudar de rumo.\n\nNa tiragem, mostra que o assunto ainda está em aberto. As cartas que caem de cada lado ajudam a ver o que espera por você em cada opção. Se aparecer rodeada de dúvidas, como as Nuvens, pode indicar que você está a adiar uma escolha por medo de errar.",
+  "amor": "Para quem está numa relação, a carta mostra um momento de decisão: dar outro passo, mudar alguma coisa na rotina ou repensar o rumo do casal. Pode também falar de dúvida entre duas pessoas. Para quem está sem par, há mais de uma possibilidade à vista, e convém escolher com o coração e com a cabeça, sem pressa de agradar a ninguém.",
+  "trabalho": "Surgem opções: duas propostas, a hipótese de mudar de área, de voltar a estudar ou de trabalhar por conta própria. Faça uma lista do que cada caminho oferece e do que exige. No dinheiro, a carta pede que compare antes de assinar ou investir, porque há mais de uma solução para o mesmo problema. Ouvir quem já fez esse percurso pode ajudar a decidir.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "A resposta depende da escolha que você fizer. Os Caminhos mostram que há mais de um resultado possível."
+  },
+  "combinacoes": [
+   {
+    "com": 6,
+    "texto": "Indecisão: as opções existem, mas ainda não se vê qual é a melhor."
+   },
+   {
+    "com": 3,
+    "texto": "Uma escolha ligada a uma viagem ou a uma mudança para longe."
+   },
+   {
+    "com": 25,
+    "texto": "Decidir sobre um compromisso: assinar ou não assinar, ficar ou partir."
+   },
+   {
+    "com": 33,
+    "texto": "A escolha certa fica clara e abre a porta ao que se procura."
+   }
+  ],
+  "conselho": "Antes de decidir, escreva as duas opções num papel e veja qual delas lhe traz mais paz.",
+  "faq": [
+   {
+    "q": "Os Caminhos podem indicar uma traição?",
+    "r": "Sozinhos, não. Mostram dúvida ou escolha entre pessoas; só junto de cartas como a Raposa ou a Serpente (Cobra) a leitura pode apontar para alguém dividido entre duas relações."
+   },
+   {
+    "q": "O que fazer quando os Caminhos saem numa pergunta de sim ou não?",
+    "r": "Vale a pena reformular a pergunta. A carta mostra que o resultado ainda não está decidido e que depende de uma escolha sua ou de outra pessoa."
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "nome": "Ratos",
+  "nome_br": null,
+  "essencia": "Os ratos trabalham de noite e em silêncio. Quando se dá por eles, já roeram boa parte da despensa. A carta usa essa imagem para falar de perdas lentas: dinheiro que desaparece, energia que se gasta, uma preocupação que não sai da cabeça.\n\nNa leitura cigana, os Ratos mostram desgaste e também possíveis roubos ou desvios. A carta tira força às que estão por perto. Junto de uma carta boa, avisa que esse bem está a ser ameaçado aos poucos. O lado bom é que a perda costuma ser gradual, o que dá tempo para agir se você der pelo problema cedo.",
+  "amor": "Numa relação, os Ratos falam de pequenas irritações acumuladas, desconfiança ou falta de tempo um para o outro. Nada se parte de uma vez; vai ficando gasto. Uma conversa calma sobre o que incomoda pode travar esse desgaste. Para quem está sem par, a carta pode mostrar uma ansiedade que afasta as pessoas, ou o peso de uma relação antiga que ainda ocupa espaço.",
+  "trabalho": "Cansaço acumulado, tarefas que roubam tempo sem dar resultado, colegas que tiram mérito ao seu trabalho. No dinheiro, é uma carta de alerta: pequenas despesas que somam, assinaturas esquecidas, contas por rever e até furtos. Vale a pena olhar para o extrato com atenção e cancelar o que não faz falta. Se o cansaço for grande, reserve tempo para descansar.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "Os Ratos indicam perda ou desgaste. A resposta tende a ser negativa, ou o resultado sai menor do que se esperava."
+  },
+  "combinacoes": [
+   {
+    "com": 34,
+    "texto": "Dinheiro que se perde aos poucos; pede revisão de gastos e investimentos."
+   },
+   {
+    "com": 4,
+    "texto": "Problemas em casa que se vão acumulando, ou algo que se estraga no lar."
+   },
+   {
+    "com": 24,
+    "texto": "Um sentimento desgastado pela preocupação ou pela desconfiança."
+   },
+   {
+    "com": 14,
+    "texto": "Suspeita de roubo, ou de alguém que desvia o que não lhe pertence."
+   }
+  ],
+  "conselho": "Identifique uma coisa pequena que lhe anda a tirar energia ou dinheiro e resolva-a hoje.",
+  "faq": [
+   {
+    "q": "Os Ratos falam de doença?",
+    "r": "A carta fala de desgaste e de cansaço, e não serve para diagnosticar nada. Se sente sintomas ou um cansaço que não passa, o caminho certo é falar com o seu médico."
+   },
+   {
+    "q": "Os Ratos anunciam um roubo?",
+    "r": "Podem avisar de furtos, sobretudo junto da Raposa ou da Serpente (Cobra), mas é mais comum falarem de perdas lentas e de descuido. A carta pede atenção redobrada a carteiras, contas e códigos de acesso."
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "nome": "Coração",
+  "nome_br": null,
+  "essencia": "Quando o assunto são sentimentos, o Coração é a carta mais direta do baralho. Mostra o afeto que se dá e que se recebe, a vontade de cuidar e a generosidade sem cálculo. Na tradição cigana, representa também o perdão e a capacidade de recomeçar depois de uma mágoa.\n\nPara a ler, veja o que está ao lado. A carta aquece tudo o que toca: junto de cartas de trabalho, mostra gosto pelo que se faz; junto de uma carta de pessoa, mostra carinho verdadeiro por ela. Perto de cartas difíceis, revela que o sentimento existe mas está a ser posto à prova.",
+  "amor": "Para quem vive uma relação, o Coração confirma um laço sincero, com vontade de cuidar e de estar perto. É um bom momento para dizer o que sente e para gestos simples de carinho. Para quem está sem par, mostra abertura para amar de novo e a possibilidade de um interesse verdadeiro. Também pede amor-próprio, para que você não aceite menos do que merece.",
+  "trabalho": "Fala de trabalho feito com gosto e de profissões ligadas ao cuidado: saúde, ensino, apoio social, terapias, artes. Indica boas relações com colegas e clientes. No dinheiro, a carta é generosa mas pouco calculista: pode mostrar gastos com quem se ama, ajudas a familiares ou um negócio que nasce de uma paixão. Convém equilibrar a generosidade com as contas do mês.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sobretudo em perguntas de amor e de relações. O Coração indica boa vontade e sentimento verdadeiro por trás do assunto."
+  },
+  "combinacoes": [
+   {
+    "com": 25,
+    "texto": "Um compromisso feito por amor, uma união com sentimento."
+   },
+   {
+    "com": 18,
+    "texto": "Um amor que nasce de uma amizade, ou um afeto leal."
+   },
+   {
+    "com": 10,
+    "texto": "Um coração ferido, uma separação ou um corte emocional."
+   },
+   {
+    "com": 6,
+    "texto": "Sentimentos confusos, ou dúvidas sobre o que a outra pessoa sente."
+   }
+  ],
+  "conselho": "Faça hoje um gesto de carinho sem esperar nada em troca, nem que seja uma mensagem a alguém de quem gosta.",
+  "faq": [
+   {
+    "q": "O Coração mostra que a pessoa gosta de mim?",
+    "r": "Mostra sentimento verdadeiro no assunto, mas é preciso ver de quem. Se cair perto do Cigano ou da Cigana, o afeto está ligado a essa pessoa; noutras posições pode falar do que você sente."
+   },
+   {
+    "q": "O Coração pode sair numa pergunta sobre trabalho?",
+    "r": "Pode, e é bom sinal. Indica que você gosta do que faz ou que há boa vontade das pessoas envolvidas, o que ajuda a resolver o assunto."
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "nome": "Anel",
+  "nome_br": "Aliança",
+  "essencia": "Um círculo fechado, sem princípio nem fim, é o desenho do Anel (Aliança). Representa a palavra dada e os laços que se assumem diante de outras pessoas. Na tradição cigana, liga-se ao casamento, mas também a todos os acordos que prendem duas partes: contratos, sociedades, promessas.\n\nNa leitura, a posição conta muito. Com cartas favoráveis à volta, o compromisso tende a ser firme e feliz. Com cartas pesadas, mostra uma ligação que se mantém por obrigação ou um acordo que precisa de ser revisto. As cartas que vêm a seguir ao Anel ajudam a ver para onde caminha esse laço.",
+  "amor": "Numa relação, o Anel fala de compromisso sério: viver juntos, noivado, casamento ou a renovação de uma promessa antiga. Mostra também fidelidade e vontade de construir. Para quem está sem par, a carta indica abertura para algo duradouro e pede que você não aceite relações pela metade. Junto de cartas pesadas, pode falar de um laço que pesa mais do que alegra.",
+  "trabalho": "É a carta dos contratos, das parcerias e das sociedades. Pode mostrar a assinatura de um acordo, a renovação de um vínculo ou um cliente fiel. No dinheiro, pede atenção ao que se assina: ler as letras pequenas, guardar cópias e não fazer acordos só de boca. Quando há sócios, convém deixar tudo combinado por escrito desde o início.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "O Anel responde que há acordo e vontade de continuar. Com cartas difíceis à volta, o sim vem com condições."
+  },
+  "combinacoes": [
+   {
+    "com": 24,
+    "texto": "Uma união feita por amor, um compromisso com sentimento."
+   },
+   {
+    "com": 27,
+    "texto": "Um contrato por escrito, um convite de casamento ou um documento assinado."
+   },
+   {
+    "com": 10,
+    "texto": "Um compromisso que se quebra: o fim de um contrato ou uma separação."
+   },
+   {
+    "com": 35,
+    "texto": "Uma ligação duradoura e estável, no amor ou no trabalho."
+   }
+  ],
+  "conselho": "Cumpra hoje uma promessa que fez, mesmo que seja pequena.",
+  "faq": [
+   {
+    "q": "O Anel (Aliança) quer dizer casamento?",
+    "r": "Pode querer, sobretudo junto do Coração ou da Casa. Sozinho, fala de compromisso em sentido largo, que pode ser um contrato ou uma sociedade."
+   },
+   {
+    "q": "O Anel tem significado invertido?",
+    "r": "No Baralho Cigano as cartas costumam ler-se sempre na mesma posição. O lado difícil do Anel aparece pelas cartas que o rodeiam, como a Foice, os Ratos ou a Cruz."
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "nome": "Livro",
+  "nome_br": null,
+  "essencia": "Um livro fechado guarda o que ainda não foi lido. Na tradição cigana, esta carta fala de tudo o que está escondido ou por descobrir: segredos, conhecimento, assuntos que só algumas pessoas conhecem.\n\nÉ também a carta do estudo e da aprendizagem. Quando aparece, pergunte-se se falta informação para decidir ou se há alguma coisa que você ainda não quer ver. As cartas ao lado indicam o tema do segredo e se ele vai ser revelado. Junto da Carta ou dos Pássaros, o que estava guardado tende a vir a público. Junto da Raposa, convém confirmar as informações antes de confiar nelas.",
+  "amor": "Numa relação, o Livro mostra um assunto ainda por conversar, sentimentos guardados ou uma parte da vida do outro que você não conhece bem. Pode ser apenas timidez. Para quem está sem par, pode indicar alguém que gosta em silêncio, ou um interesse discreto que ainda não se mostrou. Junto da Raposa ou da Serpente (Cobra), pede mais atenção ao que está escondido.",
+  "trabalho": "Favorece estudos, cursos, formação, investigação e profissões ligadas a livros, leis ou dados. Mostra também informação confidencial e projetos que ainda não podem ser divulgados. No dinheiro, aconselha a estudar bem um investimento antes de entrar e a manter discrição sobre os seus planos. Pode haver valores ou documentos esquecidos que vale a pena procurar.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "Ainda faltam informações. O Livro diz que a resposta existe mas não está à vista; convém esperar ou procurar saber mais."
+  },
+  "combinacoes": [
+   {
+    "com": 12,
+    "texto": "Um segredo que passa de boca em boca."
+   },
+   {
+    "com": 33,
+    "texto": "Um segredo desvendado: a informação que faltava aparece."
+   },
+   {
+    "com": 13,
+    "texto": "O começo de uns estudos, ou uma novidade em família ainda guardada."
+   },
+   {
+    "com": 24,
+    "texto": "Um amor secreto, ou um sentimento que ainda não foi dito."
+   }
+  ],
+  "conselho": "Antes de tomar uma decisão hoje, procure a informação que lhe falta e leia tudo com atenção.",
+  "faq": [
+   {
+    "q": "O Livro fala de traição?",
+    "r": "Fala de segredo, e um segredo nem sempre é traição. Muitas vezes é apenas um assunto guardado por timidez ou por cuidado; só com cartas como a Raposa ou a Serpente (Cobra) a leitura pende para o engano."
+   },
+   {
+    "q": "O Livro é uma boa carta para estudos?",
+    "r": "É das melhores. Indica dedicação, provas, cursos e aprendizagem, sobretudo se aparecer junto do Sol ou da Estrela."
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "nome": "Carta",
+  "nome_br": null,
+  "essencia": "Na época em que o baralho nasceu, uma carta selada podia mudar uma vida. Hoje essa mensagem chega por e-mail ou pelo telefone, mas o sentido mantém-se: algo vai ser comunicado e fica registado.\n\nA tradição cigana lê esta carta como uma notícia concreta, um papel, um documento. Ela não diz se a notícia é boa ou má; isso fica a cargo das cartas à volta. Junto do Sol, a mensagem traz alegria. Junto da Cruz ou do Caixão, pede calma para receber o que vem. Em perguntas sobre papéis e prazos, mostra que o assunto vai avançar por escrito.",
+  "amor": "Numa relação, a Carta fala de mensagens trocadas, de declarações por escrito ou de uma conversa que precisa de ficar clara. Para quem está sem par, pode anunciar o contacto de alguém, um pedido de amizade ou uma mensagem que chega sem aviso. Vale a pena responder com calma e ler o que está escrito sem imaginar o que lá não está.",
+  "trabalho": "Indica papéis, correio, e-mails, candidaturas, convocatórias e respostas a pedidos. É uma boa carta para enviar currículos ou propostas por escrito. No dinheiro, fala de faturas, recibos, extratos e documentos bancários: convém tê-los em ordem e conferir os valores. Quando há um assunto pendente, a Carta mostra que a resposta tende a chegar por escrito.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "A Carta mostra que a resposta vem por escrito; se é sim ou não, dizem-no as cartas que a acompanham."
+  },
+  "combinacoes": [
+   {
+    "com": 1,
+    "texto": "Uma notícia que chega depressa, uma mensagem urgente."
+   },
+   {
+    "com": 25,
+    "texto": "Um contrato para assinar ou um convite formal."
+   },
+   {
+    "com": 19,
+    "texto": "Uma carta oficial, vinda de uma instituição ou de um serviço público."
+   },
+   {
+    "com": 24,
+    "texto": "Uma mensagem de amor, palavras carinhosas por escrito."
+   }
+  ],
+  "conselho": "Responda hoje àquela mensagem que tem deixado para depois, e confira com cuidado o que assina.",
+  "faq": [
+   {
+    "q": "A Carta pode indicar uma mensagem de alguém do passado?",
+    "r": "Pode, sobretudo junto do Navio, que fala de distância, ou da Árvore, que fala de laços antigos. As cartas à volta mostram se é um reencontro ou apenas um contacto passageiro."
+   },
+   {
+    "q": "Qual a diferença entre a Carta e o Cavaleiro?",
+    "r": "O Cavaleiro traz a notícia e o movimento; a Carta é a própria mensagem, o papel ou o documento. Quando saem juntos, a notícia chega depressa e por escrito."
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "nome": "Cigano",
+  "nome_br": null,
+  "essencia": "O Cigano é uma das duas cartas de pessoa do baralho. Quando quem consulta é um homem, esta carta representa-o, e a tiragem lê-se a partir do lugar onde ela cai. Quando quem consulta é uma mulher, o Cigano passa a ser o homem com mais peso no assunto: o companheiro, um pretendente, um pai, um sócio.\n\nNa leitura, interessa sobretudo o que está à volta. As cartas para onde o Cigano olha mostram os seus planos; as que ficam atrás dele falam do passado. Se cair longe da Cigana, pode indicar distância entre os dois. Em casais do mesmo sexo, escolhe-se antes da tiragem qual das cartas representa cada pessoa.",
+  "amor": "Para quem tem uma relação com um homem, o Cigano mostra o parceiro, e as cartas vizinhas dizem como ele está: com o Coração perto, há afeto; com a Torre perto, há afastamento. Para quem está sem par, pode anunciar um pretendente. Quando a carta representa você, as cartas à volta descrevem o seu momento no amor e aquilo que procura.",
+  "trabalho": "Pode mostrar um homem com papel decisivo: um chefe, um cliente, um sócio, um advogado. As cartas ao lado dizem se é um aliado ou se convém ter cuidado. Quando a carta é você, mostra a sua posição no trabalho e o rumo que está a dar à vida profissional. No dinheiro, junto dos Peixes, fala de ganhos ligados a essa pessoa ou à sua própria iniciativa.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "O Cigano representa uma pessoa, por isso o sim ou o não vêm das cartas que estão mais perto dele."
+  },
+  "combinacoes": [
+   {
+    "com": 29,
+    "texto": "O casal: quando saem juntos, a relação entre os dois está em foco."
+   },
+   {
+    "com": 24,
+    "texto": "Um homem com bons sentimentos, ou apaixonado."
+   },
+   {
+    "com": 14,
+    "texto": "Um homem esperto, que pode não estar a ser sincero."
+   },
+   {
+    "com": 3,
+    "texto": "Um homem que viaja ou que vive longe."
+   }
+  ],
+  "conselho": "Se a carta fala de alguém próximo, repare hoje no que essa pessoa faz, além do que diz.",
+  "faq": [
+   {
+    "q": "Para uma mulher que consulta, o Cigano é sempre o companheiro?",
+    "r": "Nem sempre. É o homem com mais peso no assunto da pergunta, que pode ser o companheiro, mas também um filho, um pai ou um colega. A pergunta feita antes da tiragem ajuda a saber quem é."
+   },
+   {
+    "q": "O que significa o Cigano numa tiragem feita por um homem?",
+    "r": "Representa o próprio consulente. A leitura parte dele: as cartas perto mostram o que o rodeia agora, e as mais afastadas mostram assuntos que ainda vão chegar ou que já se afastaram."
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "nome": "Cigana",
+  "nome_br": null,
+  "essencia": "A Cigana é a outra carta de pessoa do baralho e funciona como espelho do Cigano. Se é uma mulher a consultar, a carta representa-a, e toda a leitura gira à volta dela. Se quem consulta é um homem, a Cigana mostra a mulher mais importante na situação, seja a companheira, a mãe, uma amiga ou uma colega.\n\nNa tradição cigana, a distância entre as duas cartas de pessoa diz muito sobre a proximidade entre duas vidas. As cartas que tocam a Cigana descrevem o que ela sente, o que pensa e o que a preocupa. Quando fica rodeada de cartas pesadas, há um assunto a tratar com carinho.",
+  "amor": "Para quem partilha a vida com uma mulher, a Cigana mostra a parceira, e as cartas vizinhas contam o momento dela: perto do Anel (Aliança), vontade de compromisso; perto das Nuvens, dúvida. Para quem está sem par, pode indicar uma pretendente ou uma nova amizade. Quando representa você, as cartas à volta revelam o que o seu coração procura agora.",
+  "trabalho": "Pode representar uma chefe, uma cliente, uma sócia ou uma colega com influência no assunto. As cartas que a rodeiam mostram se ali há apoio ou rivalidade. Quando a carta é você, mostra a sua posição profissional e as decisões que tem nas mãos. No dinheiro, junto da Âncora ou dos Peixes, fala de estabilidade conquistada com esforço próprio.",
+  "sim_nao": {
+   "resposta": "Depende",
+   "texto": "Como carta de pessoa, a Cigana não responde sozinha. São as cartas que a acompanham que dão o sim ou o não."
+  },
+  "combinacoes": [
+   {
+    "com": 28,
+    "texto": "Um encontro, um casal, a ligação entre duas pessoas importantes."
+   },
+   {
+    "com": 4,
+    "texto": "Uma mulher ligada ao lar e à família, a dona da casa."
+   },
+   {
+    "com": 9,
+    "texto": "Uma mulher alegre e simpática, ou que recebe uma boa surpresa."
+   },
+   {
+    "com": 23,
+    "texto": "Uma mulher preocupada ou cansada, com algo a tirar-lhe o sossego."
+   }
+  ],
+  "conselho": "Dê hoje atenção às suas próprias vontades e ouça a sua intuição antes de responder aos pedidos dos outros.",
+  "faq": [
+   {
+    "q": "Se um homem tira a Cigana, quem é ela?",
+    "r": "É a mulher com mais importância no assunto perguntado. Pode ser a companheira, mas também a mãe, uma filha, uma amiga ou uma chefe."
+   },
+   {
+    "q": "E num casal de duas mulheres, como se lê?",
+    "r": "Antes de tirar as cartas, combina-se qual delas representa cada pessoa. É comum usar a Cigana para quem consulta e o Cigano para a outra pessoa, lido aqui como figura do par."
+   }
+  ]
+ },
+ {
+  "n": 30,
+  "nome": "Lírios",
+  "nome_br": null,
+  "essencia": "Os lírios brancos sempre foram flores de pureza e de calma. No Baralho Cigano, esta carta traz a serenidade de quem já viveu bastante e aprendeu a escolher as suas batalhas. Fala de paz interior, de família, de virtude e da sabedoria que só o tempo dá.\n\nNa leitura, os Lírios mostram muitas vezes uma pessoa mais velha, alguém de confiança ou um conselho que vale a pena ouvir. Podem também falar de sensualidade madura e de prazer sem pressa. Junto de cartas agitadas, pedem calma antes de agir. Ao lado de cartas boas, indicam uma situação que se resolve com harmonia.",
+  "amor": "Numa relação, os Lírios mostram cumplicidade, respeito e uma intimidade tranquila, própria de casais que já se conhecem bem. Para quem está sem par, falam de um tempo de paz consigo e, às vezes, do interesse de alguém mais maduro ou mais velho. A carta pede que você deixe as coisas acontecerem ao seu ritmo, sem pressa de as resolver.",
+  "trabalho": "Favorece funções de experiência e responsabilidade, a consultoria e o ensino. Pode mostrar a aproximação da reforma (aposentadoria) ou um período de trabalho mais calmo. No dinheiro, fala de finanças estáveis, poupança e decisões prudentes, sem riscos desnecessários. O conselho de alguém experiente pode ser muito útil, e os conflitos resolvem-se melhor com diplomacia.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Um sim calmo, que pode demorar um pouco mas traz paz. Os Lírios favorecem soluções tranquilas."
+  },
+  "combinacoes": [
+   {
+    "com": 4,
+    "texto": "Paz em família, um lar sereno."
+   },
+   {
+    "com": 28,
+    "texto": "Um homem maduro ou mais velho, de bom senso."
+   },
+   {
+    "com": 24,
+    "texto": "Um amor maduro e tranquilo."
+   },
+   {
+    "com": 11,
+    "texto": "Paixão e desejo numa relação adulta."
+   }
+  ],
+  "conselho": "Fale hoje com alguém mais velho em quem confia; um conselho sereno pode poupar-lhe uma decisão apressada.",
+  "faq": [
+   {
+    "q": "Os Lírios falam de sexualidade?",
+    "r": "Em algumas leituras, sim: falam de prazer e de intimidade, sobretudo junto do Chicote ou do Coração. Na maior parte das vezes, porém, falam de paz, de maturidade e de harmonia."
+   },
+   {
+    "q": "Os Lírios indicam uma pessoa mais velha?",
+    "r": "Muitas vezes. Junto do Cigano ou da Cigana, mostram alguém maduro, um pai, uma mãe ou uma pessoa com experiência que dá bons conselhos."
+   }
+  ]
+ },
+ {
+  "n": 31,
+  "nome": "Sol",
+  "nome_br": null,
+  "essencia": "O Sol nasce todos os dias, aquece e deixa ver tudo com nitidez. É a carta mais otimista do Baralho Cigano e traz consigo energia, ânimo e vitória. Tudo o que está ao seu lado ganha força.\n\nNa tradição, o Sol representa também o verão, o sul e as horas do dia. Quando sai depois de cartas difíceis, mostra que o pior está a passar. Junto de cartas positivas, reforça o sucesso. Mesmo assim, convém ler com atenção: perto da Serpente (Cobra) ou da Raposa, pode avisar de excesso de confiança ou de vaidade.",
+  "amor": "Para quem vive uma relação, o Sol traz alegria, entendimento e vontade de fazer planos a dois. A cumplicidade fica mais forte e as dúvidas perdem peso. Para quem está sem par, mostra autoestima em alta e mais facilidade em atrair atenção. É um bom momento para sair, conviver e deixar que os outros vejam a sua melhor energia.",
+  "trabalho": "Indica uma fase de reconhecimento, energia para avançar e projetos que dão resultado. É uma carta excelente para entrevistas, apresentações e lançamentos. No dinheiro, mostra um período favorável, desde que você continue a gerir com cabeça e não gaste por euforia. Esforços antigos tendem a ser vistos e valorizados por quem decide.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "O Sol é o sim mais claro do baralho. A resposta é favorável e o assunto tende a correr bem."
+  },
+  "combinacoes": [
+   {
+    "com": 33,
+    "texto": "Sucesso claro: o assunto resolve-se de forma limpa."
+   },
+   {
+    "com": 34,
+    "texto": "Um bom momento financeiro, prosperidade."
+   },
+   {
+    "com": 5,
+    "texto": "Vitalidade e energia renovada, crescimento firme."
+   },
+   {
+    "com": 6,
+    "texto": "Depois da confusão, as coisas ficam claras."
+   }
+  ],
+  "conselho": "Aproveite a luz do dia: faça uma caminhada e trate hoje do assunto que pede coragem.",
+  "faq": [
+   {
+    "q": "O Sol pode ter um lado negativo?",
+    "r": "Raramente. Junto de cartas como a Raposa ou a Serpente (Cobra), pode avisar de vaidade ou de excesso de confiança, e pede que você mantenha os pés no chão."
+   },
+   {
+    "q": "O Sol junto da Cruz anula a carta?",
+    "r": "Alivia-a. A Cruz continua a falar de uma fase exigente, e o Sol mostra que há força e luz para a atravessar."
+   }
+  ]
+ },
+ {
+  "n": 32,
+  "nome": "Lua",
+  "nome_br": null,
+  "essencia": "A Lua governa a noite, as marés e os sonhos. Nesta carta cigana, fala do mundo das emoções e da intuição, e também do brilho público: a fama, a honra e o reconhecimento dos outros.\n\nNa leitura, a Lua mostra o que se sente por dentro e a forma como somos vistos por fora. Perto de cartas felizes, anuncia aplauso e romance. Perto das Nuvens ou da Serpente (Cobra), pode mostrar sensibilidade excessiva, ilusões ou noites agitadas. Muitas vezes, a carta pede que você confie no que sente, mesmo quando a razão ainda não tem provas.",
+  "amor": "Numa relação, a Lua traz romance, ternura e uma ligação emocional forte. Pode também mostrar sensibilidade à flor da pele e necessidade de mais atenção. Para quem está sem par, fala de sonhos e do desejo de viver uma história bonita; a carta pede que a fantasia não tome o lugar da realidade. Junto do Coração, forma uma das duplas mais românticas do baralho.",
+  "trabalho": "Favorece trabalhos criativos e artísticos, e tudo o que depende da imagem pública. Indica reconhecimento, elogios e prestígio. No dinheiro, a Lua mostra ganhos ligados ao talento e à reputação, e pede que as decisões sobre investimentos se tomem de cabeça fria. Pode também indicar trabalho noturno ou por turnos.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Um sim que depende da intuição e do momento certo. A Lua favorece o assunto, sobretudo se envolve sentimentos ou reconhecimento."
+  },
+  "combinacoes": [
+   {
+    "com": 24,
+    "texto": "Romance intenso, sentimentos profundos."
+   },
+   {
+    "com": 16,
+    "texto": "Fama e destaque, um nome que brilha."
+   },
+   {
+    "com": 6,
+    "texto": "Ansiedade, emoções confusas, noites mal dormidas."
+   },
+   {
+    "com": 31,
+    "texto": "Reconhecimento completo, com sucesso e prestígio."
+   }
+  ],
+  "conselho": "Antes de dormir, anote o que sentiu hoje e veja se há um pressentimento que se repete.",
+  "faq": [
+   {
+    "q": "A Lua do Baralho Cigano é igual à do Tarot?",
+    "r": "Têm leituras diferentes. No Tarot, a Lua fala sobretudo de medos e ilusões; no Baralho Cigano, fala de emoções, de intuição e também de fama e reconhecimento, o que a torna uma carta bem mais favorável."
+   },
+   {
+    "q": "A Lua fala de sonhos?",
+    "r": "Fala, sobretudo junto do Livro ou das Nuvens. Pode indicar sonhos marcantes ou pressentimentos que vale a pena anotar, sem tomar decisões apenas com base neles."
+   }
+  ]
+ },
+ {
+  "n": 33,
+  "nome": "Chave",
+  "nome_br": null,
+  "essencia": "Uma chave abre o que estava fechado. Esta carta traz uma das respostas mais firmes do baralho: o caminho existe e a porta abre. Na tradição cigana, a Chave mostra certeza, destino e solução.\n\nFunciona como um reforço. Junto de uma carta boa, confirma e fortalece o que essa carta mostra. Junto de uma carta difícil, indica que o problema tem saída e que essa saída está ao seu alcance. Por isso muitos leitores olham primeiro para o sítio onde caiu a Chave, porque é ali que costuma estar o ponto mais importante da tiragem.",
+  "amor": "Numa relação, a Chave mostra que há resposta para as dúvidas e que uma conversa sincera pode desbloquear o que estava preso. Para quem está sem par, indica clareza sobre o que se quer e abertura para alguém novo. Junto do Cigano ou da Cigana, mostra que essa pessoa tem um papel importante na sua vida e que a situação entre vocês tende a definir-se.",
+  "trabalho": "Indica problemas que se resolvem, acesso a uma posição, um pedido aprovado. Pode mostrar o fim de uma burocracia ou uma ideia que faz a diferença. No dinheiro, aponta para uma saída nas dificuldades, uma negociação que resulta ou uma ajuda que chega na altura certa. É tempo de agir com confiança e de bater às portas certas.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "A Chave é um sim firme. Mostra que o assunto tem solução e que a resposta é clara."
+  },
+  "combinacoes": [
+   {
+    "com": 4,
+    "texto": "Uma casa nova, as chaves de um lar."
+   },
+   {
+    "com": 25,
+    "texto": "Um compromisso que se confirma."
+   },
+   {
+    "com": 26,
+    "texto": "Um segredo revelado, um conhecimento que se abre."
+   },
+   {
+    "com": 21,
+    "texto": "O obstáculo é ultrapassado e a solução surge depois do esforço."
+   }
+  ],
+  "conselho": "Volte hoje àquele assunto que parecia trancado: a resposta pode estar mais perto do que pensa.",
+  "faq": [
+   {
+    "q": "A Chave garante que tudo vai correr bem?",
+    "r": "As cartas não garantem nada, mas a Chave é uma das indicações mais firmes de que o caminho está aberto. Reforça as cartas que estão ao lado e mostra que há solução."
+   },
+   {
+    "q": "O que faz da Chave uma carta tão importante?",
+    "r": "É uma carta de destino e de certeza. Muitos leitores consideram o lugar onde ela cai como o ponto central da leitura, aquele que dá sentido ao resto."
+   }
+  ]
+ },
+ {
+  "n": 34,
+  "nome": "Peixes",
+  "nome_br": null,
+  "essencia": "Os peixes vivem em cardume e multiplicam-se nas águas. Por isso esta carta ficou ligada ao dinheiro e à abundância. Na tradição cigana, os Peixes falam de comércio, de ganhos, de negócio próprio e de tudo o que circula como a água.\n\nNa leitura, a carta mostra fluxo: dinheiro que entra e sai, trocas, oportunidades de negócio. Junto do Sol ou da Estrela, mostra prosperidade. Junto dos Ratos ou da Serpente (Cobra), pede cuidado com perdas e com quem se aproxima por interesse. Pode também falar de independência e de pessoas ligadas ao mar, às bebidas ou aos bancos.",
+  "amor": "Numa relação, os Peixes falam de partilha material e de planos para o futuro do casal: uma casa, uma viagem, um projeto comum. A carta pede atenção para que o dinheiro não se torne motivo de discussão. Para quem está sem par, pode mostrar alguém com estabilidade financeira, e convém olhar para além disso para perceber se há sentimento verdadeiro.",
+  "trabalho": "É uma carta forte para negócios, vendas, comércio e trabalho por conta própria. Mostra movimento de dinheiro e oportunidades de ganho. Convém gerir com prudência, separar as contas da casa das do negócio e não confundir o que entra com o que sobra. Pode indicar uma boa fase para negociar valores, pedir aumento ou lançar um produto.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Sobretudo em perguntas de dinheiro e de negócios. Os Peixes indicam um resultado vantajoso."
+  },
+  "combinacoes": [
+   {
+    "com": 15,
+    "texto": "Muito dinheiro em jogo: investimentos, ou alguém que financia."
+   },
+   {
+    "com": 3,
+    "texto": "Negócios com o estrangeiro, comércio, exportação."
+   },
+   {
+    "com": 2,
+    "texto": "Um pequeno ganho inesperado."
+   },
+   {
+    "com": 23,
+    "texto": "Perdas financeiras, dinheiro que escapa entre os dedos."
+   }
+  ],
+  "conselho": "Reveja hoje as suas contas com calma e escolha um passo pequeno para pôr o dinheiro a trabalhar a seu favor.",
+  "faq": [
+   {
+    "q": "Os Peixes são sinal de riqueza?",
+    "r": "São sinal de movimento financeiro e de boas oportunidades. O resultado depende das cartas à volta e da forma como você gere o que entra."
+   },
+   {
+    "q": "Os Peixes podem falar de bebida?",
+    "r": "Em algumas leituras, sim: perto das Nuvens ou do Chicote, podem falar de excesso de álcool. Se o assunto preocupa, vale a pena procurar o apoio de um médico ou de outro profissional de saúde."
+   }
+  ]
+ },
+ {
+  "n": 35,
+  "nome": "Âncora",
+  "nome_br": null,
+  "essencia": "Lançar âncora é parar no porto certo e ficar. Esta carta fala de segurança, firmeza e perseverança, das coisas que aguentam o tempo e as tempestades.\n\nNa tradição cigana, a Âncora é sinal de chegada: um objetivo alcançado, um trabalho fixo, uma relação que dura. Pode também mostrar uma ligação forte a um lugar ou a uma ideia. Junto de cartas boas, reforça a estabilidade. Junto de cartas difíceis, pode mostrar apego a algo que já não serve. É ainda uma carta ligada ao mar, aos portos e às profissões que deles dependem.",
+  "amor": "Numa relação, a Âncora mostra solidez, lealdade e vontade de ficar. É a carta dos casais que atravessam juntos as várias fases da vida. Para quem está sem par, indica o desejo de algo sério e duradouro, sem aventuras passageiras. Junto de cartas pesadas, pode mostrar uma relação que se mantém mais por hábito do que por amor.",
+  "trabalho": "Favorece emprego estável, contratos efetivos, uma carreira longa no mesmo lugar e metas atingidas. Pode também falar de trabalho ligado ao mar, aos portos ou ao turismo. No dinheiro, indica segurança, poupança e investimentos de longo prazo. A carta aconselha constância, porque aqui os resultados vêm da regularidade mais do que de golpes de sorte.",
+  "sim_nao": {
+   "resposta": "Sim",
+   "texto": "Um sim firme e duradouro. A Âncora mostra que o assunto tem bases sólidas e se mantém."
+  },
+  "combinacoes": [
+   {
+    "com": 25,
+    "texto": "Um compromisso duradouro, uma união sólida."
+   },
+   {
+    "com": 3,
+    "texto": "Uma viagem que termina, ou fixar-se noutro país."
+   },
+   {
+    "com": 15,
+    "texto": "Uma posição segura e com poder, estabilidade financeira."
+   },
+   {
+    "com": 8,
+    "texto": "Uma situação parada, ou o fim de algo que durou muito tempo."
+   }
+  ],
+  "conselho": "Mantenha hoje o seu rumo e termine o que começou antes de abrir outra frente.",
+  "faq": [
+   {
+    "q": "A Âncora é boa para perguntas sobre emprego?",
+    "r": "É uma das melhores. Indica estabilidade, permanência e um lugar onde você pode crescer com segurança."
+   },
+   {
+    "q": "A Âncora pode indicar teimosia?",
+    "r": "Pode, quando cai junto de cartas como a Montanha ou o Caixão. Nesse caso, pede que você veja se está a insistir em algo que já não dá frutos."
+   }
+  ]
+ },
+ {
+  "n": 36,
+  "nome": "Cruz",
+  "nome_br": null,
+  "essencia": "A Cruz é a última carta do Baralho Cigano e carrega o peso de tudo o que se aprende pelo caminho. Fala de uma provação, de uma responsabilidade grande, de um fardo que se leva às costas durante algum tempo. Representa também a fé, o destino e a ajuda espiritual que dá força para continuar.\n\nNa leitura, convém olhar para a Cruz com serenidade. Mostra o assunto que mais pesa neste momento e pede paciência. Junto de cartas luminosas, como o Sol ou a Estrela, indica que a fase difícil tem sentido e tem fim. Para quem tem fé, a carta convida à oração e à confiança.",
+  "amor": "Numa relação, a Cruz mostra uma fase de sacrifícios, responsabilidades partilhadas ou um peso que um dos dois carrega. É hora de apoio mútuo e de conversa honesta sobre o que custa. Para quem está sem par, pode indicar uma mágoa antiga ainda por resolver, ou a sensação de que o amor tem um destino próprio. A fé e a paciência ajudam a atravessar esta fase.",
+  "trabalho": "Indica muita responsabilidade, tarefas pesadas e a sensação de carregar mais do que a sua parte. Pede organização e que você saiba pedir ajuda. No dinheiro, fala de obrigações, dívidas ou despesas que pesam, e aconselha prudência e contas bem feitas, sem desespero. Pode também mostrar uma vocação ligada à fé, ao cuidado ou à ajuda aos outros.",
+  "sim_nao": {
+   "resposta": "Não",
+   "texto": "A Cruz tende a responder que não, ou que o caminho vai exigir sacrifício. Pede paciência e fé enquanto o assunto amadurece."
+  },
+  "combinacoes": [
+   {
+    "com": 31,
+    "texto": "A fase difícil dá lugar ao alívio."
+   },
+   {
+    "com": 16,
+    "texto": "Fé e proteção espiritual no meio da dificuldade."
+   },
+   {
+    "com": 24,
+    "texto": "Um amor que exige sacrifício, ou uma tristeza do coração."
+   },
+   {
+    "com": 33,
+    "texto": "Destino: algo que tinha de acontecer e que traz uma lição."
+   }
+  ],
+  "conselho": "Dê hoje um passo de cada vez e entregue à sua fé aquilo que não depende de si.",
+  "faq": [
+   {
+    "q": "A Cruz é a pior carta do Baralho Cigano?",
+    "r": "É uma carta exigente, que fala de provações e de responsabilidade. Também representa a fé e o destino, e mostra que a dificuldade tem um sentido e pode ser atravessada."
+   },
+   {
+    "q": "A Cruz pode falar de religião?",
+    "r": "Sim. Pode mostrar fé, espiritualidade, a igreja ou uma ligação forte com as crenças de quem consulta. Junto da Estrela ou dos Lírios, reforça a proteção espiritual."
+   }
+  ]
+ }
+]
