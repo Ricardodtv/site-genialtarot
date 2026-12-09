@@ -143,8 +143,8 @@
   "dia": {
    "id": "J_vKnv_7_eg",
    "t": "Horóscopo Diário Aquário 9 e 10 Dezembro",
-   "d": "2026-12-09T16:19:10Z",
-   "dur": "P0D"
+   "d": "2026-12-09T16:20:34Z",
+   "dur": "PT5M42S"
   },
   "anual": {
    "id": "iXnf_orBfDs",
@@ -157,8 +157,8 @@
   "dia": {
    "id": "PZXgUEJHx98",
    "t": "Horóscopo Diário Peixes 9 e 10 Dezembro",
-   "d": "2026-12-09T16:19:37Z",
-   "dur": "P0D"
+   "d": "2026-12-09T16:20:36Z",
+   "dur": "PT5M14S"
   },
   "anual": {
    "id": "60VId99VP8Y",
@@ -167,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-09T16:20"
+ "_": "2026-12-09T16:37"
 }
