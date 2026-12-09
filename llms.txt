@@ -31,6 +31,7 @@ Conteúdo em português (Portugal), com os nomes dos signos também na forma bra
 - [Notícias do Céu](https://genialtarot.com/noticias-do-ceu): mudanças de signo, retrógrados e eclipses das próximas semanas
 - [Quíron na Astrologia](https://genialtarot.com/quiron-astrologia): o curador ferido, o signo de Quíron por data de nascimento (calculado), Quíron hoje
 - [Os Símbolos dos Signos](https://genialtarot.com/simbolos-dos-signos): os 12 símbolos do zodíaco e o que desenham, os símbolos dos elementos e dos planetas regentes, e como os escrever
+- [Yule](https://genialtarot.com/yule): o que é o Yule, a festa pagã do solstício de inverno, a data e hora do solstício de 2026 (calculada), as tradições, um ritual simples e o hemisfério sul
 
 ## Áreas novas
 - [Quiromancia](https://genialtarot.com/quiromancia): leitura da mão, com mapa interativo das linhas e dos montes
