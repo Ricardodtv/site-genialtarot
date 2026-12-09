@@ -1081,6 +1081,7 @@ _sp.run(["/home/ricardo/.venv-astro/bin/python", "lua-cabelo.py"], check=False) 
 _sp.run(["python3", "cartas-ciganas-gerar.py"], check=False)    # 09/12/2026 (ele): 36 páginas das cartas do Baralho Cigano GT + cartão em /tarot-cigano
 _sp.run(["/home/ricardo/.venv-astro/bin/python", "simpatias-ano-novo.py"], check=False)    # 09/12/2026 (ele): /simpatias-de-ano-novo + cartões em /rituais e /cor-do-ano-2027
 _sp.run(["python3", "limpeza-ovo.py"], check=False)    # 09/12/2026 (ele): /limpeza-com-ovo + cartões em /benzimentos e /rituais
+_sp.run(["python3", "cigano-iniciantes.py"], check=False)    # 09/12/2026 (ele): /baralho-cigano-para-iniciantes + cartões em /tarot-cigano e /curso-baralho-cigano
 
 # 02/11/2026: as imagens de destaque voltam a entrar nas páginas que este gerador reescreveu (imagens-destaque.py)
 import subprocess as _sp
