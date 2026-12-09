@@ -84,6 +84,9 @@ am = hoje + datetime.timedelta(days=1); dam = f"{DIAS[am.weekday()]}, {am.day} d
 f = "horoscopo-de-amanha.html"; s = open(f, encoding="utf-8").read(); a = s
 # 05/12 (ele aprovou): título e descrição FIXOS outra vez, como antes de 27/11 (estava no top 10). Trocar o título todos os dias
 # coincidiu com a queda 10 → 44 (medido 05/12). A data continua no texto da página, não no título.
+# ⚠️ 09/12/2026 (medido): o título que o Google VÊ é o do worker.js (com a data, desde 13/11) — este, do ficheiro, nunca chega
+# ao ar. A queda 10 → 44 não veio do título. Decisão dele a 09/12 («aplica o mais eficaz»): fica o do worker, com a data
+# (20 % de cliques em «horóscopo de amanhã» na posição 20).
 s = titulo(s, "Horóscopo de Amanhã: os 12 signos para amanhã | Mestre Alberto")
 s = desc(s, "O horóscopo de amanhã para os 12 signos, calculado a partir do céu real: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica. Grátis.")
 if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
