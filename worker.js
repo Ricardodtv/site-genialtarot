@@ -843,6 +843,7 @@ async function horoscopoNoHtml(url, env, alvo) {
     if (j.ok) x = await j.json();
   } catch (e) { x = null; }
   if (!x || !Array.isArray(x.s) || x.s.length !== 12) return resp;
+  if (alvo === -3) x = amHojeParaAmanha(x);
   const fd = (d) => `${d.getUTCDate()} de ${H_MESES[d.getUTCMonth()]}`;
   const dia = fd(base), semana = H_SEMANA[base.getUTCDay()], fim = new Date(base); fim.setUTCDate(fim.getUTCDate() + 6);
   const nome = alvo === -1 ? `Horóscopo do Dia, ${dia}` : alvo === -3 ? `Horóscopo de Amanhã, ${dia}` : semana_ ? `Horóscopo Semanal, ${dia} a ${fd(fim)}` : `Horóscopo de ${H_NOMES[alvo]}, ${dia}`;
@@ -987,6 +988,7 @@ async function amanhaSignoNoHtml(url, env, s) {
     if (j.ok) x = await j.json();
   } catch (e) { x = null; }
   if (!x || !Array.isArray(x.s) || x.s.length !== 12) return resp;
+  x = amHojeParaAmanha(x);
   const C = await lerCeu(url, env);
   let rw;
   try { rw = amanhaSignoRw(url, x, C, s, hoje, base, iso); } catch (e) { return resp; }   // erro nos dados → o molde, com a ligação para a página geral
@@ -994,6 +996,12 @@ async function amanhaSignoNoHtml(url, env, s) {
   r.headers.delete("etag"); r.headers.delete("last-modified");
   r.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
   return rw.transform(r);
+}
+// 09/12/2026 (oportunidade 3 do relatório das pesquisas): as frases vêm do ficheiro do DIA, escritas para «hoje»; nas páginas
+// de amanhã o Google mostrava «Carneiro amanhã, 10 de dezembro: Construa a sua reputação hoje.». Aqui «hoje» passa a «amanhã».
+function amHojeParaAmanha(x) {
+  const t = (v) => typeof v === "string" ? v.replace(/\bhoje\b/g, "amanhã").replace(/\bHoje\b/g, "Amanhã") : v;
+  return { ...x, s: x.s.map((y) => ({ ...y, k: t(y.k), d: t(y.d), t: Array.isArray(y.t) ? y.t.map(t) : y.t })) };
 }
 function amanhaSignoRw(url, x, C, s, hoje, base, iso) {
   const st = amCeuEm(C, base.getTime());
