@@ -259,6 +259,10 @@ corpo = f"""  <section class="heroi">
   </section>
   <section><div class="doze">{grelha}</div></section>
   <section class="cartao texto">
+    <p><b>Os 12 signos, por ordem:</b> Carneiro (Áries), Touro, Gémeos (Gêmeos), Caranguejo (Câncer), Leão, Virgem, Balança (Libra), Escorpião, Sagitário, Capricórnio, Aquário e Peixes. A roda começa em Carneiro porque é nesse signo que o Sol entra no equinócio de março, a 20 ou 21, quando começa a primavera no hemisfério norte. Cada signo ocupa 30 graus do céu e o Sol demora cerca de um mês a atravessá-lo.</p>
+    <p>As datas de passagem mudam um dia para a frente ou para trás conforme o ano. Se nasceu num desses dias, a página da <a href="/cuspide-dos-signos">cúspide dos signos</a> calcula onde estava o Sol à hora em que nasceu. Há também a tabela com as <a href="/datas-dos-signos">datas de cada signo</a> e a explicação dos <a href="/simbolos-dos-signos">símbolos dos signos</a>, de ♈ a ♓.</p>
+  </section>
+  <section class="cartao texto">
     <h2>Os quatro elementos</h2>
     <p>Os signos dividem-se em quatro elementos. <b>Fogo</b> (Carneiro, Leão, Sagitário): entusiasmo e ação. <b>Terra</b> (Touro, Virgem, Capricórnio): estabilidade e sentido prático. <b>Ar</b> (Gémeos, Balança, Aquário): ideias e comunicação. <b>Água</b> (Caranguejo, Escorpião, Peixes): emoção e intuição.</p>
     <p>No Brasil, alguns signos têm outro nome: Carneiro é Áries, Gémeos é Gêmeos, Caranguejo é Câncer e Balança é Libra.</p>
