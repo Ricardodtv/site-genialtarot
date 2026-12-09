@@ -65,7 +65,7 @@ bloco = (f'<p class="resposta-hoje" id="resposta-hoje" style="font-size:1.15rem;
 if 'id="resposta-hoje"' in s:
     s = re.sub(r'<p class="resposta-hoje" id="resposta-hoje"[^>]*>.*?</p>', lambda m: bloco, s, count=1, flags=re.S)
 else:
-    s = re.sub(r'(<h1>Quem faz anos <span class="lil">hoje</span></h1>\s*<p class="sub">.*?</p>)', lambda m: m.group(1) + "\n    " + bloco, s, count=1, flags=re.S)
+    s = re.sub(r'(<h1>Quem faz aniversário <span class="lil">hoje</span>\?</h1>\s*<p class="sub">.*?</p>)', lambda m: m.group(1) + "\n    " + bloco, s, count=1, flags=re.S)
 JS = """<script id="resposta-hoje-js">(function(){var M=%s,S=%s,d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),r=S[0];
 S.forEach(function(x){if(k>=x[3]*100+x[4])r=x});if(k<120)r=S[0];var e=document.getElementById('resposta-hoje');
 if(e&&e.dataset.d!=k){e.innerHTML='Quem faz anos hoje, '+d.getDate()+' de '+M[d.getMonth()]+', é do signo de <b>'+r[2]+'\\uFE0E '+r[0]+(r[1]?' ('+r[1]+')':'')+'</b>.'}})();</script>"""
@@ -75,7 +75,7 @@ s = s.replace('id="resposta-hoje" style', f'id="resposta-hoje" data-d="{hoje.mon
 s = re.sub(r'<script id="resposta-hoje-js">.*?</script>\n?', '', s, flags=re.S)
 s = s.replace("</body>", js + "\n</body>", 1)
 br = f" ({sg[1]})" if sg[1] else ""
-s = titulo(s, f"Quem faz anos hoje ({hoje.day:02d}/{hoje.month:02d}) é de que signo? {sg[0]}{br} {sg[2]} e os famosos")
+s = titulo(s, f"Quem faz aniversário hoje ({hoje.day}/{hoje.month}) é de qual signo? {sg[0]}{br} {sg[2]} e os famosos")
 s = desc(s, f"Quem faz aniversário hoje, {data}, é de {nome(sg)}. Veja os famosos de Portugal e do Brasil que fazem anos hoje, a idade e o signo de cada um.")
 if s != a: open(f, "w", encoding="utf-8").write(s); mudou.append(f)
 

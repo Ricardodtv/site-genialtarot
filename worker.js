@@ -1096,15 +1096,17 @@ async function aniversariosNoHtml(url, env) {
   // já com o dia e o signo de hoje, como no Horóscopo de Amanhã. Se algo falhar, ficam os do ficheiro.
   const BR_ = { "Carneiro": "Áries", "Gémeos": "Gêmeos", "Caranguejo": "Câncer", "Balança": "Libra" };
   const sigsBr = [...new Set(L.map((p) => H_NOMES[p.s]))].map((n) => BR_[n] ? `${n} (${BR_[n]})` : n).join(" ou ");
-  const titAn = `Quem faz anos hoje (${dia}) é de que signo?`;
-  const descAn = `Quem faz anos hoje, ${dia}, é de ${sigsBr}. Veja os famosos de Portugal e do Brasil que fazem anos hoje, a idade e o signo de cada um.`;
+  // 09/12/2026 (Search Console: «quem faz aniversário hoje é de qual signo» 585 impr., «… de que signo» 230; 0 cliques, pos. 9,5):
+  // as pessoas escrevem «aniversário» e «qual»; o título só dizia «faz anos» e «que».
+  const titAn = `Quem faz aniversário hoje (${dia}) é de qual signo? E os famosos`;
+  const descAn = `Quem faz aniversário hoje, ${dia}, é de ${sigsBr}. Veja os famosos de Portugal e do Brasil que fazem anos hoje, a idade e o signo de cada um.`;
   const rw = new HTMLRewriter()
     .on("title", { element(e) { e.setInnerContent(titAn); } })
     .on('meta[name="description"]', { element(e) { e.setAttribute("content", descAn); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", titAn); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute("content", descAn); } })
     .on("#data", { element(e) { e.setInnerContent(`<small>hoje</small>${dia}`, { html: true }); } })
-    .on("#frase-dia", { element(e) { e.setInnerContent(`Quem faz anos hoje, ${dia}, é de <b>${sigs}</b>.`, { html: true }); } })
+    .on("#frase-dia", { element(e) { e.setInnerContent(`Quem faz aniversário hoje, ${dia}, é do signo de <b>${sigs}</b>.`, { html: true }); } })
     .on("#pessoas", { element(e) { e.setInnerContent(pessoas, { html: true }); } });
   const r = new Response(resp.body, resp);
   r.headers.delete("etag"); r.headers.delete("last-modified");
