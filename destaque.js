@@ -33,6 +33,17 @@
       link: "/loja?de=site&c=destaque-black-friday",
       arte: ETIQ, imagem: "/black-friday-2026.webp", imagemMini: "/black-friday-2026-mini.webp", marca: "%",
       fim: function () { return window.BF && window.BF.fim; } },   // 27/11 (ele): contagem decrescente por cima da imagem   // a imagem é a dele (27/11)
+    /* 10/12/2026 (ele): «quero que essa notícia da manhã apareça pela manhã apenas no destaque do site, onde está a aparecer
+       agora o destaque da revista, em baixo do lado esquerdo». A notícia das 08:50 (~/noticias-site/gerar.py) fica no canto
+       desde que sai até às 13:00 de Lisboa; depois volta o destaque que estiver por baixo. Os dados vêm de /noticias/lista.json
+       (o 1.º é o mais recente) e só contam se forem a edição da manhã DE HOJE. Só o canto: não ocupa o topo da página inicial. */
+    { id: "noticia", pagina: /^\/noticias/, semGrande: true,
+      activo: function () { return !!NOT; },
+      titulo: function () { return NOT.evento ? "Hoje: " + NOT.evento : NOT.titulo; },
+      texto: function () { var m = /\. ([^.]+) em alta\./.exec(NOT.desc || ""); return "A notícia da manhã: o céu de hoje e os 12 signos." + (m ? " Em alta: " + m[1] + "." : ""); },
+      botao: "Ler a notícia →",
+      link: function () { return "/noticias/" + NOT.slug + "?de=site&c=destaque-noticia"; },
+      imagem: function () { return "/noticias/" + NOT.slug + ".jpg"; }, marca: "☀" },
     /* 27/11/2026 (ele): a Revista do mês (revista-gerar.py, sai sozinha no dia 1) — em destaque do dia 1 ao dia 10 de cada mês.
        Nunca na própria revista. Liga sozinho a 01/12/2026 (a Black Friday acaba a 29/11). */
     { id: "revista", pagina: /^\/revista/,
@@ -70,10 +81,12 @@
     ,{ id: "natal", activo: function () { return hoje >= "2026-12-20" && hoje <= "2026-12-25"; }, titulo: "…", texto: "…", botao: "Ver →", link: "/…", arte: "<svg…>" } */
   ];
   var val = function (x, d) { return typeof x === "function" ? x.call(d) : x; };
-  var D = null;
+  var D = null, NOT = null;
+  function escolher() {
   for (var i = 0; i < DESTAQUES.length; i++) {
     var d = DESTAQUES[i];
     if (d.pagina && d.pagina.test(location.pathname)) continue;
+    if (d.id === "noticia" && !NOT) continue;   // ?destaque=noticia sem notícia de hoje não tem o que mostrar
     if (q.get("destaque") === d.id || d.activo()) { if (q.get("destaque") === d.id && !d.modo) d.modo = "hoje"; D = d; break; }
   }
   if (!D) return;
@@ -127,7 +140,7 @@
     + '@media (prefers-reduced-motion:reduce){.dst *,.dst,.dst-bola{animation:none!important;transition:none!important}}';
 
   function conteudo(grande) {
-    var arte = D.imagem ? '<img class="dst-img" alt="" src="' + (grande ? D.imagem : (D.imagemMini || D.imagem)) + '">' : D.arte;
+    var arte = D.imagem ? '<img class="dst-img" alt="" src="' + (grande ? val(D.imagem, D) : val(D.imagemMini || D.imagem, D)) + '">' : D.arte;
     if (D.imagem && D.fim && val(D.fim, D)) arte = '<span class="dst-cxi">' + arte + '<span class="dst-cd" aria-label="Tempo até ao fim">'
       + (grande ? '<small>Termina em</small>' : '') + '<span class="dst-cdt">' + contagem() + '</span></span></span>';
     return arte + '<span><span class="dt">' + val(D.titulo, D) + '</span><span class="dp">' + val(D.texto, D) + '</span><span class="db">' + D.botao + '</span></span>';
@@ -155,7 +168,7 @@
     f.innerHTML = conteudo() + '<button class="dstx" aria-label="Fechar">×</button><span class="dtempo"></span>';
     var b = document.createElement("button"); b.className = "dst-bola" + (D.classe ? " " + D.classe : ""); b.setAttribute("aria-label", val(D.titulo, D));
     // 30/11/2026: sem desenho (arte), a bola mostra a imagem do tema, redonda — antes escrevia «undefined» (bug visto por ele)
-    var bimg = D.bola || D.imagemMini;
+    var bimg = val(D.bola || D.imagemMini || (typeof D.imagem === "function" ? D.imagem : null), D);
     if (!D.arte && bimg) b.className += " dst-bola-img";
     b.innerHTML = (D.arte || (bimg ? '<img src="' + bimg + '" alt="" width="72" height="72" decoding="async">' : "✦")) + (D.marca ? "<b>" + D.marca + "</b>" : "");
     document.body.appendChild(f); document.body.appendChild(b);
@@ -176,4 +189,14 @@
     if (fechado) b.classList.add("ve"); else temp = setTimeout(esconde, SEGUNDOS * 1000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar); else montar();
+  }
+  // 10/12/2026: de manhã (até às 13:00 de Lisboa) vai-se ver se já saiu a notícia de hoje; se não, segue como antes
+  var manha = agora.getHours() < 13 || q.get("destaque") === "noticia";
+  if (!manha || /^\/noticias/.test(location.pathname) || !window.fetch) { escolher(); return; }
+  var feito = 0, seguir = function () { if (!feito) { feito = 1; escolher(); } };
+  setTimeout(seguir, 2500);
+  fetch("/noticias/lista.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (l) {
+    var n = l && l[0];
+    if (n && (n.slug === hoje + "-manha" || (q.get("destaque") === "noticia" && /-manha$/.test(n.slug)))) NOT = n;
+  }).catch(function () {}).then(seguir);
 })();
