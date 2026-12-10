@@ -49,7 +49,7 @@
     { id: "revista", etiqueta: "Revista <b>do mês</b>|📖", pagina: /^\/revista/,
       // 27/11 (ele): a edição do mês seguinte sai 3 dias antes do fim do mês → o canto mostra-a desde aí até ao dia 10
       alvo: function () { var a = new Date(agora); a.setDate(a.getDate() + 3); return a; },
-      activo: function () { var a = this.alvo(); return hoje >= "2026-11-30" && (a.getMonth() !== agora.getMonth() || agora.getDate() <= 10); },
+      activo: function () { return false; /* 10/12 (ele): «em vez de ter a revista do mês na etiqueta coloca a loja online» */ var a = this.alvo(); return hoje >= "2026-11-30" && (a.getMonth() !== agora.getMonth() || agora.getDate() <= 10); },
       titulo: function () { return "Já saiu a Revista de " + ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"][this.alvo().getMonth()]; },
       texto: "As luas, o céu do mês, os 12 signos, o seu Mês Pessoal e a carta do Mestre. Folheie como uma revista.",
       botao: "Abrir a revista →",
@@ -68,6 +68,14 @@
       botao: "Descobrir o mistério →",
       link: function () { return "/sexta-feira-13?de=site&c=destaque-" + this.modo; },
       arte: GATO, marca: "13" }
+    /* 10/12/2026 (ele): «em vez de ter a revista do mês na etiqueta coloca a loja online». Fica sempre (menos na própria loja). */
+    ,{ id: "loja", etiqueta: "Loja <b>Online</b>|🛍️", pagina: /^\/(loja|pagar)(\.html)?$/,
+      activo: function () { return true; },
+      titulo: "Loja Online do Mestre Alberto",
+      texto: "Baralhos, mapas, estudos e consultas: tudo o que o Mestre preparou para si, num só lugar.",
+      botao: "Entrar na loja →",
+      link: "/loja?de=site&c=destaque-loja",
+      imagem: "/loja-portal-mini.webp", imagemMini: "/loja-portal-mini.webp", marca: "🛍", semGrande: true }
     /* 30/11/2026 (ele): o círculo em baixo à esquerda tem de estar SEMPRE a destacar algo do site, com uma imagem vistosa do tema.
        Este é o de reserva: aparece só quando nenhum dos de cima está activo (é o último da lista). Trocar à vontade. */
     ,{ id: "mapas78", etiqueta: "78 <b>Mapas</b>|🃏", pagina: /^\/(leia-o-tarot-sem-decorar|loja)(\.html)?$/,
@@ -108,7 +116,7 @@
     + '.dst-grande{position:relative;width:min(60rem,calc(100% - 2rem));margin:1.2rem auto 1.6rem;border-radius:1.5rem;padding:1.2rem 1.6rem;overflow:hidden}'
     + '.dst-grande svg{width:8.5rem;height:8.5rem}.dst-grande .dt{font-size:clamp(1.5rem,4.4vw,2.4rem)}.dst-grande .dp{font-size:1.02rem;margin-top:.35rem}'
     + '.dst-grande .dn{position:absolute;right:-.5rem;bottom:-2.6rem;font:900 9rem/1 Cinzel,serif;color:rgba(255,217,120,.09);pointer-events:none}'
-    + '.dst-flut{position:fixed;right:3.3rem;top:50%;transform:translateY(-50%);z-index:9998;width:min(23rem,calc(100% - 2rem));border-radius:1.2rem;padding:.8rem 2.2rem 1rem .8rem;overflow:hidden;'
+    + '.dst-flut{position:fixed;right:3.3rem;top:36%;transform:translateY(-50%);z-index:9998;width:min(23rem,calc(100% - 2rem));border-radius:1.2rem;padding:.8rem 2.2rem 1rem .8rem;overflow:hidden;'
     + 'transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s;animation:dste .6s ease-out}'
     + '.dst-flut.sai{transform:translate(140%,-50%);opacity:0;pointer-events:none}'
     + '.dst-flut svg{width:4.4rem;height:4.4rem}.dst-flut .dt{font-size:1.12rem}.dst-flut .dp{font-size:.84rem;margin-top:.2rem}.dst-flut .db{font-size:.85rem;padding:.4rem .9rem;margin-top:.4rem}'
@@ -126,7 +134,7 @@
     + '.dst-bola b{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:linear-gradient(135deg,#ffe9a6,#e2a93a);color:#2a0c18;font:900 11px/22px Cinzel,serif;text-align:center}'
     + '@keyframes dste{from{transform:translate(120%,-50%);opacity:0}to{transform:translateY(-50%);opacity:1}}'
     /* 10/12/2026: a etiqueta pendurada na borda direita (no estilo da antiga «Loja Online» vertical) */
-    + '.dst-etq{position:fixed;right:0;top:50%;z-index:9998;border:0;padding:0;background:none;cursor:pointer;transform:translate(110%,-50%);transition:transform .45s cubic-bezier(.3,1.4,.6,1)}'
+    + '.dst-etq{position:fixed;right:0;top:36%;z-index:9998;border:0;padding:0;background:none;cursor:pointer;transform:translate(110%,-50%);transition:transform .45s cubic-bezier(.3,1.4,.6,1)}'
     + '.dst-etq.ve{transform:translate(0,-50%)}'
     + '.dst-etq .ec{position:relative;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:1.6rem .45rem .8rem;border-radius:10px 0 0 10px;'
     + 'background:linear-gradient(180deg,#6d1f8f,#3b0f5c);border:1.5px solid #ffd978;border-right:0;box-shadow:0 0 0 1px rgba(255,217,120,.25),-6px 8px 24px -6px rgba(160,60,220,.8);'
