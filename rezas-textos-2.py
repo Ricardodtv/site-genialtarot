@@ -87,7 +87,7 @@ REZAS2 = [
  "seccoes": [
   ("Uma oração do Mestre Alberto", "Esta oração foi criada pelo próprio Mestre Alberto. É curta e simples, para ser dita de frente para o mar, olhando as ondas. Pede ao mar, poderoso e imenso, que leve as angústias e traga aquilo em que a pessoa quer pensar: força, autoestima, atitude, calma e bem-estar."),
   ("Como se diz", "Fique de pé, de frente para o mar, respire fundo algumas vezes e diga a oração cinco vezes seguidas, com calma. Muitas pessoas sentem que, ao entregar ao mar aquilo que as preocupa, saem da praia mais leves."),
-  ("O mar na tradição", "O mar sempre teve um lugar especial na espiritualidade portuguesa: leva o que não presta e devolve o que é bom. Em muitos rituais antigos, aquilo de que nos queremos libertar é entregue às águas salgadas."),
+  ("O mar na tradição", "O mar sempre teve um lugar especial na espiritualidade portuguesa: leva o que não presta e devolve o que é bom. Em muitos rituais antigos, aquilo de que nos queremos libertar é entregue às águas salgadas. Também a Bíblia canta o mar como obra de Deus: no <a href="/salmos/salmo-95">Salmo 95</a> lê-se «Dele também é o mar, pois ele o fez», e o <a href="/salmos/salmo-104">Salmo 104</a>, o grande hino à criação, fala deste «grande e vasto mar» cheio de vida. Há quem leia um destes salmos na praia antes de dizer a oração."),
  ],
  "reza": ["Mar poderoso, mar imenso,", "leva as minhas angústias…"]},
 {"slug": "oracao-cruz-boa-energia", "menu": "Cruz da Boa Energia", "h1": "Oração da Cruz da Boa Energia",
