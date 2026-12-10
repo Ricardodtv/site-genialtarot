@@ -33,6 +33,15 @@
       link: "/loja?de=site&c=destaque-black-friday",
       arte: ETIQ, imagem: "/black-friday-2026.webp", imagemMini: "/black-friday-2026-mini.webp", marca: "%",
       fim: function () { return window.BF && window.BF.fim; } },   // 27/11 (ele): contagem decrescente por cima da imagem   // a imagem é a dele (27/11)
+    /* 10/12/2026 (ele): «deve estar a novela em destaque na primeira página» — A Carta da Torre, novela do Tarot (estreia 10/12, ep. novo às 19h).
+       Fica à frente da loja até ao fim da série (ep. 5); depois trocar a data. Não aparece na própria página da novela. */
+    { id: "novela", etiqueta: "Novela <b>do Tarot</b>|🎭", pagina: /^\/novelas/,
+      activo: function () { return hoje <= "2026-12-20" && (hoje === "2026-12-11" || !NOT); },   // 10/12 (ele): a 11/12 à frente da notícia da manhã; nos outros dias a notícia (manhã) ganha
+      titulo: "A Carta da Torre · a novela do Tarot",
+      texto: "Uma mensagem que não era para ela. Uma consulta urgente. Veja o episódio 1 e um novo todos os dias às 19h.",
+      botao: "Ver a novela →",
+      link: "/novelas/a-carta-da-torre?de=site&c=destaque-novela",
+      imagem: "/novela-a-carta-da-torre-mini.webp", imagemMini: "/novela-a-carta-da-torre-mini.webp", marca: "🎭" },
     /* 10/12/2026 (ele): «quero que essa notícia da manhã apareça pela manhã apenas no destaque do site, onde está a aparecer
        agora o destaque da revista, em baixo do lado esquerdo». A notícia das 08:50 (~/noticias-site/gerar.py) fica no canto
        desde que sai até às 13:00 de Lisboa; depois volta o destaque que estiver por baixo. Os dados vêm de /noticias/lista.json

@@ -24,7 +24,7 @@ CATS = [
     ("Sonhos", r"^(sonho|sonhos$)"),
     ("Astrologia", r"^(astrolog|aprender-astrologia|mapa-astral|revolucao-solar|lua|planeta-|venus-|marte-|jupiter-|saturno-|urano-|neptuno-|plutao-|nodos-|casa-|transitos|retrogrados|mercurio-|eclipses|efemerides|famosos-ceu|ceu-de-hoje|alinhamento|astrocartografia|stellium|quiron|guia-sistema-solar|fase-lua|calendarios|signos-2026)"),
     ("Notícias do Céu", r"^noticias"),
-    ("Lendas e Histórias", r"^(lenda|conto|fabula|parabola|historia)"),
+    ("Lendas e Histórias", r"^(lenda|conto|fabula|parabola|historia|novela)"),
     ("Esoterismo", r"^(quiromancia|linha|montes-da-mao|tipos-de-mao|como-ler-a-mao|como-usar-o-pendulo|pendulo|consulta-de-pendulo|limpar-o-pendulo|mostradores|tipos-de-pendulo|radiestesia|esoterismo|espiritualidade|tacas-tibetanas|hipnose|medos-e-receios|aconselhamento|sexta-feira-13)"),
 ]
 OUTRAS = "Outras páginas"
