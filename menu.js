@@ -46,7 +46,7 @@
     "html.gtm-on .topo .backlink,html.gtm-on .gtp-topo,html.gtm-on .voltar-barra .voltar,html.gtm-on a.voltar{display:none!important}html.gtm-on header.topo{min-height:0;padding:0}html.gtm-on body>header:has(>nav.container.nav){display:none}" +
     /* 28/11/2026 (o Portal, pedido dele): no telemóvel UMA faixa no topo (a da Black Friday, enquanto estiver ligada) e só a chamada
        «Tire as suas Dúvidas» a flutuar; a bolinha verde, a etiqueta da Loja e a bola −30% saem (a faixa já anuncia a promoção) */
-    "@media (max-width:760px){body:has(.bf-faixa) #vip-faixa,html.gtm-on a.float-wa,html.gtm-on #loja-etq,html.gtm-on .dst-flut,html.gtm-on .dst-bola{display:none!important}}" +
+    "@media (max-width:760px){body:has(.bf-faixa) #vip-faixa,html.gtm-on a.float-wa,html.gtm-on #loja-etq,html.gtm-on .dst-flut,html.gtm-on .dst-bola,html.gtm-on .dst-etq{display:none!important}}" +
     /* 28/11/2026 (pedido dele): «etiqueta reformulada e mais bonita a dizer Loja Online em todo o portal, para as pessoas entrarem rapidamente
        na loja». Substitui a etiqueta rosa vertical da margem (#loja-etq, vip-faixa.js), que tapava texto: um botão dourado na barra
        (verde-esmeralda, escolha dele 28/11 — contrasta com o roxo e o dourado) e, quando a barra sai do ecrã, a mesma pílula no canto de baixo à ESQUERDA (o direito é da chamada do WhatsApp). Fora da própria loja. */

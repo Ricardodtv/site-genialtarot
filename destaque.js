@@ -25,7 +25,7 @@
     + '<text x="60" y="58" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="30" fill="#fff">−30%</text>'
     + '<text x="60" y="80" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#ffd978">BLACK FRIDAY</text></g></svg>';
   var DESTAQUES = [
-    { id: "blackfriday", classe: "dst-bf", antes: "section.hero form.gtp", pagina: /^\/(loja|promo)(\.html)?$/,   // 27/11: nem na página do pack (/promo)
+    { id: "blackfriday", etiqueta: "Black <b>Friday</b>|🏷️", classe: "dst-bf", antes: "section.hero form.gtp", pagina: /^\/(loja|promo)(\.html)?$/,   // 27/11: nem na página do pack (/promo)
       activo: function () { return !!(window.BF && window.BF.ativo); },
       titulo: "Black Friday: −30% em tudo",
       texto: "Consultas, mapas, amuletos e cursos com 30% de desconto. Só até domingo à meia-noite.",
@@ -37,7 +37,7 @@
        agora o destaque da revista, em baixo do lado esquerdo». A notícia das 08:50 (~/noticias-site/gerar.py) fica no canto
        desde que sai até às 13:00 de Lisboa; depois volta o destaque que estiver por baixo. Os dados vêm de /noticias/lista.json
        (o 1.º é o mais recente) e só contam se forem a edição da manhã DE HOJE. Só o canto: não ocupa o topo da página inicial. */
-    { id: "noticia", pagina: /^\/noticias/, semGrande: true,
+    { id: "noticia", etiqueta: "Notícia <b>de hoje</b>|📰", pagina: /^\/noticias/, semGrande: true,
       activo: function () { return !!NOT; },
       titulo: function () { return NOT.evento ? "Hoje: " + NOT.evento : NOT.titulo; },
       texto: function () { var m = /\. ([^.]+) em alta\./.exec(NOT.desc || ""); return "A notícia da manhã: o céu de hoje e os 12 signos." + (m ? " Em alta: " + m[1] + "." : ""); },
@@ -46,7 +46,7 @@
       imagem: function () { return "/noticias/" + NOT.slug + ".jpg"; }, marca: "☀" },
     /* 27/11/2026 (ele): a Revista do mês (revista-gerar.py, sai sozinha no dia 1) — em destaque do dia 1 ao dia 10 de cada mês.
        Nunca na própria revista. Liga sozinho a 01/12/2026 (a Black Friday acaba a 29/11). */
-    { id: "revista", pagina: /^\/revista/,
+    { id: "revista", etiqueta: "Revista <b>do mês</b>|📖", pagina: /^\/revista/,
       // 27/11 (ele): a edição do mês seguinte sai 3 dias antes do fim do mês → o canto mostra-a desde aí até ao dia 10
       alvo: function () { var a = new Date(agora); a.setDate(a.getDate() + 3); return a; },
       activo: function () { var a = this.alvo(); return hoje >= "2026-11-30" && (a.getMonth() !== agora.getMonth() || agora.getDate() <= 10); },
@@ -55,7 +55,7 @@
       botao: "Abrir a revista →",
       link: function () { var a = this.alvo(); return "/revista-" + ["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][a.getMonth()] + "-" + a.getFullYear() + "?de=site&c=destaque-revista"; },
       imagem: "/revista-capa-mini.webp", imagemMini: "/revista-capa-mini.webp", bola: "/revista-capa-bola.webp", marca: "N.º" },
-    { id: "sexta13", pagina: /^\/sexta-feira-13(\.html)?$/,
+    { id: "sexta13", etiqueta: "Sexta-feira <b>13</b>|🐈‍⬛", pagina: /^\/sexta-feira-13(\.html)?$/,
       activo: function () {
         var f = q.get("sexta13"); if (f === "hoje" || f === "amanha") { this.modo = f; return true; }
         if (agora.getDate() === 13 && agora.getDay() === 5) { this.modo = "hoje"; return true; }
@@ -70,7 +70,7 @@
       arte: GATO, marca: "13" }
     /* 30/11/2026 (ele): o círculo em baixo à esquerda tem de estar SEMPRE a destacar algo do site, com uma imagem vistosa do tema.
        Este é o de reserva: aparece só quando nenhum dos de cima está activo (é o último da lista). Trocar à vontade. */
-    ,{ id: "mapas78", pagina: /^\/(leia-o-tarot-sem-decorar|loja)(\.html)?$/,
+    ,{ id: "mapas78", etiqueta: "78 <b>Mapas</b>|🃏", pagina: /^\/(leia-o-tarot-sem-decorar|loja)(\.html)?$/,
       activo: function () { return true; },
       titulo: "Leia o Tarot Sem Decorar",
       texto: "Os 78 mapas das cartas do Mestre Alberto: cada carta num mapa para ler e imprimir. PDF a 14,90 €.",
@@ -91,7 +91,9 @@
   }
   if (!D) return;
   var inicio = location.pathname === "/" || /^\/index(\.html)?$/.test(location.pathname);
-  var fechado = false; try { fechado = !!sessionStorage.getItem("dst-fechado-" + D.id); } catch (e) {}
+  /* 10/12/2026 (ele): «quero o botão pendurado do lado direito, como já tivemos, assim não fica nada sobreposto» — o cartão
+     deixou de abrir sozinho (tapava os botões dos signos): fica só a etiqueta pendurada na borda direita; o cartão abre ao carregar. */
+  var fechado = true;
 
   var css = ''
     + '.dst{font-family:Inter,system-ui,sans-serif;color:#f6eef4;text-decoration:none;display:flex;align-items:center;gap:1rem;box-sizing:border-box;'
@@ -106,9 +108,9 @@
     + '.dst-grande{position:relative;width:min(60rem,calc(100% - 2rem));margin:1.2rem auto 1.6rem;border-radius:1.5rem;padding:1.2rem 1.6rem;overflow:hidden}'
     + '.dst-grande svg{width:8.5rem;height:8.5rem}.dst-grande .dt{font-size:clamp(1.5rem,4.4vw,2.4rem)}.dst-grande .dp{font-size:1.02rem;margin-top:.35rem}'
     + '.dst-grande .dn{position:absolute;right:-.5rem;bottom:-2.6rem;font:900 9rem/1 Cinzel,serif;color:rgba(255,217,120,.09);pointer-events:none}'
-    + '.dst-flut{position:fixed;left:1rem;bottom:1rem;z-index:9998;width:min(23rem,calc(100% - 2rem));border-radius:1.2rem;padding:.8rem 2.2rem 1rem .8rem;overflow:hidden;'
+    + '.dst-flut{position:fixed;right:3.3rem;top:50%;transform:translateY(-50%);z-index:9998;width:min(23rem,calc(100% - 2rem));border-radius:1.2rem;padding:.8rem 2.2rem 1rem .8rem;overflow:hidden;'
     + 'transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s;animation:dste .6s ease-out}'
-    + '.dst-flut.sai{transform:translateY(130%);opacity:0;pointer-events:none}'
+    + '.dst-flut.sai{transform:translate(140%,-50%);opacity:0;pointer-events:none}'
     + '.dst-flut svg{width:4.4rem;height:4.4rem}.dst-flut .dt{font-size:1.12rem}.dst-flut .dp{font-size:.84rem;margin-top:.2rem}.dst-flut .db{font-size:.85rem;padding:.4rem .9rem;margin-top:.4rem}'
     + '.dst-flut .dtempo{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#ffe9a6,#e2a93a);transform-origin:left;animation:dstt ' + SEGUNDOS + 's linear forwards}'
     + '.dst-flut:hover .dtempo{animation-play-state:paused}'
@@ -122,7 +124,19 @@
     + '.dst-bola.dst-bola-img img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}'
     + '.dst-bola.dst-bola-img b{right:-2px;top:-2px}'
     + '.dst-bola b{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:linear-gradient(135deg,#ffe9a6,#e2a93a);color:#2a0c18;font:900 11px/22px Cinzel,serif;text-align:center}'
-    + '@keyframes dste{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}'
+    + '@keyframes dste{from{transform:translate(120%,-50%);opacity:0}to{transform:translateY(-50%);opacity:1}}'
+    /* 10/12/2026: a etiqueta pendurada na borda direita (no estilo da antiga «Loja Online» vertical) */
+    + '.dst-etq{position:fixed;right:0;top:50%;z-index:9998;border:0;padding:0;background:none;cursor:pointer;transform:translate(110%,-50%);transition:transform .45s cubic-bezier(.3,1.4,.6,1)}'
+    + '.dst-etq.ve{transform:translate(0,-50%)}'
+    + '.dst-etq .ec{position:relative;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:1.6rem .45rem .8rem;border-radius:10px 0 0 10px;'
+    + 'background:linear-gradient(180deg,#6d1f8f,#3b0f5c);border:1.5px solid #ffd978;border-right:0;box-shadow:0 0 0 1px rgba(255,217,120,.25),-6px 8px 24px -6px rgba(160,60,220,.8);'
+    + 'color:#fff;font:800 13px/1.1 Inter,system-ui,sans-serif;letter-spacing:.04em;animation:dstbal 3.2s ease-in-out infinite;transform-origin:50% 0}'
+    + '.dst-etq .ef{position:absolute;top:9px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2a0b40;box-shadow:inset 0 0 0 1.5px #ffd978}'
+    + '.dst-etq .efio{position:absolute;top:-14px;left:50%;width:2px;height:26px;margin-left:-1px;background:linear-gradient(0deg,#ffd978,transparent);border-radius:2px}'
+    + '.dst-etq .et{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}'
+    + '.dst-etq .ei{font-size:17px;filter:drop-shadow(0 0 4px rgba(255,220,140,.8))}'
+    + '.dst-etq b{color:#ffe28c}'
+    + '@keyframes dstbal{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}'
     + '@media (max-width:560px){.dst-grande{flex-direction:column;text-align:center}.dst-grande svg{width:6.5rem;height:6.5rem}}'
     + '.dst.dst-bf,.dst-bola.dst-bf{background:radial-gradient(ellipse at 15% 0%,#4a1470 0%,#1c0630 45%,#07010d 100%);box-shadow:0 0 0 1px rgba(255,217,120,.2),0 18px 50px -10px rgba(170,60,255,.7)}'
     + '.dst .dst-img{flex:none;display:block;border-radius:.9rem;border:1px solid rgba(255,217,120,.5);box-shadow:0 0 18px rgba(190,90,255,.55)}'
@@ -137,7 +151,7 @@
     + '.dst-cd b{font-family:Cinzel,Georgia,serif;font-size:1.35em;font-weight:900;color:#fff}'
     + '.dst-flut .dst-cd{top:auto;bottom:.25rem;padding:.1rem .35rem;font-size:.6rem;border-width:1px;border-radius:.4rem}'
     + '@media (max-width:560px){.dst-grande .dst-cxi{width:100%}}'
-    + '@media (prefers-reduced-motion:reduce){.dst *,.dst,.dst-bola{animation:none!important;transition:none!important}}';
+    + '@media (prefers-reduced-motion:reduce){.dst *,.dst,.dst-bola,.dst-etq .ec{animation:none!important;transition:none!important}}';
 
   function conteudo(grande) {
     var arte = D.imagem ? '<img class="dst-img" alt="" src="' + (grande ? val(D.imagem, D) : val(D.imagemMini || D.imagem, D)) + '">' : D.arte;
@@ -166,11 +180,10 @@
     }
     var f = document.createElement("a"); f.href = link; f.className = "dst dst-flut" + (D.classe ? " " + D.classe : "") + (fechado ? " sai" : "");
     f.innerHTML = conteudo() + '<button class="dstx" aria-label="Fechar">×</button><span class="dtempo"></span>';
-    var b = document.createElement("button"); b.className = "dst-bola" + (D.classe ? " " + D.classe : ""); b.setAttribute("aria-label", val(D.titulo, D));
-    // 30/11/2026: sem desenho (arte), a bola mostra a imagem do tema, redonda — antes escrevia «undefined» (bug visto por ele)
-    var bimg = val(D.bola || D.imagemMini || (typeof D.imagem === "function" ? D.imagem : null), D);
-    if (!D.arte && bimg) b.className += " dst-bola-img";
-    b.innerHTML = (D.arte || (bimg ? '<img src="' + bimg + '" alt="" width="72" height="72" decoding="async">' : "✦")) + (D.marca ? "<b>" + D.marca + "</b>" : "");
+    // 10/12/2026 (ele): em vez da bola no canto de baixo à esquerda, uma etiqueta pendurada na borda direita
+    var b = document.createElement("button"); b.className = "dst-etq"; b.setAttribute("aria-label", val(D.titulo, D));
+    var et = (D.etiqueta || "Destaque").split("|");
+    b.innerHTML = '<span class="ec"><span class="efio"></span><span class="ef"></span><span class="ei">' + (et[1] || "✦") + '</span><span class="et">' + et[0] + '</span></span>';
     document.body.appendChild(f); document.body.appendChild(b);
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }
