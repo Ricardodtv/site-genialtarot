@@ -151,6 +151,8 @@
     + '.dst-cd b{font-family:Cinzel,Georgia,serif;font-size:1.35em;font-weight:900;color:#fff}'
     + '.dst-flut .dst-cd{top:auto;bottom:.25rem;padding:.1rem .35rem;font-size:.6rem;border-width:1px;border-radius:.4rem}'
     + '@media (max-width:560px){.dst-grande .dst-cxi{width:100%}}'
+    /* 10/12: no telemóvel a etiqueta aparece (pedido dele); mais estreita e o cartão cabe no ecrã */
+    + '@media (max-width:760px){.dst-etq .ec{padding:1.3rem .3rem .65rem;font-size:.78rem}.dst-etq .ei{font-size:14px}.dst-flut{right:2.6rem;width:calc(100% - 3.4rem);max-width:23rem}}'
     + '@media (prefers-reduced-motion:reduce){.dst *,.dst,.dst-bola,.dst-etq .ec{animation:none!important;transition:none!important}}';
 
   function conteudo(grande) {
