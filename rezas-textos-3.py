@@ -123,7 +123,7 @@ REZAS3 = [
  "seccoes": [
   ("O que é a triz", "Triz, ou tiriça, era o nome que o povo dava à pele e aos olhos amarelados. Nas aldeias, sem médico perto, acreditava-se que era um mal que entrava no corpo e que se podia talhar, como tantos outros, com palavras e fé."),
   ("Como se talha", "A benzedura é feita em nome do Pai, do Filho e do Espírito Santo. Quem talha repete várias vezes a invocação contra a triz, sempre pela graça de Deus e da Virgem Maria, e intercala cada vez com um Pai-Nosso e uma Ave-Maria. No fim reza-se a Salve-Rainha, entregando a pessoa a Nossa Senhora."),
-  ("Hoje", "É uma das benzeduras que melhor mostram como a fé ajudava as famílias a atravessar a doença. Hoje sabe-se que a pele amarela é sinal de um problema que tem de ser visto por um médico, e a reza, quando se faz, faz-se como conforto espiritual e nunca em vez dele."),
+  ("Hoje", "É uma das benzeduras que melhor mostram como a fé ajudava as famílias a atravessar a doença. Hoje sabe-se que a pele amarela é sinal de um problema que tem de ser visto por um médico, e a reza, quando se faz, faz-se como conforto espiritual e nunca em vez dele. Para quem acompanha um doente, o <a href="/salmos/salmo-116">Salmo 116</a> é uma das orações de sempre nessas horas: «Amo o SENHOR, porque ele escuta minha voz e minhas súplicas»."),
  ],
  "reza": [],
  "aviso": CUIDADO3 + " Pele ou olhos amarelos (icterícia) são sempre motivo para ir ao médico no próprio dia. Num recém-nascido ou num bebé, vá à urgência pediátrica sem esperar."},
