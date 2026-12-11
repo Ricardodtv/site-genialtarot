@@ -2540,9 +2540,13 @@ export class Sala extends DurableObject {
     this.sql.exec("INSERT OR REPLACE INTO meta VALUES ('total', ?)", this.total);
     this.conta("limpeza");
   }
-  painel(dias, agora) {
+  // 11/12/2026 (ele: «as visitas reais de hoje desapareceram, aumenta o teto»): com 1 400 robôs/dia o teto de 600 cortava a
+  // manhã. Agora o cerebro pede «desde» (só o que mudou desde a última pergunta, poucas linhas) e uma vez a lista inteira
+  // com «limite» até 8000; o teto antigo fica para quem não passa nada.
+  painel(dias, agora, desde, limite) {
+    const de = Math.max(agora - dias * 864e5, desde || 0);
     const vis = this.linhas("SELECT sid, ip, pais, cidade, regiao, aparelho, ua, humano, pagina, titulo, origem, primeiro, visto, n, paginas, sessao, tempo, mexeu, rolou FROM vis WHERE visto >= ? ORDER BY visto DESC LIMIT ?",
-      agora - dias * 864e5, dias === 1 ? 600 : 5000);
+      de, limite || (dias === 1 ? 600 : 5000));
     const abertos = new Set(this.linhas("SELECT sid FROM aberto WHERE aberto=1").map((r) => r.sid));
     const ult = {}; for (const r of this.linhas("SELECT sid, MAX(id) AS id, MAX(quando) AS q FROM chat WHERE de='pessoa' GROUP BY sid")) ult[r.sid] = r.q;
     const entrada = (t) => { try { return JSON.parse(t || "[]")[0][1]; } catch (e) { return ""; } };   // 01/11: a página onde a visita entrou
@@ -2618,6 +2622,8 @@ export class Sala extends DurableObject {
       const dias = Math.min(30, Math.max(1, parseInt(url.searchParams.get("dias")) || 1));
       const aperto = this.apertado();
       if (aperto && dias > 1) return J({ ok: false, erro: "poupança: a sala já leu " + this.lido.n + " linhas hoje; o histórico de vários dias volta às 00:00 UTC" }, 429);
+      const desde = parseInt(url.searchParams.get("desde")) || 0, limite = Math.min(8000, Math.max(0, parseInt(url.searchParams.get("limite")) || 0));
+      if (desde || limite) return J({ ...this.painel(dias, agora, desde, limite), poupanca: aperto });
       const guardado = this.painelCache.get(dias), validade = aperto ? 300000 : (dias === 1 ? 15000 : 120000);
       if (guardado && agora - guardado.t < validade) return J({ ...guardado.o, guardado: Math.round((agora - guardado.t) / 1000), poupanca: aperto });
       const o = this.painel(dias, agora); this.painelCache.set(dias, { t: agora, o });
