@@ -11,7 +11,7 @@
   var MESA = p === "/tarot-a-mesa";
   var NOME = { "/tarot-a-mesa": "Tarot à Mesa", "/consulta-de-tarot-online": "Consulta de Tarot Online",
     "/consulta-tarot-casal": "Consulta de Tarot para Casais", "/consulta-de-pendulo": "Consulta de Pêndulo",
-    "/consultas-a-distancia": "Consulta à Distância" }[p] || "Consulta";
+    "/consultas-a-distancia": "Consulta à Distância", "/horoscopo-da-viagem": "Pergunta da Viagem (aeroportos)" }[p] || "Consulta";
   var css = "" +
     ".ca-lig{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.8rem 0 0}" +
     ".ca-lig a{flex:1 1 13rem;text-align:center;text-decoration:none;font:800 1.02rem/1.2 Inter,system-ui,sans-serif;padding:.85rem 1rem;border-radius:999px;border:2px solid #E8C15A;color:#E8C15A;background:#160F04cc}" +
