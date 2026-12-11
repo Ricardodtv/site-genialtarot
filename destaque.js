@@ -213,6 +213,17 @@
     var et = (D.etiqueta || "Destaque").split("|");
     b.innerHTML = '<span class="ec"><span class="efio"></span><span class="ef"></span><span class="ei">' + (et[1] || "✦") + '</span><span class="et">' + et[0] + '</span></span>';
     document.body.appendChild(f); document.body.appendChild(b);
+    // 11/12/2026 (ele: «põe também na página inicial»): enquanto a novela do Tarot estiver no ar, a página inicial leva
+    // SEMPRE o cartão grande dela por baixo dos três botões, mesmo quando o destaque do momento é outro (a notícia da manhã).
+    var NV = null; for (var k = 0; k < DESTAQUES.length; k++) if (DESTAQUES[k] && DESTAQUES[k].id === "novela") NV = DESTAQUES[k];
+    var mdv = document.getElementById("meudia");
+    if (inicio && NV && D === NV && mdv && mdv.parentNode) { var gx = document.querySelector("a.dst-grande"); if (gx) { gx.classList.add("dst-novela-casa"); mdv.parentNode.insertBefore(gx, mdv); } }
+    if (inicio && NV && hoje <= "2026-12-20" && D !== NV && !document.querySelector(".dst-novela-casa")) {
+      var D0 = D; D = NV; var gn = document.createElement("a"); gn.href = val(NV.link, NV).replace("destaque-novela", "casa-novela");
+      gn.className = "dst dst-grande dst-novela-casa"; gn.innerHTML = conteudo(true) + '<span class="dn" aria-hidden="true">🎭</span>'; D = D0;
+      var md = document.getElementById("meudia");
+      if (md && md.parentNode) md.parentNode.insertBefore(gn, md); else { var hr = document.querySelector("section.hero"); if (hr && hr.parentNode) hr.parentNode.insertBefore(gn, hr.nextSibling); }
+    }
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }
     function mostra() {
