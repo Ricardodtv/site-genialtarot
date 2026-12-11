@@ -486,6 +486,20 @@ const PRODUTOS = [
 
   /* ================= CURSOS (no final) ================= */
 
+  /* 11/12/2026 (pedido dele): o livro que já está à venda na Amazon entra na loja com a marca «Também na Amazon».
+     amazon → o link da Amazon: qualquer produto com este campo mostra o selo «📦 Também à venda na Amazon».
+     soAmazon → true: não se paga aqui; o botão leva à Amazon (a página do livro tem o eBook e a capa dura). */
+  {
+    nome: "📖 O Derradeiro Curso de Tarot – Completo (Livro do Mestre Alberto)",
+    categoria: "Livros",
+    preco: "Kindle e capa dura",
+    foto: "livro-derradeiro-curso-de-tarot.webp",
+    descricao: "O curso completo em livro: dos 22 Arcanos Maiores aos 56 Menores, com o baralho Rider-Waite-Smith, 12 métodos de leitura e a ligação à astrologia. Para aprender sem decorar, com o baralho ao lado.",
+    pagina: "/livro",
+    amazon: "https://www.amazon.com/dp/B0H125T7TN",
+    soAmazon: true,
+  },
+
   {
     nome: "📚 Curso de Tarot Online 3 Meses com Mestre Alberto – Aprenda a Ler Cartas e Ganhar Confiança",
     categoria: "Cursos",

@@ -423,6 +423,8 @@ footer .assin { font-family: var(--font-display); font-size: 1rem; color: var(--
 </footer>
 
 <style>
+/* 11/12/2026: selo «Também na Amazon» */
+.selo-amazon{display:inline-flex;align-items:center;gap:.35rem;margin:.1rem 0 .55rem;padding:.25rem .7rem;border-radius:999px;background:#232f3e;color:#fff;font-size:.8rem;font-weight:700;text-decoration:none;border:1px solid #ff9900}.selo-amazon b{color:#ff9900}
 /* 29/11/2026: baralhos oficiais esgotados */
 .produto-esgotado .esg-foto{position:relative;overflow:hidden}
 .produto-esgotado .esg-faixa{position:absolute;top:26px;right:-58px;transform:rotate(35deg);width:230px;text-align:center;padding:.42rem 0;
@@ -451,7 +453,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 /* Sempre que trocar fotos com o MESMO nome, suba este número (2 → 3 → 4...)
    para os telemóveis deixarem de mostrar a foto antiga guardada em memória. */
 const VERSAO_FOTOS = "7";
-const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Cursos": "📚" };
+const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Livros": "📖", "Cursos": "📚" };
 const FRASES_CAT = {
   "Baralhos Oficiais": "os baralhos oficiais do Mestre Alberto, em edição impressa",
   "Promoção": "o seu céu, revelado pelo Mestre Alberto",
@@ -460,6 +462,7 @@ const FRASES_CAT = {
   "Emergências": "quando a alma não pode esperar",
   "Amuletos": "proteção consagrada para levar consigo",
   "Mapas Astrais": "o céu que o desenhou, interpretado para si",
+  "Livros": "os livros do Mestre Alberto, à venda também na Amazon",
   "Cursos": "aprenda com quem lê as cartas há uma vida",
 };
 /* 🌍🇧🇷🇵🇹 12/11/2026 (pedido dele): TRÊS lojas sempre sincronizadas — a mesma página e o mesmo catálogo (produtos.js + pix.js);
@@ -467,7 +470,7 @@ const FRASES_CAT = {
    O worker serve /loja-brasil e /loja-portugal com este ficheiro e marca <html data-loja>; a etiqueta «Loja Online» vai a /ir-loja,
    que escolhe pelo país (BR → Brasil, PT → Portugal, outro ou desconhecido → Mundo). */
 const LOJA = document.documentElement.dataset.loja || ((location.pathname.replace(/\.html$/, "").match(/loja-(brasil|portugal)$/) || [])[1]) || "mundo";
-const ORDEM_CAT = ["Promoção", "Baralhos Oficiais", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Cursos"];
+const ORDEM_CAT = ["Promoção", "Baralhos Oficiais", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Livros", "Cursos"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function linkCompra(p) {
@@ -570,7 +573,7 @@ function montarLoja() {
   const cats = [...base, ...extras, ...(porCat["Cursos"] ? ["Cursos"] : [])];
 
   const idCat = c => "cat-" + c.toLowerCase().replace(/\s+/g, "-");
-  const LINHAS_NAV = [["Promoção"], ["Baralhos Oficiais"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Cursos"]];
+  const LINHAS_NAV = [["Promoção"], ["Baralhos Oficiais"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Livros", "Cursos"]];
   const previstas = LINHAS_NAV.flat();
   const filas = LINHAS_NAV.map(l => l.filter(c => porCat[c]));
   filas[2] = [...filas[2], ...cats.filter(c => !previstas.includes(c))];
@@ -595,7 +598,20 @@ function montarLoja() {
       const foto = p.foto
         ? `<img class="foto" src="${esc(srcFoto)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;foto-simbolo&quot;>${ICONES_CAT[c] || "✦"}</div>'" />`
         : `<div class="foto-simbolo">${ICONES_CAT[c] || "✦"}</div>`;
-      if (p.esgotado) return cartaEsgotado(p, foto);   // 29/11/2026: baralhos oficiais esgotados -> lista de espera
+      if (p.esgotado) return cartaEsgotado(p, foto);
+      // 11/12/2026 (ele): produto vendido na Amazon — sem pagamento aqui, o botão leva à Amazon / página do produto.
+      if (p.soAmazon) return `<article class="produto">
+        <a href="${esc(p.pagina || p.amazon)}" style="display:block">${foto}</a>
+        <div class="corpo">
+          <h3>${esc(p.nome)}</h3>
+          <p class="desc">${esc(p.descricao)}</p>
+          <div class="rodape-p" style="justify-content:center;flex-direction:column;gap:.55rem">
+            <span class="preco">${esc(p.preco)}</span>
+            <a class="btn-adquirir" href="${esc(p.amazon)}" target="_blank" rel="noopener">📦 Comprar na Amazon</a>
+            ${p.pagina ? `<a href="${esc(p.pagina)}" style="color:var(--ouro);font-weight:700;text-decoration:underline;text-underline-offset:3px">Ver o livro →</a>` : ""}
+          </div>
+        </div>
+      </article>`;   // 29/11/2026: baralhos oficiais esgotados -> lista de espera
       // 07/11/2026 (ele): os rituais não se vendem de primeira: sem preço, conversa primeiro pelo WhatsApp.
       // 30/11/2026 (ele): serviço com página própria e preço já acertado nela (ex.: Tarot à Mesa → /tarot-a-mesa):
       // preço à vista + «Marcar pelo WhatsApp» + «Ver como funciona». Sem caixa de pagamento (a página pede um sinal, combinado no WhatsApp).
@@ -670,7 +686,16 @@ function montarLoja() {
     return `<h2 class="titulo-cat" id="${id}">${ICONES_CAT[c] || "✦"} ${esc(c)}</h2>
       <p class="sub-cat">${esc(FRASES_CAT[c] || "escolhido e preparado pelo Mestre Alberto")}</p>
       <div class="grelha${c === "Baralhos Oficiais" ? " grelha-centro" : ""}">${cartas}</div>`;
-  }).join("");
+  }).join("");  // 11/12/2026 (ele): selo «Também à venda na Amazon» em todo o produto com o campo amazon (dá credibilidade).
+  lista.filter(p => p.amazon).forEach(p => {
+    zona.querySelectorAll("article.produto h3").forEach(h => {
+      if (h.textContent !== p.nome || h.parentElement.querySelector(".selo-amazon")) return;
+      const a = document.createElement("a");
+      a.className = "selo-amazon"; a.href = p.amazon; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = "📦 Também à venda na <b>Amazon</b>";
+      h.insertAdjacentElement("afterend", a);
+    });
+  });
 }
 // 🃏 29/11/2026 (ele): os baralhos oficiais aparecem ESGOTADOS, com o preço e um botão «Tenho interesse em comprar».
 // O formulário (nome, email, WhatsApp, país, qual baralho, caixa das novidades) vai ao /notify como «interesse-baralho»:
