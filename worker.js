@@ -62,6 +62,7 @@ function buildMessage(type, d = {}) {
       `🌟 PEDIDO «O SEU 2027» ${clean(d.pedido, 20)} — ${clean(d.signo, 20)} — Genialtarot`,
       "",
       `💳 Cartão (myPOS) · ${clean(d.valor, 20)}`,
+      ...(d.prenda_para ? ["🎁 PRENDA DE NATAL: vai com o cartão de oferta"] : []),   // 11/12/2026 (R-153): /prenda-de-natal
       "",
       "🤖 Entrega automática: quando o pagamento de 7 € entrar, o PDF segue sozinho.",
     ].join("\n");

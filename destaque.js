@@ -33,6 +33,15 @@
       link: "/loja?de=site&c=destaque-black-friday",
       arte: ETIQ, imagem: "/black-friday-2026.webp", imagemMini: "/black-friday-2026-mini.webp", marca: "%",
       fim: function () { return window.BF && window.BF.fim; } },   // 27/11 (ele): contagem decrescente por cima da imagem   // a imagem é a dele (27/11)
+    /* 11/12/2026 (R-153, «aplica» dele): a prenda de Natal (/prenda-de-natal, «O Seu 2027» com cartão de oferta) — até 23/12,
+       SÓ nas páginas da loja, dos signos e do 2027 (nas outras continua a novela/notícia). Vende-se a emoção de oferecer, sem promessas. */
+    { id: "prenda", etiqueta: "Prenda <b>de Natal</b>|🎁", pagina: /^\/prenda-de-natal/,
+      activo: function () { return hoje <= "2026-12-23" && /^\/(loja|o-seu-2027|signo\/|signos-do-zodiaco)|2027/.test(location.pathname); },
+      titulo: "Ofereça o 2027 a quem gosta",
+      texto: "O ano do signo dessa pessoa, mês a mês, com um cartão de oferta com o nome dela e a sua mensagem. 7 €, chega por email.",
+      botao: "Escolher a prenda →",
+      link: "/prenda-de-natal?de=site&c=destaque-prenda",
+      imagem: "/prenda-de-natal-mini.webp", imagemMini: "/prenda-de-natal-mini.webp", marca: "🎁" },
     /* 10/12/2026 (ele): «deve estar a novela em destaque na primeira página» — A Carta da Torre, novela do Tarot (estreia 10/12, ep. novo às 19h).
        Fica à frente da loja até ao fim da série (ep. 5); depois trocar a data. Não aparece na própria página da novela. */
     { id: "novela", etiqueta: "Novela <b>do Tarot</b>|🎭", pagina: /^\/novelas/,
