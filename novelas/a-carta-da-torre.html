@@ -200,6 +200,21 @@ body.novela { background: radial-gradient(ellipse at top, oklch(0.33 0.13 300) 0
 .ep .breve b { font-family: var(--titulo); font-size: 1.2rem; color: var(--ouro); letter-spacing: .08em; }
 .ep .breve small { font-size: .85rem; color: var(--lavanda); line-height: 1.4; }
 .ep .carta-link { margin-top: .7rem; font-size: .85rem; text-align: center; }
+/* 11/12 (pedido dele): episódios por sair = carta de costas, «?» e «Mistério», a mexer devagar */
+.ep .breve.misterio .carta { position: relative; width: 46%; animation: carta-flutua 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+.ep .breve.misterio .carta img { width: 100%; opacity: 1; box-shadow: 0 10px 30px #000a, 0 0 22px oklch(0.85 0.13 88 / .35); }
+.ep .breve.misterio .carta i { position: absolute; inset: 0; margin: auto; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #120a2ccc 55%, #120a2c00 72%); display: flex; align-items: center; justify-content: center; font-style: normal;
+  font-family: var(--titulo); font-weight: 800; font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fff3c4; text-shadow: 0 0 6px #000, 0 0 14px #000, 0 0 26px oklch(0.85 0.13 88 / .9);
+  animation: carta-brilho 2.6s ease-in-out infinite; }
+.ep .breve.misterio b { letter-spacing: .14em; text-transform: uppercase; }
+.ep .breve.misterio em { font-family: var(--serifa); font-size: 1.05rem; color: var(--lavanda); margin-top: -.35rem; }
+.ep.misterio h3 .q { color: var(--ouro); letter-spacing: .3em; }
+@keyframes carta-flutua { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-7px) rotate(2.5deg); } }
+@keyframes carta-brilho { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+.cartas-hist a.misterio { pointer-events: none; }
+.cartas-hist a.misterio img { animation: carta-flutua 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+.cartas-hist a.misterio em { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .cartas-hist a.misterio img, .ep .breve.misterio .carta, .ep .breve.misterio .carta i { animation: none; } }
 .cartas-hist { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); margin-top: 1rem; }
 .cartas-hist a { display: block; text-align: center; text-decoration: none; color: var(--texto); border-radius: 1rem; padding: .7rem .6rem .9rem; background: oklch(0.20 0.06 295 / .85); border: 1px solid var(--borda); }
 .cartas-hist a:hover { border-color: var(--ouro); }
@@ -357,6 +372,24 @@ var NOVELA = [
         box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" title="Episódio ' + e.ep + ': ' + tit.replace(/"/g, "") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; };
       if (e.enredo) { var q = document.createElement("p"); q.className = "enredo"; q.textContent = e.enredo; box.insertAdjacentElement("afterend", q); }
       return;
+    }
+    // 11/12 (pedido dele): ainda não saiu → a carta fica de costas, com «?», e o nome da carta não se revela
+    var art = box.closest(".ep"), br = box.querySelector(".breve"), im = br && br.querySelector("img");
+    if (br && im) {
+      br.classList.add("misterio"); art.classList.add("misterio");
+      var w = document.createElement("div"); w.className = "carta"; im.src = "/cartas/verso-gt.webp"; im.alt = "Carta escondida do episódio " + e.ep; im.removeAttribute("width"); im.removeAttribute("height");
+      im.replaceWith(w); w.appendChild(im); w.insertAdjacentHTML("beforeend", "<i>?</i>");
+      var bb = br.querySelector("b"); if (bb) { bb.textContent = "Mistério"; bb.insertAdjacentHTML("afterend", "<em>revelado em breve</em>"); }
+      var h = art.querySelector("h3"); if (h && h.firstChild && h.firstChild.nodeType === 3) { var q = document.createElement("span"); q.className = "q"; q.style.cssText = "display:inline;font:inherit"; q.textContent = "? ? ?"; h.replaceChild(q, h.firstChild); }
+      var cl = art.querySelector(".carta-link"); if (cl) cl.style.display = "none";
+      // e na secção «As cartas desta história» a mesma carta fica escondida
+      document.querySelectorAll(".cartas-hist a").forEach(function (c) {
+        var sm = c.querySelector("small"); if (!sm || !new RegExp("Episódio " + e.ep + "\\b").test(sm.textContent)) return;
+        c.classList.add("misterio"); c.removeAttribute("href");
+        var ci = c.querySelector("img"); if (ci) { ci.src = "/cartas/verso-gt.webp"; ci.alt = "Carta escondida do episódio " + e.ep; }
+        var cb = c.querySelector("b"); if (cb) cb.textContent = "Mistério";
+        sm.textContent = "Episódio " + e.ep + " · revelado em breve";
+      });
     }
     if (/^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) {
       var ms = lisboaParaUTC(e.data, e.hora || "19:00"), s = box.querySelector(".breve small");
