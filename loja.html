@@ -453,7 +453,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 /* Sempre que trocar fotos com o MESMO nome, suba este número (2 → 3 → 4...)
    para os telemóveis deixarem de mostrar a foto antiga guardada em memória. */
 const VERSAO_FOTOS = "7";
-const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Livros": "📖", "Cursos": "📚" };
+const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Mais Vendidos": "🏆", "Também na Amazon": "📦", "Cursos": "📚" };
 const FRASES_CAT = {
   "Baralhos Oficiais": "os baralhos oficiais do Mestre Alberto, em edição impressa",
   "Promoção": "o seu céu, revelado pelo Mestre Alberto",
@@ -462,7 +462,8 @@ const FRASES_CAT = {
   "Emergências": "quando a alma não pode esperar",
   "Amuletos": "proteção consagrada para levar consigo",
   "Mapas Astrais": "o céu que o desenhou, interpretado para si",
-  "Livros": "os livros do Mestre Alberto, à venda também na Amazon",
+  "Mais Vendidos": "as consultas mais pedidas ao Mestre Alberto",
+  "Também na Amazon": "estamos também na Amazon: os livros do Mestre Alberto",
   "Cursos": "aprenda com quem lê as cartas há uma vida",
 };
 /* 🌍🇧🇷🇵🇹 12/11/2026 (pedido dele): TRÊS lojas sempre sincronizadas — a mesma página e o mesmo catálogo (produtos.js + pix.js);
@@ -470,7 +471,7 @@ const FRASES_CAT = {
    O worker serve /loja-brasil e /loja-portugal com este ficheiro e marca <html data-loja>; a etiqueta «Loja Online» vai a /ir-loja,
    que escolhe pelo país (BR → Brasil, PT → Portugal, outro ou desconhecido → Mundo). */
 const LOJA = document.documentElement.dataset.loja || ((location.pathname.replace(/\.html$/, "").match(/loja-(brasil|portugal)$/) || [])[1]) || "mundo";
-const ORDEM_CAT = ["Promoção", "Baralhos Oficiais", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Livros", "Cursos"];
+const ORDEM_CAT = ["Mais Vendidos", "Promoção", "Baralhos Oficiais", "Consultas", "Rituais", "Emergências", "Amuletos", "Mapas Astrais", "Também na Amazon", "Cursos"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function linkCompra(p) {
@@ -566,6 +567,8 @@ function montarLoja() {
   lista.forEach(p => {
     const c = (p.categoria || "Outros").trim();
     (porCat[c] = porCat[c] || []).push(p);
+    // 11/12/2026 (ele): as consultas mais vendidas repetem-se logo no início da loja, com o selo Top Vendas
+    if (p.maisVendido) (porCat["Mais Vendidos"] = porCat["Mais Vendidos"] || []).push(Object.assign({}, p, { topvendas: true }));
   });
   Object.values(porCat).forEach(l => l.sort((a, b) => ((b.destaque || b.topvendas) ? 1 : 0) - ((a.destaque || a.topvendas) ? 1 : 0)));
   const extras = Object.keys(porCat).filter(c => !ORDEM_CAT.includes(c));
@@ -573,10 +576,10 @@ function montarLoja() {
   const cats = [...base, ...extras, ...(porCat["Cursos"] ? ["Cursos"] : [])];
 
   const idCat = c => "cat-" + c.toLowerCase().replace(/\s+/g, "-");
-  const LINHAS_NAV = [["Promoção"], ["Baralhos Oficiais"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Livros", "Cursos"]];
+  const LINHAS_NAV = [["Mais Vendidos"], ["Promoção"], ["Baralhos Oficiais"], ["Emergências"], ["Consultas", "Rituais"], ["Amuletos", "Mapas Astrais", "Também na Amazon", "Cursos"]];
   const previstas = LINHAS_NAV.flat();
   const filas = LINHAS_NAV.map(l => l.filter(c => porCat[c]));
-  filas[2] = [...filas[2], ...cats.filter(c => !previstas.includes(c))];
+  filas[3] = [...filas[3], ...cats.filter(c => !previstas.includes(c))];
   if (!document.getElementById("lojas-3")) nav.insertAdjacentHTML("beforebegin", `<div id="lojas-3" style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.2rem auto .9rem;font-size:.9rem">`
     + [["mundo", "/loja", "🌍 Loja Mundo"], ["brasil", "/loja-brasil", "🇧🇷 Brasil · PIX"], ["portugal", "/loja-portugal", "🇵🇹 Portugal"]].map(([k, u, n]) =>
       `<a href="${u}" style="text-decoration:none;padding:.35rem .85rem;border-radius:999px;font-weight:700;${k === LOJA ? "background:linear-gradient(135deg,#ffe2a0,#f2c96b);color:#2a1245" : "color:#f2c96b;border:1px solid rgba(242,201,107,.5)"}">${n}</a>`).join("") + `</div>`);

@@ -265,6 +265,7 @@ const PRODUTOS = [
 
   {
     nome: "🔮 Consulta de Tarot Online – 30 Minutos com Mestre Alberto ⏰",
+    maisVendido: true,   // 11/12/2026 (ele): aparece também em «Mais Vendidos», no topo da loja
     categoria: "Consultas",
     preco: "65 €",
     foto: "consulta-30min.jpg",
@@ -276,6 +277,7 @@ const PRODUTOS = [
 
   {
     nome: "🔮 Consulta de Tarot Online – Todos os Temas (1 Hora com Mestre Alberto) ⏰",
+    maisVendido: true,   // 11/12/2026 (ele): aparece também em «Mais Vendidos», no topo da loja
     categoria: "Consultas",
     preco: "85 €",
     foto: "consulta-1hora.jpg",
@@ -431,6 +433,7 @@ const PRODUTOS = [
 
   {
     nome: "🚨 Consulta de Emergência com Mestre Alberto (Resposta em Máx. 1h) ⏰ – Duração: 40 Minutos",
+    maisVendido: true,   // 11/12/2026 (ele): aparece também em «Mais Vendidos», no topo da loja
     categoria: "Emergências",
     preco: "110 €",
     foto: "consulta-emergencia.jpg",
@@ -491,7 +494,7 @@ const PRODUTOS = [
      soAmazon → true: não se paga aqui; o botão leva à Amazon (a página do livro tem o eBook e a capa dura). */
   {
     nome: "📖 O Derradeiro Curso de Tarot – Completo (Livro do Mestre Alberto)",
-    categoria: "Livros",
+    categoria: "Também na Amazon",
     preco: "Kindle e capa dura",
     foto: "livro-derradeiro-curso-de-tarot.webp",
     descricao: "O curso completo em livro: dos 22 Arcanos Maiores aos 56 Menores, com o baralho Rider-Waite-Smith, 12 métodos de leitura e a ligação à astrologia. Para aprender sem decorar, com o baralho ao lado.",
