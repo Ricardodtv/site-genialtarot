@@ -95,6 +95,22 @@ const PRODUTOS = [
     estrelas: 5,
   },
 
+  /* 11/12/2026 — R-153 (preço e tom decididos por mim a pedido dele): «O Signo do Seu Filho», guia para pais de UM signo (PDF 8 páginas),
+     9,90 €, entrega automática (~/signofilho). Paga-se pela etiqueta myPOS (pagar.html?c=o-signo-do-seu-filho). Leva à /o-signo-do-seu-filho. */
+  {
+    nome: "👶 O Signo do Seu Filho – Guia para Pais (PDF)",
+    categoria: "Promoção",
+    preco: "9,90 €",
+    foto: "o-signo-do-seu-filho-loja.jpg",
+    descricao: "Compreender a criança que tem em casa: como sente, como aprende, como pede carinho, o que provoca as birras e como ajudar, os talentos a alimentar e as frases que ajudam, do Mestre Alberto. Escolhe o signo do seu filho ou neto, paga com cartão e o PDF chega ao seu email.",
+    link: "",
+    pagina: "/o-signo-do-seu-filho",
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay",
+    etiqueta: "NOVO",
+    cor: "azul",
+    estrelas: 5,
+  },
+
   /* 20/11/2026 — R-137 ponto 1, decisões dele: «O Seu 2027», o guia de UM signo (PDF 12 páginas), 7 €, entrega automática;
      ligação myPOS dele BR3QBMEV89Y96 (no pagar.html como c=o-seu-2027). Leva à /o-seu-2027 (lá escolhe o signo e põe o email).
      Pedido «carneiro 2027», «melhores signos 2027»… é o que mais cresce no Google (Search Console 22/10–18/11). */

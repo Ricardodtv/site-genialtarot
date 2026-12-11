@@ -67,6 +67,16 @@ function buildMessage(type, d = {}) {
       "🤖 Entrega automática: quando o pagamento de 7 € entrar, o PDF segue sozinho.",
     ].join("\n");
   }
+  // 11/12/2026 (R-153): «O Signo do Seu Filho», guia para pais, 9,90 €. Entrega AUTOMÁTICA, como o «O Seu 2027».
+  if (type === "signofilho-pedido") {
+    return [
+      `👶 PEDIDO «O SIGNO DO SEU FILHO» ${clean(d.pedido, 20)} — ${clean(d.signo, 20)} — Genialtarot`,
+      "",
+      `💳 Cartão (myPOS, etiqueta) · ${clean(d.valor, 20)}`,
+      "",
+      "🤖 Entrega automática: quando o pagamento de 9,90 € entrar, o PDF segue sozinho.",
+    ].join("\n");
+  }
   // 26/11/2026 (R-145): «Leia o Tarot Sem Decorar — 78 Mapas», 14,90 €. Entrega AUTOMÁTICA, como o «O Seu 2027».
   if (type === "mapas78-pedido") {
     return [
