@@ -224,6 +224,17 @@
       var md = document.getElementById("meudia");
       if (md && md.parentNode) md.parentNode.insertBefore(gn, md); else { var hr = document.querySelector("section.hero"); if (hr && hr.parentNode) hr.parentNode.insertBefore(gn, hr.nextSibling); }
     }
+    // 11/12/2026 (ele: «por baixo do destaque da novela coloca a revista também em destaque»): cartão grande da revista do mês
+    var RV = null; for (var k2 = 0; k2 < DESTAQUES.length; k2++) if (DESTAQUES[k2] && DESTAQUES[k2].id === "revista") RV = DESTAQUES[k2];
+    var nvc = document.querySelector(".dst-novela-casa");
+    if (inicio && RV && nvc && nvc.parentNode && !document.querySelector(".dst-revista-casa")) {
+      var R2 = Object.create(RV); R2.titulo = function () { return "Revista Genial de " + ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"][agora.getMonth()]; };
+      R2.alvo = function () { return agora; }; R2.imagem = "/revista-casa.webp"; R2.fim = null;
+      R2.texto = "A novela do Tarot, as luas, o céu do mês, os 12 signos e o seu Mês Pessoal. Folheie como uma revista, é grátis.";
+      var D1 = D; D = R2; var gr = document.createElement("a"); gr.href = val(R2.link, R2).replace("destaque-revista", "casa-revista");
+      gr.className = "dst dst-grande dst-revista-casa"; gr.innerHTML = conteudo(true) + '<span class="dn" aria-hidden="true">📖</span>'; D = D1;
+      nvc.parentNode.insertBefore(gr, nvc.nextSibling);
+    }
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }
     function mostra() {
