@@ -133,6 +133,28 @@ carta_h = ((f'<div class="verso"><a href="/{e(cm["pagina"])}"><img src="{e(cm["i
            if cm else f'<p class="chave">Revelada no directo de 1 de {NOME_MES}</p><p>No primeiro directo do mês, o Mestre Alberto tira a carta que dá o tom a {NOME_MES} para todos. A carta, a leitura e uma pergunta de <a href="/tarot-terapeutico">Tarot terapêutico</a> para levar o mês inteiro entram nesta página logo a seguir.</p><div class="verso"><img src="/cartas/verso-gt.webp" alt="O verso do baralho do Mestre Alberto: a carta do mês ainda por revelar" loading="lazy"></div>')
 video_h = f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{e(cm["video"])}" title="O vídeo do mês" allowfullscreen loading="lazy"></iframe></div>' if cm and cm.get("video") else ""
 pag("carta", "🃏 A carta do mês", carta_h + video_h)
+# 11/12/2026 (ele: «coloca a novela dentro da revista de dezembro … no site e destaca na capa»): as novelas do Tarot com
+# episódios neste mês. Lê o NOVELA de cada novelas/<slug>.html; o enredo só aparece quando o episódio já saiu (tem youtube),
+# como na página da novela (sem estragar a surpresa). Entra também como manchete da capa.
+NOVELAS_MES = []
+for _f in sorted(glob.glob("novelas/*.html")):
+    _t = open(_f, encoding="utf-8").read()
+    _eps = [dict(ep=int(m.group(1)), yt=m.group(2), data=m.group(3), hora=m.group(4), capa=m.group(5), enredo=m.group(6))
+            for m in re.finditer(r'\{ ep: (\d+), youtube: "([^"]*)", data: "([\d-]+)", hora: "([\d:]+)" , capa: "([^"]*)", enredo: "((?:[^"\\]|\\.)*)" \}', _t)]
+    _eps = [x for x in _eps if x["data"].startswith(f"{ANO}-{MES:02d}")]
+    if not _eps: continue
+    _nome = re.search(r'"@type": "CreativeWorkSeries", "name": "([^"]+)", "description": "([^"]+)"', _t)
+    NOVELAS_MES.append((_f[:-5], _nome.group(1) if _nome else _f, _nome.group(2) if _nome else "", _eps))
+for _url, _nome, _desc, _eps in NOVELAS_MES:
+    _sl = _url.split("/")[-1]
+    _img = next((x["capa"] for x in _eps if x["capa"]), "")
+    _li = "".join(
+        (f'<li><a href="/{_url}#ep{x["ep"]}"><b>Episódio {x["ep"]}</b></a>' + (f' <small>{e(x["enredo"])}</small>' if x["yt"] else f' <small>Estreia a {x["data"][8:10]}/{x["data"][5:7]} às {x["hora"]} (Lisboa)</small>') + '</li>')
+        for x in _eps)
+    pag("novela", f"🎭 Novela: {_nome}",
+        (f'<a href="/{_url}"><img class="novela-capa" src="{_img}" alt="{e(_nome)}, a novela do Tarot" loading="lazy" style="display:block;width:100%;max-height:15rem;object-fit:cover;object-position:center 35%;border-radius:10px"></a>' if _img else "")
+        + f'<p>{e(_desc)}</p><ul class="ceu-mes novela">{_li}</ul>'
+        + f'<p style="text-align:center"><a class="cta" href="/{_url}?de=revista">Ver a novela</a></p><p class="fonte">Ficção. O Mestre Alberto e as cartas são reais. <a href="/novelas">Todas as novelas</a></p>')
 pag("luas", f"🌙 As luas de {NOME_MES}", '<div class="cx luas">' + "".join(f'<div><span class="ic">{FASES[f][0]}</span><b>{FASES[f][1]} em {e(nomeS(s))}</b><small>{hora(t)}</small></div>' for t, f, s in luas) + '</div><p class="fonte">Calculadas com a Swiss Ephemeris. A de hoje: <a href="/lua">Calendário Lunar</a>.</p>')
 ceu = sorted([(t, f"{CORPOS[c]} entra em {e(nomeS(s))}") for t, c, s in ingressos]
              + [(t, f"{CORPOS[c]} fica {'retrógrado' if d == 'R' else 'directo'} em {e(nomeS(s))}") for t, c, d, s in estacoes]
@@ -161,7 +183,7 @@ pag("loja", "🛍️ Da loja", '<div class="cx lojas">' + "".join(f'<a class="lj
 pag("fim", "📩 Até ao próximo mês", f'<p>A revista do mês seguinte sai três dias antes de o mês acabar e vai-se completando ao longo do mês, com as notícias do céu e a carta do directo. As edições anteriores ficam todas guardadas.</p><p style="text-align:center"><a class="cta" href="/vip">Receber a revista no email</a></p><p style="text-align:center"><a class="cta azul" href="/consulta-de-tarot-online">Marcar uma consulta</a></p><p class="fonte">Genial Tarot · Mestre Alberto · Leituras simbólicas, não substituem aconselhamento profissional.</p>', indice=False)
 
 # --- a capa e o índice ---
-chamadas = []
+chamadas = [f"Novela do Tarot: {n[1]}" for n in NOVELAS_MES]   # 11/12 (ele): a novela em destaque na capa
 nova = next(((t, s) for t, f, s in luas if f == 0), None); cheia = next(((t, s) for t, f, s in luas if f == 2), None)
 if nova: chamadas.append(f"Lua Nova em {nomeS(nova[1])} a {nova[0]:%d/%m}")
 if cheia: chamadas.append(f"Lua Cheia em {nomeS(cheia[1])} a {cheia[0]:%d/%m}")
