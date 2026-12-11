@@ -3,6 +3,17 @@
 // Lista legível no Obsidian: Estatisticas do site/Redirecções do site antigo.md. Usado no fim do fetch do worker.js,
 // só quando o endereço não existe (404) — nunca tapa uma página que exista.
 export default {
+// 11/12/2026 (R-151, «sim» dele): ligações mortas nas descrições do YouTube (~2 500 vídeos).
+"/Lojaonline/LojaOnline/Home.html": "/loja",
+"/Lojaonline/Loj": "/loja",
+"/departamento": "/loja",
+"/departamento/consulta-completa": "/loja",
+"/departamento/ritual-boas-energias": "/oracao-boa-energia",
+"/energia": "/oracao-boa-energia",
+"/signo-carangueijo": "/signo/caranguejo",
+"/video-consultas": "/consultas-a-distancia",
+"/Agenda/Agenda/Luxemburgo/Luxemburgo.html": "/consultas-a-distancia",
+"/facebook/mestre/Inicio.html": "/",
 // 06/11/2026: endereços antigos ainda a dar 404.
 "/signos": "/signos-do-zodiaco",
 "/oraculos": "/tarot-gratis",
