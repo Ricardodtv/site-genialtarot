@@ -168,7 +168,7 @@ def pagina(m):
     corpo += f"""</section>
   <section class="cartao texto"><h2>Perguntas frequentes</h2>{"".join(f"<h3>{E(q)}</h3><p>{E(r)}</p>" for q, r in faq)}</section>
   <section class="cartao" style="text-align:center"><h2>Os outros meses</h2><div class="ligas">{outros}</div></section>
-  <section class="cartao" style="text-align:center"><h2>Para continuar</h2><div class="ligas"><a href="/datas-dos-signos">📅 Datas dos signos</a><a href="/aniversarios">🎂 Quem faz aniversário hoje</a><a href="/cuspide-dos-signos">⚖️ Nasci na cúspide</a><a href="/ascendente">⬆️ Calculadora de Ascendente</a><a href="/mapa-astral">🌌 Mapa Astral grátis</a></div></section>
+  <section class="cartao" style="text-align:center"><h2>Para continuar</h2><div class="ligas"><a href="/datas-dos-signos">📅 Datas dos signos</a><a href="/aniversarios">🎂 Aniversário hoje: qual é o signo?</a><a href="/cuspide-dos-signos">⚖️ Nasci na cúspide</a><a href="/ascendente">⬆️ Calculadora de Ascendente</a><a href="/mapa-astral">🌌 Mapa Astral grátis</a></div></section>
 """
     open(f"{slug}.html", "w", encoding="utf-8").write(cab + corpo + ROD)
     return slug
