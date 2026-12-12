@@ -66,6 +66,19 @@ cab = re.sub(r'<meta property="og:image:(?:alt|width|height)"[^>]*>\n?', "", cab
 cab = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\n?', "", cab, flags=re.S)
 EST = """<style>
 ol.passos li{margin:.45rem 0} .leit td:first-child{font-weight:700;color:var(--ouro)}
+section.cartao{border:1px solid oklch(0.82 0.12 85 / .75);border-radius:1.3rem;
+ box-shadow:inset 2px 2px 0 oklch(0.96 0.07 90 / .35),inset -2px -3px 0 oklch(0.30 0.08 60 / .55),
+ inset 0 0 0 6px oklch(0.24 0.07 285 / .55),inset 0 0 0 7px oklch(0.78 0.12 85 / .45),
+ 0 0 0 3px oklch(0.30 0.08 285),0 0 0 4px oklch(0.70 0.12 80 / .85),
+ 0 6px 0 4px oklch(0.42 0.09 70 / .9),0 18px 38px oklch(0.08 0.05 270 / .7);
+ transition:transform .25s ease,box-shadow .25s ease}
+section.cartao:hover{transform:translateY(-3px)}
+.leit{border-radius:.8rem;border:1px solid oklch(0.82 0.12 85 / .6);
+ box-shadow:inset 1px 1px 0 oklch(0.96 0.07 90 / .35),inset -1px -2px 0 oklch(0.30 0.08 60 / .6),
+ 0 4px 0 oklch(0.42 0.09 70 / .85),0 10px 20px oklch(0.08 0.05 270 / .6);
+ transition:transform .2s ease}
+
+@media(prefers-reduced-motion:reduce){section.cartao,.leit{transition:none}section.cartao:hover,.leit:hover{transform:none}}
 </style>"""
 cab = cab.replace("</head>", '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + "\n</script>\n" + EST + "\n</head>", 1)
 corpo = f"""
