@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "RpAVQzUBJ-s",
-   "t": "Horóscopo Fim de Semana Áries 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:52:20Z",
-   "dur": "PT6M11S"
-  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -14,12 +8,6 @@
   }
  },
  "touro": {
-  "dia": {
-   "id": "kEWBCbej5DM",
-   "t": "Horóscopo Fim de Semana Touro 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:52:43Z",
-   "dur": "PT3M51S"
-  },
   "anual": {
    "id": "PBDNKmuCGjE",
    "t": "Previsão Anual 2026 Signo de Touro, 12 Meses",
@@ -28,12 +16,6 @@
   }
  },
  "gemeos": {
-  "dia": {
-   "id": "86JQz9Y2Vko",
-   "t": "Horóscopo Fim de Semana Gémeos 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:53:34Z",
-   "dur": "PT6M7S"
-  },
   "anual": {
    "id": "EdzVicTufXw",
    "t": "Previsão Anual 2026 Signo Gémeos, 12 Meses",
@@ -42,12 +24,6 @@
   }
  },
  "caranguejo": {
-  "dia": {
-   "id": "cm5uL1qTCcY",
-   "t": "Horóscopo Fim de Semana Caranguejo (Câncer) 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:53:58Z",
-   "dur": "PT5M27S"
-  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -56,12 +32,6 @@
   }
  },
  "leao": {
-  "dia": {
-   "id": "G9GjzLZTaeg",
-   "t": "Horóscopo Fim de Semana Leão 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:54:26Z",
-   "dur": "PT6M12S"
-  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -70,12 +40,6 @@
   }
  },
  "virgem": {
-  "dia": {
-   "id": "FHTENiFrgxo",
-   "t": "Horóscopo Fim de Semana Virgem 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:55:04Z",
-   "dur": "PT6M14S"
-  },
   "anual": {
    "id": "S63ep0UfuI0",
    "t": "Previsão Anual 2026, Signo Virgem Todos os Signos",
@@ -167,5 +131,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-11T16:58"
+ "_": "2026-12-12T09:00"
 }
