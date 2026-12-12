@@ -1083,6 +1083,7 @@ _sp.run(["/home/ricardo/.venv-astro/bin/python", "simpatias-ano-novo.py"], check
 _sp.run(["python3", "limpeza-ovo.py"], check=False)    # 09/12/2026 (ele): /limpeza-com-ovo + cartões em /benzimentos e /rituais
 _sp.run(["python3", "cigano-iniciantes.py"], check=False)    # 09/12/2026 (ele): /baralho-cigano-para-iniciantes + cartões em /tarot-cigano e /curso-baralho-cigano
 _sp.run(["python3", "banho-ervas.py"], check=False)    # 10/12/2026 (ele): /banho-de-ervas + cartões em /rituais e /limpeza-com-ovo (depois do limpeza-ovo.py, que reescreve essa página)
+_sp.run(["python3", "ovomancia.py"], check=False)    # 12/12/2026 (ele): /ovomancia + cartões em /limpeza-com-ovo e /benzimentos (depois do limpeza-ovo.py e do banho-ervas.py)
 
 # 02/11/2026: as imagens de destaque voltam a entrar nas páginas que este gerador reescreveu (imagens-destaque.py)
 import subprocess as _sp

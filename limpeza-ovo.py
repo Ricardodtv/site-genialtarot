@@ -56,6 +56,7 @@ ld = {"@context": "https://schema.org", "@graph": [
 modelo = open("cuspide-dos-signos.html", encoding="utf-8").read()
 cab = modelo[:modelo.index("</header>") + len("</header>")]
 rod = modelo[modelo.index("<footer"):]
+rod = re.sub(r'<script>(?:(?!</script>).)*?getElementById\("bt"\).*?</script>\n?', "", rod, flags=re.S)   # 12/12: o script da calculadora da cúspide vinha no molde e dava erro (sem #bt)
 cab = re.sub(r"<title>.*?</title>", f"<title>{E(tit)}</title>", cab, count=1, flags=re.S)
 for attr, val in (('name="description"', desc), ('property="og:title"', tit), ('property="og:description"', desc),
                   ('name="twitter:title"', tit), ('name="twitter:description"', desc), ('property="og:url"', URL), ('property="og:image"', f"{SITE}/og-image.jpg")):
