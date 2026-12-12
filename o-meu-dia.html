@@ -103,11 +103,32 @@ h2 { font-family: var(--serifa); font-weight: 600; font-size: 24px; color: var(-
 .caminhos small { display: block; color: var(--suave); }
 [hidden] { display: none !important; }
 @media (max-width: 420px) { h1, .h1 { font-size: 29px; } .carta { width: 110px; height: 183px; } }
+
+/* 12/12/2026: imagens do Fold (ChatGPT) e rebordo dourado em relevo, pedido dele */
+.bloco{position:relative;border:1px solid oklch(0.82 0.12 85 / .75);border-radius:20px;
+ background:linear-gradient(160deg,oklch(0.29 0.09 300 / .85),oklch(0.21 0.07 295 / .85));
+ box-shadow:inset 2px 2px 0 oklch(0.96 0.07 90 / .30),inset -2px -3px 0 oklch(0.30 0.08 60 / .55),
+ inset 0 0 0 6px oklch(0.22 0.07 295 / .55),inset 0 0 0 7px oklch(0.78 0.12 85 / .40),
+ 0 0 0 3px oklch(0.26 0.08 300),0 0 0 4px oklch(0.72 0.12 82 / .85),
+ 0 6px 0 4px oklch(0.44 0.09 72 / .9),0 16px 34px oklch(0.06 0.04 290 / .75),0 0 40px -8px oklch(0.75 0.13 85 / .35);
+ margin-bottom:26px;overflow:hidden}
+.bloco::before{content:"✦";position:absolute;top:8px;right:14px;color:var(--ouro);opacity:.55;font-size:14px}
+.omd-fig{margin:-20px -20px 16px;position:relative}
+.omd-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.omd-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,oklch(0.25 0.08 300 / .95))}
+.omd-heroi{margin:0 0 22px;border-radius:22px;overflow:hidden;position:relative;
+ border:1px solid oklch(0.82 0.12 85 / .8);box-shadow:0 0 0 3px oklch(0.26 0.08 300),0 0 0 4px oklch(0.72 0.12 82 / .85),0 6px 0 4px oklch(0.44 0.09 72 / .9),0 18px 40px oklch(0.06 0.04 290 / .75)}
+.omd-heroi img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;animation:omd-luz 14s ease-in-out infinite alternate}
+@keyframes omd-luz{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.omd-heroi img{animation:none}}
+.grelha button{border-color:oklch(0.82 0.12 85 / .45);box-shadow:inset 1px 1px 0 oklch(0.96 0.07 90 / .25),0 3px 0 oklch(0.44 0.09 72 / .8);transition:transform .15s}
+.grelha button:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
 <div class="caixa">
   <div class="topo"><a href="/">← Genial Tarot</a><button class="btn sec" id="trocar" hidden>Trocar de signo</button></div>
+  <figure class="omd-heroi"><img src="/o-meu-dia-1.webp" alt="Nascer do sol em roxo e dourado sobre o mar, com um café e uma carta de tarot na mesa da varanda" width="1200" height="675" loading="eager" decoding="async"></figure>
 
   <!-- 1.ª vez: escolher o signo -->
   <section id="escolher" hidden>
@@ -128,6 +149,7 @@ h2 { font-family: var(--serifa); font-weight: 600; font-size: 24px; color: var(-
     <div class="bloco horo" id="horo"><p class="breve">A ler o céu de hoje…</p></div>
 
     <div class="bloco">
+      <figure class="omd-fig"><img src="/o-meu-dia-2.webp" alt="Mãos a tirar uma carta de tarot de um baralho em leque, à luz de uma vela" width="1200" height="800" loading="lazy" decoding="async"></figure>
       <h2>🃏 A sua carta de hoje</h2>
       <div class="carta-zona">
         <div class="carta" id="carta" role="button" tabindex="0" aria-label="Virar a carta do dia">
@@ -143,7 +165,7 @@ h2 { font-family: var(--serifa); font-weight: 600; font-size: 24px; color: var(-
       </div>
     </div>
 
-    <div class="bloco" id="lua-bloco" hidden><h2>🌙 A Lua de hoje</h2><p id="lua"></p></div>
+    <div class="bloco" id="lua-bloco" hidden><figure class="omd-fig"><img src="/o-meu-dia-3.webp" alt="Lua cheia sobre uma aldeia à beira-mar, com o reflexo dourado na água" width="1200" height="800" loading="lazy" decoding="async"></figure><h2>🌙 A Lua de hoje</h2><p id="lua"></p></div>
 
     <div class="bloco">
       <div class="numeros">
@@ -161,6 +183,7 @@ h2 { font-family: var(--serifa); font-weight: 600; font-size: 24px; color: var(-
     </div>
 
     <div class="bloco" id="aviso-bloco">
+      <figure class="omd-fig"><img src="/o-meu-dia-4.webp" alt="Ilustração de um sino dourado à janela ao nascer do sol, ao lado de um telemóvel" width="1200" height="800" loading="lazy" decoding="async"></figure>
       <h2>🔔 Avisar-me de manhã</h2>
       <p id="aviso-txt">Receba às 8h, no telemóvel ou no computador, a frase do seu signo para o dia. Um aviso por dia, nada mais, e desliga-se quando quiser.</p>
       <p style="margin-top:12px"><button class="btn" id="aviso-sim">Quero o aviso das 8h</button> <button class="btn sec" id="aviso-nao" hidden>Desligar o aviso</button></p>
@@ -175,6 +198,7 @@ h2 { font-family: var(--serifa); font-weight: 600; font-size: 24px; color: var(-
 
   <!-- 15/11/2026 (O-462): texto visível para quem chega pela pesquisa, com as perguntas frequentes (FAQPage no head) -->
   <section class="bloco" id="como-funciona">
+    <figure class="omd-fig"><img src="/o-meu-dia-5.webp" alt="Ilustração de um diário aberto com uma carta de tarot, lua e estrelas douradas" width="1200" height="800" loading="lazy" decoding="async"></figure>
     <h2>Como funciona O Meu Dia</h2>
     <p>O Meu Dia junta num só sítio o que muita gente procura de manhã: o horóscopo do seu signo, uma carta de Tarot para o dia e a fase da Lua. Escolhe o signo uma vez e, daí em diante, ao abrir esta página encontra logo o seu dia, sem procurar no meio dos <a class="li-gt" href="/signos-do-zodiaco">doze signos</a>.</p>
     <p>A carta é a mesma durante o dia todo e muda à meia-noite. Ao longo do mês, a página guarda as cartas que lhe saíram, para ver que temas se repetem, e conta os dias seguidos em que passou por cá. Ao fim do dia, mostra já a primeira frase do horóscopo de amanhã. É um momento de reflexão para começar o dia, não uma previsão que decide por si.</p>
