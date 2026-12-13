@@ -36,6 +36,20 @@ GANCHOS = {
     "ano-pessoal-6-2027": "💞 <b>Ano pessoal 6 em 2027</b>: o ano do amor e da família. Bom para casar, reconciliar ou mudar de casa; veja o que esperar e o desafio do ano.",
     "horoscopo-de-amanha": "🌙 <b>Horóscopo de amanhã</b> para os 12 signos, feito com o céu real de amanhã: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica. Escolha o seu signo e prepare o dia antes de ele começar.",
     "ano-pessoal-9-2027": "🍂 <b>Ano pessoal 9 em 2027</b>: o ano dos fechos. O que deixar ir, o que concluir e como preparar o recomeço de 2028.",
+    "arcano-05-o-hierofante": "🃏 <b>O Hierofante</b>, o arcano V do Tarot: a carta de aprender com quem sabe, da fé e dos compromissos formais (casamento, contrato, curso). Veja o que significa em pé, invertido e nas perguntas que mais nos fazem.",
+    "arcano-10-a-roda-da-fortuna": "🎡 <b>A Roda da Fortuna</b>, o arcano X do Tarot: a carta do que muda sem pedir licença, uma oportunidade ou uma notícia que reorganiza o ano. Veja o que significa em pé e invertida.",
+    "compatibilidade-carneiro-e-caranguejo": "♈♋ <b>Carneiro e Caranguejo no amor</b> (Áries e Câncer): afinidade 2 em 5. Fogo direto e água sensível dão uma combinação exigente, mas, quando os dois se entendem, a relação fica protetora e calorosa.",
+    "compatibilidade-caranguejo-e-capricornio": "♋♑ <b>Caranguejo e Capricórnio combinam?</b> (Câncer e Capricórnio) Afinidade 4 em 5: são opostos no zodíaco e formam o eixo clássico da família e da responsabilidade.",
+    "parabola-a-galinha-depenada": "🐔 <b>A galinha depenada</b>, também conhecida como a galinha despenada: a parábola atribuída a Estaline sobre quem aceita migalhas de quem lhe tirou a dignidade, e a lição para a sua vida.",
+    "horoscopo-2027-carneiro": "♈ <b>Carneiro 2027</b>: as previsões do ano para o signo de Carneiro (Áries). Saturno passa o ano inteiro no seu signo e Júpiter abre-lhe o coração até ao fim de Julho. Veja o amor, o dinheiro, o trabalho e as datas que contam.",
+    "anjo/omael": "🌱 <b>Anjo Omael</b>, o anjo da fertilidade (n.º 30 dos 72 Nomes): quem é, a oração e as datas em Leão, de 18 a 22 de Agosto em 2027.",
+    "decanatos-leao": "♌ <b>Decanatos de Leão</b>: o signo divide-se em três partes de dez graus, cada uma com o seu regente. Veja em que decanato nasceu (1.º, 2.º ou 3.º) e o que muda em si.",
+    "astrologia-sideral": "✨ <b>Horóscopo sideral</b> e astrologia sideral: o zodíaco das estrelas, a cerca de 24 graus do tropical. Veja a diferença e porque o seu signo sideral costuma ser o anterior.",
+    "como-ler-a-mao": "✋ <b>Como ler a mão</b> em seis passos: escolher a mão, a forma, os dedos, os montes e as linhas. Comece pelo conjunto e não pela linha da vida.",
+    "casa-8": "🔮 <b>Casa 8 na astrologia</b>: a casa da intimidade, do dinheiro partilhado, das heranças e da transformação. Veja o significado, os planetas nesta casa e o signo natural.",
+    "lenda-justica-de-fafe": "⚖️ <b>A Justiça de Fafe</b>: de onde vem a expressão «isto resolve-se à Justiça de Fafe», a lenda do século XIX e o que nos ensina.",
+    "mapa-astral": "🌌 <b>Faça o seu mapa astral gratuito</b>: o Sol, a Lua e o Ascendente calculados ao minuto do seu nascimento. Preencha os dados e veja o seu céu.",
+    "linha-da-vida": "✋ <b>Linha da vida</b>: o comprimento não diz quanto tempo vai viver. Veja o que significa curta, quebrada ou dupla, e como se lê na quiromancia.",
 }
 
 CSS = ("margin:1.2rem auto;max-width:44rem;padding:1rem 1.2rem;border:2px solid #f2c96b;border-radius:16px;"
