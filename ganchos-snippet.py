@@ -34,6 +34,7 @@ GANCHOS = {
     "ano-pessoal-4-2027": "🧱 <b>Ano pessoal 4 em 2027</b>: o ano das bases sólidas. O que esperar no amor, no dinheiro e na saúde, e porque cada esforço conta a dobrar.",
     "ano-pessoal-5-2027": "🧳 <b>Ano pessoal 5 em 2027</b>: o ano da mudança. Viagens, novidades e portas que se abrem de repente; veja o que esperar mês a mês.",
     "ano-pessoal-6-2027": "💞 <b>Ano pessoal 6 em 2027</b>: o ano do amor e da família. Bom para casar, reconciliar ou mudar de casa; veja o que esperar e o desafio do ano.",
+    "horoscopo-de-amanha": "🌙 <b>Horóscopo de amanhã</b> para os 12 signos, feito com o céu real de amanhã: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica. Escolha o seu signo e prepare o dia antes de ele começar.",
     "ano-pessoal-9-2027": "🍂 <b>Ano pessoal 9 em 2027</b>: o ano dos fechos. O que deixar ir, o que concluir e como preparar o recomeço de 2028.",
 }
 
