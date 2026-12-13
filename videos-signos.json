@@ -56,12 +56,6 @@
   }
  },
  "escorpiao": {
-  "dia": {
-   "id": "0gPtKzVhpMg",
-   "t": "Horóscopo Fim de Semana Escorpião 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:56:14Z",
-   "dur": "PT5M54S"
-  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -70,12 +64,6 @@
   }
  },
  "sagitario": {
-  "dia": {
-   "id": "LDWQblV_rwE",
-   "t": "Horóscopo Fim de Semana Sagitário 12, 13 e 14 Dezembro",
-   "d": "2026-12-11T16:57:01Z",
-   "dur": "PT7M14S"
-  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -125,5 +113,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-12T19:20"
+ "_": "2026-12-13T09:00"
 }
