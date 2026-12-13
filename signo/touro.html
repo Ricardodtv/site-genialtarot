@@ -148,10 +148,11 @@ footer a { color: inherit; }
  box-shadow:0 8px 24px rgba(5,2,12,.55),0 0 18px -6px rgba(242,201,107,.3)!important}
 .bela-fig{position:relative;max-width:900px;margin:2.2rem auto;padding:0;border-radius:22px;overflow:hidden;
  border:1px solid rgba(242,201,107,.6);box-shadow:0 10px 28px rgba(5,2,12,.6)}
-.bela-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
+.bela-fig img,.bela-fig video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
 .bela-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(26,11,48,.55));pointer-events:none}
 @keyframes bela-luz{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.bela-fig img{animation:none}}
+.bela-fig video{animation:none}
 @media (max-width:640px){.bela-fig{margin:1.6rem 12px;border-radius:16px}}
 </style><!-- bela:css:fim -->
 </head>

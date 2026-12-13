@@ -66,6 +66,56 @@ for s, nome in SIGNOS.items():
         ('id="dias-do-signo"', f"{s}-bela-1", f"{a1}, imagem do signo {nome}"),
         (f"<h2>A personalidade de {nome}</h2>", f"{s}-bela-2", f"{a2}, imagem do signo {nome}")]}
 
+# 13/12/2026 (ele): «vai às páginas relativas ao pêndulo… imagens novas feitas no Fold preto, ilustrações bonitas e
+# gráficos com movimento». Fotos e ilustrações do ChatGPT do Fold; as que têm <img>.mp4 (animadas no Muse) entram em vídeo.
+PAGINAS.update({
+    "pendulo.html": {"caixas": [], "figs": [
+        ("<h2>Porque é que se move</h2>", "pendulo-bela-1", "Mãos de homem a segurar um pêndulo de cristal de quartzo a oscilar sobre uma mesa de madeira, à luz de uma vela"),
+        ("<h2>Como se relaciona com as cartas</h2>", "pendulo-bela-3", "Ilustração de um pêndulo de cristal suspenso sobre três cartas de tarot viradas para baixo")]},
+    "como-usar-o-pendulo.html": {"caixas": [".sinais div"], "figs": [
+        ("<h2>2. Segure bem</h2>", "como-usar-o-pendulo-bela-1", "Mão de homem com o cotovelo apoiado na mesa a segurar a corrente de um pêndulo de latão sobre um mostrador"),
+        ("<h2>4. Faça perguntas simples</h2>", "como-usar-o-pendulo-bela-2", "Ilustração de um pêndulo de cristal a oscilar, com arcos dourados de movimento")]},
+    "limpar-o-pendulo.html": {"caixas": [], "figs": [
+        ("<h2>Formas tradicionais</h2>", "limpar-o-pendulo-bela-1", "Pêndulo de cristal pousado numa taça de sal grosso, ao lado de uma vela branca e de alecrim, à luz da Lua cheia"),
+        ("<h2>Como guardar</h2>", "limpar-o-pendulo-bela-2", "Ilustração de um pêndulo de cristal a ser limpo no fumo de um incenso, com a Lua cheia")]},
+    "mostradores-de-pendulo.html": {"caixas": [], "figs": [
+        ("<h2>O que é um mostrador de pêndulo</h2>", "mostradores-de-pendulo-bela-1", "Mostrador de pêndulo em semicírculo sobre pergaminho, com um pêndulo de latão suspenso por cima"),
+        ("<h2>Porque é que o pêndulo se move</h2>", "mostradores-de-pendulo-bela-2", "Ilustração de um mostrador circular visto de cima, com estrelas e fases da Lua, e um pêndulo de cristal ao centro")]},
+    "consulta-de-pendulo.html": {"caixas": [], "figs": [
+        ("<h2>Para que perguntas serve</h2>", "consulta-de-pendulo-bela-1", "Mesa de consulta vista de cima com um pêndulo de cristal, um caderno, uma vela, uma ametista e uma chávena de chá"),
+        ("<h2>Pêndulo ou Tarot?</h2>", "consulta-de-pendulo-bela-2", "Ilustração de um pêndulo de cristal a brilhar no céu estrelado, com um caminho de luz até uma porta entreaberta")]},
+    "radiestesia.html": {"caixas": [], "figs": [
+        ("<h2>Os instrumentos</h2>", "radiestesia-bela-1", "Mãos de homem a segurar duas varas de latão em L que se cruzam, num campo ao nascer do sol, com um poço antigo ao fundo"),
+        ("<h2>O que diz a ciência</h2>", "radiestesia-bela-2", "Ilustração de um vedor de costas com uma forquilha de aveleira e um veio de água dourado por baixo da terra")]},
+    "tipos-de-pendulo.html": {"caixas": [], "figs": [
+        ("<h2>Como escolher</h2>", "tipos-de-pendulo-bela-1", "Vários pêndulos em fila sobre veludo roxo: quartzo, ametista, quartzo rosa, latão e madeira"),
+        ("<h2>Cuidados com cada tipo</h2>", "tipos-de-pendulo-bela-2", "Ilustração de vários pêndulos pendurados lado a lado: quartzo, ametista, latão, madeira e cobre")]},
+})
+# Blocos extra (gráficos animados), antes da âncora: (página, âncora, ficheiro com o HTML)
+PENDULO_CODIGO = """<figure class="bela-fig pend-codigo" style="aspect-ratio:auto;padding:1.2rem 1rem 1rem;background:radial-gradient(circle at 50% 0,#3a1c5e,#1a0b30 70%)">
+<style>
+.pend-codigo svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.pend-codigo .bola{filter:drop-shadow(0 0 6px #f2c96b)}
+.pend-codigo .sim{animation:pc-sim 2.4s ease-in-out infinite alternate}
+.pend-codigo .nao{animation:pc-nao 2.4s ease-in-out infinite alternate}
+.pend-codigo .tal{animation:pc-tal 3.2s ease-in-out infinite alternate}
+@keyframes pc-sim{from{transform:translate(0,-46px)}to{transform:translate(0,46px)}}
+@keyframes pc-nao{from{transform:translate(-46px,0)}to{transform:translate(46px,0)}}
+@keyframes pc-tal{from{transform:translate(-14px,-14px)}to{transform:translate(14px,14px)}}
+@keyframes pc-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pend-codigo *{animation:none!important}}
+.pend-codigo figcaption{text-align:center;color:#d9c9ef;font-size:.92rem;margin-top:.6rem}
+</style>
+<svg viewBox="0 0 760 240" role="img" aria-label="Gráfico animado do pêndulo visto de cima: no Sim vai para a frente e para trás, no Não vai para os lados, no Talvez mexe-se pouco, em diagonal">
+<g font-family="Georgia,serif" text-anchor="middle" fill="#f2c96b" font-size="30">
+<g transform="translate(130,105)"><circle r="78" fill="none" stroke="#f2c96b" stroke-opacity=".35"/><line y1="-62" y2="62" stroke="#f2c96b" stroke-opacity=".5" stroke-dasharray="4 6"/><g class="sim"><circle class="bola" r="11" fill="#f2c96b"/></g><text y="116">Sim</text></g>
+<g transform="translate(380,105)"><circle r="78" fill="none" stroke="#f2c96b" stroke-opacity=".35"/><line x1="-62" x2="62" stroke="#f2c96b" stroke-opacity=".5" stroke-dasharray="4 6"/><g class="nao"><circle class="bola" r="11" fill="#f2c96b"/></g><text y="116">Não</text></g>
+<g transform="translate(630,105)"><circle r="78" fill="none" stroke="#f2c96b" stroke-opacity=".35"/><line x1="-30" y1="-30" x2="30" y2="30" stroke="#f2c96b" stroke-opacity=".5" stroke-dasharray="4 6"/><g class="tal"><circle class="bola" r="11" fill="#f2c96b"/></g><text y="116">Talvez</text></g>
+</g></svg>
+<figcaption>O pêndulo visto de cima: um exemplo de código. O seu pode ser outro.</figcaption>
+</figure>"""
+EXTRA = [("como-usar-o-pendulo.html", '<h2 style="text-align:center">Um código muito usado</h2>', "pendulo_codigo", PENDULO_CODIGO)]
+
 # Caixas comuns a todas: os cartões e as perguntas frequentes
 COMUNS = [".cartao", ".faq-genial"]
 
@@ -75,10 +125,11 @@ CSS = """<style>
  box-shadow:0 8px 24px rgba(5,2,12,.55),0 0 18px -6px rgba(242,201,107,.3)!important}
 .bela-fig{position:relative;max-width:900px;margin:2.2rem auto;padding:0;border-radius:22px;overflow:hidden;
  border:1px solid rgba(242,201,107,.6);box-shadow:0 10px 28px rgba(5,2,12,.6)}
-.bela-fig img{display:block;width:100%%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
+.bela-fig img,.bela-fig video{display:block;width:100%%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
 .bela-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:28%%;background:linear-gradient(transparent,rgba(26,11,48,.55));pointer-events:none}
 @keyframes bela-luz{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.bela-fig img{animation:none}}
+.bela-fig video{animation:none}
 @media (max-width:640px){.bela-fig{margin:1.6rem 12px;border-radius:16px}}
 </style>"""
 
@@ -109,8 +160,18 @@ def main():
             for a, img, alt in sorted(figs, key=lambda x: -ponto(novo, x[0])):
                 p = ponto(novo, a)
                 if p < 0: print(f"! {f}: âncora não encontrada: {a}", file=sys.stderr); continue
-                novo = (novo[:p] + f'<!-- bela:{img.replace("-", "_")}:inicio --><figure class="bela-fig"><img src="/{img}.webp" '
-                        f'alt="{alt}" width="1200" height="800" loading="lazy" decoding="async"></figure><!-- bela:{img.replace("-", "_")}:fim -->\n' + novo[p:])
+                if os.path.exists(img + ".mp4"):   # 13/12/2026: animada no Muse do Fold
+                    el = (f'<video src="/{img}.mp4" poster="/{img}.webp" autoplay muted loop playsinline preload="none" '
+                          f'width="1200" height="800" aria-label="{alt}"></video>')
+                else:
+                    el = f'<img src="/{img}.webp" alt="{alt}" width="1200" height="800" loading="lazy" decoding="async">'
+                novo = (novo[:p] + f'<!-- bela:{img.replace("-", "_")}:inicio --><figure class="bela-fig">{el}</figure>'
+                        f'<!-- bela:{img.replace("-", "_")}:fim -->\n' + novo[p:])
+            for pf, a, nome, bloco in EXTRA:
+                if pf != f: continue
+                p = ponto(novo, a)
+                if p < 0: print(f"! {f}: âncora não encontrada: {a}", file=sys.stderr); continue
+                novo = novo[:p] + f"<!-- bela:x_{nome}:inicio -->" + bloco + f"<!-- bela:x_{nome}:fim -->\n" + novo[p:]
             sel = ",".join(COMUNS + cfg["caixas"])
             k = novo.find("</head>")
             if k > 0: novo = novo[:k] + "<!-- bela:css:inicio -->" + (CSS % sel) + "<!-- bela:css:fim -->\n" + novo[k:]
