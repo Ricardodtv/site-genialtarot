@@ -291,6 +291,7 @@ window.GT = (function () {
   return G;
 })();
 </script>
+<script src="/gancho-dia.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -322,10 +323,15 @@ window.GT = (function () {
     if (x.melhor) ceu.push(`<li class="mom">✨ Melhor momento: por volta das ${G.hora(x.melhor.t)} (${ESC(x.melhor.txt)})</li>`);
     if (x.cuidado) ceu.push(`<li class="mom">⚠️ Mais cuidado por volta das ${G.hora(x.cuidado.t)} (${ESC(x.cuidado.txt)})</li>`);
     $("ceu").innerHTML = ceu.join("");
+    // 13/12/2026: frase-gancho (gancho-dia.js), calculada da energia do céu de cada signo
+    const quando = desvio === 0 ? "hoje" : desvio === 1 ? "amanhã" : desvio === -1 ? "ontem" : "neste dia";
+    const GG = window.gtGancho ? (s) => window.gtGancho(x, s, G.nomes(), quando) : () => "";
+    let sd = $("sorte-dia"); if (!sd) { sd = document.createElement("div"); sd.id = "sorte-dia"; $("grelha").before(sd); }
+    sd.innerHTML = window.gtSorte ? window.gtSorte(x, G.nomes(), quando) : "";
     $("grelha").innerHTML = x.s.map((y, s) =>
       `<article class="signo" id="s${s}"><div class="cab"><img class="gli" src="signos/${String(s).padStart(2,"0")}.webp" alt="${G.nomes()[s]}" width="72" height="72" loading="lazy"><div><div class="nome">${G.nomes()[s]}</div>`
       + `<div class="ene" aria-label="Energia ${y.e} de 5">${"★".repeat(y.e)}${"☆".repeat(5 - y.e)}<span>energia</span></div></div></div>`
-      + `<div class="chave">${por(y.k)}</div>${y.t.map(t => `<p>${por(t)}</p>`).join("")}`
+      + GG(s) + `<div class="chave">${por(y.k)}</div>${y.t.map(t => `<p>${por(t)}</p>`).join("")}`
       + `<div class="dica"><b>👉 A dica de hoje</b>${por(y.d)}</div></article>`).join("");
     const alvo = location.hash && document.querySelector(location.hash);
     document.querySelectorAll(".signo").forEach(a => a.classList.toggle("alvo", a === alvo));

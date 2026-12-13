@@ -198,7 +198,8 @@ for i, s in enumerate(S):
     <div class="ligas">{"".join(f'<a href="/signo/{x["slug"]}">{GLIFO[j]}︎ {E(x["pt"])}</a>' for j, x in enumerate(S) if j != i)}</div>
   </section>
 """
-    js = f"""<script>
+    js = f"""<script src="/gancho-dia.js"></script>
+<script>
 (function () {{
   var i = {i}, tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Europe") === 0 ? "Europe/Lisbon" : "America/Sao_Paulo";
   try {{ tz = localStorage.getItem("lua-fuso") || tz; }} catch (e) {{}}
@@ -210,7 +211,7 @@ for i, s in enumerate(S):
   var iso = new Intl.DateTimeFormat("en-CA", {{ timeZone: tz }}).format(new Date());
   fetch("/horoscopo-dia/" + iso + ".json").then(function (r) {{ if (!r.ok) throw 0; return r.json(); }}).then(function (x) {{
     var y = x.s[i];
-    document.getElementById("hoje").innerHTML = '<div class="ene">' + "★".repeat(y.e) + "☆".repeat(5 - y.e) + ' energia</div><div class="chave">' + por(y.k) + "</div>"
+    document.getElementById("hoje").innerHTML = (window.gtGancho ? window.gtGancho(x, i, N, "hoje") : "") + '<div class="ene">' + "★".repeat(y.e) + "☆".repeat(5 - y.e) + ' energia</div><div class="chave">' + por(y.k) + "</div>"
       + y.t.map(function (t) {{ return "<p>" + por(t) + "</p>"; }}).join("") + '<div class="dica"><b>👉 A dica de hoje</b> ' + por(y.d) + "</div>";
     // 04/11/2026: as 3 portas logo a seguir à frase principal do dia — ficam no 1.º ecrã do telemóvel
     var pt = document.querySelector(".portas-signo"), ch = document.querySelector("#hoje .chave");
