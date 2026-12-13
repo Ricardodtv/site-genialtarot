@@ -1101,3 +1101,5 @@ for _f, _bs in _GUARDA.items():
     if _falta and "<footer" in _h:
         _i = _h.index("<footer"); _h = _h[:_i] + "".join(b if b.endswith("\n") else b + "\n" for b in _falta) + _h[_i:]
         open(_f, "w", encoding="utf-8").write(_h)
+# 13/12/2026 (ele): as listas «5 motivos / qualidades / defeitos» (signos-listas.py) voltam a entrar se este gerador reescrever as páginas
+import subprocess as _sp; _sp.run(["python3", os.path.join(AQUI, "signos-listas.py")])
