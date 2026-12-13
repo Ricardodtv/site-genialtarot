@@ -367,3 +367,4 @@ print("feito")
 # 12/11/2026: o texto próprio de cada anjo (bloco anjo-mais) volta a entrar depois de as 72 páginas serem refeitas
 import subprocess as _sp; _sp.run(["python3", "anjos-mais.py"], check=False)
 _sp.run(["python3", "gerar-salmos.py", "--ligacoes"], check=False)   # 16/11/2026: o bloco «Os salmos dos anjos» volta a entrar em os-72-anjos.html
+_sp.run(["python3", "ganchos-snippet.py"], check=False)   # 13/12/2026: os ganchos do resultado do Google (6 anjos) voltam a entrar
