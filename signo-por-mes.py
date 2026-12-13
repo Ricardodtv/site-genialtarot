@@ -91,6 +91,7 @@ def hora(dt, tz):
 modelo = open("cuspide-dos-signos.html", encoding="utf-8").read()
 CAB = modelo[:modelo.index("</header>") + len("</header>")]
 ROD = modelo[modelo.index("<footer"):]
+ROD = ROD.replace('document.getElementById("bt").addEventListener("click",', 'document.getElementById("bt")&&document.getElementById("bt").addEventListener("click",')  # a calculadora da cúspide não existe aqui
 EST_EXTRA = """<style>
 .mes-dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.35rem;margin-top:.8rem}
 .mes-dias a{display:block;padding:.35rem .6rem;border-radius:.6rem;text-decoration:none;border:1px solid var(--borda);font-size:.95rem}

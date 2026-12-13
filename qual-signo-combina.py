@@ -31,6 +31,7 @@ def coracoes(n): n = int(n); return "♥" * n + "♡" * (5 - n)
 modelo = open("cuspide-dos-signos.html", encoding="utf-8").read()
 CAB = modelo[:modelo.index("</header>") + len("</header>")]
 ROD = modelo[modelo.index("<footer"):]
+ROD = ROD.replace('document.getElementById("bt").addEventListener("click",', 'document.getElementById("bt")&&document.getElementById("bt").addEventListener("click",')  # a calculadora da cúspide não existe aqui
 EST = """<style>
 .pares{display:grid;gap:.7rem}
 .pares a.par{display:block;text-decoration:none;color:var(--texto);border:1px solid var(--borda);border-radius:1rem;padding:.7rem 1rem;background:oklch(0.22 0.07 290 / .55)}
