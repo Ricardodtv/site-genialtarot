@@ -1049,14 +1049,11 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
 </style>
 <link rel="stylesheet" href="/pesquisa.css" /><!-- 16/11/2026: a caixa de pesquisa -->
 <!-- bela:css:inicio --><style>
-/* 12/12/2026 (ele): rebordo dourado em relevo à volta de todas as caixas, igual ao do /o-meu-dia */
-.cartao,.faq-genial,.glass,.qs-cartao,.atalho,.porta,.caminho{border:1px solid rgba(242,201,107,.75)!important;border-radius:20px;
- box-shadow:inset 2px 2px 0 rgba(255,240,200,.28),inset -2px -3px 0 rgba(60,35,10,.5),
- inset 0 0 0 6px rgba(30,12,52,.45),inset 0 0 0 7px rgba(242,201,107,.38),
- 0 0 0 3px #2a1245,0 0 0 4px rgba(226,186,92,.85),0 6px 0 4px rgba(120,84,30,.9),
- 0 16px 34px rgba(5,2,12,.7),0 0 40px -8px rgba(242,201,107,.35)!important}
+/* 12/12/2026 (ele): rebordo dourado à volta de todas as caixas; 13/12 (ele, GT·0431): mais simples, só 1 linha fina, sem os anéis largos */
+.cartao,.faq-genial,.glass,.qs-cartao,.atalho,.porta,.caminho{border:1px solid rgba(242,201,107,.6)!important;border-radius:18px;
+ box-shadow:0 8px 24px rgba(5,2,12,.55),0 0 18px -6px rgba(242,201,107,.3)!important}
 .bela-fig{position:relative;max-width:900px;margin:2.2rem auto;padding:0;border-radius:22px;overflow:hidden;
- border:1px solid rgba(242,201,107,.8);box-shadow:0 0 0 3px #2a1245,0 0 0 4px rgba(226,186,92,.85),0 6px 0 4px rgba(120,84,30,.9),0 18px 40px rgba(5,2,12,.7)}
+ border:1px solid rgba(242,201,107,.6);box-shadow:0 10px 28px rgba(5,2,12,.6)}
 .bela-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
 .bela-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(26,11,48,.55));pointer-events:none}
 @keyframes bela-luz{from{transform:scale(1)}to{transform:scale(1.05)}}
