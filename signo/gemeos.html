@@ -139,6 +139,21 @@ footer a { color: inherit; }
 .gmaps-btn{display:inline-flex;align-items:center;gap:.8rem;padding:.7rem 1.3rem .7rem 1rem;border-radius:999px;background:#fff;color:#202124;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:left}
 .gmaps-btn b{display:block;font-size:1.02rem} .gmaps-btn small{display:block;color:#5f6368;font-size:.8rem}
 </style>
+<!-- bela:css:inicio --><style>
+/* 12/12/2026 (ele): rebordo dourado em relevo à volta de todas as caixas, igual ao do /o-meu-dia */
+.cartao,.faq-genial,.video{border:1px solid rgba(242,201,107,.75)!important;border-radius:20px;
+ box-shadow:inset 2px 2px 0 rgba(255,240,200,.28),inset -2px -3px 0 rgba(60,35,10,.5),
+ inset 0 0 0 6px rgba(30,12,52,.45),inset 0 0 0 7px rgba(242,201,107,.38),
+ 0 0 0 3px #2a1245,0 0 0 4px rgba(226,186,92,.85),0 6px 0 4px rgba(120,84,30,.9),
+ 0 16px 34px rgba(5,2,12,.7),0 0 40px -8px rgba(242,201,107,.35)!important}
+.bela-fig{position:relative;max-width:900px;margin:2.2rem auto;padding:0;border-radius:22px;overflow:hidden;
+ border:1px solid rgba(242,201,107,.8);box-shadow:0 0 0 3px #2a1245,0 0 0 4px rgba(226,186,92,.85),0 6px 0 4px rgba(120,84,30,.9),0 18px 40px rgba(5,2,12,.7)}
+.bela-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;animation:bela-luz 16s ease-in-out infinite alternate}
+.bela-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(26,11,48,.55));pointer-events:none}
+@keyframes bela-luz{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.bela-fig img{animation:none}}
+@media (max-width:640px){.bela-fig{margin:1.6rem 12px;border-radius:16px}}
+</style><!-- bela:css:fim -->
 </head>
 <body>
 <div class="estrelas" aria-hidden="true"></div>
@@ -205,7 +220,8 @@ footer a { color: inherit; }
 #lista-signo .ls-legal{font-size:.78rem;opacity:.75;margin:.3rem 0 0}#lista-signo .ls-erro{display:none;color:#ffb4b4;font-weight:700}
 #lista-signo .ls-feito{display:none;text-align:center}
 </style>
-  <!-- dia-a-dia --><section class="cartao texto" id="dias-do-signo"><h2>♊︎ Que dias são de Gémeos?</h2><p>É de <b>Gémeos</b> quem nasce de 21 a 31 de maio e de 1 a 20 de junho. Quem faz anos num destes dias é de Gémeos:</p><p style="font-size:.92rem;color:var(--suave);line-height:1.8">21 de maio · 22 de maio · 23 de maio · 24 de maio · 25 de maio · 26 de maio · 27 de maio · 28 de maio · 29 de maio · 30 de maio · 31 de maio · 1 de junho · 2 de junho · 3 de junho · 4 de junho · 5 de junho · 6 de junho · 7 de junho · 8 de junho · 9 de junho · 10 de junho · 11 de junho · 12 de junho · 13 de junho · 14 de junho · 15 de junho · 16 de junho · 17 de junho · 18 de junho · 19 de junho · 20 de junho.</p><p style="font-size:.9rem;color:var(--suave)">No primeiro e no último dia o Sol pode já estar no signo vizinho, conforme a hora e o ano do nascimento: o <a href="/mapa-astral">mapa astral</a> tira a dúvida. Veja as <a href="/datas-dos-signos">datas de todos os signos, dia a dia</a>.</p></section>
+  <!-- dia-a-dia --><!-- bela:gemeos_bela_1:inicio --><figure class="bela-fig"><img src="/gemeos-bela-1.webp" alt="Duas irmãs de costas, de mãos dadas na praia ao anoitecer, a olhar duas estrelas, imagem do signo Gémeos" width="1200" height="800" loading="lazy" decoding="async"></figure><!-- bela:gemeos_bela_1:fim -->
+<section class="cartao texto" id="dias-do-signo"><h2>♊︎ Que dias são de Gémeos?</h2><p>É de <b>Gémeos</b> quem nasce de 21 a 31 de maio e de 1 a 20 de junho. Quem faz anos num destes dias é de Gémeos:</p><p style="font-size:.92rem;color:var(--suave);line-height:1.8">21 de maio · 22 de maio · 23 de maio · 24 de maio · 25 de maio · 26 de maio · 27 de maio · 28 de maio · 29 de maio · 30 de maio · 31 de maio · 1 de junho · 2 de junho · 3 de junho · 4 de junho · 5 de junho · 6 de junho · 7 de junho · 8 de junho · 9 de junho · 10 de junho · 11 de junho · 12 de junho · 13 de junho · 14 de junho · 15 de junho · 16 de junho · 17 de junho · 18 de junho · 19 de junho · 20 de junho.</p><p style="font-size:.9rem;color:var(--suave)">No primeiro e no último dia o Sol pode já estar no signo vizinho, conforme a hora e o ano do nascimento: o <a href="/mapa-astral">mapa astral</a> tira a dúvida. Veja as <a href="/datas-dos-signos">datas de todos os signos, dia a dia</a>.</p></section>
 <!-- /dia-a-dia -->
 <section class="cartao" id="lista-signo" data-signo="Gémeos" style="text-align:center">
     <h2>💌 A previsão de Gémeos (Gêmeos) no seu email</h2>
@@ -226,7 +242,8 @@ footer a { color: inherit; }
     <div class="video" id="v-anual"></div>
     <div class="ligas"><a href="/anual">Ler a previsão anual</a><a href="https://www.youtube.com/@Genialtarot?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscrever o canal</a></div>
   </section>
-  <section class="cartao texto">
+  <!-- bela:gemeos_bela_2:inicio --><figure class="bela-fig"><img src="/gemeos-bela-2.webp" alt="Duas velas e duas borboletas refletidas num espelho, imagem do signo Gémeos" width="1200" height="800" loading="lazy" decoding="async"></figure><!-- bela:gemeos_bela_2:fim -->
+<section class="cartao texto">
     <div class="perfil">
       <div><b>Datas</b>21 de maio a 20 de junho</div><div><b>Elemento</b>Ar</div><div><b>Modalidade</b>mutável</div><div><b>Regente</b>Mercúrio</div><div><b>Signo oposto</b><a href="/signo/sagitario">Sagitário</a></div>
     </div>

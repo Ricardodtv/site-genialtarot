@@ -1090,6 +1090,8 @@ import subprocess as _sp
 _sp.run(["python3", os.path.join(AQUI, "imagens-destaque.py")])   # 03/11: pela pasta deste guião (numa cópia/worktree não mexe na pasta principal)
 # 04/11/2026: os vídeos do canal nas páginas (videos-paginas.py) voltam a entrar nas que este gerador reescreveu
 _sp.run(["python3", os.path.join(AQUI, "videos-paginas.py")])
+# 12/12/2026 (pedido dele): fotos e rebordo dourado das páginas mais vistas (paginas-bonitas.py) voltam a entrar nos signos reescritos
+_sp.run(["python3", os.path.join(AQUI, "paginas-bonitas.py")])
 
 # 03/11/2026: repor os blocos «Veja também» que a reescrita tirou
 for _f, _bs in _GUARDA.items():
