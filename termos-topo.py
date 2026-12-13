@@ -21,6 +21,7 @@ BLOCOS = {
 "tarot": f"""<h2>As cartas de tarot (tarô): quantas são e o que significam</h2>
 <p>Um baralho de tarot tem <b>78 cartas</b>. As <b>22 cartas dos Arcanos Maiores</b>, de {A("/arcano-00-o-louco","O Louco")} a {A("/arcano-21-o-mundo","O Mundo")}, falam dos grandes momentos da vida. As <b>56 cartas dos {A("/arcanos-menores","Arcanos Menores")}</b> dividem-se em quatro naipes (Copas, Paus, Espadas e Ouros), cada um com 14 cartas: do Ás ao 10 e quatro figuras. Nesta página tem as cartas de tarot todas, com o significado de cada uma.</p>
 <p><b>Tarot ou tarô?</b> É a mesma coisa: em Portugal diz-se «tarot», no Brasil escreve-se muitas vezes «tarô». As cartas de tarô e as cartas de tarot são o mesmo baralho, e os significados também.</p>
+<p><b>Tarot cartas, carta tarot:</b> quem escreve assim no Google quer quase sempre saber o que significa uma carta que lhe saiu. Procure-a nesta página pelo nome ou pelo número; cada carta tem o sentido direito e o invertido.</p>
 <p>O baralho mais usado é o {A("/tarot-rider-waite","Rider-Waite")}, e é nele que se baseiam as nossas cartas. Se quiser ouvir cada carta a falar, abra o {A("/tarot-vivo","Tarot Vivo")}; se quiser tirar uma carta agora, faça uma {A("/tarot-gratis","leitura de tarot grátis")}.</p>""",
 
 # ── a /carta-de-tarot é a carta de NASCIMENTO: ponte para quem procura as 78 cartas
@@ -29,7 +30,7 @@ BLOCOS = {
 
 # ── «horóscopo hoje», «horóscopo de hoje», «horóscopo diário», «signos hoje», «horóscopo do dia grátis», «horóscopo touro hoje»
 "horoscopo-do-dia": """<h2>Horóscopo de hoje para os 12 signos</h2>
-<p>O <b>horóscopo de hoje</b> é grátis e muda todos os dias: escolha o seu signo e leia o que o céu de hoje lhe traz no amor, no trabalho e na energia do dia. É um <b>horóscopo diário</b> feito a partir das posições reais dos planetas, não de frases repetidas.</p>
+<p>O <b>horóscopo de hoje</b> (há quem escreva só <b>horóscopo hoje</b>) é grátis e muda todos os dias: escolha o seu signo e leia o que o céu de hoje lhe traz no amor, no trabalho e na energia do dia. É um <b>horóscopo diário</b> feito a partir das posições reais dos planetas, não de frases repetidas.</p>
 <p><b>Signos de hoje:</b> """ + " · ".join(f'<a href="/signo/{s}#hoje">{n}</a>' for s, n in [
     ("carneiro", "Carneiro (Áries) hoje"), ("touro", "Touro hoje"), ("gemeos", "Gémeos (Gêmeos) hoje"), ("caranguejo", "Caranguejo (Câncer) hoje"),
     ("leao", "Leão hoje"), ("virgem", "Virgem hoje"), ("balanca", "Balança (Libra) hoje"), ("escorpiao", "Escorpião hoje"),
@@ -38,7 +39,7 @@ BLOCOS = {
 
 # ── «signos zodíaco», «12 signos», «quais são os signos», «todos os signos», «signos astrológicos», «signos significado»
 "signos-do-zodiaco": """<h2>Quais são os 12 signos do zodíaco?</h2>
-<p>Os <b>12 signos do zodíaco</b>, pela ordem, com as datas habituais (no Brasil, Áries, Câncer e Libra são os nomes de Carneiro, Caranguejo e Balança):</p>
+<p>Quem escreve «signos zodíaco» no Google quer saber quais são, por que ordem e em que datas. Os <b>12 signos do zodíaco</b>, pela ordem, com as datas habituais (no Brasil, Áries, Câncer e Libra são os nomes de Carneiro, Caranguejo e Balança):</p>
 <ol>""" + "".join(f'<li><a href="/signo/{s}">{n}</a>: {d}</li>' for s, n, d in [
     ("carneiro", "Carneiro (Áries)", "21 de março a 19 de abril"), ("touro", "Touro", "20 de abril a 20 de maio"),
     ("gemeos", "Gémeos (Gêmeos)", "21 de maio a 20 de junho"), ("caranguejo", "Caranguejo (Câncer)", "21 de junho a 22 de julho"),
@@ -62,7 +63,7 @@ BLOCOS = {
 # ── «tarot sim ou não», «sim ou não tarot», «yes or no tarot» (todas as grafias)
 "tiragem-sim-ou-nao": """<h2>Tarot sim ou não: a resposta rápida das cartas</h2>
 <p>O <b>tarot sim ou não</b> serve para perguntas fechadas, daquelas que pedem uma resposta curta: «Ele volta?», «Consigo o emprego?», «É boa altura para mudar?». Faça uma pergunta de cada vez, sobre algo que dependa de si ou que vá acontecer em breve. As cartas direitas puxam para o sim, as invertidas para o não, e algumas pedem para esperar.</p>
-<p>Se a resposta for «talvez», é sinal de que a pergunta precisa de mais cartas: experimente a <a href="/tiragem-tres-cartas">tiragem de três cartas</a> ou veja <a href="/cartas-do-tarot-sim-ou-nao">que cartas do tarot dizem sim ou não</a>. Em inglês chama-se «yes or no tarot»; aqui é grátis e em português.</p>""",
+<p>Se a resposta for «talvez», é sinal de que a pergunta precisa de mais cartas: experimente a <a href="/tiragem-tres-cartas">tiragem de três cartas</a> ou veja <a href="/cartas-do-tarot-sim-ou-nao">que cartas do tarot dizem sim ou não</a>. Em inglês chama-se «yes or no tarot»; aqui é grátis e em português. Também lhe chamam <b>tarot sim não</b>, sem o «ou»: é a mesma tiragem.</p>""",
 
 # ── «hipnose clínica», «o que é hipnose», «auto hipnose», «hipnose funciona», «hipnose para dormir», «hipnoterapia», «curso de hipnose»…
 "hipnose": """<h2>Hipnose: as perguntas que mais me fazem</h2>
@@ -123,6 +124,10 @@ BLOCOS = {
 # ── «brasil lendas», «lendas do brasil»
 "lendas-brasileiras": """<h2>Lendas do Brasil: as mais contadas</h2>
 <p>As <b>lendas do Brasil</b> misturam as tradições indígenas, africanas e portuguesas. As mais conhecidas estão nesta página: o Saci-Pererê, o Curupira, a Iara, o Boitatá, a Mula sem Cabeça, o Boto cor-de-rosa, a Cuca, o Lobisomem, o Negrinho do Pastoreio e a Vitória-régia. Muitas têm primas do lado de cá do mar: veja as <a href="/historias-e-lendas">lendas de Portugal</a>.</p>""",
+# ── O-884/O-895 (13/12): «horóscopo 2026», «2026 astrologia»
+"signos-2026": """<h2>Horóscopo 2026 e astrologia 2026: o ano em resumo</h2>
+<p>O <b>horóscopo 2026</b> de cada signo está nesta página, do princípio ao fim do ano. Na <b>astrologia de 2026</b> o que pesou foram os planetas lentos: Neptuno entrou em Carneiro a 26 de janeiro, Saturno a 14 de fevereiro, Úrano passou para Gémeos a 26 de abril e Júpiter para Leão a 30 de junho. Houve quatro eclipses, o último a 28 de agosto, em Peixes.</p>
+<p>O ano está a acabar. Para o que vem a seguir, veja o <a href="/horoscopo-2027">horóscopo 2027</a>, os <a href="/melhores-signos-2027">melhores signos de 2027</a> e os <a href="/eclipses-2027">eclipses de 2027</a>.</p>""",
 }
 
 
