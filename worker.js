@@ -1865,6 +1865,8 @@ function comSeguranca(r) {
   const h = new Headers(r.headers), html = (h.get("content-type") || "").includes("text/html");
   for (const [k, v] of Object.entries(SEGURANCA)) if (!h.has(k) && (html || k !== "X-Content-Type-Options")) h.set(k, v);
   if (!h.has("Content-Security-Policy")) h.set("Content-Security-Policy", MOLDURA_OK);   // respeita as CSP próprias (ex.: ficheiros em sandbox)
+  // 13/12/2026 (ele): autorizar o Google a mostrar a imagem GRANDE das páginas no resultado (telemóvel e Discover); junta-se a um noindex que já exista, nunca o apaga
+  if (html) { const x = h.get("X-Robots-Tag") || ""; if (!/max-image-preview/i.test(x)) h.set("X-Robots-Tag", x ? x + ", max-image-preview:large" : "max-image-preview:large"); }
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
 }
 export default {

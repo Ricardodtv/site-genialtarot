@@ -6,7 +6,9 @@
 
 # 18/11/2026 (ele): cabeçalhos de segurança nos ficheiros servidos directamente (as páginas que passam pelo worker levam-nos lá: comSeguranca).
 # Sem X-Frame-Options nem Permissions-Policy: o Consultório Virtual abre o site numa moldura do painel e usa microfone e câmara.
+# 13/12/2026 (ele): o Google pode mostrar a imagem GRANDE da página no resultado (junta-se ao noindex dos .json, não o apaga).
 /*
+  X-Robots-Tag: max-image-preview:large
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
