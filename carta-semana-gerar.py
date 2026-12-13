@@ -142,3 +142,5 @@ arq = f"""<section class="cs-capa"><div class="cs-sel">✉️ Genial Tarot</div>
   <section class="cartao texto"><h2>Todas as cartas</h2><div class="cs-dois">{lista}</div></section>"""
 open("carta-da-semana.html", "w", encoding="utf-8").write(pagina("A Carta da Semana — a newsletter do Genial Tarot", "Todas as Cartas da Semana do Genial Tarot: o céu da semana, os 12 signos, o melhor dia e a dica de cada um, todos os domingos.", f"{SITE}/carta-da-semana", arq, _ld_cs))
 print(f"{SLUG}.html · {len(W['ceu'])} no céu, {len(fam)} famosos, {len(noticias)} notícias, revista={rev}, loja={'sim' if loja else 'não'} · carta-da-semana.html ({len(cartas)})")
+# repõe a imagem própria do Fold (visuais/carta-da-semana.webp) que a reescrita acima apaga
+import subprocess as _sp; _sp.run(["python3", "visuais-paginas.py"], cwd=os.path.dirname(os.path.abspath(__file__)), stdout=_sp.DEVNULL)
