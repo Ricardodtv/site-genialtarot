@@ -1104,3 +1104,4 @@ for _f, _bs in _GUARDA.items():
         open(_f, "w", encoding="utf-8").write(_h)
 # 13/12/2026 (ele): as listas «5 motivos / qualidades / defeitos» (signos-listas.py) voltam a entrar se este gerador reescrever as páginas
 import subprocess as _sp; _sp.run(["python3", os.path.join(AQUI, "signos-listas.py")])
+_sp.run(["python3", os.path.join(AQUI, "termos-topo.py")])   # 13/12/2026 (ele, HA-0090 «os mais procurados»): o bloco dos termos volta a entrar na /signos-do-zodiaco
