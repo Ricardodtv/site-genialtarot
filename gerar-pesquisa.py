@@ -18,7 +18,7 @@ CATS = [
     ("Horóscopo", r"^(horoscopo|anual$|fimdesemana$|amor-do-dia$|aniversarios$|o-meu-dia$|melhores-signos|cor-do-ano|numerologia)"),
     ("Compatibilidade", r"^(compatibilidade|signos-que-combinam|mapa-do-casal|mapa-amor)"),
     ("Tarot e Cartas", r"^(arcano|carta-(?!do-anjo)|cartas-|tiragem-|tarot|combinacoes-de-tarot|cartomancia|leitura-de-cartas|curso-de-tarot|escolha-um-monte|consulta|tarologo|oraculo-cores|livro$|arvore$)"),
-    ("Anjos", r"^(anjo|os-72-anjos|carta-do-anjo|dia-do-anjo)"),
+    ("Anjos", r"^(anjo|os-72-anjos|carta-do-anjo|dia-do-anjo|horas-iguais)"),  # 14/12/2026: horas iguais
     ("Salmos", r"^salmos"),
     ("Rezas e Orações", r"^(reza|rezas|oracao|responso|talhar|benzimentos|glossario-benzeduras|desbloqueios|nossa-senhora|santa-|santo-|sao-|santos-populares|rituais|amuletos)"),
     ("Sonhos", r"^(sonho|sonhos$)"),
