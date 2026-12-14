@@ -190,6 +190,7 @@ for i, s in enumerate(S):
       <a href="/horoscopo-2027-{s['slug']}"><i>📅</i><b>{E(s['pt'])} em 2027</b><small>O ano mês a mês: amor, dinheiro e os momentos que contam.</small></a>
       <a href="/compatibilidade-{(s if i < (i + 6) % 12 else op)['slug']}-e-{(op if i < (i + 6) % 12 else s)['slug']}"><i>💞</i><b>{E(s['pt'])} e {E(op['pt'])}</b><small>O signo oposto: a atração que mais ensina, e o que a faz durar.</small></a>
     </div>
+    <p style="text-align:center;margin:.9rem 0 0">Para ver mais à frente: o <a href="/horoscopo-de-amanha">horóscopo para amanhã</a> e o <a href="/horoscopo-semanal">horóscopo da semana</a> dos 12 signos.</p>
   </section>
   <section class="cartao" style="text-align:center">
     <h2>Quer saber o que as cartas dizem para si?</h2>

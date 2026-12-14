@@ -42,6 +42,7 @@ GANCHOS = {
     "compatibilidade-caranguejo-e-capricornio": "♋♑ <b>Caranguejo e Capricórnio combinam?</b> (Câncer e Capricórnio) Afinidade 4 em 5: são opostos no zodíaco e formam o eixo clássico da família e da responsabilidade.",
     "parabola-a-galinha-depenada": "🐔 <b>A galinha depenada</b>, também conhecida como a galinha despenada: a parábola atribuída a Estaline sobre quem aceita migalhas de quem lhe tirou a dignidade, e a lição para a sua vida.",
     "horoscopo-2027-carneiro": "♈ <b>Carneiro 2027</b>: as previsões do ano para o signo de Carneiro (Áries). Saturno passa o ano inteiro no seu signo e Júpiter abre-lhe o coração até ao fim de Julho. Veja o amor, o dinheiro, o trabalho e as datas que contam.",
+    "anjo/aniel": "🔁 <b>Anjo Aniel</b>, o anjo de quem quer sair dos padrões que se repetem (n.º 37 dos 72 Nomes): quem é, a oração curta, o Salmo 80 e as datas, de 23 a 27 de setembro.",
     "anjo/omael": "🌱 <b>Anjo Omael</b>, o anjo da fertilidade (n.º 30 dos 72 Nomes): quem é, a oração e as datas em Leão, de 18 a 22 de Agosto em 2027.",
     "decanatos-leao": "♌ <b>Decanatos de Leão</b>: o signo divide-se em três partes de dez graus, cada uma com o seu regente. Veja em que decanato nasceu (1.º, 2.º ou 3.º) e o que muda em si.",
     "astrologia-sideral": "✨ <b>Horóscopo sideral</b> e astrologia sideral: o zodíaco das estrelas, a cerca de 24 graus do tropical. Veja a diferença e porque o seu signo sideral costuma ser o anterior.",

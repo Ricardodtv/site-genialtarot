@@ -50,6 +50,10 @@ FAQ = {
    'Na tradição dos 72 Nomes, Hahahel (também escrito Hahael) é o anjo de quem nasceu com o Sol entre os 20° e os 25° de Balança (Libra), por volta de 14 a 18 de outubro. As datas seguem o grau real do Sol e podem mudar um dia de ano para ano, por isso vale a pena confirmar pela data de nascimento em «Descobrir o meu anjo».'),
  ],
  "anjo/aniel": [   # 21/11/2026 (O-6xx): «aniel» pos. 22, «anjo aniel» 10,2, «anjo aniel significado» 17
+  ('Quem é o anjo Aniel?',   # 14/12/2026 (O-922)
+   'Aniel é o n.º 37 dos 72 anjos da tradição cabalística. É o anjo de quem repara que a mesma história se repete com outras pessoas: pede-se-lhe ajuda para ver o padrão e sair dele. Guarda quem nasceu por volta de 23 a 27 de setembro, e o salmo dele é o Salmo 80.'),
+  ('Qual é a oração do anjo Aniel?',
+   'Uma oração curta, da tradição dos 72 Nomes: «Aniel, ajuda-me a ver o que repito e a escolher de outra forma. Amém.» Pode rezá-la de manhã, durante os cinco dias do anjo, e juntar-lhe o versículo 3 do Salmo 80.'),
   ('Qual é o significado do anjo Aniel?',
    'Aniel é o 37.º dos 72 anjos da tradição cabalística e pertence ao coro das Potestades. O seu tema é quebrar ciclos: pede-se-lhe ajuda para ver o padrão que se repete na vida e escolher de outra forma. Em hebraico escreve-se אניאל, e a terminação «-el» quer dizer Deus.'),
  ],

@@ -255,7 +255,7 @@ FAQ = {
    "O signo é só o começo. A Lua, o Ascendente e os outros planetas do mapa também contam. Numa consulta online, o Mestre Alberto junta o seu Mapa Astral e as cartas do Tarot para olhar para o seu momento de agora."),
  ],
  "aniversarios": [
-  ("Qual é o signo de quem faz aniversário hoje?",
+  ("Qual o signo de quem faz aniversário hoje?",
    "É o signo onde o Sol está no dia de hoje, e é o mesmo para todos os aniversariantes do dia, de qualquer ano. Se hoje for dia de mudança de signo, quem nasce depende da hora. As datas completas dos 12 signos estão na página Datas dos Signos."),
   ("Quem faz aniversário hoje no Brasil e em Portugal?",
    "Veja na lista os aniversariantes com a bandeira 🇵🇹: são personalidades nascidas em Portugal, com a idade e o signo de cada uma. A lista muda sozinha todos os dias e junta também os famosos do Brasil, com a bandeira 🇧🇷."),
