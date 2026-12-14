@@ -205,7 +205,7 @@ const PRODUTOS = [
     baralho: "Tarot GT (78 cartas)",
     esgotado: true,
     destaque: true,
-    descricao: "Portes incluídos para Portugal e Europa. As 78 cartas do baralho com que o Mestre Alberto lê todos os dias: os 22 Arcanos Maiores e os 56 Menores, no sistema clássico Rider-Waite, com cores vivas e o nome de cada carta em português. Verso com o selo GT, reversível, que não denuncia as cartas invertidas. Tamanho de tarot: 70 × 121 mm.",
+    descricao: "Envio só para Portugal e Europa, portes incluídos. As 78 cartas do baralho com que o Mestre Alberto lê todos os dias: os 22 Arcanos Maiores e os 56 Menores, no sistema clássico Rider-Waite, com cores vivas e o nome de cada carta em português. Verso com o selo GT, reversível, que não denuncia as cartas invertidas. Tamanho de tarot: 70 × 121 mm.",
   },
   {
     nome: "🃏 Baralho Cigano GT — o Baralho Cigano Oficial do Mestre Alberto (36 cartas)",
@@ -214,7 +214,7 @@ const PRODUTOS = [
     foto: "baralho-cigano-gt-loja-v2.jpg",
     baralho: "Baralho Cigano GT (36 cartas)",
     esgotado: true,
-    descricao: "Portes incluídos para Portugal e Europa. As 36 cartas do Baralho Cigano oficial do Mestre Alberto, com o número e o nome em português em cada carta, ilustradas a cores. Verso com o selo GT, reversível, igual ao do Tarot. O baralho das perguntas do dia a dia: amor, trabalho, família e caminhos.",
+    descricao: "Envio só para Portugal e Europa, portes incluídos. As 36 cartas do Baralho Cigano oficial do Mestre Alberto, com o número e o nome em português em cada carta, ilustradas a cores. Verso com o selo GT, reversível, igual ao do Tarot. O baralho das perguntas do dia a dia: amor, trabalho, família e caminhos.",
   },
 
   /* 10/10/2026 — o degrau de entrada barato (ponto 3 do plano do funil).
