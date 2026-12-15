@@ -387,6 +387,7 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
       <div class="enviar"><button class="btn-grande" type="submit" id="btn-calc">✨ Revelar o meu Mapa Astral</button></div>
       <p class="nota-priv">🔒 O cálculo é feito no seu telemóvel ou computador. Os seus dados não são partilhados com ninguém.</p>
     </form>
+    <p style="margin-top:1rem;text-align:center;font-size:.95rem">👪 Quer ver os mapas de toda a família? <a href="/o-meu-ceu">Guarde cada pessoa uma só vez em O Meu Céu</a></p>
   </section>
 
   <section id="resultado" class="cartao" aria-live="polite">
@@ -541,6 +542,7 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
 <p class="snm-credito" style="margin:1.1rem auto 4.5rem;text-align:center;"><a href="https://sitenomapa.com/?ref=genialtarot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1rem .45rem .5rem;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;font-size:.9rem;letter-spacing:.02em;"><img src="/sitenomapa-icone.png" alt="Site no Mapa" width="26" height="28" loading="lazy" style="width:26px;height:auto;background:#fff;border-radius:50%;padding:3px;"><span>Desenvolvido por <strong style="color:#d4af37;">Site no Mapa</strong></span></a></p>
 </footer>
 
+<script src="/pessoa-entrega.js"></script>
 <script src="amostra-limite.js"></script>
 <script src="ascendente-calc.js"></script>
 <script src="mapa-amor-calc.js"></script>
@@ -898,7 +900,8 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
   }));
 
   // ===== Vem com os dados no endereço (?nome=&data=&hora=&cidade=): preenche e calcula =====
-  const vem = new URLSearchParams(location.search);
+  const vem = new URLSearchParams(window.gtPessoa || location.search);   // gtPessoa: vem de O Meu Céu (pessoa-entrega.js)
+  if (window.gtAbrir) gtAbrir();
   if (vem.get("nome")) $("nome").value = vem.get("nome").slice(0, 80);
   if (vem.get("email")) $("email").value = vem.get("email").slice(0, 120);
   if (vem.get("data")) { inpData.value = vem.get("data").slice(0, 22); inpData.dispatchEvent(new Event("blur")); }
@@ -906,10 +909,10 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
   if (vem.get("cidade")) {
     carregarCidades().then(() => {
       const q = sem(vem.get("cidade"));
-      opcoes = procurar(q);
+      opcoes = window.gtCid ? [window.gtCid] : procurar(q);
       const i = Math.max(0, opcoes.findIndex((c) => c[6] === q));
       if (opcoes.length) escolher(i); else inpCid.value = vem.get("cidade");
-      if (vem.get("nome") && vem.get("data")) calcular(vem.get("ver") !== "topo");
+      if (vem.get("nome") && vem.get("data") && (!window.gtPessoa || vem.get("email"))) calcular(vem.get("ver") !== "topo");
     });
   }
 })();

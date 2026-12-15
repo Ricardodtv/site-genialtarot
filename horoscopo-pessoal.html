@@ -270,6 +270,7 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
       <div class="enviar"><button class="btn-grande" type="submit" id="btn-calc">✨ Ver o meu dia</button></div>
       <p class="nota-priv">🔒 O cálculo é feito no seu telemóvel ou computador, e os dados ficam guardados só neste aparelho. Não são partilhados com ninguém.</p>
     </form>
+    <p style="margin-top:1rem;text-align:center;font-size:.95rem">👪 Quer ver os mapas de toda a família? <a href="/o-meu-ceu">Guarde cada pessoa uma só vez em O Meu Céu</a></p>
   </section>
 
   <section id="resultado" class="cartao" aria-live="polite">
@@ -354,6 +355,7 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
 <p class="snm-credito" style="margin:1.1rem auto 4.5rem;text-align:center;"><a href="https://sitenomapa.com/?ref=genialtarot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1rem .45rem .5rem;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;font-size:.9rem;letter-spacing:.02em;"><img src="/sitenomapa-icone.png" alt="Site no Mapa" width="26" height="28" loading="lazy" style="width:26px;height:auto;background:#fff;border-radius:50%;padding:3px;"><span>Desenvolvido por <strong style="color:#d4af37;">Site no Mapa</strong></span></a></p>
 </footer>
 
+<script src="/pessoa-entrega.js"></script>
 <script src="amostra-limite.js"></script>
 <script src="ascendente-calc.js"></script>
 <script src="mapa-amor-calc.js"></script>
@@ -432,7 +434,7 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
     // ?cidade= no endereço: escolhe a primeira que bate certo
     campo.porNome = (txt) => carregarCidades().then(() => {
       const q = sem(txt);
-      opcoes = procurar(q);
+      opcoes = campo.gt ? [campo.gt] : procurar(q);
       const i = Math.max(0, opcoes.findIndex((c) => c[6] === q));
       if (opcoes.length) escolher(i); else inpCid.value = txt;
     });
@@ -660,16 +662,18 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
   setInterval(refazSeMudou, 60000);
 
   // ===== Ao abrir: a pessoa guardada mostra logo o dia de hoje; senão, ?nome=&data=&hora=&cidade= preenche o formulário =====
-  const guardada = ler(CHAVE);
+  const guardada = window.gtPessoa ? null : ler(CHAVE);
   if (guardada && guardada.data && guardada.cid && guardada.tz) {
     try { mostrar(guardada, false); } catch (e) { apagar(CHAVE); }
   } else {
-    const vem = new URLSearchParams(location.search);
+    const vem = new URLSearchParams(window.gtPessoa || location.search);   // gtPessoa: vem de O Meu Céu (pessoa-entrega.js)
+  if (window.gtAbrir) gtAbrir();
     if (vem.get("nome")) $("nome").value = vem.get("nome").slice(0, 80);
     if (vem.get("email")) $("email").value = vem.get("email").slice(0, 120);
     if (vem.get("data")) { $("data").value = vem.get("data").slice(0, 22); $("data").dispatchEvent(new Event("blur")); }
     if (vem.get("hora")) { $("hora").value = vem.get("hora").slice(0, 12); $("hora").dispatchEvent(new Event("blur")); }
-    if (vem.get("cidade")) campo.porNome(vem.get("cidade").slice(0, 80));
+    campo.gt = window.gtCid;
+  if (vem.get("cidade")) campo.porNome(vem.get("cidade").slice(0, 80)).then(() => { campo.gt = null; if (window.gtPessoa && vem.get("email")) $("form").requestSubmit(); });
   }
 })();
 </script>
