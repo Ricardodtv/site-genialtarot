@@ -502,6 +502,17 @@ const PRODUTOS = [
     amazon: "https://www.amazon.com/dp/B0H125T7TN",
     soAmazon: true,
   },
+  /* 15/12/2026 (ele: «sim»): a edição da Amazon com os 12 signos. O PDF de um só signo, pago aqui, continua na entrada «O Signo do Seu Filho». */
+  {
+    nome: "👶 O Signo do Seu Filho – Os 12 Signos (Livro do Mestre Alberto)",
+    categoria: "Também na Amazon",
+    preco: "Kindle e capa mole",
+    foto: "livro-o-signo-do-seu-filho-12-signos.webp",
+    descricao: "O guia para pais com os doze signos num só livro: compreender, acompanhar e amar a criança que tem em casa. Para famílias com mais do que um filho, avós, padrinhos e educadores.",
+    pagina: "/o-signo-do-seu-filho",
+    amazon: "https://www.amazon.com/dp/B0HVR234BG",
+    soAmazon: true,
+  },
 
   {
     nome: "📚 Curso de Tarot Online 3 Meses com Mestre Alberto – Aprenda a Ler Cartas e Ganhar Confiança",
