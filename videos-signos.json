@@ -56,6 +56,12 @@
   }
  },
  "leao": {
+  "dia": {
+   "id": "cnLJob_jPpE",
+   "t": "Horóscopo Diário Leão 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:03Z",
+   "dur": "PT5M38S"
+  },
   "anual": {
    "id": "dto1ayURroc",
    "t": "Previsão 2026 Signo Leão Todos os meses",
@@ -78,6 +84,12 @@
   }
  },
  "balanca": {
+  "dia": {
+   "id": "csSQFv7_Rv4",
+   "t": "Horóscopo Diário Balança (Libra) 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:11Z",
+   "dur": "PT3M56S"
+  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -86,6 +98,12 @@
   }
  },
  "escorpiao": {
+  "dia": {
+   "id": "vzzpMoU72l8",
+   "t": "Horóscopo Diário Escorpião 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:15Z",
+   "dur": "PT2M52S"
+  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -94,6 +112,12 @@
   }
  },
  "sagitario": {
+  "dia": {
+   "id": "tjfG8CCeXug",
+   "t": "Horóscopo Diário Sagitário 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:20Z",
+   "dur": "PT5M4S"
+  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -102,6 +126,12 @@
   }
  },
  "capricornio": {
+  "dia": {
+   "id": "u6JVpVsP1eI",
+   "t": "Horóscopo Diário Capricórnio 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:24Z",
+   "dur": "PT3M17S"
+  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -110,6 +140,12 @@
   }
  },
  "aquario": {
+  "dia": {
+   "id": "hvdCeYiI2Fs",
+   "t": "Horóscopo Diário Aquário 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:29Z",
+   "dur": "PT3M47S"
+  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -118,6 +154,12 @@
   }
  },
  "peixes": {
+  "dia": {
+   "id": "CSAVX7C2-NA",
+   "t": "Horóscopo Diário Peixes 15 e 16 Dezembro",
+   "d": "2026-12-15T16:20:34Z",
+   "dur": "PT5M12S"
+  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -125,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-15T16:19"
+ "_": "2026-12-15T16:36"
 }
