@@ -387,7 +387,7 @@ footer { text-align: center; color: var(--suave); font-size: 14px; padding: 10px
   const emailGuardado = () => { try { return localStorage.getItem(CHAVE_EMAIL) || ""; } catch (e) { return ""; } };
   const P = { sol: ["o Sol", "☉"], lua: ["a Lua", "☽"], mercurio: ["Mercúrio", "☿"], venus: ["Vénus", "♀"], marte: ["Marte", "♂"], jupiter: ["Júpiter", "♃"], saturno: ["Saturno", "♄"], urano: ["Urano", "♅"], neptuno: ["Neptuno", "♆"], plutao: ["Plutão", "♇"] };
   const PN = { sol: "Sol", lua: "Lua", venus: "Vénus", asc: "Ascendente" };
-  const MAPAS = [["/mapa-astral", "✦ Mapa Astral"], ["/horoscopo-pessoal", "🌅 O dia de hoje"], ["/revolucao-solar", "🎂 O novo ano"], ["/mapa-amor", "♥ Mapa do Amor"], ["/trio-astral", "🖼 Cartão dos 3 signos"], ["/astrocartografia", "🌍 No mapa-mundo"]];
+  const MAPAS = [["/mapa-astral", "✦ Mapa Astral"], ["/horoscopo-pessoal", "🌅 O dia de hoje"], ["/previsao-3-meses", "🌙 Os próximos 3 meses"], ["/revolucao-solar", "🎂 O novo ano"], ["/mapa-amor", "♥ Mapa do Amor"], ["/trio-astral", "🖼 Cartão dos 3 signos"], ["/astrocartografia", "🌍 No mapa-mundo"]];
   const campo = ligarCidade(""); ligarDataHora("");
   let pessoas = guardadas(), aEditar = -1, diaMostrado = "";
 

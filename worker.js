@@ -77,6 +77,16 @@ function buildMessage(type, d = {}) {
       "🤖 Entrega automática: quando o pagamento de 9,90 € entrar, o PDF segue sozinho.",
     ].join("\n");
   }
+  // 15/12/2026: «Previsão de 3 Meses», PDF feito para cada pessoa, 8,90 €. Entrega AUTOMÁTICA; os dados vão só na fila, não na mensagem.
+  if (type === "previsao3m-pedido") {
+    return [
+      `🌙 PEDIDO «PREVISÃO DE 3 MESES» ${clean(d.pedido, 20)} — Genialtarot`,
+      "",
+      `💳 Cartão (myPOS, etiqueta) · ${clean(d.valor, 20)}`,
+      "",
+      "🤖 Entrega automática: quando o pagamento de 8,90 € entrar, a previsão é feita e segue sozinha.",
+    ].join("\n");
+  }
   // 26/11/2026 (R-145): «Leia o Tarot Sem Decorar — 78 Mapas», 14,90 €. Entrega AUTOMÁTICA, como o «O Seu 2027».
   if (type === "mapas78-pedido") {
     return [

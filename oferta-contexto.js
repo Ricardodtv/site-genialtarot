@@ -7,7 +7,7 @@
 (function () {
   if (window.__ofertaContexto) return; window.__ofertaContexto = 1;
   var p = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  if (/^\/(loja|pagar|promo|consultorio|o-teu-ceu|vip|prenda-de-natal|o-seu-2027|o-signo-do-seu-filho|mapa-amor|revolucao-solar|tarot-semestral|numerologia-2027|mapa-astral|leia-o-tarot-sem-decorar|tarot-a-mesa|novelas)(\/|$)/.test(p) || p === "/") return;
+  if (/^\/(loja|pagar|promo|consultorio|o-teu-ceu|vip|prenda-de-natal|o-seu-2027|o-signo-do-seu-filho|previsao-3-meses|mapa-amor|revolucao-solar|tarot-semestral|numerologia-2027|mapa-astral|leia-o-tarot-sem-decorar|tarot-a-mesa|novelas)(\/|$)/.test(p) || p === "/") return;
   var WA = "https://wa.me/351914920427?text=";
   var wa = function (t) { return WA + encodeURIComponent(t + " (vi a página genialtarot.com" + p + ")"); };
   var R = [

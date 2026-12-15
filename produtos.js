@@ -95,6 +95,22 @@ const PRODUTOS = [
     estrelas: 5,
   },
 
+  /* 15/12/2026 — pedido dele («coloca na loja online à venda, a um preço que aches interessante»): «Previsão de 3 Meses», PDF feito
+     para cada pessoa (~/previsao-3-meses), 8,90 €, entrega automática. Paga-se pela etiqueta myPOS (pagar.html?c=previsao-3-meses). Leva à /previsao-3-meses. */
+  {
+    nome: "🌙 A sua Previsão de 3 Meses – Feita para o Seu Mapa (PDF)",
+    categoria: "Promoção",
+    preco: "8,90 €",
+    foto: "previsao-3-meses-loja.jpg",
+    descricao: "Os próximos três meses comparados, dia a dia, com o céu do seu nascimento: as suas datas explicadas uma a uma, um calendário de cada mês com os dias a favor e os de calma, o amor, o trabalho, as Luas, os eclipses e os retrógrados. Veja primeiro o resumo grátis; depois paga com cartão e o PDF chega ao seu email.",
+    link: "",
+    pagina: "/previsao-3-meses",
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay",
+    etiqueta: "NOVO",
+    cor: "azul",
+    estrelas: 5,
+  },
+
   /* 11/12/2026 — R-153 (preço e tom decididos por mim a pedido dele): «O Signo do Seu Filho», guia para pais de UM signo (PDF 8 páginas),
      9,90 €, entrega automática (~/signofilho). Paga-se pela etiqueta myPOS (pagar.html?c=o-signo-do-seu-filho). Leva à /o-signo-do-seu-filho. */
   {

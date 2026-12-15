@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- 15/12/2026 (pedido dele: «começa a previsão pessoal de 3 meses… e coloca na loja online à venda»): resumo grátis + PDF completo a 8,90 €.
+     Resumo: previsao-calc.js + previsao-textos.js (só a 1.ª frase). Compra → /notify type previsao3m-pedido → fila-capturas →
+     ~/previsao-3-meses/previsao.py; paga-se pela etiqueta myPOS (pagar.html?c=previsao-3-meses; 8,90 € é valor ÚNICO, a entrega reconhece-o). -->
+<title>Previsão dos Próximos 3 Meses pelo Seu Mapa Astral</title>
+<meta name="description" content="Os próximos 3 meses calculados para o seu mapa de nascimento, e não só para o seu signo. Resumo grátis com uma data por mês; previsão completa em PDF por 8,90 €." />
+<link rel="canonical" href="https://genialtarot.com/previsao-3-meses" />
+<meta property="og:title" content="A sua Previsão de 3 Meses · Mestre Alberto" />
+<meta property="og:description" content="Os próximos 3 meses calculados para o seu mapa de nascimento, e não só para o seu signo. Resumo grátis com uma data por mês; previsão completa em PDF por 8,90 €." />
+<meta property="og:url" content="https://genialtarot.com/previsao-3-meses" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://genialtarot.com/previsao-3-meses-loja.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#1c1a4a" />
+<link rel="icon" href="favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ============ Base: a mesma folha do Mapa Astral (21/10/2026), copiada a 28/10/2026 ============ */
+:root {
+  --fundo: oklch(0.17 0.06 305);
+  --fundo-2: oklch(0.23 0.08 305);
+  --texto: oklch(0.97 0.015 315);
+  --suave: oklch(0.84 0.05 310);
+  --lilas: oklch(0.74 0.14 310);
+  --lilas-claro: oklch(0.86 0.09 312);
+  --lavanda: oklch(0.92 0.05 310);
+  --ameixa: oklch(0.40 0.15 310);
+  --ouro: oklch(0.85 0.13 88);
+  --rosa: oklch(0.78 0.13 355);
+  --borda: oklch(0.75 0.12 310 / 0.35);
+  --vidro: oklch(0.30 0.09 305 / 0.55);
+  --grad-lilas: linear-gradient(135deg, oklch(0.80 0.12 320), oklch(0.66 0.18 300) 55%, oklch(0.55 0.19 290));
+  --grad-rosa: linear-gradient(135deg, oklch(0.84 0.11 355), oklch(0.70 0.17 340) 55%, oklch(0.60 0.19 315));
+  --grad-ouro: linear-gradient(135deg, oklch(0.90 0.11 92), oklch(0.75 0.15 75));
+  --serifa: "Cormorant Garamond", Georgia, serif;
+  --titulo: "Cinzel", "Cormorant Garamond", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--texto); font-family: Inter, system-ui, sans-serif; line-height: 1.55;
+  background: radial-gradient(ellipse at top, oklch(0.40 0.16 320) 0%, oklch(0.20 0.08 305) 45%, oklch(0.12 0.05 300) 100%) fixed, var(--fundo);
+  min-height: 100vh; overflow-x: hidden;
+}
+a { color: var(--lilas-claro); }
+.estrelas { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 80% 12%, #fff9, transparent),
+    radial-gradient(1.5px 1.5px at 65% 70%, #fff7, transparent), radial-gradient(1px 1px at 30% 85%, #fff8, transparent),
+    radial-gradient(1px 1px at 92% 55%, #fff6, transparent), radial-gradient(1.5px 1.5px at 45% 40%, #fff5, transparent),
+    radial-gradient(1px 1px at 5% 60%, #fff7, transparent), radial-gradient(1px 1px at 55% 8%, #fff8, transparent);
+  animation: cintila 6s ease-in-out infinite alternate; }
+@keyframes cintila { from { opacity: .55; } to { opacity: 1; } }
+/* 16 px de margem de cada lado no telemóvel (100% − 2rem) */
+.caixa { position: relative; z-index: 1; width: min(68rem, 100% - 2rem); margin: 0 auto; }
+
+/* topo: a pílula «‹ genialtarot.com» igual às outras páginas */
+.topo { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+.backlink { display: inline-flex; align-items: center; gap: .375rem; border-radius: 9999px; padding: .5rem .875rem; background: oklch(0.23 0.06 290 / 0.7); border: 1px solid oklch(0.82 0.13 85 / 0.4); backdrop-filter: blur(10px); font-size: .8rem; color: var(--texto); text-decoration: none; }
+.backlink svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.backlink:hover { color: oklch(0.85 0.13 88); }
+
+/* herói */
+.heroi { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; text-align: center; padding: 1rem 0 2rem; }
+@media (min-width: 860px) { .heroi { grid-template-columns: 1.05fr 1fr; text-align: left; } }
+.selo { display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: oklch(0.22 0.06 300); background: var(--grad-ouro); border-radius: 999px; padding: .35rem .9rem; box-shadow: 0 0 22px oklch(0.85 0.13 88 / .45); }
+h1 { font-family: var(--titulo); font-weight: 700; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; margin: .8rem 0 .6rem; overflow-wrap: anywhere; }
+h1 .lil { background: var(--grad-rosa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font-family: var(--serifa); font-size: clamp(1.15rem, 2.6vw, 1.45rem); color: var(--lavanda); max-width: 34rem; margin: 0 auto 1rem; }
+@media (min-width: 860px) { .sub { margin-left: 0; } }
+.pontos { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .8rem 0 1.2rem; padding: 0; list-style: none; }
+@media (min-width: 860px) { .pontos { justify-content: flex-start; } }
+.pontos li { font-size: .82rem; background: var(--vidro); border: 1px solid var(--borda); border-radius: 999px; padding: .35rem .8rem; }
+.btn-grande { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border: 0; cursor: pointer; text-decoration: none; font-weight: 800; font-size: 1.05rem; font-family: inherit;
+  color: white; background: var(--grad-lilas); border-radius: 999px; padding: .95rem 1.7rem; box-shadow: 0 10px 30px oklch(0.55 0.19 300 / .5), inset 0 1px 0 #fff5;
+  transition: transform .2s, box-shadow .2s; text-align: center; }
+.btn-grande:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 40px oklch(0.60 0.2 305 / .65); }
+.btn-leve { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 700; color: var(--texto);
+  background: var(--vidro); border: 1px solid var(--borda); border-radius: 999px; padding: .6rem 1.1rem; text-decoration: none; }
+.btn-leve:hover { border-color: var(--ouro); }
+
+/* a roda do zodíaco à volta da foto */
+.roda-wrap { position: relative; width: min(26rem, 88vw); aspect-ratio: 1; margin: 0 auto; }
+.roda { position: absolute; inset: 0; border-radius: 50%; animation: gira 60s linear infinite;
+  background: conic-gradient(from 0deg, oklch(0.72 0.15 345 / .35), oklch(0.55 0.18 300 / .2), oklch(0.80 0.10 320 / .35), oklch(0.55 0.18 300 / .2), oklch(0.72 0.15 345 / .35));
+  box-shadow: 0 0 60px oklch(0.72 0.16 335 / .45), inset 0 0 40px oklch(0.30 0.10 300 / .6); }
+.roda span { position: absolute; left: 50%; top: 50%; width: 2.2rem; height: 2.2rem; margin: -1.1rem 0 0 -1.1rem; display: grid; place-items: center;
+  font-size: 1.35rem; color: var(--ouro); text-shadow: 0 0 10px oklch(0.85 0.13 88 / .8); }
+@keyframes gira { to { transform: rotate(360deg); } }
+.foto-anel { position: absolute; inset: 15%; border-radius: 50%; overflow: hidden; border: 4px solid oklch(0.86 0.09 330);
+  box-shadow: 0 0 0 6px oklch(0.55 0.18 320 / .5), 0 20px 50px #0008; }
+.foto-anel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* cartões */
+.cartao { background: linear-gradient(160deg, oklch(0.32 0.10 308 / .82), oklch(0.22 0.08 300 / .9)); border: 1px solid var(--borda);
+  border-radius: 1.4rem; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 20px 60px #0007, inset 0 1px 0 #ffffff14; backdrop-filter: blur(6px); }
+h2 { font-family: var(--titulo); font-weight: 600; font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin: 0 0 .4rem; text-align: center; }
+h2 .lil { background: var(--grad-rosa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cartao > p.int { text-align: center; color: var(--suave); margin: 0 auto 1.3rem; max-width: 36rem; }
+
+/* formulário (o mesmo do Mapa Astral) */
+.grelha { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 680px) { .grelha { grid-template-columns: 1fr 1fr; } .largo { grid-column: 1 / -1; } }
+label.campo { display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; font-weight: 600; color: var(--lavanda); }
+label.campo small { font-weight: 400; color: var(--suave); }
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--texto); background: oklch(0.16 0.05 300 / .75); border: 1.5px solid var(--borda);
+  border-radius: .8rem; padding: .8rem .9rem; outline: none; transition: border-color .2s, box-shadow .2s; color-scheme: dark; }
+input:focus { border-color: var(--lilas); box-shadow: 0 0 0 4px oklch(0.74 0.14 310 / .25); }
+input:disabled { opacity: .45; }
+.lista-cid { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: .25rem; max-height: 15rem; overflow-y: auto;
+  background: oklch(0.24 0.08 305); border: 1px solid var(--borda); border-radius: .8rem; box-shadow: 0 14px 40px #000a; display: none; }
+.lista-cid.aberta { display: block; }
+.lista-cid button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--texto); font: inherit; font-size: .92rem; padding: .6rem .9rem; cursor: pointer; }
+.lista-cid button:hover, .lista-cid button.ativo { background: oklch(0.40 0.14 310 / .6); }
+.lista-cid button small { color: var(--suave); }
+.rel { position: relative; }
+.marca-ok { font-size: .8rem; color: oklch(0.85 0.14 150); min-height: 1.1em; }
+.caixinha { display: flex; gap: .6rem; align-items: flex-start; font-size: .84rem; color: var(--suave); font-weight: 400; }
+.caixinha input { margin-top: .2rem; accent-color: var(--lilas); width: 1.05rem; height: 1.05rem; flex: none; }
+.erro { display: none; margin-top: .9rem; padding: .7rem .9rem; border-radius: .8rem; background: oklch(0.40 0.14 20 / .35); border: 1px solid oklch(0.65 0.18 20 / .6); font-size: .9rem; }
+.erro.ver { display: block; }
+.enviar { display: flex; justify-content: center; margin-top: 1.3rem; }
+.nota-priv { text-align: center; font-size: .76rem; color: var(--suave); margin-top: .8rem; }
+
+/* resultado */
+#resultado { display: none; scroll-margin-top: 1rem; }
+#resultado.ver { display: block; animation: surgir .7s ease-out; border-color: oklch(0.82 0.11 330 / .7); }
+@keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.res-titulo { text-align: center; margin: 0 0 .4rem; font-family: var(--titulo); line-height: 1.1; }
+.res-nome { display: block; font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; background: var(--grad-ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px oklch(0.85 0.13 88 / .45)); overflow-wrap: anywhere; }
+.res-frase { display: block; font-family: var(--serifa); font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--lavanda); margin: .2rem 0; font-weight: 500; }
+.tema { margin-top: 1.3rem; border-radius: 1.1rem; padding: 1.1rem 1.2rem 1.2rem; background: oklch(0.18 0.06 300 / .6); border: 1px solid var(--borda); }
+.tema .num { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
+.tema h3 { font-family: var(--titulo); font-size: 1.2rem; margin: .15rem 0 .5rem; color: var(--lilas-claro); }
+.tema p { margin: 0; font-family: var(--serifa); font-size: 1.18rem; line-height: 1.6; color: var(--lavanda); }
+.tema .chave { display: block; margin-bottom: .35rem; font-family: Inter, system-ui, sans-serif; font-size: .8rem; color: var(--suave); }
+.aviso-hora { text-align: center; font-size: .86rem; color: oklch(0.88 0.12 90); margin-top: .9rem; }
+.dados-nasc { text-align: center; font-size: .82rem; color: var(--suave); margin-top: .4rem; }
+/* 28/10/2026: o aviso vermelho quando o cálculo deixa de ser válido (regra: nada parado no tempo, nada de dados velhos) */
+.aviso-fim { display: none; margin: 1rem 0; padding: 1rem 1.1rem; border-radius: 1rem; background: #7a0f1f; border: 2px solid #ff4d5e; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 0 30px #ff2d4580; }
+.aviso-fim.ver { display: block; }
+
+/* consulta */
+.consulta { display: grid; gap: 1.4rem; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 860px) { .consulta { grid-template-columns: 0.8fr 1.2fr; } }
+.consulta-foto { border-radius: 1.3rem; overflow: hidden; border: 3px solid oklch(0.80 0.11 312); box-shadow: 0 20px 50px #0009, 0 0 40px oklch(0.65 0.17 305 / .4); max-width: 22rem; margin: 0 auto; }
+.consulta-foto img { display: block; width: 100%; height: auto; }
+.consulta h2 { text-align: left; }
+@media (max-width: 859px) { .consulta h2, .consulta .gancho, .consulta .botoes { text-align: center; justify-content: center; } }
+.gancho { font-family: var(--serifa); font-size: 1.2rem; color: var(--lavanda); margin: .2rem 0 1rem; }
+.botoes { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.btn-wa { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-weight: 700; color: white; background: #25D366; border-radius: 999px; padding: .7rem 1.2rem; }
+section { margin: 0 0 2.2rem; }
+footer { position: relative; z-index: 1; text-align: center; font-size: .8rem; color: var(--suave); padding: 2rem 1rem 3rem; }
+footer a { color: inherit; }
+/* ============ Azul-noite e dourado, como o Mapa Astral (21/10/2026) ============ */
+:root {
+  --fundo: oklch(0.16 0.06 270);
+  --suave: oklch(0.84 0.04 265);
+  --lilas: oklch(0.74 0.12 270);
+  --lilas-claro: oklch(0.86 0.08 265);
+  --lavanda: oklch(0.93 0.04 265);
+  --rosa: oklch(0.85 0.13 88);
+  --borda: oklch(0.75 0.10 270 / 0.35);
+  --vidro: oklch(0.28 0.08 270 / 0.55);
+  --grad-lilas: linear-gradient(135deg, oklch(0.72 0.13 260), oklch(0.58 0.17 280) 55%, oklch(0.48 0.18 290));
+  --grad-rosa: linear-gradient(135deg, oklch(0.93 0.10 92), oklch(0.80 0.14 80) 55%, oklch(0.70 0.14 60));
+}
+body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklch(0.20 0.08 270) 45%, oklch(0.11 0.04 265) 100%) fixed, var(--fundo); }
+.roda { background: conic-gradient(from 0deg, oklch(0.70 0.13 260 / .35), oklch(0.50 0.16 285 / .2), oklch(0.85 0.12 88 / .3), oklch(0.50 0.16 285 / .2), oklch(0.70 0.13 260 / .35));
+  box-shadow: 0 0 60px oklch(0.70 0.14 265 / .45), inset 0 0 40px oklch(0.25 0.08 270 / .6); }
+.foto-anel { border-color: oklch(0.88 0.12 88); box-shadow: 0 0 0 6px oklch(0.50 0.16 275 / .5), 0 20px 50px #0008; }
+.cartao { background: linear-gradient(160deg, oklch(0.30 0.09 272 / .82), oklch(0.20 0.07 268 / .9)); }
+#resultado.ver { border-color: oklch(0.85 0.11 88 / .55); }
+.tema { background: oklch(0.17 0.05 268 / .6); }
+/* resultados limpos e nítidos (pedido dele a 21/10: «nada esfumado nos resultados de qualquer mapa, tudo claro e limpo») */
+#resultado { background: linear-gradient(160deg, oklch(0.29 0.09 272), oklch(0.20 0.07 268)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#resultado p, #resultado .res-frase, #resultado .tema p { color: oklch(0.98 0.01 265); }
+#resultado .dados-nasc, #resultado .tema .chave { color: oklch(0.92 0.03 265); }
+#resultado .tema { background: oklch(0.20 0.06 268); }
+/* ============ Horóscopo Pessoal do Dia (28/10/2026) ============ */
+.hoje-faixa { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .9rem auto .2rem; max-width: 40rem; }
+.hoje-faixa span { font-size: .84rem; border-radius: 999px; padding: .35rem .85rem; background: oklch(0.18 0.06 268); border: 1px solid var(--borda); }
+.hoje-faixa b { color: var(--ouro); }
+.tema .forca { float: right; letter-spacing: .1em; color: var(--ouro); font-size: .8rem; }
+.tema.casa-lua { border-color: oklch(0.85 0.11 88 / .6); box-shadow: 0 0 26px oklch(0.60 0.15 270 / .35); }
+.casa-lua .grande { float: left; width: 3.6rem; height: 3.6rem; margin: .2rem .9rem .3rem 0; display: grid; place-items: center; border-radius: 50%;
+  font-family: var(--titulo); font-size: 1.7rem; font-weight: 700; color: oklch(0.22 0.06 300); background: var(--grad-ouro); box-shadow: 0 0 18px oklch(0.85 0.13 88 / .5); }
+.casa-lua::after { content: ""; display: block; clear: both; }
+.voltar-amanha { text-align: center; margin: 1.4rem auto 0; max-width: 34rem; font-family: var(--serifa); font-size: 1.15rem; color: var(--lavanda); }
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
+#calcular[hidden] { display: none; }
+</style>
+<style>
+.p3-heroi { position: relative; border-radius: 1.4rem; overflow: hidden; margin: .6rem 0 1.4rem; border: 1px solid var(--borda); }
+.p3-heroi img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.p3-txt { text-align: center; padding: 1.4rem 1.1rem 1.6rem; background: linear-gradient(180deg, oklch(0.22 0.09 300), oklch(0.17 0.06 305)); }
+.p3-txt h1 { margin: .7rem 0 .4rem; } .p3-txt .sub { margin: 0 auto 1.1rem; max-width: 40rem; }
+.trato { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: .4rem; } .trato label { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
+.trato input { width: 1.15em; height: 1.15em; min-width: 0; padding: 0; margin: 0; accent-color: oklch(0.85 0.13 88); }
+.mes-data { display: block; font-family: var(--titulo); font-size: 1.5rem; color: var(--ouro); }
+.fechado { border-radius: 1rem; border: 1px dashed var(--borda); padding: 1rem 1.2rem; margin: 1rem 0; text-align: center; color: var(--suave); } .fechado b { color: var(--ouro); }
+.compra { border-radius: 1.2rem; border: 1px solid oklch(0.85 0.13 88 / .6); background: oklch(0.24 0.08 300 / .8); padding: 1.4rem 1.2rem; text-align: center; margin-top: 1.2rem; }
+.compra ul { text-align: left; max-width: 34rem; margin: 1rem auto; padding-left: 1.3rem; line-height: 1.7; }
+.compra .preco { font-family: var(--titulo); font-size: 2.3rem; color: var(--ouro); } .compra .preco small { display: block; font: 400 .85rem Inter, sans-serif; color: var(--suave); }
+.compra .info { display: none; margin-top: 1rem; padding: 1rem; border-radius: .9rem; background: oklch(0.24 0.07 150 / .5); border: 1px solid oklch(0.75 0.13 150 / .5); } .compra .info.ver { display: block; }
+.duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; align-items: center; } .duas img { width: 100%; height: auto; border-radius: 1rem; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Previsão dos Próximos 3 Meses pelo Seu Mapa Astral", "description": "Os próximos 3 meses calculados para o seu mapa de nascimento, e não só para o seu signo. Resumo grátis com uma data por mês; previsão completa em PDF por 8,90 €.", "url": "https://genialtarot.com/previsao-3-meses", "inLanguage": "pt", "isPartOf": {"@type": "WebSite", "name": "Genial Tarot", "url": "https://genialtarot.com/"}, "author": {"@type": "Person", "name": "Mestre Alberto", "url": "https://genialtarot.com/sobre"}}, {"@type": "Product", "name": "Previsão Pessoal de 3 Meses (PDF)", "description": "Os próximos 3 meses calculados para o seu mapa de nascimento, e não só para o seu signo. Resumo grátis com uma data por mês; previsão completa em PDF por 8,90 €.", "image": "https://genialtarot.com/previsao-3-meses-loja.jpg", "brand": {"@type": "Brand", "name": "Genial Tarot"}, "offers": {"@type": "Offer", "price": "8.90", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://genialtarot.com/previsao-3-meses"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://genialtarot.com/"}, {"@type": "ListItem", "position": 2, "name": "Previsão de 3 Meses", "item": "https://genialtarot.com/previsao-3-meses"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A previsão de 3 meses é igual para todas as pessoas do mesmo signo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É calculada para o dia, a hora e a cidade onde nasceu. Duas pessoas do mesmo signo têm a Lua, Vénus, Marte e o Ascendente em sítios diferentes, e por isso recebem datas diferentes."}}, {"@type": "Question", "name": "O que recebo de graça e o que tem a versão completa?", "acceptedAnswer": {"@type": "Answer", "text": "No resumo grátis vê uma data importante em cada um dos três meses e a próxima Lua no seu mapa. A versão completa é um PDF com cerca de 13 páginas: todas as datas, os movimentos longos, o amor, o trabalho, as Luas Novas e Cheias, os retrógrados e um calendário de cada mês."}}, {"@type": "Question", "name": "Posso pedir a previsão sem saber a hora em que nasci?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Sem a hora não há Ascendente, por isso as casas contam-se a partir do signo do Sol e a Lua de nascimento fica de fora das datas. Com a hora da certidão, a previsão fica mais rica e mais certa."}}, {"@type": "Question", "name": "Quanto tempo demora a chegar o PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Recebe logo a confirmação do pagamento. A previsão é preparada para si e chega ao seu email cerca de uma a duas horas depois. Os pedidos feitos à noite seguem de manhã."}}, {"@type": "Question", "name": "A previsão diz o que vai acontecer de certeza?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A astrologia mostra tendências: os dias mais favoráveis e os que pedem calma. As decisões são sempre suas, e a previsão não substitui aconselhamento médico, jurídico ou financeiro."}}]}]}</script>
+</head>
+<body>
+<div class="estrelas" aria-hidden="true"></div>
+<div class="caixa">
+  <header class="topo"><a class="backlink" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>genialtarot.com</a></header>
+  <section class="p3-heroi">
+    <img src="previsao-3-meses.webp" srcset="previsao-3-meses-800.webp 800w, previsao-3-meses.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="900" alt="Estrada ao anoitecer com a Lua em três fases no céu: crescente, quarto crescente e cheia" fetchpriority="high" />
+    <div class="p3-txt">
+      <span class="selo">✦ Resumo grátis · feito para si ✦</span>
+      <h1>A sua Previsão de <span class="lil">3 Meses</span></h1>
+      <p class="sub">O que traz o céu dos próximos três meses ao seu mapa de nascimento? Veja já uma data importante de cada mês, calculada para si e não para o seu signo inteiro.</p>
+      <a class="btn-grande" href="#calcular">🌙 Ver as minhas datas</a>
+    </div>
+  </section>
+  <section id="calcular" class="cartao">
+    <h2>O céu do seu <span class="lil">nascimento</span></h2>
+    <p class="int">Com a data, a hora e a cidade, comparamos o seu mapa com o céu de cada dia, de hoje até daqui a três meses.</p>
+    <form id="form" novalidate>
+      <div class="grelha">
+        <label class="campo largo">O seu nome
+          <input type="text" id="nome" autocomplete="off" required maxlength="80" />
+        </label>
+        <label class="campo">O seu email <small>(para lhe enviarmos o resultado)</small>
+          <input type="email" id="email" autocomplete="email" required maxlength="120" />
+        </label>
+        <label class="caixa-novidades" style="display:flex;gap:.6em;align-items:flex-start;grid-column:1/-1;font-size:.92em;line-height:1.4;margin:.3em 0;cursor:pointer;text-align:left"><input type="checkbox" id="novidades" style="width:1.15em;height:1.15em;min-width:0;padding:0;margin:.15em 0 0;flex:none;accent-color:oklch(0.85 0.13 88)" /><span>Quero receber novidades do Mestre Alberto por email (horóscopos, mapas e promoções). Pode cancelar quando quiser.</span></label>
+        <label class="campo">WhatsApp <small>(opcional, com o indicativo do país)</small>
+          <input type="tel" id="tel" autocomplete="tel" maxlength="25" />
+        </label>
+        <label class="campo">Data de nascimento <small>(dia/mês/ano, ex.: 15/03/1990)</small>
+          <input type="text" id="data" required inputmode="numeric" autocomplete="off" maxlength="22" placeholder="DD/MM/AAAA" />
+        </label>
+        <label class="campo">Hora de nascimento <small>(a que está na certidão)</small>
+          <input type="text" id="hora" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="HH:MM (ex.: 14:30)" />
+        </label>
+        <label class="campo largo">
+          <span class="caixinha"><input type="checkbox" id="semhora" /><span>Não sei a hora em que nasci</span></span>
+        </label>
+        <div class="campo largo"><span>Como prefere que o texto trate por si?</span>
+          <div class="trato"><label><input type="radio" name="trato" value="f" /> No feminino</label><label><input type="radio" name="trato" value="m" /> No masculino</label></div>
+        </div>
+        <div class="campo largo rel">
+          <label class="campo" for="cidade">Cidade onde nasceu <small>(escreva e escolha na lista)</small></label>
+          <input type="text" id="cidade" autocomplete="off" required />
+          <div class="lista-cid" id="lista-cid" role="listbox"></div>
+          <div class="marca-ok" id="cidade-ok"></div>
+        </div>
+      </div>
+      <div class="erro" id="erro" role="alert"></div>
+      <div class="enviar"><button class="btn-grande" type="submit" id="btn-calc">🌙 Ver o meu resumo grátis</button></div>
+      <p class="nota-priv">🔒 O cálculo é feito no seu telemóvel ou computador. Os seus dados chegam só ao Mestre Alberto, para preparar a sua previsão, e não são partilhados com mais ninguém.</p>
+    </form>
+    <p style="margin-top:1rem;text-align:center;font-size:.95rem">👪 Quer ver a previsão de toda a família? <a href="/o-meu-ceu">Guarde cada pessoa uma só vez em O Meu Céu</a></p>
+  </section>
+  <section id="resultado" class="cartao" aria-live="polite">
+    <h2 id="res-titulo" class="res-titulo"></h2>
+    <div id="momentos"></div>
+    <p class="aviso-hora" id="aviso-hora"></p>
+    <p class="dados-nasc" id="dados-nasc"></p>
+    <div class="compra" id="compra">
+      <h2>A sua previsão <span class="lil">completa</span></h2>
+      <p id="compra-frase">Todas as datas dos próximos três meses, explicadas uma a uma.</p>
+      <ul>
+        <li>🗓️ Um <b>calendário de cada mês</b>, com os dias a favor e os dias para ir com calma</li>
+        <li>✨ <b>Todas as suas datas</b>, com a explicação e o conselho de cada uma</li>
+        <li>💗 O <b>amor</b> e o <b>trabalho</b>, mês a mês, no seu mapa</li>
+        <li>🪐 Os <b>movimentos longos</b>: <a class="li-gt" href="/planeta-jupiter">Júpiter</a>, Saturno, Urano, Neptuno e Plutão</li>
+        <li>🌑 As <b>Luas Novas e Cheias</b>, os <a class="li-gt" href="/eclipses-2027">eclipses</a> e os retrógrados</li>
+      </ul>
+      <div class="preco">8,90 €<small>pagamento único · PDF com cerca de 13 páginas, feito só para si</small></div>
+      <button class="btn-grande" type="button" id="pagar" style="margin-top:1rem">💳 Quero a minha previsão completa</button>
+      <div class="info" id="info"></div>
+      <p class="nota-priv">Cartão, Apple Pay ou Google Pay. Recebe logo a confirmação e o PDF chega ao seu email cerca de uma a duas horas depois (os pedidos da noite seguem de manhã). Prefere MB WAY? <a href="https://wa.me/351914920427?text=Ol%C3%A1%20Mestre%20Alberto%2C%20quero%20a%20Previs%C3%A3o%20de%203%20Meses." target="_blank" rel="noopener noreferrer">Fale connosco pelo WhatsApp</a>.</p>
+    </div>
+    <div class="acoes" style="margin-top:1rem"><button type="button" class="btn-leve" id="mudar">👤 Ver outra pessoa</button></div>
+  </section>
+  <section class="cartao">
+    <div class="duas">
+      <img src="previsao-3-meses-mesa.webp" alt="Mesa antiga com uma esfera armilar, um caderno aberto e três velas acesas" width="1000" height="667" loading="lazy" />
+      <div><h2>Como se faz uma previsão de três meses</h2>
+      <p>No minuto em que nasceu, o Sol, a Lua e os planetas estavam num lugar certo do céu. Esse desenho é o seu <a href="/mapa-astral">mapa astral</a>, e não muda. O céu de hoje, esse, não para: e quando um planeta passa por um ponto do seu mapa, acende um tema. É a isto que se chama um trânsito.</p>
+      <p>O Sol e <a href="/planeta-venus">Vénus</a> passam em dois ou três dias. Júpiter e Saturno demoram semanas. Juntando uns e outros, vê-se quando convém avançar e quando é melhor esperar.</p></div>
+    </div>
+    <p>Quer só o dia de hoje? Veja o <a href="/horoscopo-pessoal">Horóscopo Pessoal do Dia</a>, que é grátis. Faz anos em breve? A <a href="/revolucao-solar">Revolução Solar</a> mostra o ano inteiro, de aniversário a aniversário.</p>
+  </section>
+  <section id="consulta" class="cartao"><div class="consulta">
+    <div class="consulta-foto"><img src="mestre-r14.jpg" alt="Mestre Alberto com as cartas do Tarot" width="800" height="800" loading="lazy" /></div>
+    <div><h2>Tem uma decisão <span class="lil">entre mãos?</span></h2>
+      <p class="gancho">As datas mostram o tempo que faz. Numa consulta por videochamada, o Mestre Alberto junta o seu mapa e as cartas do Tarot e olha consigo para a pergunta que traz.</p>
+      <div class="botoes"><a class="btn-grande" href="/loja">🔮 Marcar uma consulta</a><a class="btn-wa" href="https://wa.me/351914920427" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></div></div>
+  </div></section>
+</div>
+<section class="faq-genial" style="max-width:760px;margin:2rem auto;padding:1.2rem 1.4rem;border:1px solid rgba(212,175,55,.35);border-radius:16px;background:rgba(255,255,255,.04);line-height:1.6"><h2 style="margin-top:0">Perguntas frequentes</h2><h3 style="font-size:1.05rem;margin:1rem 0 .3rem">A previsão de 3 meses é igual para todas as pessoas do mesmo signo?</h3><p style="margin:0">Não. É calculada para o dia, a hora e a cidade onde nasceu. Duas pessoas do mesmo signo têm a Lua, Vénus, Marte e <a class="li-gt" href="/ascendente">o Ascendente</a> em sítios diferentes, e por isso recebem datas diferentes.</p><h3 style="font-size:1.05rem;margin:1rem 0 .3rem">O que recebo de graça e o que tem a versão completa?</h3><p style="margin:0">No resumo grátis vê uma data importante em cada um dos três meses e a próxima Lua no seu mapa. A versão completa é um PDF com cerca de 13 páginas: todas as datas, os movimentos longos, o amor, o trabalho, as Luas Novas e Cheias, os retrógrados e um calendário de cada mês.</p><h3 style="font-size:1.05rem;margin:1rem 0 .3rem">Posso pedir a previsão sem saber a hora em que nasci?</h3><p style="margin:0">Pode. Sem a hora não há Ascendente, por isso as casas contam-se a partir do signo do Sol e a Lua de nascimento fica de fora das datas. Com a hora da certidão, a previsão fica mais rica e mais certa.</p><h3 style="font-size:1.05rem;margin:1rem 0 .3rem">Quanto tempo demora a chegar o PDF?</h3><p style="margin:0">Recebe logo a confirmação do pagamento. A previsão é preparada para si e chega ao seu email cerca de uma a duas horas depois. Os pedidos feitos à noite seguem de manhã.</p><h3 style="font-size:1.05rem;margin:1rem 0 .3rem">A previsão diz o que vai acontecer de certeza?</h3><p style="margin:0">Não. A astrologia mostra tendências: os dias mais favoráveis e os que pedem calma. As decisões são sempre suas, e a previsão não substitui aconselhamento médico, jurídico ou financeiro.</p></section>
+<!-- gt-casa:inicio -->
+<aside class="gt-casa" aria-label="Genial Tarot — o site do Mestre Alberto"><style>
+.gt-casa{max-width:900px;margin:2.6rem auto 1.6rem;padding:0 14px;font-family:inherit}
+.gt-casa .gc-cx{position:relative;border-radius:22px;padding:1.6rem 1.4rem 1.4rem;overflow:hidden;color:#f7f0fb;text-align:center;
+ background:radial-gradient(120% 90% at 50% 0%,rgba(242,201,107,.20),transparent 60%),linear-gradient(160deg,#2a1245 0%,#1a0b30 55%,#120722 100%);
+ border:1px solid rgba(242,201,107,.45);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 0 40px rgba(242,201,107,.06)}
+.gt-casa .gc-cx::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(242,201,107,.16) 80%,transparent 90%);animation:gc-gira 14s linear infinite;pointer-events:none}
+@keyframes gc-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gt-casa .gc-cx::before{animation:none}}
+.gt-casa .gc-in{position:relative}
+.gt-casa .gc-foto{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #f2c96b;box-shadow:0 0 0 6px rgba(242,201,107,.15),0 8px 24px rgba(0,0,0,.4);display:block;margin:0 auto .7rem}
+.gt-casa .gc-sel{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#f2c96b;opacity:.9}
+.gt-casa .gc-tit{font-family:Cinzel,Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3.6vw,1.75rem);margin:.35rem 0 .45rem;color:#ffe2a0;line-height:1.25}
+.gt-casa .gc-txt{margin:0 auto 1.1rem;max-width:560px;color:#e7dcf3;line-height:1.55;font-size:1rem}
+.gt-casa .gc-portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:.2rem 0 1.4rem}
+/* 04/12/2026 (ele, GT·0788): «coloca os cartões com mais destaque e mais bonitos assim como os botões» */
+.gt-casa .gc-portas a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:1.25rem .8rem 1.05rem;border-radius:18px;text-decoration:none;color:#f7f0fb;overflow:hidden;
+ background:linear-gradient(165deg,rgba(255,226,160,.16) 0%,rgba(142,90,216,.20) 50%,rgba(26,11,48,.72) 100%);border:1px solid rgba(242,201,107,.5);
+ box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,box-shadow .25s,border-color .25s}
+.gt-casa .gc-portas a::before{content:"";position:absolute;left:16%;right:16%;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#ffe2a0,transparent)}
+.gt-casa .gc-portas a:hover,.gt-casa .gc-portas a:focus-visible{transform:translateY(-6px);border-color:#f2c96b;box-shadow:0 18px 36px rgba(0,0,0,.45),0 0 26px rgba(242,201,107,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.gt-casa .gc-portas i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;margin:0 0 .5rem;font-style:normal;font-size:1.9rem;line-height:1;
+ background:radial-gradient(circle at 35% 30%,rgba(255,226,160,.42),rgba(242,201,107,.10) 70%);border:1px solid rgba(242,201,107,.6);box-shadow:0 0 20px rgba(242,201,107,.28)}
+.gt-casa .gc-portas i img{width:42px;height:42px;object-fit:contain}
+.gt-casa .gc-portas b{font-family:Cinzel,Georgia,serif;font-size:1.06rem;color:#ffe2a0;letter-spacing:.02em}
+.gt-casa .gc-portas small{font-size:.84rem;color:#d6c8e8;line-height:1.35}
+.gt-casa .gc-portas em{margin-top:.7rem;font-style:normal;font-size:.82rem;font-weight:700;color:#2a1245;padding:.32rem .9rem;border-radius:999px;
+ background:linear-gradient(135deg,#fff1c7,#f2c96b 55%,#d9a441);box-shadow:0 4px 12px rgba(242,201,107,.3)}
+.gt-casa .gc-jardim{display:block;margin:0 auto 1.1rem;max-width:620px;padding:.75rem 1rem;border-radius:16px;text-decoration:none;color:#f7f0fb;
+ background:linear-gradient(135deg,rgba(242,201,107,.16),rgba(142,90,216,.18));border:1px solid rgba(242,201,107,.55);transition:transform .2s}
+.gt-casa .gc-jardim:hover{transform:translateY(-2px)}
+.gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
+.gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
+.gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
+.gt-casa .gc-bot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gt-casa .gc-bot a{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.45rem;padding:1rem 1.9rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.08rem;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
+.gt-casa .gc-casa{background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);color:#2a1245;box-shadow:0 10px 26px rgba(242,201,107,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+.gt-casa .gc-wa{background:linear-gradient(135deg,#2bd775,#169a4c);color:#fff;border:0;box-shadow:0 10px 26px rgba(37,211,102,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.gt-casa .gc-bot a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%);animation:gc-brilho 4s ease-in-out infinite}
+.gt-casa .gc-wa::after{animation-delay:2s}
+@keyframes gc-brilho{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.gt-casa .gc-bot a:hover,.gt-casa .gc-bot a:focus-visible{transform:translateY(-3px);filter:brightness(1.05)}
+.gt-casa .gc-casa:hover{box-shadow:0 14px 32px rgba(242,201,107,.55)}.gt-casa .gc-wa:hover{box-shadow:0 14px 32px rgba(37,211,102,.5)}
+@media (max-width:520px){.gt-casa .gc-bot a{width:100%;justify-content:center}.gt-casa .gc-portas{grid-template-columns:1fr 1fr;gap:10px}.gt-casa .gc-portas a{padding:1rem .5rem .9rem}}
+@media (prefers-reduced-motion:reduce){.gt-casa .gc-bot a::after{animation:none}.gt-casa .gc-portas a,.gt-casa .gc-bot a{transition:none}}
+</style><div class="gc-cx"><div class="gc-in"><img class="gc-foto" src="/mestre-avatar.jpg" srcset="/mestre-avatar.jpg 1x, /mestre-avatar@2x.jpg 2x" width="92" height="92" alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async"><div class="gc-sel">✦ Genial Tarot ✦</div><p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p><p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p><div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div><a class="gc-jardim" href="/comunidade"><span class="gj-t">🌸 O nosso jardim de almas</span><b class="gj-n">266 059</b><span class="gj-r">👥 220,7 mil nos grupos · ▶️ 27,1 mil no YouTube · 📘 9,2 mil no Facebook · 🎵 5,9 mil no TikTok · 📸 3,2 mil no Instagram</span></a><nav class="gc-portas"><a href="/tarot-gratis"><i aria-hidden="true">🃏</i><b>Tarot Grátis</b><small>Tire as suas cartas agora</small><em>Abrir →</em></a><a href="/horoscopo-do-dia"><i aria-hidden="true">🔮</i><b>Horóscopo de Hoje</b><small>O seu signo, com o céu real</small><em>Abrir →</em></a><a href="/signos-do-zodiaco"><i aria-hidden="true">♈︎</i><b>Os 12 Signos</b><small>Personalidade, amor e datas</small><em>Abrir →</em></a><a href="/sonhos"><i aria-hidden="true">🌙</i><b>Sonhos</b><small>O que o seu sonho quer dizer</small><em>Abrir →</em></a></nav><div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a><a class="gc-wa" href="https://wa.me/351914920427" rel="noopener">💬 Marcar consulta</a></div></div></div></aside>
+<!-- gt-casa:fim -->
+<footer>
+  Genial Tarot · Mestre Alberto · Leituras simbólicas, não substituem aconselhamento profissional.<br>
+  <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Serviço</a> · Cidades: GeoNames (CC BY 4.0)
+<p class="snm-credito" style="margin:1.1rem auto 4.5rem;text-align:center;"><a href="https://sitenomapa.com/?ref=genialtarot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1rem .45rem .5rem;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;font-size:.9rem;letter-spacing:.02em;"><img src="/sitenomapa-icone.png" alt="Site no Mapa" width="26" height="28" loading="lazy" style="width:26px;height:auto;background:#fff;border-radius:50%;padding:3px;"><span>Desenvolvido por <strong style="color:#d4af37;">Site no Mapa</strong></span></a></p>
+</footer>
+<script src="/pessoa-entrega.js"></script>
+<script src="amostra-limite.js"></script>
+<script src="ascendente-calc.js"></script>
+<script src="mapa-amor-calc.js"></script>
+<script src="revolucao-calc.js"></script>
+<script src="novidades-calc.js"></script>
+<script src="previsao-calc.js"></script>
+<script src="previsao-textos.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // O U+FE0E no fim de cada glifo pede o símbolo de texto: sem ele, os telemóveis desenham emojis
+  const T = "︎";
+  const GLIFOS = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map((g) => g + T);
+  // Nomes como o público do Brasil os conhece, com o nome de Portugal ao lado quando é diferente
+  const NOMES = ["Áries (Carneiro)","Touro","Gêmeos","Câncer (Caranguejo)","Leão","Virgem","Libra (Balança)","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
+  const idx = (lon) => Math.floor(((lon % 360) + 360) % 360 / 30);
+  const curto = (i) => NOMES[i].split(" (")[0];
+  const norm = (x) => ((x % 360) + 360) % 360;
+  const dois = (n) => String(n).padStart(2, "0");
+
+  // ===== Cidades (a mesma lista do GeoNames da calculadora de Ascendente; só serve para o fuso) =====
+  let CID = null, carregando = null;
+  const sem = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  function carregarCidades() {
+    if (CID) return Promise.resolve(CID);
+    if (!carregando) carregando = fetch("cidades.json?v=1").then((r) => r.json()).then((d) => {
+      d.cidades.forEach((c) => { c.push(sem(c[0])); });
+      CID = d; return d;
+    });
+    return carregando;
+  }
+  function rotulo(c) { return `${c[0]}${c[1] ? ", " + c[1] : ""}, ${CID.paises[c[2]] || c[2]}`; }
+  function procurar(q) {
+    const comeca = [], contem = [];
+    for (const c of CID.cidades) {
+      if (c[6].startsWith(q)) comeca.push(c); else if (q.length >= 3 && c[6].includes(q)) contem.push(c);
+      if (comeca.length >= 12) break;
+    }
+    return comeca.concat(contem).slice(0, 12);
+  }
+  // 28/10/2026: o mesmo procurar-e-escolher do mapa-astral.html, dentro de uma função para servir mais
+  // do que um campo (suf = "" ou "2"). campo.escolhida é a cidade escolhida na lista (ou null).
+  function ligarCidade(suf) {
+    const inpCid = $("cidade" + suf), lista = $("lista-cid" + suf), ok = $("cidade-ok" + suf);
+    const campo = { escolhida: null, inp: inpCid };
+    inpCid.addEventListener("focus", carregarCidades, { once: true });
+    let ativo = -1, opcoes = [];
+    inpCid.addEventListener("input", async () => {
+      campo.escolhida = null; ok.textContent = "";
+      const q = sem(inpCid.value);
+      if (q.length < 2) { lista.classList.remove("aberta"); return; }
+      await carregarCidades();
+      opcoes = procurar(q);
+      ativo = -1;
+      lista.innerHTML = opcoes.length ? opcoes.map((c, i) => `<button type="button" role="option" data-i="${i}">${esc(c[0])} <small>${esc((c[1] ? c[1] + " · " : "") + (CID.paises[c[2]] || c[2]))}</small></button>`).join("")
+        : `<button type="button" disabled>Não encontrei. Escreva a cidade grande mais próxima.</button>`;
+      lista.classList.add("aberta");
+    });
+    function escolher(i) {
+      const c = opcoes[i]; if (!c) return;
+      campo.escolhida = c; inpCid.value = rotulo(c); lista.classList.remove("aberta");
+      ok.textContent = "✓ " + rotulo(c);
+    }
+    // ?cidade= no endereço: escolhe a primeira que bate certo
+    campo.porNome = (txt) => carregarCidades().then(() => {
+      const q = sem(txt);
+      opcoes = campo.gt ? [campo.gt] : procurar(q);
+      const i = Math.max(0, opcoes.findIndex((c) => c[6] === q));
+      if (opcoes.length) escolher(i); else inpCid.value = txt;
+    });
+    campo.limpar = () => { campo.escolhida = null; inpCid.value = ""; ok.textContent = ""; };
+    lista.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) escolher(+b.dataset.i); });
+    inpCid.addEventListener("keydown", (e) => {
+      if (!lista.classList.contains("aberta")) return;
+      const bs = lista.querySelectorAll("button[data-i]");
+      if (e.key === "ArrowDown") { ativo = Math.min(ativo + 1, bs.length - 1); }
+      else if (e.key === "ArrowUp") { ativo = Math.max(ativo - 1, 0); }
+      else if (e.key === "Enter") { if (ativo >= 0) { e.preventDefault(); escolher(ativo); } return; }
+      else return;
+      e.preventDefault(); bs.forEach((b, i) => b.classList.toggle("ativo", i === ativo));
+    });
+    document.addEventListener("click", (e) => { if (!lista.parentElement.contains(e.target)) lista.classList.remove("aberta"); });
+    return campo;
+  }
+
+  // ===== Data e hora escritas à mão (as mesmas regras da calculadora de Ascendente) =====
+  // Aceita 15/03/1990, 15-3-1990, 15.03.90, 15 03 1990, 15031990 e «15 de março de 1990».
+  const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function lerData(txt) {
+    let t = sem(txt).replace(/\bde\b/g, " ");
+    MESES.forEach((m, i) => { t = t.replace(new RegExp("\\b" + m + "[a-z]*", "g"), " " + (i + 1) + " "); });
+    let p = t.match(/\d+/g) || [];
+    if (p.length === 1 && /^\d{8}$/.test(p[0])) p = [p[0].slice(0, 2), p[0].slice(2, 4), p[0].slice(4)];
+    if (p.length === 1 && /^\d{6}$/.test(p[0])) p = [p[0].slice(0, 2), p[0].slice(2, 4), p[0].slice(4)];
+    if (p.length !== 3) return null;
+    let [d, m, a] = p.map(Number);
+    if (p[2].length <= 2) a += (a <= new Date().getFullYear() % 100) ? 2000 : 1900;
+    const dt = new Date(Date.UTC(a, m - 1, d));
+    if (a < 1900 || a > new Date().getFullYear() || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return [a, m, d];
+  }
+  // Aceita 14:30, 1430, 14h30, 14.30, 9, 9h.
+  function lerHora(txt) {
+    const t = sem(txt).replace(/\s+/g, "");
+    let m = t.match(/^(\d{1,2})(?:[:h.]?(\d{2}))?(?:h|min)?$/) || (/^\d{3,4}$/.test(t) && [null, t.slice(0, t.length - 2), t.slice(-2)]);
+    if (!m) return null;
+    const h = +m[1], mi = m[2] ? +m[2] : 0;
+    return (h <= 23 && mi <= 59) ? [h, mi] : null;
+  }
+  // As barras e os dois pontos postos sozinhos enquanto se escreve (28/10/2026: em função, para os dois do casal)
+  function ligarDataHora(suf) {
+    const inpHora = $("hora" + suf), inpData = $("data" + suf);
+    inpHora.addEventListener("input", (e) => {
+      if (e.inputType && e.inputType.startsWith("delete")) return;
+      const v = inpHora.value;
+      if (/^[\d:]*$/.test(v)) {
+        const dig = v.replace(/\D/g, "").slice(0, 4);
+        inpHora.value = dig.length > 2 ? dig.slice(0, 2) + ":" + dig.slice(2) : dig;
+      }
+    });
+    inpHora.addEventListener("blur", () => {
+      const r = lerHora(inpHora.value);
+      if (r) inpHora.value = dois(r[0]) + ":" + dois(r[1]);
+    });
+    inpData.addEventListener("input", (e) => {
+      const v = inpData.value;
+      if (e.inputType && e.inputType.startsWith("delete")) return;
+      if (/^[\d\/]*$/.test(v)) {
+        const dig = v.replace(/\D/g, "").slice(0, 8);
+        inpData.value = dig.length > 4 ? dig.slice(0, 2) + "/" + dig.slice(2, 4) + "/" + dig.slice(4)
+                      : dig.length > 2 ? dig.slice(0, 2) + "/" + dig.slice(2) : dig;
+      }
+    });
+    inpData.addEventListener("blur", () => {
+      const r = lerData(inpData.value);
+      if (r) inpData.value = dois(r[2]) + "/" + dois(r[1]) + "/" + r[0];
+    });
+    $("semhora" + suf).addEventListener("change", (e) => { inpHora.disabled = e.target.checked; });
+  }
+
+  // Lê e confere os dados de nascimento de uma pessoa. Devolve { erro } ou a pessoa pronta a calcular.
+  // (as mesmas mensagens e a mesma ordem do mapa-astral.html)
+  function lerPessoa(suf, campo, quem) {
+    const nome = $("nome" + suf).value.trim(), data = $("data" + suf).value, semhora = $("semhora" + suf).checked;
+    const horaLida = semhora ? [12, 0] : lerHora($("hora" + suf).value);
+    if (nome.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) return { erro: `Escreva ${quem.nome}, por favor.` };
+    const dataLida = lerData(data);
+    if (!data) return { erro: `Falta a data de nascimento${quem.de}.` };
+    if (!dataLida) return { erro: `Não percebi a data${quem.de}. Escreva assim: dia/mês/ano, por exemplo 15/03/1990.` };
+    if (!semhora && !$("hora" + suf).value.trim()) return { erro: `Falta a hora de nascimento${quem.de} (ou marque «Não sei a hora»).` };
+    if (!semhora && !horaLida) return { erro: `Não percebi a hora${quem.de}. Escreva assim: 14:30.` };
+    if (!campo.escolhida) return { erro: `Escolha a cidade onde ${quem.nasceu} na lista que aparece ao escrever.` };
+    const c = campo.escolhida;
+    return { nome, primeiro: nome.split(/\s+/)[0], data: dataLida, hora: horaLida, semhora,
+      cid: c.slice(0, 6), tz: CID.fusos[c[5]] || "UTC", pais: CID.paises[c[2]] || c[2], rotulo: campo.inp.value };
+  }
+  const textoData = (p) => `${dois(p.data[2])}/${dois(p.data[1])}/${p.data[0]}`;
+  const textoHora = (p) => p.semhora ? "desconhecida" : dois(p.hora[0]) + ":" + dois(p.hora[1]);
+  const textoCidade = (p) => p.cid[0] + (p.cid[1] ? " (" + p.cid[1] + ")" : "");
+  // a assinatura da amostra: os dados de nascimento (rever a mesma pessoa não conta como amostra nova)
+  const assinatura = (p) => sem(p.nome) + "|" + p.data.join("-") + "|" + textoHora(p) + "|" + p.cid[0] + "|" + p.cid[2];
+  // A hora local passa a UTC pelo fuso da cidade (AstroAsc.localParaUTC sabe as horas de verão antigas)
+  const instante = (p) => AstroAsc.localParaUTC(p.data[0], p.data[1], p.data[2], p.hora[0], p.hora[1], p.tz);
+  // Sem a hora: a Lua mudou de signo no dia do nascimento? (o mesmo aviso do mapa-astral.html)
+  function avisoSemHora(p) {
+    if (!p.semhora) return "";
+    const [A, M, D] = p.data;
+    const ini = AstroAsc.lua(AstroAsc.diaJuliano(AstroAsc.localParaUTC(A, M, D, 0, 0, p.tz))), fim = AstroAsc.lua(AstroAsc.diaJuliano(AstroAsc.localParaUTC(A, M, D, 23, 59, p.tz)));
+    return idx(ini) !== idx(fim) ? `No dia em que ${p.primeiro} nasceu, a Lua mudou de ${curto(idx(ini))} para ${curto(idx(fim))}. Sem a hora certa, não dá para saber qual é: calculámos ao meio-dia.` : "";
+  }
+
+  // POST /notify com a captura (como no mapa-astral.html: só nas amostras novas)
+  function captura(dados) {
+    try {
+      fetch("/notify", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ type: "mapa-captura", data: dados }) });
+    } catch (e) { /* o resultado já está no ecrã */ }
+  }
+
+
+  // ===== Previsão de 3 Meses (15/12/2026) =====
+  const {TR, CASAS} = Previsao3Textos;
+  const PT = ["Carneiro","Touro","Gémeos","Caranguejo","Leão","Virgem","Balança","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
+  const PL = { sol: ["O Sol", "☉"], venus: ["Vénus", "♀"], marte: ["Marte", "♂"] };
+  const AL = { sol: "o seu Sol", lua: "a sua Lua", venus: "a sua Vénus", marte: "o seu Marte", asc: "o seu Ascendente" };
+  const TOM = ["dia intenso", "a favor", "com calma"];
+  const fraseAsp = (k, a) => k === "opos" ? "em oposição " + a.replace(/^o /, "ao ").replace(/^a /, "à ") : "em " + AstroNov.ASPECTOS[k].nome + " com " + a;
+  const longa = (ms) => new Date(ms).toLocaleDateString("pt-PT", { day: "numeric", month: "long" });
+  const comNome = (t, n) => `${n}, ` + (/^(Vénus|Marte) /.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+  const campo = ligarCidade(""); ligarDataHora("");
+  let atual = null;
+  function mostraErro(t) { const e = $("erro"); e.textContent = t; e.classList.toggle("ver", !!t); }
+
+  function cabeca(p) {
+    $("res-titulo").innerHTML = `<span class="res-nome">${esc(p.primeiro)}</span><span class="res-frase">os seus próximos três meses</span>`;
+    $("dados-nasc").textContent = `Nascimento: ${textoData(p)}${p.semhora ? ", hora desconhecida" : " às " + textoHora(p)} · ${p.rotulo}`;
+    $("info").classList.remove("ver");
+  }
+  function abre(p) { atual = p; $("calcular").hidden = true; $("resultado").classList.add("ver"); $("resultado").scrollIntoView({ behavior: "smooth" }); }
+
+  function mostrar(p) {
+    const h = new Date(); h.setHours(0, 0, 0, 0);
+    const lim = [0, 1, 2, 3].map((n) => Previsao3.maisMeses(h.getTime(), n));
+    const nat = AstroNov.natal(instante(p), p.cid[3], p.cid[4], p.semhora);
+    const todos = Previsao3.momentos(nat, lim[0], lim[3]), tres = Previsao3.resumo(todos, lim);
+    const lua = Previsao3.luas(nat, lim[0], lim[3])[0];
+    cabeca(p);
+    $("momentos").innerHTML = tres.map((t, i) => {
+      const x = TR[t.planeta][t.alvo][t.nat].replace(/\{([^|{}]*)\|([^|{}]*)\}/g, (_, m, f) => p.trato === "m" ? m : f);
+      return `<div class="tema"><span class="num">${i + 1}.º mês · ${TOM[t.nat]}</span><span class="mes-data">${longa(t.quando)}</span><h3>${PL[t.planeta][1]}${T} ${PL[t.planeta][0]} ${fraseAsp(t.asp, AL[t.alvo])}</h3><p>${esc(i === 0 ? comNome(x, p.primeiro) : x)}</p></div>`;
+    }).join("") + (lua ? `<div class="tema"><span class="num">A próxima Lua ${lua.tipo === "nova" ? "Nova" : "Cheia"}</span><span class="mes-data">${longa(lua.quando)}</span><h3>Em ${PT[idx(lua.lon)]}, na sua Casa ${lua.casa + 1}</h3><p>Ilumina ${CASAS[lua.casa]}. ${lua.tipo === "nova" ? "É um bom dia para começar, com um gesto pequeno." : "É um bom dia para concluir e agradecer."}</p></div>` : "")
+      + `<div class="fechado">🔒 O seu mapa tem mais <b>${todos.length - tres.length} datas</b> só do Sol, de Vénus e de Marte até ${longa(lim[3])}, além de Mercúrio e dos planetas lentos.</div>`;
+    $("compra-frase").textContent = `${p.primeiro}, aqui viu ${tres.length} datas. Na previsão completa estão todas, explicadas uma a uma, de hoje a ${longa(lim[3])}.`;
+    $("aviso-hora").textContent = p.semhora ? "Sem a hora do nascimento não há Ascendente: as casas contam-se a partir do signo do seu Sol e a Lua de nascimento fica de fora das datas. " + avisoSemHora(p) : "";
+    abre(p);
+    return { nat, tres };
+  }
+
+  $("form").addEventListener("submit", (ev) => {
+    ev.preventDefault(); mostraErro("");
+    const p = lerPessoa("", campo, { nome: "o seu nome", de: "", nasceu: "nasceu" });
+    if (p.erro) return mostraErro(p.erro);
+    p.email = $("email").value.trim().toLowerCase(); p.tel = $("tel").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(p.email)) return mostraErro("Escreva o seu email, por favor.");
+    const tr = document.querySelector("input[name=trato]:checked");
+    if (!tr) return mostraErro("Diga-nos se prefere o texto no feminino ou no masculino, por favor.");
+    p.trato = tr.value;
+    try { instante(p); } catch (e) { return mostraErro("Não consegui ler a data. Confirme os dados, por favor."); }
+    const ass = assinatura(p), vez = AmostraLimite.usar("previsao-3-meses", ass);
+    if (!vez.ok) {                       // sem resumo novo, mas pode comprar na mesma
+      cabeca(p); $("aviso-hora").textContent = "";
+      $("momentos").innerHTML = `<div class="fechado">Por agora já não dá para ver um resumo grátis novo (são ${AmostraLimite.POR_DIA} por dia, e depois ${AmostraLimite.ESPERA} dias de espera). Pode voltar a partir de <b>${AmostraLimite.dataCurta(vez.proxima)}</b>, ou pedir já a previsão completa.</div>`;
+      $("compra-frase").textContent = "Todas as datas dos próximos três meses, explicadas uma a uma."; abre(p); return;
+    }
+    const r = mostrar(p);
+    if (vez.nova) captura({ name: p.nome, email: p.email, phone: p.tel, novidades: !!($("novidades") || {}).checked, date_of_birth: textoData(p), birth_time: textoHora(p), city: textoCidade(p), country: p.pais,
+      sign: NOMES[idx(r.nat.sol)], moon: NOMES[idx(r.nat.lua)], ascendant: r.nat.asc == null ? "" : NOMES[idx(r.nat.asc)], area: "Previsão de 3 Meses (resumo grátis)",
+      verdict: r.tres.map((t) => `${longa(t.quando)}: ${PL[t.planeta][0].replace(/^O /, "")} ${AstroNov.ASPECTOS[t.asp].glifo} ${AL[t.alvo].replace(/^[oa] sua? /, "").replace(/^o seu /, "")}`).join(" · ") });
+  });
+
+  $("pagar").addEventListener("click", () => {
+    const p = atual; if (!p) return;
+    const id = "P3M-" + Date.now().toString(36).slice(-5).toUpperCase();
+    try {
+      fetch("/notify", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ type: "previsao3m-pedido", data: { pedido: id, name: p.nome, email: p.email, trato: p.trato,
+        date_of_birth: textoData(p), birth_time: textoHora(p), city: textoCidade(p), country: p.pais, metodo: "cartao", valor: "8,90 €" } }) });
+    } catch (e) { /* o pagamento segue na mesma */ }
+    $("info").innerHTML = `<b>Pedido ${id}</b><br>A abrir o pagamento seguro com cartão…<br>Assim que o pagamento entrar, começamos a sua previsão. Segue para <b>${esc(p.email)}</b>.<br><a href="/pagar.html?c=previsao-3-meses" target="_blank" rel="noopener noreferrer">💳 Abrir o pagamento</a>`;
+    $("info").classList.add("ver");
+    window.open("/pagar.html?c=previsao-3-meses", "_blank", "noopener");
+  });
+  $("mudar").addEventListener("click", () => {
+    atual = null; ["nome", "email", "tel", "data", "hora"].forEach((k) => { $(k).value = ""; });
+    document.querySelectorAll("input[name=trato]").forEach((x) => { x.checked = false; });
+    $("semhora").checked = false; $("hora").disabled = false; campo.limpar(); mostraErro("");
+    $("resultado").classList.remove("ver"); $("calcular").hidden = false; $("calcular").scrollIntoView({ behavior: "smooth" });
+  });
+  // a pessoa escolhida em O Meu Céu (pessoa-entrega.js): preenche; falta só o feminino/masculino
+  const vem = new URLSearchParams(window.gtPessoa || "");
+  if (window.gtAbrir) gtAbrir();
+  if (vem.get("nome")) $("nome").value = vem.get("nome").slice(0, 80);
+  if (vem.get("email")) $("email").value = vem.get("email").slice(0, 120);
+  ["data", "hora"].forEach((k) => { if (vem.get(k)) { $(k).value = vem.get(k).slice(0, 22); $(k).dispatchEvent(new Event("blur")); } });
+  campo.gt = window.gtCid;
+  if (vem.get("cidade")) campo.porNome(vem.get("cidade").slice(0, 80)).then(() => { campo.gt = null; });
+
+})();
+</script>
+<script src="/vip-faixa.js" defer></script><script src="/novidades-caixa.js?v=3" defer></script>
+<script src="/vivo.js" defer></script>
+<script src="/data-facil.js" defer></script>
+</body>
+</html>
