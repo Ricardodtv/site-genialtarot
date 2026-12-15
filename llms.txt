@@ -34,6 +34,17 @@ Conteúdo em português (Portugal), com os nomes dos signos também na forma bra
 - [Nasci na cúspide: qual é o meu signo?](https://genialtarot.com/cuspide-dos-signos): calculadora com a hora exata em que o Sol mudou de signo em cada ano de 1930 a 2030 (Portugal, Brasil e outros fusos), os dias de cúspide de cada signo e o que é um «signo de cúspide»
 - [Yule](https://genialtarot.com/yule): o que é o Yule, a festa pagã do solstício de inverno, a data e hora do solstício de 2026 (calculada), as tradições, um ritual simples e o hemisfério sul
 
+## Mapas astrais e ferramentas de astrologia
+Calculados com a data, a hora e a cidade de nascimento. As amostras grátis têm um limite por dia.
+- [Mapa Astral grátis](https://genialtarot.com/mapa-astral): o Sol, a Lua e o Ascendente em amostra grátis; a versão completa, paga, tem 9 capítulos e a Mandala de nascimento
+- [O Meu Céu](https://genialtarot.com/o-meu-ceu): guarda os dados de nascimento de até 12 pessoas da família, só no aparelho de quem usa, e abre os mapas de cada uma sem voltar a escrever; grátis
+- [Trio Astral](https://genialtarot.com/trio-astral): o Sol, a Lua e o Ascendente num cartão para guardar e partilhar; grátis
+- [Horóscopo Pessoal do Dia](https://genialtarot.com/horoscopo-pessoal): os três trânsitos mais fortes de hoje no mapa de nascimento de cada pessoa e a casa por onde passa a Lua; grátis
+- [Revolução Solar](https://genialtarot.com/revolucao-solar): o minuto do aniversário astrológico, o Ascendente do ano e a área da vida em destaque; amostra grátis
+- [Mapa do Casal](https://genialtarot.com/mapa-do-casal): a afinidade entre duas pessoas pelos aspetos entre o Sol, a Lua, Vénus, Marte e o Ascendente; amostra grátis
+- [Mapa do Amor e da Sedução](https://genialtarot.com/mapa-amor): o que Vénus e Marte dizem da forma de amar; amostra grátis e versão completa paga
+- [Astrocartografia](https://genialtarot.com/astrocartografia): as linhas dos planetas do mapa astral no mapa-mundo e as cidades perto delas; grátis
+
 ## Áreas novas
 - [Quiromancia](https://genialtarot.com/quiromancia): leitura da mão, com mapa interativo das linhas e dos montes
 - [Como ler a mão](https://genialtarot.com/como-ler-a-mao): guia passo a passo
