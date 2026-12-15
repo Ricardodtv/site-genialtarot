@@ -249,8 +249,8 @@ for i, s in enumerate(S):
     open(f"signo/{s['slug']}.html", "w", encoding="utf-8").write(cabeca(titulo, desc, url, img, ld, APROVADO) + corpo + js + RODAPE)
 # a montra dos 12
 url = SITE + "/signos-do-zodiaco"
-titulo = "Os 12 Signos do Zodiaco: datas, características e horóscopo".replace("Zodiaco", "Zodíaco")
-desc = "Os 12 signos astrológicos do zodíaco: as datas, a personalidade, o amor e o horóscopo de hoje de cada signo, pelo Mestre Alberto."
+titulo = "Signos do Zodíaco: os 12 signos, datas e significado"   # 15/12/2026, O-924
+desc = "Qual é o seu signo? Veja os 12 signos do zodíaco por ordem, com as datas, o elemento e o significado de cada um, e leia o horóscopo de hoje grátis."
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "CollectionPage", "name": titulo, "description": desc, "url": url, "inLanguage": "pt", "author": AUTOR, "publisher": EDITOR},
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Os 12 Signos", "item": url}]}]}
