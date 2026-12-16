@@ -12,7 +12,7 @@ function avisa(){ouv.forEach(function(f){f(R)})}
 function hoje(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function busca(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function carrega(){var h=hoje();if(G&&DIA==h)return Promise.resolve();return busca("/radio-dia/"+h+"/grelha.json").catch(function(){if(G)return null;return busca(B+"grelha.json?v="+V)}).then(function(j){DIA=h;if(j){G=j.grelha;T=j.total;D0=j.d0||0}})}
-function som(x){return x.u||B+"som/"+x.f}
+function som(x){return x.u||"/radio-dia/som/"+x.f}
 function segue(){if(DIA==hoje()){poe((i+1)%G.length,0);return}carrega().then(function(){if(on){var n=agora();poe(n.i,0)}}).catch(function(){poe((i+1)%G.length,0)})}
 function quando(s){if(!G)return 0;var n=agora(),e=-n.p;for(var k=0;k<G.length;k++){var x=G[(n.i+k)%G.length];if(x.tipo=="hor"&&x.si===s)return Date.now()+Math.max(0,e)*1000;e+=x.d}return 0}
 function agora(){var p=(Date.now()/1000-D0)%T,k=0;while(k<G.length-1&&p>=G[k].d){p-=G[k].d;k++}return{i:k,p:p}}

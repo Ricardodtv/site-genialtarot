@@ -1166,12 +1166,15 @@ async function aniversariosNoHtml(url, env) {
 // 16/12/2026 — Rádio Privada: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
 async function radioDia(request, url, env, ctx) {
   const m = url.pathname.match(/^\/radio-dia\/(\d{4}-\d\d-\d\d)\/(grelha\.json|ceu\.mp3|h(?:\d|1[01])\.mp3)$/);
-  if (!m || !env.RADIO || (request.method !== "GET" && request.method !== "HEAD")) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
-  const json = m[2].endsWith(".json"), chave = new Request(url.origin + url.pathname);
+  // os sons fixos (/radio-som/som/) também passam por aqui: os ficheiros do site não aceitam pedidos parciais, e sem isso não se entra a meio
+  const fixo = !m && url.pathname.match(/^\/radio-dia\/som\/([\w-]+\.mp3)$/);
+  if ((!m && !fixo) || !env.RADIO || (request.method !== "GET" && request.method !== "HEAD")) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+  const json = !!m && m[2].endsWith(".json"), chave = new Request(url.origin + url.pathname);
   let r = await caches.default.match(chave), b;
   if (r) b = await r.arrayBuffer();
   else {
-    b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: 300 });
+    if (fixo) { const q = await env.ASSETS.fetch(new Request(new URL("/radio-som/som/" + fixo[1], url), { method: "GET" })); b = q.ok && /audio/.test(q.headers.get("content-type") || "") ? await q.arrayBuffer() : null; }
+    else b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: 300 });
     if (!b) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
     ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 300 : 86400) } })));
   }
