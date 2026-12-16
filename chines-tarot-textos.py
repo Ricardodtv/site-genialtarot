@@ -223,8 +223,8 @@ SIGNO_TAROT = [
     {
         "slug": "sagitario",
         "arcano": "A Temperança",
-        "titulo": "Sagitário no Tarot: a carta A Temperança e o seu significado",
-        "desc": "Porque A Temperança é a carta do Sagitário no Tarot, o que ensina sobre equilíbrio, fé e sentido da viagem, e o conselho do Mestre Alberto.",
+        "titulo": "Tarot de Sagitário: a carta do signo e o que ela lhe diz",
+        "desc": "Sagitário tem uma carta só sua no Tarot: A Temperança. Veja porque lhe calhou a carta da calma, o que ela ensina e o conselho do Mestre Alberto.",
         "ligacao": "Pela Golden Dawn, o Sagitário corresponde à Temperança, a carta do anjo que mistura a água entre duas taças. Pode parecer curioso ligar o signo mais aventureiro à carta da moderação, mas a ligação está na procura: o Sagitário quer juntar mundos, culturas e crenças até encontrar um sentido maior. A Temperança é essa alquimia, a arte de combinar opostos até nascer algo novo. É a flecha do arqueiro apontada ao alto, a fé de que há sempre um sentido por trás do caminho.",
         "licao": "Para quem é Sagitário, A Temperança ensina que o entusiasmo precisa de medida para chegar ao destino. A sede de liberdade e de horizontes é bonita, mas a carta pede paciência, equilíbrio e uma fé que não dependa de excessos. Ensina também que a sabedoria não está só nas viagens de fora, nos livros e nas terras distantes, mas no caminho interior que se faz em silêncio. Quando o Sagitário mistura com calma o entusiasmo e a prudência, encontra a verdade que procura e chega mais longe do que imaginava.",
         "conselho": "Não tenha pressa de chegar a todo o lado. Às vezes a resposta não está no próximo horizonte, mas em juntar, com paciência, aquilo que já tem nas mãos.",
