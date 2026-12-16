@@ -1163,6 +1163,28 @@ async function aniversariosNoHtml(url, env) {
   return rw.transform(r);
 }
 
+// 16/12/2026 — Rádio Privada: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
+async function radioDia(request, url, env, ctx) {
+  const m = url.pathname.match(/^\/radio-dia\/(\d{4}-\d\d-\d\d)\/(grelha\.json|ceu\.mp3|h(?:\d|1[01])\.mp3)$/);
+  if (!m || !env.RADIO || (request.method !== "GET" && request.method !== "HEAD")) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+  const json = m[2].endsWith(".json"), chave = new Request(url.origin + url.pathname);
+  let r = await caches.default.match(chave), b;
+  if (r) b = await r.arrayBuffer();
+  else {
+    b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: 300 });
+    if (!b) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+    ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 300 : 86400) } })));
+  }
+  const n = b.byteLength, h = { "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=" + (json ? 300 : 86400), "X-Robots-Tag": "noindex" };
+  const g = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get("Range") || "");
+  if (g && !json) {
+    const a = +g[1], z = Math.min(g[2] ? +g[2] : n - 1, n - 1);
+    if (a > z) return new Response("", { status: 416, headers: { "Content-Range": "bytes */" + n } });
+    return new Response(request.method === "HEAD" ? null : b.slice(a, z + 1), { status: 206, headers: { ...h, "Content-Range": `bytes ${a}-${z}/${n}`, "Content-Length": String(z - a + 1) } });
+  }
+  return new Response(request.method === "HEAD" ? null : b, { headers: h });
+}
+
 const PRINCIPAL = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1172,6 +1194,9 @@ const PRINCIPAL = {
     if (url.hostname === "www.genialtarot.com" && (request.method === "GET" || request.method === "HEAD")) {
       return Response.redirect("https://genialtarot.com" + url.pathname + url.search, 301);
     }
+
+    // 16/12/2026 (ele): Rádio Privada — a emissão de cada dia (horóscopo lido pela locutora) vem da KV RADIO, enviada por ~/radio/locutora/emissao.py
+    if (url.pathname.startsWith("/radio-dia/")) return radioDia(request, url, env, ctx);
 
     // 30/11/2026 (R-148): o cerebro (~/compras-aviso/mbway.py) vem buscar os pedidos MB WAY por fazer — lê e limpa.
     if (url.pathname === "/api/mbway-pendentes") {

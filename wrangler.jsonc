@@ -127,7 +127,8 @@
   // recebe às 8h<minuto sorteado> da SUA hora local (Portugal, Brasil, Suíça…).
   "triggers": { "crons": ["*/10 * * * *"] },
   "kv_namespaces": [
-    { "binding": "CAPTURAS", "id": "2290d2931e8d4eaf986272a410a2f3ef" }
+    { "binding": "CAPTURAS", "id": "2290d2931e8d4eaf986272a410a2f3ef" },
+    { "binding": "RADIO", "id": "48e36b2f893d4df9a3cfd62989b8fcea" }   // 16/12/2026: a emissão diária da Rádio Privada
   ],
   // Onde ficam as visitas contadas pelo proprio worker (ver contarVisita).
   // 31/10/2026: a sala de quem está no site agora + o chat (classe Sala no worker.js)
