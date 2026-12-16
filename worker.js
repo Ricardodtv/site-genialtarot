@@ -1312,6 +1312,8 @@ const PRINCIPAL = {
     if (url.pathname === "/api/vivo/radio" && request.method === "POST") {
       try {
         const d = await request.json(), ua = request.headers.get("user-agent") || "", ref = request.headers.get("origin") || request.headers.get("referer") || "", n = Math.round(Number(d.n) || 0);
+        if (env.VISITAS && d.v === 1 && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")   // alguém teve a página /radio à vista 8 s
+          env.VISITAS.writeDataPoint({ indexes: ["/radio"], doubles: [1], blobs: ["/radio", origemVivo(d).slice(0, 120), (request.cf && request.cf.country) || "?", aparelhoDe(ua), "pessoa", "humano", "", String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20)] });
         if (env.VISITAS && n > 0 && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
           env.VISITAS.writeDataPoint({ indexes: ["/radio-escuta"], doubles: [Math.min(180, n)], blobs: ["/radio-escuta", "", (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "escuta", "", String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20)] });
       } catch (e) { /* contar nunca pode estragar a rádio */ }
