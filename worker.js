@@ -1175,11 +1175,11 @@ async function radioDia(request, url, env, ctx) {
   else {
     if (fixo && fixo[1].startsWith("s2-")) b = await env.RADIO.get("som/" + fixo[1], { type: "arrayBuffer", cacheTtl: 3600 });   // 16/12: os sons da Rádio Genial vivem na KV (chave som/s2-…)
     else if (fixo) { const q = await env.ASSETS.fetch(new Request(new URL("/radio-som/som/" + fixo[1], url), { method: "GET" })); b = q.ok && /audio/.test(q.headers.get("content-type") || "") ? await q.arrayBuffer() : null; }
-    else b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: 300 });
+    else b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: json ? 60 : 300 });          // 16/12: a programação muda durante o dia, um minuto de espera chega
     if (!b) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
-    ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 300 : 86400) } })));
+    ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 60 : 86400) } })));
   }
-  const n = b.byteLength, h = { "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=" + (json ? 300 : 86400), "X-Robots-Tag": "noindex" };
+  const n = b.byteLength, h = { "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=" + (json ? 60 : 86400), "X-Robots-Tag": "noindex" };
   const g = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get("Range") || "");
   if (g && !json) {
     const a = +g[1], z = Math.min(g[2] ? +g[2] : n - 1, n - 1);
