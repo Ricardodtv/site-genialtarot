@@ -50,6 +50,9 @@
     /* 28/11/2026 (pedido dele): «etiqueta reformulada e mais bonita a dizer Loja Online em todo o portal, para as pessoas entrarem rapidamente
        na loja». Substitui a etiqueta rosa vertical da margem (#loja-etq, vip-faixa.js), que tapava texto: um botão dourado na barra
        (verde-esmeralda, escolha dele 28/11 — contrasta com o roxo e o dourado) e, quando a barra sai do ecrã, a mesma pílula no canto de baixo à ESQUERDA (o direito é da chamada do WhatsApp). Fora da própria loja. */
+    /* 16/12/2026 (ele: «deixa só um botão»): no telemóvel só flutua a Loja (na própria loja, o WhatsApp). «Entrar», o som e o
+       «‹ genialtarot.com» ficam no topo e saem com a página; a etiqueta da notícia/prenda sai, e está no menu ☰. No computador não muda nada. */
+    "@media (max-width:760px){#gtc-btn,body .som-fix,body .btn-som{position:absolute!important}html.gtm-on body .som-fix,html.gtm-on body .btn-som{top:6.6rem!important}html.gtm-on #gtc-btn{top:.42rem}html.gtm-on body .backlink{display:none!important}.dst-etq,.dst-flut{display:none!important}body:has(.gtm-lojaf) #duvidas-wa{display:none!important}}" +
     "html.gtm-on #loja-etq{display:none!important}" +
     ".gtm-loja,.gtm-lojaf{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.4rem;flex:none;text-decoration:none;white-space:nowrap;font:800 .88rem/1 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 1px 1px #0005;" +
     "background:linear-gradient(135deg,#5ef0b0,#13b47a 50%,#0a7a52);border:1px solid #c8ffe6;border-radius:999px;padding:.5rem .85rem .5rem .6rem;box-shadow:0 0 0 1px #0006,0 4px 16px #13b47a66,inset 0 1px 0 #fff6}" +
@@ -91,7 +94,7 @@
         return '<details class="gtm-sec"' + (i === meu ? " open" : "") + "><summary>" + t[0] + " " + esc(t[1]) + '</summary><div class="itens">' +
           [["Ver tudo de " + t[1] + " ›", t[2]]].concat(t[3].filter(function (x) { return x[1] !== t[2]; })).map(function (x) { return '<a href="' + x[1] + '"' + (x[1] === P ? ' class="aqui"' : "") + ">" + esc(x[0]) + (x[1] === P ? " ✓" : "") + "</a>"; }).join("") + "</div></details>";
       }).join("") +
-      '<div class="gtm-base"><a class="c" href="/loja">🛍️ Loja</a><a class="c" href="/consulta-de-tarot-online">💬 Marcar consulta</a><a class="w" href="https://wa.me/351914920427" target="_blank" rel="noopener">WhatsApp</a></div>';
+      '<div class="gtm-base"><a class="w" href="/noticias">📰 Notícia de hoje</a><a class="w" href="/vip">👑 Lista VIP grátis</a><a class="c" href="/loja">🛍️ Loja</a><a class="c" href="/consulta-de-tarot-online">💬 Marcar consulta</a><a class="w" href="https://wa.me/351914920427" target="_blank" rel="noopener">WhatsApp</a></div>';
     document.body.appendChild(veu); document.body.appendChild(g);
     var ham = barra.querySelector(".ham");
     function abre(s) { document.documentElement.classList.toggle("gtm-aberto", s); ham.setAttribute("aria-expanded", s ? "true" : "false"); }

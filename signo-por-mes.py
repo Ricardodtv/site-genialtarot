@@ -177,7 +177,7 @@ def pagina(m):
 feitas = [pagina(m) for m in range(1, 13)]
 
 # cartão «Signo por mês» nas duas páginas onde as pessoas já chegam
-CART = ('<!-- signo-por-mes -->\n<section class="cartao" style="text-align:center;max-width:760px;margin:1.5rem auto"><h2>Signo de quem nasce em cada mês</h2><div class="ligas">'
+CART = ('<!-- signo-por-mes -->\n<section class="cartao" style="text-align:center;max-width:760px;margin:1.5rem auto"><h2>Signo de quem nasce em cada mês</h2><div class="ligas" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .9rem">'
         + "".join(f'<a href="/signo-de-quem-nasce-em-{SLUGM[k]}">{MESES[k].capitalize()}</a>' for k in range(12)) + "</div></section>\n<!-- /signo-por-mes -->\n")
 for f in ("datas-dos-signos.html", "aniversarios.html"):
     s = open(f, encoding="utf-8").read(); a = s

@@ -84,11 +84,11 @@
     if (!btn) return;
     var W = document.documentElement.clientWidth, Y = window.scrollY || 0, ob = [];
     btn.style.top = btn.style.right = ""; btn.classList.remove("gtc-so");
-    var r = btn.getBoundingClientRect(), base = { t: r.top, d: W - r.right, w: r.width, h: r.height };
+    var r = btn.getBoundingClientRect(), base = { t: r.top + (getComputedStyle(btn).position === "absolute" ? Y : 0), d: W - r.right, w: r.width, h: r.height };
     function junta(q) { if (q.width && q.height && q.left < W && q.top < 170) ob.push({ l: q.left, r: q.right, t: q.top, b: q.bottom }); }
     [].forEach.call(document.querySelectorAll('body a,.marca,.som-fix,.btn-som,#loja-etq'), function (e) {
       if (e === btn || e.closest("#vip-faixa,#gt-chat,#gtc-menu,#gtc-dlg") || !(e.textContent || "").trim() && !e.matches(".som-fix,.btn-som")) return;
-      var q = e.getBoundingClientRect(), fixo = e.matches(".som-fix,.btn-som,#loja-etq");
+      var q = e.getBoundingClientRect(), fixo = e.matches(".som-fix,.btn-som,#loja-etq") && getComputedStyle(e).position === "fixed";
       if (!fixo && Y) q = { left: q.left, right: q.right, top: q.top + Y, bottom: q.bottom + Y, width: q.width, height: q.height };
       if (fixo || q.width < W * 0.7) return junta(q);
       var g = document.createRange(); g.selectNodeContents(e);

@@ -44,12 +44,18 @@ html.vip-on .som-fix,html.vip-on .btn-som,html.vip-on .backlink{top:calc(1rem + 
     `<span class="vb">Quero entrar ✨</span>` +
     [[6, 20, 0], [18, 70, .8], [62, 18, 1.4], [80, 68, .4], [93, 30, 1.9]].map(([x, y, d]) => `<span class="ve" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</span>`).join("") +
     `<button class="vx" type="button" aria-label="Fechar">×</button>`;
-  document.documentElement.classList.add("vip-on");
+  // 16/12/2026 (ele: «deixa só um botão»): no telemóvel a faixa vai para o fim do texto, sem flutuar nem empurrar a página ao abrir
+  const tlm = matchMedia("(max-width:760px)").matches;
+  if (tlm) a.style.cssText = "position:relative;z-index:1;max-width:760px;margin:1.6rem auto;border:2px solid #ffd978;border-radius:16px";
+  else document.documentElement.classList.add("vip-on");
   a.querySelector(".vx").addEventListener("click", (e) => {
     e.preventDefault(); e.stopPropagation(); a.remove(); document.documentElement.classList.remove("vip-on");
     try { sessionStorage.setItem("vip-fechada", "1"); } catch (er) {}
   });
-  const pôr = () => document.body.insertBefore(a, document.body.firstChild);
+  const pôr = () => {
+    const fim = tlm && (document.querySelector("aside.gt-casa") || [...document.querySelectorAll("footer")].pop());
+    if (fim) fim.parentNode.insertBefore(a, fim); else if (tlm) document.body.appendChild(a); else document.body.insertBefore(a, document.body.firstChild);
+  };
   if (document.body) pôr(); else document.addEventListener("DOMContentLoaded", pôr);
 })();
 
