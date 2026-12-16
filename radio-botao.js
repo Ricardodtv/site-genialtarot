@@ -81,6 +81,11 @@ rev?alvo.insertBefore(k,alvo.firstChild):alvo.parentNode.insertBefore(k,alvo);if
 R.ouve(function(){k.classList.toggle("on",on);k.querySelector("button").setAttribute("aria-label",on?"Parar a Rádio Genial":"Ouvir a Rádio Genial");k.querySelector("em").textContent=on?"Está a ouvir":"No ar";k.querySelector("p").textContent=R.falha?"Sem ligação. Toque outra vez.":on&&G&&G[i]?(G[i].s&&G[i].tipo!="hor"?G[i].s+": ":"")+G[i].t:"O horóscopo dos 12 signos, a voz do Mestre Alberto e música calma, 24 horas por dia."});
 if(rev){document.documentElement.classList.add("gtr-rev");var s=document.querySelector(".leitura-barra span");if(s){var q=document.createElement("button");q.type="button";s.insertBefore(q,s.firstChild);q.addEventListener("click",function(e){e.stopPropagation();R.troca()});R.ouve(function(){q.textContent=on?"⏸ Rádio":"📻 Rádio";q.setAttribute("aria-pressed",on?"true":"false")})}}}
 document.readyState=="loading"?document.addEventListener("DOMContentLoaded",cartao):cartao()}
+/* tempo de escuta: só conta som que tocou mesmo; sinal aos 10 s e depois de 2 em 2 minutos (país e aparelho, sem nome) */
+(function(){if(navigator.webdriver)return;var sg=0,u=0,ja=false,s="";try{s=sessionStorage.getItem("gtrs")||"";ja=!!s;if(!s){s=Math.random().toString(36).slice(2,14);}}catch(e){s=Math.random().toString(36).slice(2,14)}
+function manda(){var n=Math.round(sg);if(n<1)return;sg=0;ja=true;try{sessionStorage.setItem("gtrs",s)}catch(e){}try{navigator.sendBeacon("/api/vivo/radio",JSON.stringify({s:s,n:n}))}catch(e){}}
+a.addEventListener("timeupdate",function(){var t=a.currentTime,d=t-u;u=t;if(d>0&&d<2)sg+=d;if(sg>=(ja?120:10))manda()});
+a.addEventListener("pause",function(){if(!on&&ja&&sg>=5)manda()});addEventListener("pagehide",function(){if(ja&&sg>=5)manda()})})();
 /* quem já vinha a ouvir continua na página seguinte, se o navegador deixar */
 try{if(sessionStorage.getItem("gtradio")){var volta=true,ev=["pointerup","keydown"],toque=function(e){ev.forEach(function(n){removeEventListener(n,toque,true)});if(!on&&volta&&!(e.target&&e.target.closest&&e.target.closest(".gtr,.gtc,#b,.leitura-barra,a")))liga()};
 ev.forEach(function(n){addEventListener(n,toque,true)});liga();R.ouve(function(){if(on&&!a.paused)volta=false})}}catch(e){}

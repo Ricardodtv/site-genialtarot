@@ -1307,6 +1307,27 @@ const PRINCIPAL = {
       } catch (e) { /* contar nunca estraga o pagamento */ }
       return new Response("{}", { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
+    // 16/12/2026 (ele: «saber quem ouve a rádio e quanto tempo»): o leitor manda um sinal aos 10 s e depois de 2 em 2 minutos de som a sério.
+    // Vai para o contador (não gasta a KV). Só país, aparelho e segundos; o «s» é um número ao calhas desta visita, sem nome nem IP.
+    if (url.pathname === "/api/vivo/radio" && request.method === "POST") {
+      try {
+        const d = await request.json(), ua = request.headers.get("user-agent") || "", ref = request.headers.get("origin") || request.headers.get("referer") || "", n = Math.round(Number(d.n) || 0);
+        if (env.VISITAS && n > 0 && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
+          env.VISITAS.writeDataPoint({ indexes: ["/radio-escuta"], doubles: [Math.min(180, n)], blobs: ["/radio-escuta", "", (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "escuta", "", String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20)] });
+      } catch (e) { /* contar nunca pode estragar a rádio */ }
+      return new Response(null, { status: 204 });
+    }
+    if (url.pathname === "/api/vivo/radio-ouvintes") {
+      const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      if (!env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false, erro: "chave" }, 403);
+      const R = " FROM visitas_site WHERE blob1 = '/radio-escuta' AND timestamp > now() - INTERVAL ";
+      const [dias, visitas, paginas] = await Promise.all([
+        perguntarSQL(env, "SELECT toDate(timestamp) AS dia, count(DISTINCT blob8) AS ouvintes, sum(double1 * _sample_interval) AS seg" + R + "'30' DAY GROUP BY dia ORDER BY dia DESC"),
+        perguntarSQL(env, "SELECT blob8 AS s, blob3 AS pais, blob4 AS aparelho, min(timestamp) AS ini, max(timestamp) AS fim, sum(double1 * _sample_interval) AS seg" + R + "'2' DAY GROUP BY s, pais, aparelho ORDER BY fim DESC LIMIT 200"),
+        perguntarSQL(env, "SELECT toDate(timestamp) AS dia, count(DISTINCT blob8) AS n FROM visitas_site WHERE blob1 = '/radio' AND blob6 = 'humano' AND timestamp > now() - INTERVAL '30' DAY GROUP BY dia ORDER BY dia DESC"),
+      ]);
+      return J({ ok: true, agora: new Date().toISOString(), dias, visitas, paginas });
+    }
     if (url.pathname === "/api/vivo" || url.pathname.startsWith("/api/vivo/")) {
       if (!env.SALA) return new Response("{}", { status: 503 });
       // 01/11/2026: as ~500 páginas novas do SEO são servidas sem passar pelo worker, por isso o contarVisita não as vê.
