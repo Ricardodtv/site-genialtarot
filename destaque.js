@@ -45,7 +45,7 @@
     /* 10/12/2026 (ele): «deve estar a novela em destaque na primeira página» — A Carta da Torre, novela do Tarot (estreia 10/12, ep. novo às 19h).
        Fica à frente da loja até ao fim da série (ep. 5); depois trocar a data. Não aparece na própria página da novela. */
     { id: "novela", etiqueta: "Novela <b>do Tarot</b>|🎭", pagina: /^\/novelas/,
-      activo: function () { return hoje <= "2026-12-20" && (hoje === "2026-12-11" || !NOT); },   // 10/12 (ele): a 11/12 à frente da notícia da manhã; nos outros dias a notícia (manhã) ganha
+      activo: function () { return false; },   // 16/12 (ele): «retira a novela do destaque e na etiqueta lateral coloca a loja online» · antes: 10/12 (ele): a 11/12 à frente da notícia da manhã; nos outros dias a notícia (manhã) ganha
       titulo: "A Carta da Torre · a novela do Tarot",
       texto: "Uma mensagem que não era para ela. Uma consulta urgente. Veja o episódio 1 e um novo todos os dias às 19h.",
       botao: "Ver a novela →",
@@ -218,7 +218,7 @@
     var NV = null; for (var k = 0; k < DESTAQUES.length; k++) if (DESTAQUES[k] && DESTAQUES[k].id === "novela") NV = DESTAQUES[k];
     var mdv = document.getElementById("meudia");
     if (inicio && NV && D === NV && mdv && mdv.parentNode) { var gx = document.querySelector("a.dst-grande"); if (gx) { gx.classList.add("dst-novela-casa"); mdv.parentNode.insertBefore(gx, mdv); } }
-    if (inicio && NV && hoje <= "2026-12-20" && D !== NV && !document.querySelector(".dst-novela-casa")) {
+    if (false /* 16/12 (ele): novela fora do destaque */ && inicio && NV && D !== NV && !document.querySelector(".dst-novela-casa")) {
       var D0 = D; D = NV; var gn = document.createElement("a"); gn.href = val(NV.link, NV).replace("destaque-novela", "casa-novela");
       gn.className = "dst dst-grande dst-novela-casa"; gn.innerHTML = conteudo(true) + '<span class="dn" aria-hidden="true">🎭</span>'; D = D0;
       var md = document.getElementById("meudia");
@@ -227,13 +227,14 @@
     // 11/12/2026 (ele: «por baixo do destaque da novela coloca a revista também em destaque»): cartão grande da revista do mês
     var RV = null; for (var k2 = 0; k2 < DESTAQUES.length; k2++) if (DESTAQUES[k2] && DESTAQUES[k2].id === "revista") RV = DESTAQUES[k2];
     var nvc = document.querySelector(".dst-novela-casa");
-    if (inicio && RV && nvc && nvc.parentNode && !document.querySelector(".dst-revista-casa")) {
+    var anc = nvc || document.getElementById("meudia");   // 16/12: sem a novela, a revista fica no lugar dela
+    if (inicio && RV && anc && anc.parentNode && !document.querySelector(".dst-revista-casa")) {
       var R2 = Object.create(RV); R2.titulo = function () { return "Revista Genial de " + ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"][agora.getMonth()]; };
       R2.alvo = function () { return agora; }; R2.imagem = "/revista-casa.webp"; R2.fim = null;
-      R2.texto = "A novela do Tarot, as luas, o céu do mês, os 12 signos e o seu Mês Pessoal. Folheie como uma revista, é grátis.";
+      R2.texto = "As luas, o céu do mês, os 12 signos e o seu Mês Pessoal. Folheie como uma revista, é grátis.";
       var D1 = D; D = R2; var gr = document.createElement("a"); gr.href = val(R2.link, R2).replace("destaque-revista", "casa-revista");
       gr.className = "dst dst-grande dst-revista-casa"; gr.innerHTML = conteudo(true) + '<span class="dn" aria-hidden="true">📖</span>'; D = D1;
-      nvc.parentNode.insertBefore(gr, nvc.nextSibling);
+      anc.parentNode.insertBefore(gr, nvc ? nvc.nextSibling : anc);
     }
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }
