@@ -47,13 +47,14 @@
   try { musLigada = localStorage.getItem("revista-musica") !== "0"; } catch (e) {}
   function pintaMus() { if (btM) { btM.textContent = musLigada ? "🎵 Música" : "🎵 Sem música"; btM.setAttribute("aria-pressed", musLigada ? "true" : "false"); } }
   function tocaMus() {
-    if (!musLigada) return;
+    if (!musLigada || (window.GTRadio && GTRadio.ligada)) return;   // 16/12 (ele: a rádio dentro da revista): com a rádio ligada, esta música cala-se
     try {
       if (!mus) { mus = new Audio("/ambient.mp3"); mus.loop = true; mus.volume = 0.12; mus.preload = "auto"; }
       var p = mus.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
   }
   pintaMus(); tocaMus();
+  addEventListener("gtradio", function (ev) { if (ev.detail && mus) mus.pause(); });
   function primeiro() { tocaMus(); ["pointerdown", "keydown", "touchstart"].forEach(function (t) { removeEventListener(t, primeiro, true); }); }
   ["pointerdown", "keydown", "touchstart"].forEach(function (t) { addEventListener(t, primeiro, true); });
   if (btM) btM.addEventListener("click", function (ev) {
