@@ -1163,7 +1163,7 @@ async function aniversariosNoHtml(url, env) {
   return rw.transform(r);
 }
 
-// 16/12/2026 — Rádio Privada: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
+// 16/12/2026 — Rádio Genial: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
 async function radioDia(request, url, env, ctx) {
   const m = url.pathname.match(/^\/radio-dia\/(\d{4}-\d\d-\d\d)\/(grelha\.json|ceu\.mp3|h(?:\d|1[01])\.mp3)$/);
   // os sons fixos (/radio-som/som/) também passam por aqui: os ficheiros do site não aceitam pedidos parciais, e sem isso não se entra a meio
@@ -1173,7 +1173,8 @@ async function radioDia(request, url, env, ctx) {
   let r = await caches.default.match(chave), b;
   if (r) b = await r.arrayBuffer();
   else {
-    if (fixo) { const q = await env.ASSETS.fetch(new Request(new URL("/radio-som/som/" + fixo[1], url), { method: "GET" })); b = q.ok && /audio/.test(q.headers.get("content-type") || "") ? await q.arrayBuffer() : null; }
+    if (fixo && fixo[1].startsWith("s2-")) b = await env.RADIO.get("som/" + fixo[1], { type: "arrayBuffer", cacheTtl: 3600 });   // 16/12: os sons da Rádio Genial vivem na KV (chave som/s2-…)
+    else if (fixo) { const q = await env.ASSETS.fetch(new Request(new URL("/radio-som/som/" + fixo[1], url), { method: "GET" })); b = q.ok && /audio/.test(q.headers.get("content-type") || "") ? await q.arrayBuffer() : null; }
     else b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: 300 });
     if (!b) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
     ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 300 : 86400) } })));
@@ -1198,7 +1199,7 @@ const PRINCIPAL = {
       return Response.redirect("https://genialtarot.com" + url.pathname + url.search, 301);
     }
 
-    // 16/12/2026 (ele): Rádio Privada — a emissão de cada dia (horóscopo lido pela locutora) vem da KV RADIO, enviada por ~/radio/locutora/emissao.py
+    // 16/12/2026 (ele): Rádio Genial — a emissão de cada dia (horóscopo lido pela locutora) vem da KV RADIO, enviada por ~/radio/locutora/emissao.py
     if (url.pathname.startsWith("/radio-dia/")) return radioDia(request, url, env, ctx);
 
     // 30/11/2026 (R-148): o cerebro (~/compras-aviso/mbway.py) vem buscar os pedidos MB WAY por fazer — lê e limpa.

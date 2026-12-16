@@ -1,4 +1,4 @@
-/* Rádio Privada do Mestre Alberto — motor e botão 3D (pedido dele 16/12/2026). Todos ouvem o mesmo ponto da emissão. */
+/* Rádio Genial do Mestre Alberto — motor e botão 3D (pedido dele 16/12/2026). Todos ouvem o mesmo ponto da emissão. */
 (function(){
 if(window.GTRadio)return;
 var B=(document.currentScript&&document.currentScript.dataset.base)||"/radio-som/",V="1";
@@ -13,11 +13,13 @@ function hoje(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lis
 function busca(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function carrega(){var h=hoje();if(G&&DIA==h)return Promise.resolve();return busca("/radio-dia/"+h+"/grelha.json").catch(function(){if(G)return null;return busca(B+"grelha.json?v="+V)}).then(function(j){DIA=h;if(j){G=j.grelha;T=j.total;D0=j.d0||0}})}
 function som(x){return x.u||"/radio-dia/som/"+x.f}
-function segue(){if(DIA==hoje()){poe((i+1)%G.length,0);return}carrega().then(function(){if(on){var n=agora();poe(n.i,0)}}).catch(function(){poe((i+1)%G.length,0)})}
+function segue(){if(DIA==hoje()){var k=(i+1)%G.length,n=agora();if(G[k].tipo=="musica"){if(n.i==k&&n.p>1.5){poe(k,n.p);return}}var at=atraso(k);if(at>90||at<-90){poe(n.i,n.p);return}poe(k,0);return}carrega().then(function(){if(on){var n=agora();poe(n.i,0)}}).catch(function(){poe((i+1)%G.length,0)})}
 function quando(s){if(!G)return 0;var n=agora(),e=-n.p;for(var k=0;k<G.length;k++){var x=G[(n.i+k)%G.length];if(x.tipo=="hor"&&x.si===s)return Date.now()+Math.max(0,e)*1000;e+=x.d}return 0}
+/* segundos que o ouvinte leva de atraso em relação à emissão, ao começar a peça k */
+function atraso(k){var n=agora(),a=n.p,j;for(j=0;j<n.i;j++)a+=G[j].d;for(j=0;j<k;j++)a-=G[j].d;return a>T/2?a-T:a<-T/2?a+T:a}
 function agora(){var p=(Date.now()/1000-D0)%T,k=0;while(k<G.length-1&&p>=G[k].d){p-=G[k].d;k++}return{i:k,p:p}}
 function media(){if(!("mediaSession" in navigator)||!G||!G[i])return;var x=G[i];
- navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.tipo=="voz"?"Mestre Alberto":x.tipo=="musica"?"Música Genial Tarot":"Rádio Privada",album:"Rádio Privada",artwork:[{src:"/mestre-avatar@2x.jpg",sizes:"512x512",type:"image/jpeg"}]});
+ navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.tipo=="voz"?"Mestre Alberto":x.tipo=="musica"?"Música Genial Tarot":"Rádio Genial",album:"Rádio Genial",artwork:[{src:"/mestre-avatar@2x.jpg",sizes:"512x512",type:"image/jpeg"}]});
  try{navigator.mediaSession.setActionHandler("play",liga);navigator.mediaSession.setActionHandler("pause",para)}catch(e){}}
 function poe(k,p){i=k;pre=null;a.src=som(G[k]);if(p>1)a.addEventListener("loadedmetadata",function(){try{a.currentTime=Math.min(p,Math.max(0,a.duration-.5))}catch(e){}},{once:true});
  var q=a.play();if(q)q.then(function(){err=0}).catch(function(e){if(e&&e.name=="NotAllowedError"){on=false;avisa()}});media();avisa()}
@@ -57,15 +59,15 @@ var c=document.createElement("style");c.textContent=`
 .gtc.rv{margin:0 auto 1rem;padding:8px 14px 10px 8px;grid-template-columns:74px 1fr auto;gap:.7rem}.gtc.rv img{width:74px;height:74px}.gtc.rv .gtr-b{width:62px;height:62px}.gtc.rv .gtr-b svg{width:22px}.gtc.rv .gtc-t b{font-size:1.1rem;margin:.25rem 0 .1rem}.gtc.rv p{font-size:.85rem}.gtc.rv a{display:none}
 @media(max-width:560px){.gtc:not(.rv){grid-template-columns:1fr auto;gap:.7rem;padding:12px 16px 16px 14px;width:calc(100% - 4px)}.gtc:not(.rv) img{grid-column:1/-1;width:100%;height:150px;object-position:50% 45%}}
 @media(prefers-reduced-motion:reduce){.gtc-ar i,.gtr *{animation:none!important}}.gtr.gtr-x{opacity:0;pointer-events:none;visibility:hidden}@media print{.gtr{display:none}}`;document.head.appendChild(c);
-var d=document.createElement("div");d.className="gtr";d.innerHTML='<span class="gtr-o"></span><span class="gtr-o"></span><button class="gtr-b" type="button"><span><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></span></button><a class="gtr-l" href="/radio"><b>Rádio Privada</b><small><i></i><span></span></small></a>';
+var d=document.createElement("div");d.className="gtr";d.innerHTML='<span class="gtr-o"></span><span class="gtr-o"></span><button class="gtr-b" type="button"><span><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></span></button><a class="gtr-l" href="/radio"><b>Rádio Genial</b><small><i></i><span></span></small></a>';
 var mete=function(){document.body.appendChild(d);var b=d.querySelector("button"),t=d.querySelector("small span");b.addEventListener("click",R.troca);
- R.ouve(function(){d.classList.toggle("on",on);b.setAttribute("aria-label",on?"Parar a Rádio Privada":"Ouvir a Rádio Privada");t.textContent=R.falha?"Sem ligação. Tente outra vez":on&&G&&G[i]?G[i].t:"No ar · toque para ouvir"})};
+ R.ouve(function(){d.classList.toggle("on",on);b.setAttribute("aria-label",on?"Parar a Rádio Genial":"Ouvir a Rádio Genial");t.textContent=R.falha?"Sem ligação. Tente outra vez":on&&G&&G[i]?G[i].t:"No ar · toque para ouvir"})};
 document.body?mete():document.addEventListener("DOMContentLoaded",mete);
 /* ---- cartão: página inicial (antes do «O meu dia») e índice da Revista ---- */
 function cartao(){var rev=document.getElementById("revista"),alvo=rev?document.querySelector("#indice .corpo"):/^\/(index(\.html)?)?$/.test(location.pathname)&&document.getElementById("meudia");if(!alvo||document.querySelector(".gtc"))return;
-var k=document.createElement("section");k.className="gtc"+(rev?" rv":"");k.setAttribute("aria-label","Rádio Privada");k.innerHTML='<img src="/radio-som/radio-mini.jpg" alt="" width="512" height="480" loading="lazy"><div class="gtc-t"><span class="gtc-ar"><i></i><em></em></span><b>Rádio Privada</b><p></p><a href="/radio">Abrir a rádio</a></div><button type="button" class="gtr-b"><span>'+d.querySelector(".gtr-b>span").innerHTML+'</span></button>';
+var k=document.createElement("section");k.className="gtc"+(rev?" rv":"");k.setAttribute("aria-label","Rádio Genial");k.innerHTML='<img src="/radio-som/radio-mini.jpg" alt="" width="512" height="480" loading="lazy"><div class="gtc-t"><span class="gtc-ar"><i></i><em></em></span><b>Rádio Genial</b><p></p><a href="/radio">Abrir a rádio</a></div><button type="button" class="gtr-b"><span>'+d.querySelector(".gtr-b>span").innerHTML+'</span></button>';
 rev?alvo.insertBefore(k,alvo.firstChild):alvo.parentNode.insertBefore(k,alvo);if("IntersectionObserver" in window)new IntersectionObserver(function(e){d.classList.toggle("gtr-x",e[0].isIntersecting)}).observe(k);k.querySelector("button").addEventListener("click",function(e){e.stopPropagation();R.troca()});
-R.ouve(function(){k.classList.toggle("on",on);k.querySelector("button").setAttribute("aria-label",on?"Parar a Rádio Privada":"Ouvir a Rádio Privada");k.querySelector("em").textContent=on?"Está a ouvir":"No ar";k.querySelector("p").textContent=R.falha?"Sem ligação. Toque outra vez.":on&&G&&G[i]?(G[i].s&&G[i].tipo!="hor"?G[i].s+": ":"")+G[i].t:"O horóscopo dos 12 signos, a voz do Mestre Alberto e música calma, 24 horas por dia."});
+R.ouve(function(){k.classList.toggle("on",on);k.querySelector("button").setAttribute("aria-label",on?"Parar a Rádio Genial":"Ouvir a Rádio Genial");k.querySelector("em").textContent=on?"Está a ouvir":"No ar";k.querySelector("p").textContent=R.falha?"Sem ligação. Toque outra vez.":on&&G&&G[i]?(G[i].s&&G[i].tipo!="hor"?G[i].s+": ":"")+G[i].t:"O horóscopo dos 12 signos, a voz do Mestre Alberto e música calma, 24 horas por dia."});
 if(rev){document.documentElement.classList.add("gtr-rev");var s=document.querySelector(".leitura-barra span");if(s){var q=document.createElement("button");q.type="button";s.insertBefore(q,s.firstChild);q.addEventListener("click",function(e){e.stopPropagation();R.troca()});R.ouve(function(){q.textContent=on?"⏸ Rádio":"📻 Rádio";q.setAttribute("aria-pressed",on?"true":"false")})}}}
 document.readyState=="loading"?document.addEventListener("DOMContentLoaded",cartao):cartao()}
 /* quem já vinha a ouvir continua na página seguinte, se o navegador deixar */
