@@ -42,6 +42,8 @@ for f in sorted(glob.glob("*.html") + glob.glob("sonho/*.html") + glob.glob("sig
     s = open(f, encoding="utf-8", errors="ignore").read()
     if re.search(r'<meta[^>]+name="robots"[^>]+noindex', s, re.I): continue
     caminho = "/" if f == "index.html" else "/" + f[:-5]
+    _c = re.search(r'<link rel="canonical" href="([^"]+)"', s)   # 16/12/2026: repetida de outra página (canonical para ela) não entra
+    if _c and _c.group(1).rstrip("/") != (SITE + caminho).rstrip("/"): continue
     prio = "1.0" if f == "index.html" else "0.8" if ("/" not in f or f.startswith(("signo/", "horoscopo-de-amanha/"))) and not f.startswith("arcano-") else "0.6"
     urls.append((caminho, data(f), prio))
 linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

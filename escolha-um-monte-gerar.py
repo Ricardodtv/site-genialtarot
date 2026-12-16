@@ -253,7 +253,7 @@ def pagina(seg, atual_pag):
     <h2>Quer uma leitura <span class="az">só sua</span>?</h2>
     <p>O Escolha um Monte é uma mensagem para muitas pessoas ao mesmo tempo. Numa consulta, o Mestre Alberto tira as cartas para a sua pergunta e lê-as com a sua história.</p>
     <div class="botoes"><a class="btn ouro" href="loja.html#cat-consultas">🔮 Marcar uma consulta</a></div>
-    <div class="ligas"><a href="/tarot-gratis">🃏 Tarot Grátis</a><a href="/tarot-sim-ou-nao">Tarot Sim ou Não</a><a href="/horoscopo-semanal">📅 Horóscopo Semanal</a><a href="/tarot-cigano">Tarot Cigano</a><a href="/tiragem-templo-de-afrodite">Templo de Afrodite</a></div>
+    <div class="ligas"><a href="/tarot-gratis">🃏 Tarot Grátis</a><a href="/cartas-do-tarot-sim-ou-nao">Tarot Sim ou Não</a><a href="/horoscopo-semanal">📅 Horóscopo Semanal</a><a href="/tarot-cigano">Tarot Cigano</a><a href="/tiragem-templo-de-afrodite">Templo de Afrodite</a></div>
   </section>
 </div>
 <footer>

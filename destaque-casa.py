@@ -55,6 +55,7 @@ CSS = """<style>
 .gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
 .gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
 .gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
+.gt-casa .gc-sobre{display:block;width:fit-content;max-width:100%;margin:0 auto 1.1rem;padding:.6rem .4rem;color:#ffe2a0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .gt-casa .gc-bot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .gt-casa .gc-bot a{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.45rem;padding:1rem 1.9rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.08rem;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
 .gt-casa .gc-casa{background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);color:#2a1245;box-shadow:0 10px 26px rgba(242,201,107,.45),inset 0 1px 0 rgba(255,255,255,.65)}
@@ -93,11 +94,13 @@ def bloco(pagina):
             'alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async">'
             '<div class="gc-sel">✦ Genial Tarot ✦</div>'
             '<p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p>'
-            '<p class="gc-txt">Este é o site do Mestre Alberto. Aqui pode tirar as cartas e ler o seu signo. '
+            '<p class="gc-txt">Este é o site do Mestre Alberto, tarólogo com consultório em Fafe e professor de Tarot desde 2012. Aqui pode tirar as cartas e ler o seu signo. '
             'Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p>'
             # 28/11/2026 (ele): «adorei a assinatura — usa essa caligrafia como a minha assinatura digital em tudo no site»
             '<div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" '
             'width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div>'
+            # 16/12/2026 (ele: «adaptar o site à nova atualização do Google»): só 20 das 1050 páginas diziam quem escreve e levavam a /sobre
+            + ('' if pagina == 'sobre.html' else '<a class="gc-sobre" href="/sobre">Quem é o Mestre Alberto: percurso, formação e imprensa →</a>')
             + jardim() +
             '<nav class="gc-portas">' + "".join(f'<a href="{u}"><i aria-hidden="true">{ic}</i><b>{t}</b><small>{d}</small><em>Abrir →</em></a>' for u, ic, t, d in portas) + '</nav>'
             '<div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a>'
@@ -105,9 +108,13 @@ def bloco(pagina):
             f'</div></div></aside>\n{FIM}\n')
 
 
+AUTOR = re.compile(r'"author":\s*\{"@type":\s*"Person",\s*"name":\s*"Mestre Alberto"(?:,\s*"url":\s*"https://genialtarot\.com/?")?\}')
+
+
 def main():
     tirar = "--tirar" in sys.argv
-    for f in sorted(glob.glob("*.html") + glob.glob("signo/*.html") + glob.glob("sonho/*.html")):
+    for f in sorted(glob.glob("*.html") + glob.glob("signo/*.html") + glob.glob("sonho/*.html")
+                    + glob.glob("anjo/*.html") + glob.glob("salmos/*.html") + glob.glob("horas-iguais/*.html") + glob.glob("horoscopo-de-amanha/*.html")):
         nome = os.path.basename(f)
         if f.startswith((".git", "node_modules")) or nome in FORA or nome.startswith(FORA_PREFIXO): continue
         h = open(f, encoding="utf-8").read()
@@ -118,6 +125,7 @@ def main():
             if i < 0: i = novo.rfind("</body>")
             if i < 0: continue
             novo = novo[:i] + bloco(f) + novo[i:]
+            novo = AUTOR.sub('"author": {"@type": "Person", "name": "Mestre Alberto", "url": "https://genialtarot.com/sobre"}', novo)
         if novo != h:
             open(f, "w", encoding="utf-8").write(novo); print(f)
 

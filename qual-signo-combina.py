@@ -81,7 +81,7 @@ def pagina(i):
                       ('name="twitter:title"', tit), ('name="twitter:description"', desc), ('property="og:url"', url),
                       ('property="og:image"', f"{SITE}/signos/signo-{s['slug']}.webp")):
         cab = re.sub(r'(<meta\s+' + attr + r'\s+content=")[^"]*(")', lambda mm: mm.group(1) + E(val) + mm.group(2), cab, count=1)
-    cab = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda mm: mm.group(1) + url + mm.group(2), cab, count=1)
+    cab = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda mm: mm.group(1) + url.replace("/qual-signo-combina-com-", "/signos-compativeis-com-") + mm.group(2), cab, count=1)   # 16/12/2026: textos repetidos; a oficial é a signos-compativeis
     cab = re.sub(r'<meta property="og:image:(?:alt|width|height)"[^>]*>\n?', "", cab)
     cab = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\n?', "", cab, flags=re.S)
     cab = cab.replace("</head>", '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + "\n</script>\n" + EST + "\n</head>", 1)
