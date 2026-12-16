@@ -28,7 +28,7 @@ _fecha()
 # 07/11/2026 (O-176): páginas que o worker reescreve sozinho (o ficheiro não muda, o texto servido sim). O Google leu
 # /horoscopo-semanal a 02/11, antes de o texto estar no HTML, e o lastmod parado não o chamava de volta.
 _hoje = datetime.date.today()
-DIARIAS = {"horoscopo-do-dia.html", "horoscopo-de-amanha.html", "aniversarios.html"} | {x for x in glob.glob("signo/*.html")} | {x for x in glob.glob("horoscopo-de-amanha/*.html")}   # 13/11: amanhã por signo
+DIARIAS = {"tarot-do-dia.html", "horoscopo-do-dia.html", "horoscopo-de-amanha.html", "aniversarios.html"} | {x for x in glob.glob("signo/*.html")} | {x for x in glob.glob("horoscopo-de-amanha/*.html")}   # 13/11: amanhã por signo
 SEMANAIS = {"horoscopo-semanal.html"}
 def data(f):
     if f in DIARIAS: return _hoje.isoformat()

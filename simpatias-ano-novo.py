@@ -44,6 +44,7 @@ def _equinocio(ano):
         else: b = m
     return b
 EQ = _equinocio(ANO)
+DE_REG = {"Sol": "do Sol", "Lua": "da Lua"}.get(REG, f"de {REG}"); O_REG = {"Sol": "o Sol", "Lua": "a Lua"}.get(REG, REG)   # 16/12: «o ano do Sol», não «de Sol»
 COR_PAG = f"cor-do-ano-{ANO}" if os.path.exists(f"cor-do-ano-{ANO}.html") else "cor-do-ano-2027"
 def _lig(base, txt):   # liga à página do ano se existir; senão à mais recente que houver
     for a in (ANO, ANO - 1, 2027):
@@ -79,8 +80,8 @@ lua_txt = (f"Na meia-noite de 31 de dezembro de {ANO - 1} para 1 de janeiro de {
            + (", tanto em Portugal como no Brasil." if mesma else f" em Portugal; no Brasil, à meia-noite de Brasília, está em {FASE[BR[1]]} em {E(SIG[BR[0]])}.")
            + f" Na tradição lunar, é {TRAD_FASE[LX[1]]}. " + E(TRAD_SIG.get(LX[0], "")))
 
-tit = f"Simpatias de Ano Novo {ANO}: dinheiro, amor e a cor da roupa"
-desc = f"Simpatias de Ano Novo do Brasil e de Portugal para o dinheiro, o amor e o trabalho: uvas, romã, lentilha, louro, a cor da roupa de {ANO} e o banho de ervas."
+tit = f"Simpatias de Ano Novo e cor do réveillon {ANO}: qual usar"   # 16/12/2026 (ele): os brasileiros pesquisam «cor do réveillon»
+desc = f"Simpatias de Ano Novo do Brasil e de Portugal para o dinheiro, o amor e o trabalho, a cor do réveillon {ANO} para cada desejo, uvas, romã, lentilha, louro e banho de ervas."
 SIMP = [
  ("🍇 As 12 uvas (ou passas)", "dinheiro e um ano inteiro de sorte",
   "À meia-noite, come-se uma uva por cada badalada, doze ao todo, uma por cada mês do ano. Em Portugal são as passas; no Brasil, as uvas frescas. Por cada uma, pense num desejo para o mês. Há quem guarde as sementes num papel, dentro da carteira, até ao fim do ano."),
@@ -110,7 +111,8 @@ faq = [
  ("Quais são as simpatias de Ano Novo mais feitas?", "As mais conhecidas são as 12 uvas (ou passas) à meia-noite, as sementes de romã na carteira, a lentilha na primeira refeição do ano, a folha de louro na carteira, a roupa da cor do desejo e, no Brasil, saltar sete ondas. Em Portugal, sobe-se a uma cadeira e desce-se com o pé direito."),
  ("Quantas uvas se comem na passagem de ano?", "Doze, uma por cada badalada da meia-noite e por cada mês do ano. Por cada uva pensa-se num desejo para esse mês."),
  (f"Que cor de roupa usar no Ano Novo de {ANO}?", "O branco é o clássico da paz. Para o dinheiro, amarelo ou dourado; para o amor, rosa ou vermelho. "
-  + (f"Na astrologia, o regente de {ANO} é {REG}, e a cor de {REG} é {COR_REG}." if COR_REG else f"Na astrologia, o regente de {ANO} é {REG}.")),
+  + (f"Na astrologia, o regente de {ANO} é {O_REG}, e a cor {DE_REG} é {COR_REG}." if COR_REG else f"Na astrologia, o regente de {ANO} é {O_REG}.")),
+ (f"Qual é a cor do réveillon {ANO}?", "Não há uma cor única: cada pessoa veste a do seu desejo. " + (f"Quem segue a astrologia escolhe {COR_REG}, a cor {DE_REG}, regente de {ANO}. " if COR_REG else f"Na astrologia, o regente de {ANO} é {O_REG}. ") + "Na dúvida, o branco serve a todos, com um pormenor da cor do que quer atrair."),
  ("As simpatias de Ano Novo funcionam?", "São tradições antigas, passadas de família em família. A força está na intenção e no gesto de começar o ano a cuidar do que deseja. Não substituem o trabalho de cada dia nem ajuda médica, jurídica ou financeira."),
  (f"Em que fase está a Lua na passagem de ano de {ANO}?", (f"Em {FASE[LX[1]]}, no signo de {SIG[LX[0]]}, em Portugal e no Brasil." if mesma else
   f"Em Portugal, em {FASE[LX[1]]} no signo de {SIG[LX[0]]}; no Brasil, em {FASE[BR[1]]} no signo de {SIG[BR[0]]}.") + f" Na tradição lunar, é {TRAD_FASE[LX[1]]}."),
@@ -151,9 +153,11 @@ corpo = f"""
   <section class="cartao texto"><h2>🌙 A Lua da passagem de ano</h2><div class="lua-virada"><p>{lua_txt}</p></div>
     <p>A meia-noite chega primeiro a Portugal: quando em Lisboa já é 1 de janeiro, no Brasil (hora de Brasília) ainda são 21 horas de 31 de dezembro. Faça as simpatias à sua meia-noite, onde estiver.</p></section>
   <section class="cartao texto"><h2>As simpatias, uma a uma</h2><div class="simp">{"".join(f'<div><h3>{E(a)}</h3><p class="para">Para: {E(b)}</p><p>{E(c)}</p></div>' for a, b, c in SIMP)}</div></section>
-  <section class="cartao texto"><h2>Que cor de roupa usar no Ano Novo de {ANO}</h2><p>A cor da roupa da virada, e da roupa interior, é a simpatia mais simples de todas: veste-se a cor do desejo para o ano que chega.</p>
+  <section class="cartao texto"><h2 id="cor-do-reveillon">Cor do réveillon {ANO}: que cor de roupa usar no Ano Novo</h2><p><b>Branco para a paz, amarelo ou dourado para o dinheiro, rosa ou vermelho para o amor e verde para o trabalho.</b> É esta a tradição da cor do réveillon, como se diz no Brasil, ou da passagem de ano, como se diz em Portugal. É a simpatia mais simples de todas: veste-se a cor do desejo para o ano que chega.</p>
     <ul>{"".join(f"<li><b>{E(c)}</b>: {E(s)}.</li>" for c, s in CORES)}</ul>
-    <p>Na astrologia, {ANO} é o ano de <b>{REG}</b>{f", e a cor de {REG} é o <b>{COR_REG}</b>" if COR_REG else ""}. O regente só muda no equinócio de março ({EQ.astimezone(ZoneInfo("Europe/Lisbon")).day} de março de {ANO}), como se explica na página da <a href="/{COR_PAG}">cor do ano</a>{", mas muita gente já entra no ano vestida dessa cor" if COR_REG else ""}.</p></section>
+    <h3>Como juntar duas cores no réveillon</h3><p>Se tem mais do que um desejo, não precisa de escolher. Vista de branco e leve a segunda cor num pormenor: uma fita, um lenço, um colar ou a roupa interior. Branco com dourado pede um ano calmo e com dinheiro. Branco com rosa pede paz no amor. Se a roupa for toda de uma cor, como o verde, um toque de branco mantém o pedido de paz.</p>
+    <h3>E a cor da roupa interior?</h3><p>No Brasil e em Portugal, muita gente guarda a cor do desejo para a calcinha, a cueca ou as meias. Vermelho ou rosa para o amor, amarelo para o dinheiro, branco para a paz. Em Portugal, a tradição mais conhecida é a da roupa interior azul, para dar sorte. Há quem só a use se for nova.</p>
+    <p>Na astrologia, {ANO} é o ano {DE_REG}{f", e a cor {DE_REG} é o <b>{COR_REG}</b>" if COR_REG else ""}. O regente só muda no equinócio de março ({EQ.astimezone(ZoneInfo("Europe/Lisbon")).day} de março de {ANO}), como se explica na página da <a href="/{COR_PAG}">cor do ano</a>{", mas muita gente já entra no ano vestida dessa cor" if COR_REG else ""}.</p></section>
   <section class="cartao texto"><h2>O banho de ervas da virada</h2><p>No fim da tarde de 31 de dezembro, ferva dois litros de água, desligue o lume e junte as ervas da sua intenção. Tape e deixe amornar. Depois do banho normal, deite a água do pescoço para baixo, a pensar no que quer deixar no ano velho e no que quer levar para o novo. Não se bebe, e quem tiver a pele sensível ou alergias deve escolher só pétalas de rosa.</p>
     <ul>{"".join(f"<li><b>{E(e)}</b>: {E(s)}.</li>" for e, s in ERVAS)}</ul>
     <p>Três ou sete ervas chegam. O que sobrar vai para a terra de um vaso ou de um jardim, não para o lixo.</p></section>

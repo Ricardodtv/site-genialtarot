@@ -652,7 +652,7 @@ const PAGINAS = new Set([
   "/arcano-18-a-lua", "/arcano-19-o-sol", "/arcano-20-o-julgamento",
   "/arcano-21-o-mundo",
   // 25/10/2026: as 5 novidades inspiradas no Astro.com
-  "/aniversarios", "/amor-do-dia", "/ceu-de-hoje", "/compatibilidade", "/noticias-do-ceu",
+  "/aniversarios", "/amor-do-dia", "/tarot-do-dia", "/ceu-de-hoje", "/compatibilidade", "/noticias-do-ceu",
   // 25/10/2026: o Horóscopo do Dia
   "/horoscopo-do-dia",
   // 27/10/2026: o Tarot Semestral
@@ -848,6 +848,25 @@ function horoscopoNoHtmlAlvo(url) {
   const i = m ? H_SLUGS.indexOf(m[1]) : -2;
   return i >= 0 ? i : -2;
 }
+// 16/12/2026 (pedido dele): /tarot-do-dia, uma carta por signo já no HTML; muda à meia-noite de Portugal, o endereço é sempre o mesmo
+async function tarotDoDiaNoHtml(url, env) {
+  const resp = await env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
+  if (!resp.ok || !(resp.headers.get("content-type") || "").includes("text/html")) return resp;
+  const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date()), d = new Date(iso + "T12:00:00Z");
+  const dia = `${d.getUTCDate()} de ${H_MESES[d.getUTCMonth()]}`, t = tarotDoDiaHtml(iso);
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: `Tarot do Dia, ${dia} de ${d.getUTCFullYear()}`, numberOfItems: 12,
+    itemListElement: t.nomes.map(([s, c], i) => ({ "@type": "ListItem", position: i + 1, name: `${s}: ${c}` })) }).replace(/</g, "\\u003c");
+  const r = new Response(resp.body, resp);
+  r.headers.delete("etag"); r.headers.delete("last-modified");
+  r.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  return new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(`Tarot do Dia, ${dia}: a carta de hoje dos 12 signos`); } })
+    .on("head", { element(e) { e.append(`<script type="application/ld+json">${ld}</script>`, { html: true }); } })
+    .on("#td-data", { element(e) { e.setInnerContent(`<small>Hoje · ${H_SEMANA[d.getUTCDay()]}</small>${dia}`, { html: true }); } })
+    .on("#td-resumo", { element(e) { e.setInnerContent(t.resumo, { html: true }); } })
+    .on("#td-cartas", { element(e) { e.setInnerContent(t.cartoes, { html: true }); } })
+    .transform(r);
+}
 async function horoscopoNoHtml(url, env, alvo) {
   // sem If-None-Match: o ficheiro estático não muda, mas o que sai daqui muda todos os dias (senão a resposta seria um 304 velho)
   const resp = await env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
@@ -912,6 +931,7 @@ async function horoscopoNoHtml(url, env, alvo) {
 // (Swiss Ephemeris, renovado todos os meses pelo ~/site-ceu-rolante.sh); a Lua é a casa «h» do JSON; as frases de «planeta
 // na casa N» são as do horóscopo semanal por signo (amanha-textos.js, feito pelo gerar-amanha-signos.py).
 import AM from "./amanha-textos.js";
+import { tarotDoDiaHtml } from "./tarot-do-dia-dados.js";   // 16/12/2026 (pedido dele): o Tarot do Dia (gerar-tarot-do-dia.py)
 import { salmoDoDiaHtml } from "./salmo-dia-dados.js";   // 16/11/2026: o salmo do dia no HTML (gerar-salmos.py)
 const AM_P = [["Sol", "sol", "☉"], ["Mercúrio", "mercurio", "☿"], ["Vénus", "venus", "♀"], ["Marte", "marte", "♂"], ["Júpiter", "jupiter", "♃"],
   ["Saturno", "saturno", "♄"], ["Úrano", "urano", "♅"], ["Neptuno", "neptuno", "♆"], ["Plutão", "plutao", "♇"]];
@@ -1834,6 +1854,7 @@ const PRINCIPAL = {
     // Tudo o resto: servir o site normalmente
     const hAlvo = request.method === "GET" ? horoscopoNoHtmlAlvo(url) : -2;
     const resp = hAlvo !== -2 ? await horoscopoNoHtml(url, env, hAlvo)
+      : request.method === "GET" && url.pathname === "/tarot-do-dia" ? await tarotDoDiaNoHtml(url, env)
       : request.method === "GET" && url.pathname === "/aniversarios" ? await aniversariosNoHtml(url, env)
       : request.method === "GET" && /^\/horoscopo-de-amanha\/[a-z]+$/.test(url.pathname) && H_SLUGS.includes(url.pathname.slice(21)) ? await amanhaSignoNoHtml(url, env, H_SLUGS.indexOf(url.pathname.slice(21)))
       : await env.ASSETS.fetch(request);

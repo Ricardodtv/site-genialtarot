@@ -37,6 +37,7 @@ Conteúdo em português (Portugal), com os nomes dos signos também na forma bra
 ## Mapas astrais e ferramentas de astrologia
 Calculados com a data, a hora e a cidade de nascimento. As amostras grátis têm um limite por dia.
 - [Mapa Astral grátis](https://genialtarot.com/mapa-astral): o Sol, a Lua e o Ascendente em amostra grátis; a versão completa, paga, tem 9 capítulos e a Mandala de nascimento
+- [Tarot do Dia](https://genialtarot.com/tarot-do-dia): uma carta das 78 para cada um dos 12 signos, com mensagem, trabalho e dinheiro e conselho; muda todos os dias à meia-noite de Portugal; grátis
 - [O Meu Céu](https://genialtarot.com/o-meu-ceu): guarda os dados de nascimento de até 12 pessoas da família, só no aparelho de quem usa, e abre os mapas de cada uma sem voltar a escrever; grátis
 - [Trio Astral](https://genialtarot.com/trio-astral): o Sol, a Lua e o Ascendente num cartão para guardar e partilhar; grátis
 - [Horóscopo Pessoal do Dia](https://genialtarot.com/horoscopo-pessoal): os três trânsitos mais fortes de hoje no mapa de nascimento de cada pessoa e a casa por onde passa a Lua; grátis
