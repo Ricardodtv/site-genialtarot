@@ -158,7 +158,8 @@ if t2 != t:
     open(F, "w", encoding="utf-8").write(t2); print(f"{F}: {nome} ({periodo(a, b)})")
     if "--publicar" in sys.argv:
         g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=120)
-        g("pull", "-q", "--rebase", "--autostash"); g("add", "--", F)
+        if g("pull", "-q", "--rebase", "--autostash").returncode: g("rebase", "--abort")   # 16/12/2026: sem isto, um conflito deixava a pasta do site presa
+        g("add", "--", F)
         r = g("commit", "-q", "-m", f"Anjo de hoje: {nome} ({periodo(a, b)}), {hoje.strftime('%d/%m/%Y')}", "--", F)
         print(r.stderr.strip() or "commit ok"); p = g("push", "-q"); print(p.stderr.strip() or "push ok")
 else:
