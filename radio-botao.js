@@ -84,8 +84,10 @@ else{R.base=function(){return{T:T,D0:D0,DIA:DIA}};R.larga=function(f){ouv=ouv.fi
 var FORA=/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|api)(\/|\.html|-sala|-pix|$)/;
 function ligacao(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return null;var l=e.target&&e.target.closest&&e.target.closest("a[href]");if(!l||l.hasAttribute("download")||l.target&&l.target!="_self")return null;var u;try{u=new URL(l.href)}catch(x){return null}return/^https?:$/.test(u.protocol)?u:null}
 function nossa(u){return u.origin==location.origin&&!FORA.test(u.pathname)&&!/\.(?!html$)[a-z0-9]{2,5}$/i.test(u.pathname)}
+/* 17/12 (ele): o botão da rádio no topo liga-a logo e abre a página dela na moldura; assim nem o «voltar» do telemóvel a cala */
+function paraRadio(u){return u.origin==location.origin&&/^\/radio(\.html)?$/.test(u.pathname)&&!/^\/radio(\.html)?$/.test(location.pathname)}
 function mesma(u){return u.origin==location.origin&&u.pathname==location.pathname&&u.search==location.search&&u.hash}
-if(PAI)addEventListener("click",function(e){var u=ligacao(e);if(!u||nossa(u))return;e.preventDefault();if(u.origin==location.origin)window.parent.location.href=u.href;else window.open(u.href,"_blank","noopener")});
+if(PAI)addEventListener("click",function(e){var u=ligacao(e);if(!u)return;if(paraRadio(u)&&!PAI.ligada)PAI.troca("botao");if(nossa(u))return;e.preventDefault();if(u.origin==location.origin)window.parent.location.href=u.href;else window.open(u.href,"_blank","noopener")});
 else{var M=null,voltaY=0,voltaT="";
 var fs=document.createElement("style");fs.textContent=".gtr-moldura{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;margin:0;z-index:2147483000;background:#170530}html.gtr-casca{overflow:hidden!important}html.gtr-casca>body>*:not(.gtr-moldura){display:none!important}";document.head.appendChild(fs);
 var abreM=function(url){var m=M=document.createElement("iframe");m.className="gtr-moldura";m.title="Genial Tarot";m.allow="autoplay; fullscreen; clipboard-write; web-share; microphone; camera; geolocation";m.style.visibility="hidden";
@@ -94,7 +96,7 @@ var abreM=function(url){var m=M=document.createElement("iframe");m.className="gt
  setTimeout(mostra,2500);m.src=url;document.body.appendChild(m)};
 R.sitio=function(h,t){if(!M)return;try{history.replaceState({gtr:1},"",h)}catch(x){}if(t)document.title=t};
 var fechaM=function(){if(!M)return;M.remove();M=null;window.GTRcasca=false;document.documentElement.classList.remove("gtr-casca");if(voltaT)document.title=voltaT;scrollTo(0,voltaY);avisa()};
-addEventListener("click",function(e){if(!on||M)return;var u=ligacao(e);if(!u||mesma(u))return;if(u.origin!=location.origin){e.preventDefault();window.open(u.href,"_blank","noopener");return}if(!nossa(u))return;e.preventDefault();history.pushState({gtr:1},"",u.href);abreM(u.href)});
+addEventListener("click",function(e){if(M)return;var u=ligacao(e);if(!u||mesma(u))return;if(!on){if(!paraRadio(u))return;R.troca("botao")}if(u.origin!=location.origin){e.preventDefault();window.open(u.href,"_blank","noopener");return}if(!nossa(u))return;e.preventDefault();history.pushState({gtr:1},"",u.href);abreM(u.href)});
 addEventListener("popstate",function(e){var g=e.state&&e.state.gtr;if(M&&!g)fechaM();else if(!M&&g)location.reload()})}
 /* ---- «diga olá»: o nome de quem está a ouvir, só se a pessoa o quiser dizer (ele, 17/12: ligar as escutas às pessoas e à Lista VIP) ---- */
 function lk(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
@@ -172,5 +174,5 @@ a.addEventListener("timeupdate",function(){var t=a.currentTime,d=t-u;u=t;if(d>0&
 addEventListener("pagehide",function(){if(ja&&sg>=5)manda()})})();
 /* quem já vinha a ouvir continua na página seguinte, se o navegador deixar */
 try{if(!PAI&&sessionStorage.getItem("gtradio")){var volta=true,ev=["pointerup","keydown"],toque=function(e){ev.forEach(function(n){removeEventListener(n,toque,true)});if(!on&&volta&&!(e.target&&e.target.closest&&e.target.closest(".gtr,.gtc,#b,.leitura-barra,a")))liga()};
-ev.forEach(function(n){addEventListener(n,toque,true)});liga();R.ouve(function(){if(on&&!a.paused)volta=false})}}catch(e){}
+ev.forEach(function(n){addEventListener(n,toque,true)});liga();addEventListener("pageshow",function(e){if(e.persisted&&!on&&sessionStorage.getItem("gtradio")){volta=true;liga()}});R.ouve(function(){if(on&&!a.paused)volta=false})}}catch(e){}
 })();
