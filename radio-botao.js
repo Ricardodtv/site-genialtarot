@@ -98,7 +98,7 @@ var FORA=/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|api)(\/|\.html|-sala|-pix|$)
 function ligacao(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return null;var l=e.target&&e.target.closest&&e.target.closest("a[href]");if(!l||l.hasAttribute("download")||l.target&&l.target!="_self")return null;var u;try{u=new URL(l.href)}catch(x){return null}return/^https?:$/.test(u.protocol)?u:null}
 function nossa(u){return u.origin==location.origin&&!FORA.test(u.pathname)&&!/\.(?!html$)[a-z0-9]{2,5}$/i.test(u.pathname)}
 /* 17/12 (ele): o botão da rádio no topo liga-a logo e abre a página dela na moldura; assim nem o «voltar» do telemóvel a cala */
-function paraRadio(u){return u.origin==location.origin&&/^\/radio(\.html)?$/.test(u.pathname)&&!/^\/radio(\.html)?$/.test(location.pathname)}
+function paraRadio(u){var d=/^\/discos-pedidos(\.html)?$/;return u.origin==location.origin&&(/^\/radio(\.html)?$/.test(u.pathname)&&!/^\/radio(\.html)?$/.test(location.pathname)||d.test(u.pathname)&&!d.test(location.pathname))}          /* 17/12 (ele): «Discos pedidos» também liga a rádio */
 function mesma(u){return u.origin==location.origin&&u.pathname==location.pathname&&u.search==location.search&&u.hash}
 if(PAI)addEventListener("click",function(e){var u=ligacao(e);if(!u)return;if(paraRadio(u)&&!PAI.ligada)PAI.troca("botao");if(nossa(u))return;e.preventDefault();if(u.origin==location.origin)window.parent.location.href=u.href;else window.open(u.href,"_blank","noopener")});
 else{var M=null,voltaY=0,voltaT="";
