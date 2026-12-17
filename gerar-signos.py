@@ -864,7 +864,7 @@ if os.path.exists("astro-tarot-extra-textos.py"):
   <section class="cartao" style="text-align:center"><div class="ligas">{"".join(f'<a href="/{x["slug"]}">{E(x["nome"])}</a>' for x in lista if x is not t)}<a href="/mapa-astral">O seu Mapa Astral</a><a href="/signos-do-zodiaco">Os 12 Signos</a></div></section>
 """
             pagina(t["slug"], t["titulo"], t["desc"], SITE + "/og-image.jpg", migalha, corpo)
-    grupo(AX["CASAS"], [("O significado", "significado"), ("Na sua vida", "na_vida"), ("Planetas nesta casa", "planetas"), ("O signo natural", "signo_natural")], [("Mapa Astral", "/mapa-astral")])
+    grupo(AX["CASAS"], [("O significado", "significado"), ("Na sua vida", "na_vida"), ("Planetas nesta casa", "planetas"), ("O signo natural", "signo_natural")], [("Mapa Astral", "/mapa-astral")], lambda t: t.get("extra", ""))
     grupo(AX["PLANETAS"], [("O que representa", "simbolo"), ("No mapa natal", "no_mapa"), ("O que rege", "rege"), ("O ciclo", "ciclo")], [("Mapa Astral", "/mapa-astral")])
     grupo(AX["ELEMENTOS"], [("A natureza", "natureza"), ("No amor", "amor"), ("Excesso e falta", "equilibrio")], [("Os 12 Signos", "/signos-do-zodiaco")], lambda t: '<h2>Os signos</h2><div class="ligas">' + sig_lig(t["signos"]) + "</div>")
     grupo(AX["MODALIDADES"], [("A natureza", "natureza"), ("Na sua vida", "na_vida")], [("Os 12 Signos", "/signos-do-zodiaco")], lambda t: '<h2>Os signos</h2><div class="ligas">' + sig_lig(t["signos"]) + "</div>")
