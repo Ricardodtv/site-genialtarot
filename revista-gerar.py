@@ -132,6 +132,17 @@ carta_h = ((f'<div class="verso"><a href="/{e(cm["pagina"])}"><img src="{e(cm["i
             (f'<p><a href="/{e(cm["pagina"])}">Tudo sobre {e(cm["carta"])} →</a></p>' if cm.get("pagina") else "") + (f'<p class="pergunta"><b>A pergunta para levar o mês inteiro</b>{e(cm["pergunta"])}</p>' if cm.get("pergunta") else "")
            if cm else f'<p class="chave">Revelada no directo de 1 de {NOME_MES}</p><p>No primeiro directo do mês, o Mestre Alberto tira a carta que dá o tom a {NOME_MES} para todos. A carta, a leitura e uma pergunta de <a href="/tarot-terapeutico">Tarot terapêutico</a> para levar o mês inteiro entram nesta página logo a seguir.</p><div class="verso"><img src="/cartas/verso-gt.webp" alt="O verso do baralho do Mestre Alberto: a carta do mês ainda por revelar" loading="lazy"></div>')
 video_h = f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{e(cm["video"])}" title="O vídeo do mês" allowfullscreen loading="lazy"></iframe></div>' if cm and cm.get("video") else ""
+# 17/12/2026 (ele: «coloca o lançamento da Rádio Genial na revista, em destaque na capa e com um artigo»): só na edição de dezembro de 2026, o mês em que nasceu
+RADIO = (ANO, MES) == (2026, 12)
+if RADIO:
+    pag("radio", "🎙️ Nasceu a Rádio Genial", '<a href="/radio"><img src="/radio-som/estudio.jpg" alt="O estúdio da Rádio Genial, com o microfone dourado e o letreiro no ar" loading="lazy" style="display:block;width:100%;max-height:15rem;object-fit:cover;object-position:center 12%;border-radius:10px;margin-bottom:.8rem"></a>'
+        '<p>A 16 de dezembro de 2026, o Genial Tarot ganhou voz própria. A <b>Rádio Genial</b> está no ar 24 horas por dia, de graça, aqui no site: não precisa de instalar nada, basta carregar no botão.</p>'
+        '<p>Cada signo tem a sua meia hora, com o horóscopo do dia e as mensagens do Mestre Alberto. Pelo meio há sonhos explicados, o Almanaque, conselhos, histórias para rir e pouca música.</p>'
+        '<p>Pode continuar a ler o site enquanto ouve: a rádio acompanha-o de página em página.</p><p style="text-align:center"><a class="cta" href="/radio">▶ Ouvir a Rádio Genial</a></p>')
+    pag("radio2", "🎙️ O que ouvir, e a que horas", '<ul class="ceu-mes">' + "".join(f"<li><b>{h}</b>{t}</li>" for h, t in [
+        ("7h · 11h · 15h · 19h · 23h", "Horóscopo completo dos 12 signos"), ("6h45 · 12h15 · 17h15", "Despertar o cérebro"), ("8h15 · 15h45 · 22h15", "Relaxamento profundo"),
+        ("De meia em meia hora", "Um signo novo, do Carneiro aos Peixes"), ("Das 3h às 5h", "Só música calma, para descansar")]) + '</ul>'
+        '<p>Está a ouvir? No cartão da rádio, na página principal, pode deixar o seu nome e dizer olá ao Mestre Alberto.</p><p class="fonte">Horas de Lisboa. A programação de hoje está sempre na <a href="/radio">página da rádio</a>.</p>', indice=False)
 pag("carta", "🃏 A carta do mês", carta_h + video_h)
 # 11/12/2026 (ele: «coloca a novela dentro da revista de dezembro … no site e destaca na capa»): as novelas do Tarot com
 # episódios neste mês. Lê o NOVELA de cada novelas/<slug>.html; o enredo só aparece quando o episódio já saiu (tem youtube),
@@ -183,7 +194,7 @@ pag("loja", "🛍️ Da loja", '<div class="cx lojas">' + "".join(f'<a class="lj
 pag("fim", "📩 Até ao próximo mês", f'<p>A revista do mês seguinte sai três dias antes de o mês acabar e vai-se completando ao longo do mês, com as notícias do céu e a carta do directo. As edições anteriores ficam todas guardadas.</p><p style="text-align:center"><a class="cta" href="/vip">Receber a revista no email</a></p><p style="text-align:center"><a class="cta azul" href="/consulta-de-tarot-online">Marcar uma consulta</a></p><p class="fonte">Genial Tarot · Mestre Alberto · Leituras simbólicas, não substituem aconselhamento profissional.</p>', indice=False)
 
 # --- a capa e o índice ---
-chamadas = [f"Novela do Tarot: {n[1]}" for n in NOVELAS_MES]   # 11/12 (ele): a novela em destaque na capa
+chamadas = (["Nasceu a Rádio Genial"] if RADIO else []) + [f"Novela do Tarot: {n[1]}" for n in NOVELAS_MES]   # 11/12 (ele): a novela em destaque na capa
 nova = next(((t, s) for t, f, s in luas if f == 0), None); cheia = next(((t, s) for t, f, s in luas if f == 2), None)
 if nova: chamadas.append(f"Lua Nova em {nomeS(nova[1])} a {nova[0]:%d/%m}")
 if cheia: chamadas.append(f"Lua Cheia em {nomeS(cheia[1])} a {cheia[0]:%d/%m}")
@@ -192,7 +203,7 @@ for t, c, d, s in estacoes:
 chamadas.append("O seu Mês Pessoal"); chamadas.append("Fazem anos: " + ", ".join(p[0] for p in fam[:3] if len(p[0]) < 20)[:60])
 capa = f"""<div class="capa-in"><div class="topo-capa"><span>N.º {EDICAO}</span><span>{mes_t} {ANO}</span><span>Grátis</span></div>
   <div class="sub-mast">a revista do Tarot, dos astros e dos números</div>
-  <span class="carimbo">A carta<br>do mês</span>
+  {'<a class="capa-radio" href="/radio"><img src="/radio-som/estudio-mini.jpg" alt="" width="960" height="640"><span><i></i>No ar · 24 horas</span></a>' if RADIO else '<span class="carimbo">A carta<br>do mês</span>'}
   <div class="meio-capa"><div class="chamadas-cx"><div class="manchete">{e(chamadas[0]) if chamadas else ""}</div><ul class="chamadas">{"".join(f"<li>{e(c)}</li>" for c in chamadas[1:])}</ul></div>
   <figure class="foto-arco"><img src="/revista-mestre.webp" alt="Mestre Alberto com a carta do Sol" width="540" height="720"><figcaption>Mestre Alberto</figcaption></figure></div>
   <div class="pe-capa"><b>Mestre Alberto</b> · genialtarot.com</div></div>"""
@@ -210,7 +221,7 @@ ld = {"@context": "https://schema.org", "@type": "Article", "headline": TITULO, 
       "datePublished": f"{ANO}-{MES:02d}-01", "dateModified": datetime.date.today().isoformat(), "mainEntityOfPage": URL}
 molde = open("eclipses-2027.html", encoding="utf-8").read()
 ESTILO = re.search(r"<style>.*?</style>", molde, re.S).group(0)
-FIM = molde[molde.index("<footer>"):]
+FIM = molde[molde.index("<!-- gt-casa:inicio -->" if "<!-- gt-casa:inicio -->" in molde else "<footer>"):]   # 17/12: o bloco da casa passou para antes do rodapé e perdia-se
 extra = open("revista.css", encoding="utf-8").read()
 pagina = f"""<!doctype html>
 <html lang="pt">
@@ -298,7 +309,7 @@ background:linear-gradient(135deg,#2a1245,#170830);border:1px solid #f2c96b99;bo
 .rv-casa span.t{{display:block;font-size:.92rem;color:#d9cbe9;line-height:1.4}}.rv-casa .rv-bt{{display:inline-block;margin-top:.6rem;padding:.55rem 1.1rem;border-radius:999px;font-weight:800;color:#2a1245;background:linear-gradient(135deg,#ffe2a0,#f2c96b 55%,#d9a441)}}
 .rv-casa .rv-ant{{display:block;text-align:right;margin-top:.4rem;font-size:.85rem;color:#d9cbe9}}.rv-casa .rv-ant a{{color:#d9cbe9}}</style>
 <a class="rv" href="/{s_}" target="_blank" rel="noopener"><span class="rv-capa" role="img" aria-label="Capa da Revista Genial"></span><span><small>📖 Revista do mês · N.º {(a_ - 2026) * 12 + m_ - 11}</small><b>Revista Genial · {MESES[m_ - 1].capitalize()} {a_}</b>
-<span class="t">As luas, o céu do mês, os 12 signos, o seu Mês Pessoal e a carta do Mestre. Folheie como uma revista.</span><span class="rv-bt">Ler a nossa revista mensal →</span></span></a>
+<span class="t">As luas, o céu do mês, os 12 signos, o seu Mês Pessoal e a carta do Mestre.{" Em destaque: nasceu a Rádio Genial." if (a_, m_) == (2026, 12) else ""} Folheie como uma revista.</span><span class="rv-bt">Ler a nossa revista mensal →</span></span></a>
 <span class="rv-ant"><a href="/carta-da-semana">✉️ A Carta da Semana</a> · <a href="/revista">Edições anteriores →</a></span></section><!-- revista-casa:fim -->"""
     ih = open("index.html", encoding="utf-8").read()
     novo = re.sub(r"<!-- revista-casa:inicio -->.*?<!-- revista-casa:fim -->", lambda _m: bloco, ih, count=1, flags=re.S)
