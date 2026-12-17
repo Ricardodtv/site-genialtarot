@@ -1164,6 +1164,11 @@ async function aniversariosNoHtml(url, env) {
 }
 
 // 16/12/2026 — Rádio Genial: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
+// 17/12/2026: a KV só aceita 1000 envios por dia; o que passar disso fica num Durable Object à parte (tabela arq, em pedaços de 1 MB)
+async function radioArquivo(env, k) {
+  if (!env.SALA) return null;
+  try { const q = await env.SALA.get(env.SALA.idFromName("radio-arquivo")).fetch(new Request("https://interno/__arq?k=" + encodeURIComponent(k))); return q.ok ? await q.arrayBuffer() : null; } catch (e) { return null; }
+}
 async function radioDia(request, url, env, ctx) {
   const ao = url.pathname.match(/^\/radio-dia\/direto\/([a-z0-9]{6,16})\/(\d{1,5})\.mp3$/);   // 17/12/2026 (ele): o Mestre EM DIRETO ao microfone, em pedaços de 3 s
   if (ao && env.SALA && request.method === "GET") {
@@ -1180,9 +1185,9 @@ async function radioDia(request, url, env, ctx) {
   let r = await caches.default.match(chave), b;
   if (r) b = await r.arrayBuffer();
   else {
-    if (fixo && fixo[1].startsWith("s2-")) b = await env.RADIO.get("som/" + fixo[1], { type: "arrayBuffer", cacheTtl: 3600 });   // 16/12: os sons da Rádio Genial vivem na KV (chave som/s2-…)
+    if (fixo && fixo[1].startsWith("s2-")) b = await env.RADIO.get("som/" + fixo[1], { type: "arrayBuffer", cacheTtl: 3600 }) || await radioArquivo(env, "som/" + fixo[1]);   // 16/12: os sons da Rádio Genial vivem na KV (chave som/s2-…)
     else if (fixo) { const q = await env.ASSETS.fetch(new Request(new URL("/radio-som/som/" + fixo[1], url), { method: "GET" })); b = q.ok && /audio/.test(q.headers.get("content-type") || "") ? await q.arrayBuffer() : null; }
-    else b = await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: json ? 60 : 300 });          // 16/12: a programação muda durante o dia, um minuto de espera chega
+    else b = (json ? await radioArquivo(env, m[1] + "/" + m[2]) : null) || await env.RADIO.get(m[1] + "/" + m[2], { type: "arrayBuffer", cacheTtl: json ? 60 : 300 });          // 16/12: a programação muda durante o dia, um minuto de espera chega
     if (!b) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
     ctx.waitUntil(caches.default.put(chave, new Response(b, { headers: { "Cache-Control": "public, max-age=" + (json ? 60 : 86400) } })));
   }
@@ -1334,6 +1339,14 @@ const PRINCIPAL = {
         if (env.SALA && d.apaga && /genialtarot\.com/.test(ref)) ctx.waitUntil(env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radiomsg", { method: "POST", body: JSON.stringify({ esquece: 1, sid: String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40) }) })).catch(() => {}));   // «Apagar o meu nome» leva também as mensagens
       } catch (e) { /* contar nunca pode estragar a rádio */ }
       return new Response(null, { status: 204 });
+    }
+    if (url.pathname === "/api/vivo/radio-arquivo") {   // 17/12/2026: segunda via dos sons e das grelhas, só com a chave
+      const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      if (!env.SALA || !env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false, erro: "chave" }, 403);
+      const k = url.searchParams.get("k") || "";
+      if (!/^(som\/s2-[\w-]+\.mp3|\d{4}-\d\d-\d\d\/grelha\.json)$/.test(k) || (request.method !== "PUT" && request.method !== "DELETE")) return J({ ok: false, erro: "dados" }, 400);
+      const b = request.method === "PUT" ? await request.arrayBuffer() : null; if (b && (b.byteLength < 100 || b.byteLength > 25e6)) return J({ ok: false, erro: "tamanho" }, 400);
+      return J(await (await env.SALA.get(env.SALA.idFromName("radio-arquivo")).fetch(new Request("https://interno/__arq?k=" + encodeURIComponent(k) + "&ate=" + (+url.searchParams.get("ate") || 0), { method: request.method, body: b }))).json());
     }
     // 17/12/2026 (ele): EM DIRETO. O cerebro manda o som do RØDE (com a chave); os leitores perguntam se há directo
     if (url.pathname === "/api/vivo/radio-direto") {
@@ -2657,6 +2670,21 @@ export class Sala extends DurableObject {
       }
       const quem = this.linhas("SELECT s, sid, ip, cidade, nome, vip FROM radio WHERE visto >= ? ORDER BY visto DESC LIMIT 500", Date.now() - 8 * 864e5);
       this.conta("GET /__radio"); return new Response(JSON.stringify({ quem }), { headers: { "Content-Type": "application/json" } });
+    }
+    if (new URL(request.url).pathname === "/__arq") {   // 17/12/2026: a segunda via da Rádio Genial
+      const q = new URL(request.url).searchParams, k = q.get("k"), J = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
+      this.sql.exec("CREATE TABLE IF NOT EXISTS arq (k TEXT, n INTEGER, b BLOB, ate INTEGER, PRIMARY KEY (k, n))");
+      if (request.method === "PUT") {
+        const b = await request.arrayBuffer(), ate = +q.get("ate") || 0;
+        this.ctx.storage.transactionSync(() => {
+          this.sql.exec("DELETE FROM arq WHERE k = ? OR (ate > 0 AND ate < ?)", k, Date.now() / 1000);
+          for (let n = 0; n * 1e6 < b.byteLength; n++) this.sql.exec("INSERT INTO arq (k, n, b, ate) VALUES (?,?,?,?)", k, n, b.slice(n * 1e6, (n + 1) * 1e6), ate);
+        });
+        return J({ ok: true, bytes: b.byteLength });
+      }
+      if (request.method === "DELETE") { this.sql.exec("DELETE FROM arq WHERE k = ?", k); return J({ ok: true }); }
+      const L = this.sql.exec("SELECT b FROM arq WHERE k = ? AND (ate = 0 OR ate > ?) ORDER BY n", k, Date.now() / 1000).toArray();
+      return L.length ? new Response(new Blob(L.map((x) => x.b))) : new Response("", { status: 404 });
     }
     if (new URL(request.url).pathname === "/__direto") {   // 17/12/2026: o directo do microfone; só em memória, os últimos 20 pedaços (1 minuto)
       const q = new URL(request.url).searchParams, id = q.get("id"), J = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
