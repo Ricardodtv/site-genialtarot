@@ -330,7 +330,7 @@ footer .assin { font-family: var(--font-display); font-size: 1rem; color: var(--
   <button id="btn-lancar" class="btn-lancar surgir">✦ Lançar as Cartas ✦<span class="tag-gratis">Grátis</span></button>
 </section>
 
-<button id="btn-som" class="btn-som desligado" aria-label="Ligar ou desligar o som de fundo" title="Som de fundo"><svg class="som-ico som-ico-on" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><svg class="som-ico som-ico-off" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button>
+<button type="button" id="audio-toggle" class="som-fix gtr-topo" style="top:11.5rem!important" aria-label="Ligar a Rádio Genial" title="Rádio Genial"><img class="radinho" src="/radio-som/radinho.webp" alt="" width="66" height="66"></button>
 <div id="guia-sintese" class="guia-sintese" hidden role="button" aria-label="Ir para a Síntese">
   <span class="guia-texto"><span class="guia-nome" id="guia-nome"></span> <span class="guia-imp">IMPORTANTE</span> — depois veja a <b>SÍNTESE</b></span>
   <span class="guia-seta">⬇</span>
@@ -805,100 +805,6 @@ async function registarTiragem(cartas, sintese) {
       } }),
     });
   } catch (e) { console.error("aviso falhou:", e); }
-}
-
-/* ===== Som de fundo (gerado — sem ficheiros; pad calmo e cabalístico) ===== */
-let somCtx = null, somMaster = null, somLigado = false, somTimer = null;
-const btnSom = document.getElementById("btn-som");
-
-function criarSom() {
-  somCtx = new (window.AudioContext || window.webkitAudioContext)();
-  somMaster = somCtx.createGain();
-  somMaster.gain.value = 0;
-  const filtro = somCtx.createBiquadFilter();
-  filtro.type = "lowpass"; filtro.frequency.value = 750; filtro.Q.value = 0.4;
-  somMaster.connect(filtro); filtro.connect(somCtx.destination);
-
-  // respiração lenta do filtro (como uma maré)
-  const lfo = somCtx.createOscillator(), lfoGain = somCtx.createGain();
-  lfo.frequency.value = 0.035; lfoGain.gain.value = 320;
-  lfo.connect(lfoGain); lfoGain.connect(filtro.frequency); lfo.start();
-
-  // bordão em Ré menor (Ré–Lá–Ré–Fá), duas vozes desafinadas por nota
-  [[73.42, "triangle", 0.16], [110.0, "sine", 0.12], [146.83, "sine", 0.1], [174.61, "sine", 0.07]].forEach(([f, tipo, vol]) => {
-    [0, 0.7].forEach(det => {
-      const o = somCtx.createOscillator(), g = somCtx.createGain();
-      o.type = tipo; o.frequency.value = f + det;
-      g.gain.value = vol / 2;
-      // ondulação suave e independente de cada voz
-      const l = somCtx.createOscillator(), lg = somCtx.createGain();
-      l.frequency.value = 0.05 + Math.random() * 0.06; lg.gain.value = vol / 5;
-      l.connect(lg); lg.connect(g.gain); l.start();
-      o.connect(g); g.connect(somMaster); o.start();
-    });
-  });
-
-  // eco para os sinos
-  const eco = somCtx.createDelay(1.2), ecoGain = somCtx.createGain();
-  eco.delayTime.value = 0.48; ecoGain.gain.value = 0.38;
-  eco.connect(ecoGain); ecoGain.connect(eco); ecoGain.connect(somMaster);
-  somCtx._eco = eco;
-}
-
-function sino() {
-  if (!somLigado || !somCtx) return;
-  const notas = [293.66, 349.23, 392.0, 440.0, 523.25, 587.33, 698.46, 880.0];
-  const f = notas[Math.floor(Math.random() * notas.length)];
-  const o = somCtx.createOscillator(), g = somCtx.createGain();
-  o.type = "sine"; o.frequency.value = f;
-  const t = somCtx.currentTime;
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.09, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 5);
-  o.connect(g); g.connect(somMaster); g.connect(somCtx._eco);
-  o.start(t); o.stop(t + 5.2);
-  somTimer = setTimeout(sino, 6000 + Math.random() * 8000);
-}
-
-function subirVolume() {
-  const t = somCtx.currentTime;
-  somMaster.gain.cancelScheduledValues(t);
-  somMaster.gain.setValueAtTime(somMaster.gain.value, t);
-  somMaster.gain.linearRampToValueAtTime(0.45, t + 4);
-  clearTimeout(somTimer); somTimer = setTimeout(sino, 1500);
-}
-function ligarSom() {
-  if (!somCtx) criarSom();
-  somLigado = true;
-  btnSom.classList.add("ligado"); btnSom.classList.remove("desligado");
-  if (somCtx.state === "suspended") {
-    somCtx.resume().then(() => { if (somLigado) subirVolume(); }).catch(() => {});
-  } else subirVolume();
-}
-function desligarSom() {
-  somLigado = false;
-  btnSom.classList.remove("ligado"); btnSom.classList.add("desligado");
-  clearTimeout(somTimer);
-  if (somCtx && somMaster) {
-    const t = somCtx.currentTime;
-    somMaster.gain.cancelScheduledValues(t);
-    somMaster.gain.setValueAtTime(somMaster.gain.value, t);
-    somMaster.gain.linearRampToValueAtTime(0, t + 0.8);
-  }
-}
-btnSom.addEventListener("click", (e) => { e.stopPropagation(); somLigado ? desligarSom() : ligarSom(); });
-
-// 30/10/2026, pedido dele: o som começa DESLIGADO. Só toca quando a pessoa carrega no botão
-// (o botão pulsa para convidar). Antes ligava-se sozinho ao primeiro toque ou scroll.
-somLigado = false;
-function tentarArranque() {
-  if (!somLigado) return;
-  if (!somCtx) criarSom();
-  if (somCtx.state === "suspended") {
-    somCtx.resume().then(() => { if (somLigado && somCtx.state === "running") subirVolume(); }).catch(() => {});
-  } else if (somMaster && somMaster.gain.value < 0.01) {
-    subirVolume();
-  }
 }
 
 </script>
