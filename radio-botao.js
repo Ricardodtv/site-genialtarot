@@ -14,30 +14,67 @@ function busca(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.jso
 function carrega(){var h=hoje();if(G&&DIA==h)return Promise.resolve();return busca("/radio-dia/"+h+"/grelha.json").catch(function(){if(G)return null;return busca(B+"grelha.json?v="+V)}).then(function(j){DIA=h;if(j){G=j.grelha;T=j.total;D0=j.d0||0}})}
 /* a emissão pode mudar a meio do dia: de 4 em 4 minutos vê se há programação nova e entra nela ao acabar a peça que está a dar */
 var NV=null;function troca_g(){if(!NV)return false;var j=NV;NV=null;if(j.dia!=hoje())return false;G=j.grelha;T=j.total;D0=j.d0||0;DIA=j.dia;pre=null;return true}
-setInterval(function(){var h=hoje();if(!G||DIA!=h||(document.hidden&&!on))return;fetch("/radio-dia/"+h+"/grelha.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.dia==h&&JSON.stringify(j.grelha)!=JSON.stringify(G)){NV=j;if(!on){troca_g();avisa()}}}).catch(function(){})},window.GTR_T||240000);
+setInterval(function(){var h=hoje();if(!G||DIA!=h||(document.hidden&&!on))return;fetch("/radio-dia/"+h+"/grelha.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.dia==h&&JSON.stringify(j.grelha)!=JSON.stringify(C&&C.g&&C.g.dia==h?C.g.G:G)){NV=j;if(!on){troca_g();avisa()}}}).catch(function(){})},window.GTR_T||240000);
 function som(x){return x.u||"/radio-dia/som/"+x.f}
 function segue(){if(troca_g()){var z=agora();if(G[z.i].d-z.p<12)poe((z.i+1)%G.length,0);else poe(z.i,z.p>4?z.p:0);return}if(DIA==hoje()){var k=(i+1)%G.length,n=agora();if(G[k].tipo=="musica"){if(n.i==k&&n.p>1.5){poe(k,n.p);return}}var at=atraso(k);if(at>90||at<-90){poe(n.i,n.p);return}if(G[k].tipo=="sinal"){if(at<-.08&&at>-4){setTimeout(function(){if(on)poe(k,0)},-at*1000);return}if(at>.3){poe(k,Math.min(at,5));return}}poe(k,0);return}carrega().then(function(){if(on){var n=agora();poe(n.i,0)}}).catch(function(){poe((i+1)%G.length,0)})}
 function quando(s){if(!G)return 0;var n=agora(),e=-n.p;for(var k=0;k<G.length;k++){var x=G[(n.i+k)%G.length];if(x.tipo=="hor"&&x.si===s)return Date.now()+Math.max(0,e)*1000;e+=x.d}return 0}
 /* segundos que o ouvinte leva de atraso em relação à emissão, ao começar a peça k */
 function atraso(k){var n=agora(),a=n.p,j;for(j=0;j<n.i;j++)a+=G[j].d;for(j=0;j<k;j++)a-=G[j].d;return a>T/2?a-T:a<-T/2?a+T:a}
-function agora(){var p=(Date.now()/1000-D0)%T,k=0;while(k<G.length-1&&p>=G[k].d){p-=G[k].d;k++}return{i:k,p:p}}
+function agora(){var p=((Date.now()/1000-D0)%T+T)%T,k=0;while(k<G.length-1&&p>=G[k].d){p-=G[k].d;k++}return{i:k,p:p}}
 function media(){if(!("mediaSession" in navigator)||!G||!G[i])return;var x=G[i];
  navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.tipo=="voz"?"Mestre Alberto":x.tipo=="musica"?"Música Genial Tarot":"Rádio Genial",album:"Rádio Genial",artwork:[{src:"/mestre-avatar@2x.jpg",sizes:"512x512",type:"image/jpeg"}]});
  try{navigator.mediaSession.setActionHandler("play",liga);navigator.mediaSession.setActionHandler("pause",para)}catch(e){}}
+/* 17/12/2026 (ele: «ao fim de 2 minutos noutros programas a rádio para»): som contínuo. Os ficheiros entram em fila num só som, que nunca acaba; com o leitor antigo, cada troca de ficheiro em segundo plano deixava o telemóvel calar a página. Sem esta função no navegador, fica o leitor antigo. */
+var MS=null;try{MS=[window.MediaSource,window.ManagedMediaSource].filter(function(M){return M&&M.isTypeSupported&&M.isTypeSupported("audio/mpeg")})[0]||null}catch(e){}
+var C=null,FRENTE=240,BS=16000;          /* C: a fila em curso; 240 s de avanço; 128 kbps = 16 000 bytes por segundo */
+function ahead(c){try{var b=c.sb.buffered;return b.length?Math.max(0,b.end(b.length-1)-a.currentTime):0}catch(e){return 0}}
+function fimb(c){try{var b=c.sb.buffered;return b.length?b.end(b.length-1):0}catch(e){return 0}}
+function onde(g,t){var p=((t-g.D0)%g.T+g.T)%g.T,k=0;while(k<g.G.length-1&&p>=g.G[k].d){p-=g.G[k].d;k++}return{i:k,p:p}}
+function quadro(u,o){for(;o<u.length-420;o++)if(u[o]==255&&(u[o+1]&224)==224&&(u[o+2]>>4)==9){var n=417+((u[o+2]>>1)&1);if(u[o+n]==255&&(u[o+n+1]&224)==224)return o}return 0}
+function dia1(x){return new Date(Date.parse(x+"T12:00:00Z")+864e5).toISOString().slice(0,10)}
+function desliga(){var c=C;C=null;if(c){clearInterval(c.rel);try{URL.revokeObjectURL(c.url)}catch(e){}}}
+function corrente(){desliga();var c=C={ms:new MS(),fila:[],g:null,k:-1,buf:null,o:0,oc:false,t0:Date.now(),tocou:false,erros:0};i=-1;
+ if(window.ManagedMediaSource&&MS===window.ManagedMediaSource)a.disableRemotePlayback=true;
+ c.url=URL.createObjectURL(c.ms);a.src=c.url;
+ c.ms.addEventListener("sourceopen",function(){if(C!==c||c.sb)return;try{c.sb=c.ms.addSourceBuffer("audio/mpeg");c.sb.mode="sequence"}catch(e){return antigo(c)}c.sb.addEventListener("updateend",function(){c.oc=false;bombeia(c)});bombeia(c)});
+ var q=a.play();if(q)q.catch(function(e){if(C===c&&e&&e.name=="NotAllowedError"){desliga();on=false;avisa()}});
+ c.rel=setInterval(function(){if(C!==c)return;if(!c.tocou&&Date.now()-c.t0>15000)return antigo(c);bombeia(c);marca(c)},1000);avisa()}
+/* o navegador não aguentou o som contínuo: volta ao leitor antigo */
+function antigo(c){if(C!==c)return;desliga();MS=null;if(!on)return;carrega().then(function(){if(on){var n=agora();poe(n.i,n.p)}}).catch(function(){on=false;R.falha=true;avisa()})}
+function marca(c){var t=a.currentTime+.05,f=null;while(c.fila.length>1&&c.fila[1].t<=t)c.fila.shift();f=c.fila[0];if(!f||f.t>t||f===c.at)return;c.at=f;if(f.g.G!==G){G=f.g.G;T=f.g.T;D0=f.g.D0;DIA=f.g.dia}i=f.k;media();avisa()}
+/* a peça seguinte: a da hora a que vai ouvir-se, para a emissão não se desencontrar */
+function proxima(c){var t=Date.now()/1000+ahead(c);
+ if(!c.g){if(DIA!=hoje())return carrega().then(function(){c.g={G:G,T:T,D0:D0,dia:DIA};return proxima(c)});c.g={G:G,T:T,D0:D0,dia:DIA}}
+ if(NV){var j=NV;NV=null;if(j.dia==c.g.dia){c.g={G:j.grelha,T:j.total,D0:j.d0||0,dia:j.dia};c.k=-1}}
+ var g=c.g,n,k,at=0;
+ if(c.k<0){n=onde(g,t);k=n.i;if(c.fila.length&&g.G[k].d-n.p<12&&k+1<g.G.length)return{k:k+1,p:0};return{k:k,p:c.fila.length&&n.p<4?0:n.p}}
+ k=c.k+1;
+ if(k>=g.G.length){if(!g.D0)return{k:0,p:0};var h=dia1(g.dia);return busca("/radio-dia/"+h+"/grelha.json").then(function(j){c.g={G:j.grelha,T:j.total,D0:j.d0||0,dia:h};c.k=-1;return proxima(c)},function(){return{k:0,p:0}})}
+ if(g.D0){for(var q=0,s=0;q<k;q++)s+=g.G[q].d;at=t-g.D0-s;if(at>90||at<-90){n=onde(g,t);return{k:n.i,p:n.p}}}
+ var x=g.G[k];if(x.tipo=="musica"&&at>1.5&&at<x.d-5)return{k:k,p:at};if(x.tipo=="sinal"&&at>.3)return{k:k,p:Math.min(at,5)};return{k:k,p:0}}
+function bombeia(c){if(C!==c||!c.sb||c.oc||c.ms.readyState!="open"||c.sb.updating)return;
+ if(a.currentTime>90&&c.sb.buffered.length&&c.sb.buffered.start(0)<a.currentTime-60){c.oc=true;try{c.sb.remove(0,a.currentTime-20)}catch(e){c.oc=false}return}
+ if(ahead(c)>FRENTE)return;c.oc=true;
+ if(c.buf&&c.o<c.buf.length){var z=Math.min(c.buf.length,c.o+262144);try{c.sb.appendBuffer(c.buf.subarray(c.o,z));c.o=z}catch(e){c.oc=false;if(e.name!="QuotaExceededError")antigo(c)}return}
+ var P;Promise.resolve().then(function(){return proxima(c)}).then(function(n){P=n;return fetch(som(c.g.G[n.k]))}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){if(C!==c)return;var u=new Uint8Array(b),o=0;
+  if(u[0]==73&&u[1]==68&&u[2]==51)o=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9]);o=quadro(u,P.p>.25?Math.min(o+Math.floor(P.p*BS),Math.max(o,u.length-BS)):o);
+  c.buf=u;c.o=o;c.k=P.k;c.erros=0;c.fila.push({k:P.k,p:P.p,t:fimb(c),g:c.g});c.oc=false;bombeia(c)
+ }).catch(function(){if(C!==c)return;if(P&&++c.erros%4==0)c.k=P.k;          /* quatro falhas seguidas: salta essa peça */
+  if(!c.tocou&&c.erros>=3||!P&&!c.tocou&&!G){desliga();on=false;R.falha=true;avisa();return}setTimeout(function(){c.oc=false;bombeia(c)},Math.min(8000,700*(c.erros||1)))})}
 function poe(k,p){i=k;pre=null;a.src=som(G[k]);if(p>.25)a.addEventListener("loadedmetadata",function(){try{a.currentTime=Math.min(p,Math.max(0,a.duration-.5))}catch(e){}},{once:true});
  var q=a.play();if(q)q.then(function(){err=0}).catch(function(e){if(e&&e.name=="NotAllowedError"){on=false;avisa()}});media();avisa()}
-function liga(){on=true;cala();avisa();if(G){var n=agora();poe(n.i,n.p);return}
+function liga(){on=true;R.falha=false;cala();avisa();if(MS){corrente();return}if(G){var n=agora();poe(n.i,n.p);return}
  return carrega().then(function(){if(!on)return;var n=agora();poe(n.i,n.p)}).catch(function(){on=false;R.falha=true;avisa()})}
-function para(){on=false;a.pause();try{sessionStorage.removeItem("gtradio")}catch(e){}avisa()}
-a.addEventListener("ended",function(){if(on)segue()});
-a.addEventListener("timeupdate",function(){if(!pre&&G&&a.duration-a.currentTime<9){pre=new Audio();pre.preload="auto";pre.src=som(G[(i+1)%G.length])}});
-a.addEventListener("playing",function(){R.falha=false;try{sessionStorage.setItem("gtradio","1")}catch(e){}});
-a.addEventListener("error",function(){if(!on)return;if(++err<4)setTimeout(function(){if(on)segue()},800);else{on=false;R.falha=true;avisa()}});
+function para(){on=false;desliga();a.pause();try{sessionStorage.removeItem("gtradio")}catch(e){}avisa()}
+a.addEventListener("ended",function(){if(on&&!C)segue()});
+a.addEventListener("timeupdate",function(){if(C){marca(C);bombeia(C);return}if(!pre&&G&&a.duration-a.currentTime<9){pre=new Audio();pre.preload="auto";pre.src=som(G[(i+1)%G.length])}});
+a.addEventListener("playing",function(){R.falha=false;if(C)C.tocou=true;try{sessionStorage.setItem("gtradio","1")}catch(e){}});
+a.addEventListener("error",function(){if(!on)return;if(C)return C.tocou&&Date.now()-C.t0>60000?corrente():antigo(C);if(++err<4)setTimeout(function(){if(on)segue()},800);else{on=false;R.falha=true;avisa()}});
 var R=window.GTRadio={liga:liga,para:para,troca:function(){on?para():liga()},ouve:function(f){ouv.push(f);f(R)},carrega:carrega,agora:agora,quando:quando,get grelha(){return G},som:a,falha:false,
- get ligada(){return on},get faixa(){return G&&G[on?i:agora().i]},get seguinte(){return G&&G[((on?i:agora().i)+1)%G.length]}};
+ get ligada(){return on},get pos(){return C?(C.at?Math.max(0,a.currentTime-C.at.t+C.at.p):0):a.currentTime},get faixa(){return G&&G[on&&i>=0?i:agora().i]},get seguinte(){return G&&G[((on&&i>=0?i:agora().i)+1)%G.length]}};
 /* as próximas horas: signos que se seguem e momentos especiais, pela ordem da hora (cartão da página principal) */
 var ES={"s2-rn0.mp3":["🌙","Música para relaxar"],"s2-rn0T.mp3":["🌙","Música para relaxar"],"s2-relax730.mp3":["🎧","Relaxamento profundo"],"s2-despertar.mp3":["🧠","Despertar o cérebro"],"s2-feast.mp3":["🎉","A hora surpresa"],"s2-superar.mp3":["💪","Superar"],"s2-es0.mp3":["⭐","A energia dos signos em estrelas"],"s2-rc0.mp3":["♈","Horóscopo completo dos 12 signos"]},SG="Carneiro,Touro,Gémeos,Caranguejo,Leão,Virgem,Balança,Escorpião,Sagitário,Capricórnio,Aquário,Peixes".split(",");
-function proximas(ms,me){if(!G)return[];var n=agora(),e=-n.p,s=0,q=0,v={},L=[];for(var k=0;k<G.length&&(s<ms||q<me);k++){var x=G[(n.i+k)%G.length],w=ES[x.f];if(k&&x.tipo=="hor"&&s<ms){s++;L.push([Date.now()+e*1000,"",SG[x.si],x.si])}else if(w&&q<me&&!v[x.f]&&!(n.i+k>=G.length&&/feast|superar/.test(x.f))){v[x.f]=1;q++;L.push([k?Date.now()+e*1000:0,w[0],w[1]])}e+=x.d}return L}
+function proximas(ms,me){if(!G)return[];var n=agora(),e=-n.p,s=0,q=0,v={},L=[];for(var k=0;k<G.length&&(s<ms||q<me);k++){var x=G[(n.i+k)%G.length],w=ES[x.f]||(/^s2-anu-/.test(x.f)?["📅","O Anuário de hoje"]:0);if(k&&x.tipo=="hor"&&s<ms){s++;L.push([Date.now()+e*1000,"",SG[x.si],x.si])}else if(w&&q<me&&!v[x.f]&&!(n.i+k>=G.length&&/feast|superar/.test(x.f))){v[x.f]=1;q++;L.push([k?Date.now()+e*1000:0,w[0],w[1]])}e+=x.d}return L}
 /* ---- botão ---- */
 if(!document.getElementById("radio-pagina")){
 var c=document.createElement("style");c.textContent=`
