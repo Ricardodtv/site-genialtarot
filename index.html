@@ -1158,14 +1158,6 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
       <a class="caminho" href="/horoscopo-do-dia"><img class="caminho-img" src="/horoscopo-do-dia-portal.jpg" alt="O horóscopo de hoje ao nascer do sol" width="240" height="240" decoding="async"/><span><b>Quero saber do meu signo</b><small>O horóscopo de hoje</small></span></a>
       <a class="caminho mestre" href="#marcacao"><img class="caminho-img" src="/caminho-mestre.webp" alt="Mestre Alberto" width="240" height="240" decoding="async"/><span><b>Quero falar com o Mestre</b><small>Marcar uma consulta</small></span></a>
     </nav>
-    <!-- 💛 17/12/2026 (pedido dele): as duas frases dele em destaque. A saudação acompanha a hora de quem visita. -->
-    <a class="fr-gt animate-fade-up" href="#marcacao">
-      <span class="fr-ola"><span id="fr-hora">Bom dia</span>, meu querido Jardim de Almas!</span>
-      <span class="fr-cor">«Para uma conversa com o coração aberto, consulte o Mestre Alberto.»</span>
-      <img src="/assinatura-mestre-480.png" alt="Assinatura do Mestre Alberto" width="480" height="109" decoding="async"/>
-      <span class="fr-btn">Marcar a minha consulta</span>
-    </a>
-    <script>(function(){var h=new Date().getHours(),e=document.getElementById("fr-hora");if(e)e.textContent=h>=5&&h<12?"Bom dia":h>=12&&h<20?"Boa tarde":"Boa noite"})()</script>
     <!-- ✨ 15/11/2026 (pedido dele: «colocar isso na primeira página sempre»): a porta para O Meu Dia. Quem já escolheu o signo
          vê o nome dele, se a carta de hoje está por virar e os dias seguidos (localStorage «gt_meudia», escrito em /o-meu-dia). -->
     <a class="meudia animate-fade-up" id="meudia" href="/o-meu-dia">
@@ -2022,6 +2014,16 @@ background:linear-gradient(135deg,#2a1245,#170830);border:1px solid #f2c96b99;bo
     </div>
   </div>
 </section>
+<section class="section" style="padding-top:0"><div class="container">
+    <!-- 💛 17/12/2026 (pedido dele): as duas frases dele em destaque, no fundo da página (17/12, 18:15). A saudação acompanha a hora de quem visita. -->
+    <a class="fr-gt animate-fade-up" href="#marcacao">
+      <span class="fr-ola"><span id="fr-hora">Bom dia</span>, meu querido Jardim de Almas!</span>
+      <span class="fr-cor">«Para uma conversa com o coração aberto, consulte o Mestre Alberto.»</span>
+      <img src="/assinatura-mestre-480.png" alt="Assinatura do Mestre Alberto" width="480" height="109" decoding="async"/>
+      <span class="fr-btn">Marcar a minha consulta</span>
+    </a>
+    <script>(function(){var h=new Date().getHours(),e=document.getElementById("fr-hora");if(e)e.textContent=h>=5&&h<12?"Bom dia":h>=12&&h<20?"Boa tarde":"Boa noite"})()</script>
+</div></section>
 </main>
 
 <!-- ===== Footer ===== -->
