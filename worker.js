@@ -1324,8 +1324,31 @@ const PRINCIPAL = {
         if (env.SALA && sessao && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa" && (d.q || d.nome || d.apaga))
           ctx.waitUntil(env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radio", { method: "POST", body: JSON.stringify({ s: sessao, sid: String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40),
             ip: request.headers.get("CF-Connecting-IP") || "", cidade: (request.cf && request.cf.city) || "", nome: String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 40), vip: d.vip ? 1 : 0, apaga: d.apaga ? 1 : 0 }) })).catch(() => {}));
+        if (env.SALA && d.apaga && /genialtarot\.com/.test(ref)) ctx.waitUntil(env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radiomsg", { method: "POST", body: JSON.stringify({ esquece: 1, sid: String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40) }) })).catch(() => {}));   // «Apagar o meu nome» leva também as mensagens
       } catch (e) { /* contar nunca pode estragar a rádio */ }
       return new Response(null, { status: 204 });
+    }
+    // 17/12/2026 (ele): Hora das Mensagens / Pedidos ao Universo. A pessoa deixa o primeiro nome e um pedido; só vai para o ar o que o Mestre aprovar no HA
+    if (url.pathname === "/api/vivo/radio-msg") {
+      const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      if (!env.SALA) return J({ ok: false, erro: "agora" }, 503);
+      const sala = (b) => env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radiomsg", b ? { method: "POST", body: JSON.stringify(b) } : undefined));
+      if (request.headers.get("X-Chave")) {
+        if (!env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false, erro: "chave" }, 403);
+        if (request.method !== "POST") return J(await (await sala()).json());
+        const d = await request.json().catch(() => ({})), id = Math.round(Number(d.apaga) || 0);
+        return id > 0 ? J(await (await sala({ apaga: id })).json()) : J({ ok: false }, 400);
+      }
+      const ua = request.headers.get("user-agent") || "", org = request.headers.get("origin") || "";
+      if (request.method !== "POST" || !/^https:\/\/(www\.)?genialtarot\.com$/.test(org) || quemE(ua, request.cf) !== "pessoa") return J({ ok: false, erro: "agora" }, 403);
+      const cru = await request.text(); if (cru.length > 3000) return J({ ok: false, erro: "longa" }, 413);
+      let d; try { d = JSON.parse(cru); } catch (e) { return J({ ok: false, erro: "agora" }, 400); }
+      const sid = String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40);
+      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 40), texto = String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+      if (d.site) return J({ ok: true });   // armadilha para robôs: o campo escondido veio preenchido
+      if (nome.length < 2 || texto.length < 8) return J({ ok: false, erro: "curta" }, 400);
+      if (/https?:|www\.|\.com\b/i.test(texto)) return J({ ok: false, erro: "ligacao" }, 400);
+      return J(await (await sala({ sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: d.tipo === "mestre" ? "mestre" : "universo", texto })).json());
     }
     if (url.pathname === "/api/vivo/radio-ouvintes") {
       const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -2536,7 +2559,7 @@ function copiaDO(o, request) {
   const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   if (!o.env || !o.env.STATS_KEY || request.headers.get("X-Chave") !== o.env.STATS_KEY) return new Response('{"ok":false}', { status: 403, headers: h });
   const u = new URL(request.url), sql = o.ctx.storage.sql;
-  const tabelas = sql.exec("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'").toArray();
+  const tabelas = sql.exec("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT IN ('radio','radiomsg')").toArray();   // 17/12: nomes, IP e mensagens de quem ouve a rádio não vão para a cópia diária
   const t = u.searchParams.get("tabela");
   if (!t) return new Response(JSON.stringify({ ok: true, tabelas }), { headers: h });
   if (!tabelas.some((x) => x.name === t)) return new Response('{"ok":false,"erro":"tabela"}', { status: 404, headers: h });
@@ -2575,6 +2598,7 @@ export class Sala extends DurableObject {
     // e cada visitante novo fazia um COUNT(*) à tabela toda. Índices + contagem guardada em memória.
     this.sql.exec("CREATE TABLE IF NOT EXISTS radio (s TEXT PRIMARY KEY, sid TEXT, ip TEXT, cidade TEXT, nome TEXT, vip INTEGER, visto INTEGER)");   // 17/12/2026 (ele): quem ouve a rádio
     this.sql.exec("CREATE INDEX IF NOT EXISTS radio_visto ON radio(visto)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS radiomsg (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, sid TEXT, ip TEXT, pais TEXT, nome TEXT, tipo TEXT, texto TEXT)");   // 17/12/2026 (ele): Hora das Mensagens
     this.sql.exec("CREATE INDEX IF NOT EXISTS vis_visto ON vis(visto)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS chat_sid ON chat(sid)");
     // 24/11 (ele: «corrige a sala»): a limpeza apagava o chat antigo por «quando» sem índice (lia a tabela toda a cada acordar)
@@ -2613,6 +2637,17 @@ export class Sala extends DurableObject {
       const quem = this.linhas("SELECT s, sid, ip, cidade, nome, vip FROM radio WHERE visto >= ? ORDER BY visto DESC LIMIT 500", Date.now() - 8 * 864e5);
       this.conta("GET /__radio"); return new Response(JSON.stringify({ quem }), { headers: { "Content-Type": "application/json" } });
     }
+    if (new URL(request.url).pathname === "/__radiomsg") {   // 17/12/2026: Hora das Mensagens, só por dentro do worker
+      const J = (o) => { this.conta(request.method + " /__radiomsg"); return new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } }); };
+      if (request.method !== "POST") return J({ ok: true, msgs: this.linhas("SELECT id, t, pais, nome, tipo, texto FROM radiomsg ORDER BY id DESC LIMIT 300") });
+      const d = await request.json(), t = Date.now();
+      if (d.apaga) { this.sql.exec("DELETE FROM radiomsg WHERE id=?", d.apaga); return J({ ok: true }); }
+      if (d.esquece) { if (d.sid) this.sql.exec("DELETE FROM radiomsg WHERE sid=?", d.sid); return J({ ok: true }); }
+      const L = this.linhas("SELECT sid, ip FROM radiomsg WHERE t > ?", t - 864e5);
+      if (L.length >= 80 || L.filter((x) => (d.sid && x.sid === d.sid) || (d.ip && x.ip === d.ip)).length >= 2) return J({ ok: false, erro: "limite" });
+      this.sql.exec("INSERT INTO radiomsg (t, sid, ip, pais, nome, tipo, texto) VALUES (?,?,?,?,?,?,?)", t, d.sid, d.ip, d.pais, d.nome, d.tipo, d.texto);
+      return J({ ok: true });
+    }
     const u = new URL(request.url);
     const chave = request.method + " " + u.pathname + (u.pathname === "/api/vivo/painel" ? "?dias=" + (u.searchParams.get("dias") || "1") : "");
     this.cur = [];
@@ -2634,6 +2669,7 @@ export class Sala extends DurableObject {
     this.conta("_antes-limpeza");   // 23/11: o que o pedido leu até aqui fica à parte, para a limpeza contar sozinha
     const del = this.sql.exec("DELETE FROM vis WHERE visto < ?", agora - 30 * 864e5); del.toArray(); const apagadas = del.rowsWritten;   // 01/11 (ele): histórico de 30 dias (era 24 h); a regra dos 30 dias
     this.sql.exec("DELETE FROM chat WHERE quando < ?", agora - 30 * 864e5);
+    this.sql.exec("DELETE FROM radiomsg WHERE t < ?", agora - 30 * 864e5);
     this.sql.exec("DELETE FROM radio WHERE visto < ?", agora - 30 * 864e5);   // 17/12: IP e nome de quem ouviu a rádio, 30 dias como o resto
     // 20/11 (ele: «não está a contabilizar as visitas»): a sala esgotava TODOS os dias o limite grátis de 5 milhões de linhas
     // lidas e o «ao vivo» parava. O COUNT(*) de 10 em 10 min lia a tabela inteira (dezenas de milhares de linhas, a crescer
