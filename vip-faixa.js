@@ -59,6 +59,7 @@ html.vip-on .som-fix,html.vip-on .btn-som,html.vip-on .backlink{top:calc(1rem + 
   if (document.body) pôr(); else document.addEventListener("DOMContentLoaded", pôr);
 })();
 
+/* 17/12/2026 (pedido dele): etiqueta nova, imagem feita no Fold (/etiqueta-loja.webp), com o mesmo balanço. */
 /* 01/11/2026 (pedido dele): a etiqueta «Loja Online». 3.ª versão: AO ALTO, na vertical, colada à borda direita, em cima
    (por baixo da faixa VIP e do botão do som) — estreita, para não invadir a página. Etiqueta de preço com furo e fio,
    rosa→roxo e dourado, a bater como um coração e a balançar do furo. Leva à Loja. Aparece a toda a gente (VIP incluídos),
@@ -69,38 +70,26 @@ html.vip-on .som-fix,html.vip-on .btn-som,html.vip-on .backlink{top:calc(1rem + 
   const css = `
 #loja-etq{position:fixed;right:0;top:calc(1rem + 3.9rem);z-index:9998;display:block;text-decoration:none;cursor:pointer;
   transform-origin:50% 0;animation:lojaBateV 2.2s ease-in-out infinite;
-  filter:drop-shadow(-3px 4px 0 rgba(70,20,90,.85)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(255,200,90,.45))}
 html.vip-on #loja-etq{top:calc(1rem + 54px + 3.9rem)}
-#loja-etq .lc{position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:1.75rem .5rem .85rem;
-  font:800 14px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:.06em;
-  background:linear-gradient(180deg,#ff7ac3 0%,#c43c9b 35%,#7a2bb0 75%,#4b1475 100%);
-  clip-path:polygon(0 15px,50% 0,100% 15px,100% 100%,0 100%);border-radius:0 0 0 6px}
-#loja-etq .lc::before{content:"";position:absolute;inset:3px 3px 3px 3px;clip-path:polygon(0 13px,50% 0,100% 13px,100% 100%,0 100%);
-  border:1.5px dashed rgba(255,226,140,.85);border-top:0;pointer-events:none}
-#loja-etq .lf{position:absolute;top:11px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2a0b40;
-  box-shadow:0 0 0 2px #ffd978,inset 0 1px 2px rgba(0,0,0,.7)}
-#loja-etq .lfio{position:absolute;top:-14px;left:50%;width:2px;height:28px;margin-left:-1px;background:linear-gradient(0deg,#ffd978,transparent);border-radius:2px}
-#loja-etq .lt{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}
-#loja-etq b{color:#ffe28c;text-shadow:0 1px 0 rgba(80,10,60,.6)}
-#loja-etq .le{font-size:18px;display:inline-block;animation:lojaSaco 2.2s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,220,140,.8))}
-#loja-etq .lb{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 60%);
-  background-size:100% 260%;animation:lojaBrilhoV 3.4s ease-in-out infinite}
+#loja-etq .lc{position:relative;display:block;width:58px;height:232px;background:url(/etiqueta-loja.webp) center/100% 100% no-repeat}
+#loja-etq .lt{position:absolute;left:0;right:0;top:32%;height:43%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;white-space:nowrap;
+  font:800 15px/58px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #000,0 0 8px #ff7ac3}
+#loja-etq b{color:#ffe28c;margin-bottom:.3em}
+#loja-etq .lb{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 38%,rgba(255,255,255,.35) 48%,transparent 58%);
+  background-size:100% 260%;-webkit-mask:url(/etiqueta-loja.webp) center/100% 100% no-repeat;mask:url(/etiqueta-loja.webp) center/100% 100% no-repeat;animation:lojaBrilhoV 3.4s ease-in-out infinite}
 #loja-etq .lv{position:absolute;color:#ffe9a8;font-size:11px;pointer-events:none;animation:lojaEstrela 2.2s ease-in-out infinite;text-shadow:0 0 6px #ffd978}
-#loja-etq .lo{position:absolute;inset:6px -4px -5px -5px;border-radius:8px 0 0 8px;pointer-events:none;box-shadow:0 0 0 0 rgba(255,122,195,.7);animation:lojaOnda 2.2s ease-out infinite}
 #loja-etq:hover{animation-play-state:paused}
 @keyframes lojaBateV{0%,100%{transform:rotate(0) scale(1)}12%{transform:rotate(-4deg) scale(1.1)}24%{transform:rotate(2deg) scale(1.02)}
   36%{transform:rotate(-3deg) scale(1.08)}55%{transform:rotate(1deg) scale(1)}75%{transform:rotate(-1deg)}}
-@keyframes lojaOnda{0%,8%{box-shadow:0 0 0 0 rgba(255,122,195,.75)}60%,100%{box-shadow:0 0 0 14px rgba(255,122,195,0)}}
-@keyframes lojaSaco{0%,100%{transform:rotate(-10deg)}12%,36%{transform:rotate(12deg) scale(1.15)}}
 @keyframes lojaBrilhoV{0%{background-position:0 160%}55%,100%{background-position:0 -110%}}
 @keyframes lojaEstrela{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}}
-@media (max-width:520px){#loja-etq .lc{font-size:12.5px;padding:1.6rem .42rem .75rem}#loja-etq .le{font-size:16px}}
-@media (prefers-reduced-motion:reduce){#loja-etq,#loja-etq .le,#loja-etq .lb,#loja-etq .lv,#loja-etq .lo{animation:none}}`;
+@media (max-width:520px){#loja-etq .lc{width:46px;height:184px}#loja-etq .lt{font-size:13.5px;line-height:46px;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){#loja-etq,#loja-etq .lb,#loja-etq .lv{animation:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   const a = document.createElement("a");
   a.id = "loja-etq"; a.href = "/ir-loja";   /* 12/11/2026 (ele): a loja do país de quem visita — o worker escolhe */ a.setAttribute("aria-label", "Loja Online");
-  a.innerHTML = '<span class="lo" aria-hidden="true"></span><span class="lfio" aria-hidden="true"></span>' +
-    '<span class="lc"><span class="lf" aria-hidden="true"></span><span class="le" aria-hidden="true">🛍️</span><span class="lt"><b>Loja</b> Online</span><span class="lb" aria-hidden="true"></span></span>' +
+  a.innerHTML = '<span class="lc"><span class="lt"><b>Loja</b> Online</span><span class="lb" aria-hidden="true"></span></span>' +
     [[-70, 18, 0], [-55, 70, .9], [-80, 95, 1.6]].map(([x, y, d]) => `<span class="lv" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</span>`).join("");
   const pôr = () => document.body.appendChild(a);
   if (document.body) pôr(); else document.addEventListener("DOMContentLoaded", pôr);
