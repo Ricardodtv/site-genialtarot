@@ -1382,7 +1382,7 @@ const PRINCIPAL = {
       if (d.site) return J({ ok: true });   // armadilha para robôs: o campo escondido veio preenchido
       if (nome.length < 2 || texto.length < 8) return J({ ok: false, erro: "curta" }, 400);
       if (/https?:|www\.|\.com\b/i.test(texto)) return J({ ok: false, erro: "ligacao" }, 400);
-      return J(await (await sala({ sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: d.tipo === "mestre" ? "mestre" : "universo", texto })).json());
+      return J(await (await sala({ sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
     }
     if (url.pathname === "/api/vivo/radio-ouvintes") {
       const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -2633,6 +2633,7 @@ export class Sala extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS radio (s TEXT PRIMARY KEY, sid TEXT, ip TEXT, cidade TEXT, nome TEXT, vip INTEGER, visto INTEGER)");   // 17/12/2026 (ele): quem ouve a rádio
     this.sql.exec("CREATE INDEX IF NOT EXISTS radio_visto ON radio(visto)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS radiomsg (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, sid TEXT, ip TEXT, pais TEXT, nome TEXT, tipo TEXT, texto TEXT)");   // 17/12/2026 (ele): Hora das Mensagens
+    try { this.sql.exec("ALTER TABLE radiomsg ADD COLUMN local TEXT DEFAULT ''"); } catch (e) { /* já existe */ }   // de onde a pessoa escreve (cidade, país), dito por ela
     this.sql.exec("CREATE INDEX IF NOT EXISTS vis_visto ON vis(visto)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS chat_sid ON chat(sid)");
     // 24/11 (ele: «corrige a sala»): a limpeza apagava o chat antigo por «quando» sem índice (lia a tabela toda a cada acordar)
@@ -2702,13 +2703,13 @@ export class Sala extends DurableObject {
     }
     if (new URL(request.url).pathname === "/__radiomsg") {   // 17/12/2026: Hora das Mensagens, só por dentro do worker
       const J = (o) => { this.conta(request.method + " /__radiomsg"); return new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } }); };
-      if (request.method !== "POST") return J({ ok: true, msgs: this.linhas("SELECT id, t, pais, nome, tipo, texto FROM radiomsg ORDER BY id DESC LIMIT 300") });
+      if (request.method !== "POST") return J({ ok: true, msgs: this.linhas("SELECT id, t, pais, nome, tipo, texto, local FROM radiomsg ORDER BY id DESC LIMIT 300") });
       const d = await request.json(), t = Date.now();
       if (d.apaga) { this.sql.exec("DELETE FROM radiomsg WHERE id=?", d.apaga); return J({ ok: true }); }
       if (d.esquece) { if (d.sid) this.sql.exec("DELETE FROM radiomsg WHERE sid=?", d.sid); return J({ ok: true }); }
       const L = this.linhas("SELECT sid, ip FROM radiomsg WHERE t > ?", t - 864e5);
       if (L.length >= 80 || L.filter((x) => (d.sid && x.sid === d.sid) || (d.ip && x.ip === d.ip)).length >= 2) return J({ ok: false, erro: "limite" });
-      this.sql.exec("INSERT INTO radiomsg (t, sid, ip, pais, nome, tipo, texto) VALUES (?,?,?,?,?,?,?)", t, d.sid, d.ip, d.pais, d.nome, d.tipo, d.texto);
+      this.sql.exec("INSERT INTO radiomsg (t, sid, ip, pais, nome, tipo, texto, local) VALUES (?,?,?,?,?,?,?,?)", t, d.sid, d.ip, d.pais, d.nome, d.tipo, d.texto, d.local || "");
       return J({ ok: true });
     }
     const u = new URL(request.url);
