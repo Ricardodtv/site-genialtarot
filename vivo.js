@@ -9,7 +9,7 @@
   if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gts = document.createElement("script"); gts.src = "/signos-imagem.js"; gts.async = true; document.head.appendChild(gts); }   // 06/11 (ele): imagem do signo em vez do símbolo, em todo o site
   if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gbf = document.createElement("script"); gbf.src = "/black-friday.js"; gbf.async = false; document.head.appendChild(gbf); var g13 = document.createElement("script"); g13.src = "/destaque.js"; g13.async = false; document.head.appendChild(g13); }   // 13/11 (ele): os destaques do site (destaque.js; o 1.º é a sexta-feira 13: véspera e dia), 8 s ao abrir cada página
   if (!/^\/(consultorio|o-teu-ceu|pagar|pesquisa)(\/|\.html|-sala|$)/.test(location.pathname) && document.querySelector(".topo .backlink, .voltar-barra .voltar, a.voltar")) { var gtp = document.createElement("script"); gtp.src = "/pesquisa-topo.js"; gtp.async = true; document.head.appendChild(gtp); }   // 16/11 (ele): «Pesquisar» no topo, ao lado do «genialtarot.com» (pesquisa-topo.js)
-  if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|radio)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var grd = document.createElement("script"); grd.src = "/radio-botao.js?v=9"; grd.async = true; document.head.appendChild(grd); }   // 16/12/2026 (ele): Rádio Privada, botão 3D em todo o site (radio-botao.js)
+  if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|radio)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var grd = document.createElement("script"); grd.src = "/radio-botao.js?v=10"; grd.async = true; document.head.appendChild(grd); }   // 16/12/2026 (ele): Rádio Privada, botão 3D em todo o site (radio-botao.js)
   // 29/11/2026, pedido dele: código discreto «GT·0417» no fundo + caminho «Início › …» no topo, em todas as páginas (id-pagina.js)
   { var gid = document.createElement("script"); gid.src = "/id-pagina.js?v=3"; gid.async = true; document.head.appendChild(gid); }
   // 27/11/2026, pedido dele (maquete aprovada no Telegram): o MENU ÚNICO em todas as páginas — menu.js (fora do início, consultório, app e pagamento, decide lá dentro)
@@ -23,7 +23,7 @@
   // página à vista, se a pessoa mexeu (toque, clique, tecla, roda) e até onde desceu. Vai em cada «olá» (o que se juntou
   // desde o último envio) e num último sinal quando a página se esconde ou fecha (sendBeacon, que sobrevive ao fecho).
   var mVista = 0, mDesde = document.visibilityState === "visible" ? Date.now() : 0, mMexeu = false, mRolou = 0;
-  function mAcumula() { if (mDesde) mVista += Date.now() - mDesde; mDesde = document.visibilityState === "visible" ? Date.now() : 0; }
+  function mAcumula() { if (mDesde && !window.GTRcasca) mVista += Date.now() - mDesde; mDesde = document.visibilityState === "visible" ? Date.now() : 0; }
   function mTira() { mAcumula(); var o = { ms: mVista, mexeu: mMexeu, rolou: mRolou }; mVista = 0; return o; }
   ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (ev) { addEventListener(ev, function () { mMexeu = true; }, { passive: true }); });
   addEventListener("scroll", function () {
@@ -31,7 +31,7 @@
     if (h > 0) mRolou = Math.max(mRolou, Math.min(100, Math.round(scrollY / h * 100)));
   }, { passive: true });
   function mSai() {
-    if (!sid) return; var o = mTira(); o.sid = sid; o.pagina = location.pathname;
+    if (!sid || window.GTRcasca) return; var o = mTira(); o.sid = sid; o.pagina = location.pathname;
     try { navigator.sendBeacon(A + "/sai", new Blob([JSON.stringify(o)], { type: "application/json" })); } catch (e) {}
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") mDesde = Date.now(); else mSai(); });
@@ -98,6 +98,7 @@
       if (g) { md = String(g[0]).slice(0, 20); mc0 = String(g[1]).slice(0, 40); mc = md + (mc0 ? "/" + mc0 : ""); }
     } catch (e) {}
     // 01/11/2026: «novo» no primeiro sinal desta página aberta — o worker conta-o como visita (as páginas novas do SEO não passam pelo contador)
+    if (window.GTRcasca) return;   // 17/12: com a rádio ligada, a página à vista é a da moldura e é ela que dá sinal
     var novo = !ola.feito; ola.feito = true;
     var mm = mTira();   // 17/11: o tempo à vista desde o último envio
     post("", { sid: sid, pagina: location.pathname, titulo: document.title, origem: (mc ? "marca:" + mc : o), marca: md, c: mc0, novo: novo, ms: mm.ms, mexeu: mm.mexeu, rolou: mm.rolou }).then(function (r) { return r.json(); })

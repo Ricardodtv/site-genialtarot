@@ -1320,6 +1320,10 @@ const PRINCIPAL = {
           env.VISITAS.writeDataPoint({ indexes: ["/radio-clique"], doubles: [1], blobs: ["/radio-clique", origemVivo({ origem: d.origem, marca: d.marca, c: d.k }).slice(0, 120), (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "clique", d.q + "|" + String(d.p || "").replace(/[^\w\/.-]/g, "").slice(0, 60), sessao, escuta] });
         if (env.VISITAS && (n > 0 || d.f === 1) && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
           env.VISITAS.writeDataPoint({ indexes: ["/radio-escuta"], doubles: [Math.min(180, n)], blobs: ["/radio-escuta", "", (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "escuta", d.f === 1 ? "fim" : "", sessao, escuta] });
+        // 17/12/2026 (ele: «mostra o IP para eu ver se são pessoas diferentes e liga à Lista VIP»): o IP e o nome (este só se a pessoa o escreveu) ficam na Sala 30 dias, nunca no contador
+        if (env.SALA && sessao && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa" && (d.q || d.nome || d.apaga))
+          ctx.waitUntil(env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radio", { method: "POST", body: JSON.stringify({ s: sessao, sid: String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40),
+            ip: request.headers.get("CF-Connecting-IP") || "", cidade: (request.cf && request.cf.city) || "", nome: String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 40), vip: d.vip ? 1 : 0, apaga: d.apaga ? 1 : 0 }) })).catch(() => {}));
       } catch (e) { /* contar nunca pode estragar a rádio */ }
       return new Response(null, { status: 204 });
     }
@@ -1334,7 +1338,8 @@ const PRINCIPAL = {
         perguntarSQL(env, "SELECT blob8 AS s, blob9 AS c, blob2 AS origem, blob3 AS pais, blob4 AS aparelho, blob7 AS onde, timestamp AS t FROM visitas_site WHERE blob1 = '/radio-clique' AND timestamp > now() - INTERVAL '7' DAY ORDER BY t DESC LIMIT 400"),
         perguntarSQL(env, "SELECT blob8 AS s, blob9 AS c, max(timestamp) AS t" + R + "'7' DAY AND blob7 = 'fim' GROUP BY s, c LIMIT 400"),
       ]);
-      return J({ ok: true, agora: new Date().toISOString(), dias, visitas, paginas, cliques, fins });
+      let quem = []; try { if (env.SALA) quem = (await (await env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radio"))).json()).quem; } catch (e) { /* sem IP, a lista sai na mesma */ }
+      return J({ ok: true, agora: new Date().toISOString(), dias, visitas, paginas, cliques, fins, quem });
     }
     if (url.pathname === "/api/vivo" || url.pathname.startsWith("/api/vivo/")) {
       if (!env.SALA) return new Response("{}", { status: 503 });
@@ -2568,6 +2573,8 @@ export class Sala extends DurableObject {
     // 03/11/2026 20h: a quota grátis de LEITURAS do Durable Object esgotou («Exceeded allowed rows read»). O painel do HA
     // pergunta de 3 em 3 s e cada pergunta lia a tabela INTEIRA (30 dias, robôs incluídos) por falta de índice na data;
     // e cada visitante novo fazia um COUNT(*) à tabela toda. Índices + contagem guardada em memória.
+    this.sql.exec("CREATE TABLE IF NOT EXISTS radio (s TEXT PRIMARY KEY, sid TEXT, ip TEXT, cidade TEXT, nome TEXT, vip INTEGER, visto INTEGER)");   // 17/12/2026 (ele): quem ouve a rádio
+    this.sql.exec("CREATE INDEX IF NOT EXISTS radio_visto ON radio(visto)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS vis_visto ON vis(visto)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS chat_sid ON chat(sid)");
     // 24/11 (ele: «corrige a sala»): a limpeza apagava o chat antigo por «quando» sem índice (lia a tabela toda a cada acordar)
@@ -2596,6 +2603,16 @@ export class Sala extends DurableObject {
   }
   async fetch(request) {
     if (new URL(request.url).pathname === "/__copia") return copiaDO(this, request);   // 29/11: cópia de segurança
+    if (new URL(request.url).pathname === "/__radio") {   // 17/12/2026: só se chega aqui por dentro do worker (os pedidos de fora vêm com /api/vivo)
+      if (request.method === "POST") {
+        const d = await request.json(), t = Date.now();
+        if (d.apaga) { this.sql.exec("UPDATE radio SET nome='', vip=0 WHERE s=? OR (sid<>'' AND sid=?)", d.s, d.sid); }
+        else this.sql.exec("INSERT INTO radio VALUES (?,?,?,?,?,?,?) ON CONFLICT(s) DO UPDATE SET sid=excluded.sid, ip=excluded.ip, cidade=excluded.cidade, nome=CASE WHEN excluded.nome<>'' THEN excluded.nome ELSE radio.nome END, vip=MAX(radio.vip, excluded.vip), visto=excluded.visto", d.s, d.sid, d.ip, d.cidade, d.nome, d.vip, t);
+        this.conta("POST /__radio"); return new Response(null, { status: 204 });
+      }
+      const quem = this.linhas("SELECT s, sid, ip, cidade, nome, vip FROM radio WHERE visto >= ? ORDER BY visto DESC LIMIT 500", Date.now() - 8 * 864e5);
+      this.conta("GET /__radio"); return new Response(JSON.stringify({ quem }), { headers: { "Content-Type": "application/json" } });
+    }
     const u = new URL(request.url);
     const chave = request.method + " " + u.pathname + (u.pathname === "/api/vivo/painel" ? "?dias=" + (u.searchParams.get("dias") || "1") : "");
     this.cur = [];
@@ -2617,6 +2634,7 @@ export class Sala extends DurableObject {
     this.conta("_antes-limpeza");   // 23/11: o que o pedido leu até aqui fica à parte, para a limpeza contar sozinha
     const del = this.sql.exec("DELETE FROM vis WHERE visto < ?", agora - 30 * 864e5); del.toArray(); const apagadas = del.rowsWritten;   // 01/11 (ele): histórico de 30 dias (era 24 h); a regra dos 30 dias
     this.sql.exec("DELETE FROM chat WHERE quando < ?", agora - 30 * 864e5);
+    this.sql.exec("DELETE FROM radio WHERE visto < ?", agora - 30 * 864e5);   // 17/12: IP e nome de quem ouviu a rádio, 30 dias como o resto
     // 20/11 (ele: «não está a contabilizar as visitas»): a sala esgotava TODOS os dias o limite grátis de 5 milhões de linhas
     // lidas e o «ao vivo» parava. O COUNT(*) de 10 em 10 min lia a tabela inteira (dezenas de milhares de linhas, a crescer
     // até aos 30 dias) — ~4 milhões por dia. Agora conta-se UMA vez quando a sala acorda e depois só se soma e subtrai.

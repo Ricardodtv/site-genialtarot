@@ -46,14 +46,15 @@
     "html.gtm-on .topo .backlink,html.gtm-on .gtp-topo,html.gtm-on .voltar-barra .voltar,html.gtm-on a.voltar{display:none!important}html.gtm-on header.topo{min-height:0;padding:0}html.gtm-on body>header:has(>nav.container.nav){display:none}" +
     /* 28/11/2026 (o Portal, pedido dele): no telemóvel UMA faixa no topo (a da Black Friday, enquanto estiver ligada) e só a chamada
        «Tire as suas Dúvidas» a flutuar; a bolinha verde, a etiqueta da Loja e a bola −30% saem (a faixa já anuncia a promoção) */
-    "@media (max-width:760px){body:has(.bf-faixa) #vip-faixa,html.gtm-on a.float-wa,html.gtm-on #loja-etq,html.gtm-on .dst-bola{display:none!important}}" +
+    "@media (max-width:760px){body:has(.bf-faixa) #vip-faixa,html.gtm-on a.float-wa,html.gtm-on .dst-bola{display:none!important}}" +
     /* 28/11/2026 (pedido dele): «etiqueta reformulada e mais bonita a dizer Loja Online em todo o portal, para as pessoas entrarem rapidamente
        na loja». Substitui a etiqueta rosa vertical da margem (#loja-etq, vip-faixa.js), que tapava texto: um botão dourado na barra
        (verde-esmeralda, escolha dele 28/11 — contrasta com o roxo e o dourado) e, quando a barra sai do ecrã, a mesma pílula no canto de baixo à ESQUERDA (o direito é da chamada do WhatsApp). Fora da própria loja. */
     /* 16/12/2026 (ele: «deixa só um botão»): no telemóvel só flutua a Loja (na própria loja, o WhatsApp). «Entrar», o som e o
        «‹ genialtarot.com» ficam no topo e saem com a página; a etiqueta da notícia/prenda sai, e está no menu ☰. No computador não muda nada. */
-    "@media (max-width:760px){#gtc-btn,body .som-fix,body .btn-som{position:absolute!important}html.gtm-on body .som-fix,html.gtm-on body .btn-som{top:6.6rem!important}html.gtm-on #gtc-btn{top:.42rem}html.gtm-on body .backlink{display:none!important}.dst-etq,.dst-flut{display:none!important}body:has(.gtm-lojaf) #duvidas-wa{display:none!important}}" +
-    "html.gtm-on #loja-etq{display:none!important}" +
+    "@media (max-width:760px){#gtc-btn,body .som-fix,body .btn-som{position:absolute!important}html.gtm-on body .som-fix,html.gtm-on body .btn-som{top:6.6rem!important}html.gtm-on #gtc-btn{top:.42rem}html.gtm-on body .backlink{display:none!important}.dst-etq,.dst-flut{display:none!important}}" +
+    /* 17/12/2026 (ele: «não está a aparecer o botão do WhatsApp em baixo nem a etiqueta lateral da loja»): voltam os dois. No telemóvel a etiqueta da margem substitui a pílula do canto; no computador fica tudo como estava (a etiqueta lateral é a do destaque.js) */
+    "@media (max-width:760px){html.gtm-on #loja-etq{top:42%!important}}@media (min-width:761px){html.gtm-on #loja-etq{display:none!important}}" +
     ".gtm-loja,.gtm-lojaf{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.4rem;flex:none;text-decoration:none;white-space:nowrap;font:800 .88rem/1 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 1px 1px #0005;" +
     "background:linear-gradient(135deg,#5ef0b0,#13b47a 50%,#0a7a52);border:1px solid #c8ffe6;border-radius:999px;padding:.5rem .85rem .5rem .6rem;box-shadow:0 0 0 1px #0006,0 4px 16px #13b47a66,inset 0 1px 0 #fff6}" +
     ".gtm-loja b,.gtm-lojaf b{font-weight:800;color:#fff3b0}.gtm-loja .i,.gtm-lojaf .i{display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#053a27;font-size:.85rem;box-shadow:0 0 8px #5ef0b0}" +
@@ -64,7 +65,13 @@
     ".gtm-lojaf.on{opacity:1;transform:none;pointer-events:auto}" +
     "@media (max-width:560px){.gtm-logo .gtm-nome{display:none}.gtm-barra .gtm-loja{font-size:.74rem;line-height:1.05;padding:.32rem .65rem .32rem .35rem;gap:.35rem}.gtm-barra .gtm-loja>span:last-child{display:flex;flex-direction:column}" +
     /* o «Entrar» (conta.js) é fixo e procura lugar à esquerda da 🔍: o botão da Loja deixa-lhe esse lugar livre */
-    "body:has(#gtc-btn) .gtm-barra .gtm-loja{margin-right:6.2rem}}" +
+    "body:has(#gtc-btn) .gtm-barra .gtm-loja{margin-right:3.05rem}html.gtm-on #gtc-btn{width:2.6rem;padding:0;gap:0;justify-content:center}html.gtm-on #gtc-btn span{display:none}html.gtm-on #gtc-btn svg{display:block}" +
+    ".gtm-barra{gap:.38rem;padding:.55rem .55rem}.gtm-barra .gtm-radio{font-size:.74rem;line-height:1.05;padding:.32rem .6rem .32rem .35rem;gap:.35rem}.gtm-barra .gtm-radio>span:last-child{display:flex;flex-direction:column}}" +
+    "@media (max-width:384px){.gtm-barra .gtm-loja .i{display:none}.gtm-barra .gtm-loja{padding-left:.6rem}}" +
+    /* 17/12/2026 (ele: «ao lado do botão da loja, um botão para a página da Rádio Genial, bonito e ativo»): pulsa como um letreiro «no ar» */
+    ".gtm-radio{position:relative;display:inline-flex;align-items:center;gap:.4rem;flex:none;text-decoration:none;white-space:nowrap;font:800 .88rem/1 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 1px 1px #0006;background:linear-gradient(135deg,#ff6a7f,#d3163f 50%,#86092c);border:1px solid #ffd9a0;border-radius:999px;padding:.5rem .85rem .5rem .6rem;animation:gtmNoAr 1.9s ease-in-out infinite}" +
+    ".gtm-radio b{font-weight:800;color:#ffe9a8}.gtm-radio .i{position:relative;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#3b0414;font-size:.85rem;box-shadow:0 0 8px #ff9aa8}.gtm-radio .i::after{content:'';position:absolute;right:-2px;top:-2px;width:.55rem;height:.55rem;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #d3163f,0 0 8px #fff;animation:gtmLuz 1.2s steps(1) infinite}" +
+    ".gtm-radio:hover{filter:brightness(1.1)}.gtm-radio.aqui{outline:2px solid #ffd9a0;outline-offset:2px}@keyframes gtmNoAr{0%,100%{box-shadow:0 0 0 1px #0006,0 0 5px 1px #ff4d6d66,inset 0 1px 0 #fff6}50%{box-shadow:0 0 0 1px #0006,0 0 18px 6px #ff4d6dcc,inset 0 1px 0 #fff6}}@keyframes gtmLuz{0%,55%{opacity:1}56%,100%{opacity:.25}}@media (prefers-reduced-motion:reduce){.gtm-radio,.gtm-radio .i::after{animation:none}}" +
     "@media (prefers-reduced-motion:reduce){.gtm-loja::after,.gtm-lojaf::after{animation:none;display:none}}";
 
   function monta() {
@@ -73,7 +80,7 @@
     var barra = document.createElement("header"); barra.className = "gtm-barra";
     barra.innerHTML = '<a class="gtm-logo" href="/" aria-label="Genial Tarot — início"><img src="/apple-touch-icon.png" alt="" width="32" height="32"><span class="gtm-nome">Genial Tarot</span></a>' +
       '<nav class="gtm-links" aria-label="Temas">' + TEMAS.map(function (t, i) { return '<a href="' + t[2] + '"' + (i === meu ? ' class="aqui"' : "") + ">" + (t[1] === "Revista" ? "📖 " : "") + esc(t[1]) + "</a>"; }).join("") + '</nav>' +
-      '<span class="gtm-esp"></span><a class="gtm-loja' + (/^\/loja/.test(P) ? " aqui" : "") + '" href="/loja" aria-label="Loja Online"><span class="i">🛍️</span><span>Loja <b>Online</b></span></a><a class="gtm-cons" href="/consulta-de-tarot-online">💬 Consulta</a>' +
+      '<span class="gtm-esp"></span><a class="gtm-radio' + (/^\/radio/.test(P) ? " aqui" : "") + '" href="/radio" aria-label="Rádio Genial, no ar"><span class="i">🎙️</span><span>Rádio <b>Genial</b></span></a><a class="gtm-loja' + (/^\/loja/.test(P) ? " aqui" : "") + '" href="/loja" aria-label="Loja Online"><span class="i">🛍️</span><span>Loja <b>Online</b></span></a><a class="gtm-cons" href="/consulta-de-tarot-online">💬 Consulta</a>' +
       '<a class="gtm-bt" href="/pesquisa" aria-label="Pesquisar no site">🔍</a><a class="gtm-bt ham" href="#menu" role="button" aria-label="Abrir o menu" aria-expanded="false">☰</a>';
     // as faixas (Black Friday, Lista VIP) ficam POR CIMA do menu, como no resto do site: o menu entra antes do 1.º elemento da página
     var ref = document.body.firstElementChild;
@@ -103,7 +110,7 @@
     veu.addEventListener("click", function () { abre(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") abre(false); });
     document.documentElement.classList.add("gtm-on");
-    if (!/^\/loja/.test(P)) {
+    if (!/^\/loja/.test(P) && matchMedia("(min-width:761px)").matches) {   // 17/12: no telemóvel a pílula deu lugar à etiqueta lateral (#loja-etq)
       var lf = document.createElement("a"); lf.className = "gtm-lojaf"; lf.href = "/loja"; lf.setAttribute("aria-label", "Loja Online");
       lf.innerHTML = '<span class="i">🛍️</span><span>Loja <b>Online</b></span>'; document.body.appendChild(lf);
       if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { lf.classList.toggle("on", !e[0].isIntersecting); }).observe(barra);

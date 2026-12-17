@@ -132,6 +132,7 @@ input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(242,
       <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="o.seu@email.com" />
       <label for="nasc">A sua data de nascimento</label>
       <input id="nasc" type="date" min="1920-01-01" max="2012-12-31" />
+      <label style="display:flex;gap:.6rem;align-items:flex-start;font-weight:400;cursor:pointer"><input id="rec" type="checkbox" style="width:22px;height:22px;flex:none;margin:0" /> <span>Quero que o Mestre me reconheça quando ouço a Rádio Genial (opcional: o meu nome aparece-lhe junto da escuta)</span></label>
       <button class="btn" type="submit">✨ Quero entrar na Lista VIP</button>
       <div class="erro" id="erro" role="alert"></div>
       <p class="legal">Ao entrar, aceita receber os emails da Lista VIP do Mestre Alberto (novidades, promoções e o presente de aniversário). Pode sair quando quiser, com um clique no fim de cada email. <a href="/privacidade">Privacidade</a></p>
@@ -171,7 +172,7 @@ input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(242,
       b.disabled = false; b.textContent = "✨ Quero entrar na Lista VIP";
       return erro("Não consegui registar agora. Tente outra vez daqui a um minuto.");
     }
-    try { localStorage.setItem("vip-entrou", "1"); } catch (e) {}
+    try { localStorage.setItem("vip-entrou", "1"); if ($("rec").checked) localStorage.setItem("gt_nome", nome.replace(/[^A-Za-zÀ-ÿ' .-]/g, "").slice(0, 40)); } catch (e) {}
     $("feito-t").textContent = `Bem-vindo(a) à Lista VIP, ${nome.split(/\s+/)[0]}!`;
     $("f").style.display = "none"; $("feito").style.display = "block";
   });
