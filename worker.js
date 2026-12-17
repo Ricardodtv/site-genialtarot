@@ -1314,8 +1314,12 @@ const PRINCIPAL = {
         const d = await request.json(), ua = request.headers.get("user-agent") || "", ref = request.headers.get("origin") || request.headers.get("referer") || "", n = Math.round(Number(d.n) || 0);
         if (env.VISITAS && d.v === 1 && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")   // alguém teve a página /radio à vista 8 s
           env.VISITAS.writeDataPoint({ indexes: ["/radio"], doubles: [1], blobs: ["/radio", origemVivo(d).slice(0, 120), (request.cf && request.cf.country) || "?", aparelhoDe(ua), "pessoa", "humano", "", String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20)] });
-        if (env.VISITAS && n > 0 && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
-          env.VISITAS.writeDataPoint({ indexes: ["/radio-escuta"], doubles: [Math.min(180, n)], blobs: ["/radio-escuta", "", (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "escuta", "", String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20)] });
+        // 17/12/2026 (ele: «saber quem clicou, de onde, de que país e quanto tempo está ligado»): cada clique para ligar a rádio. blob7 = sítio|página, blob9 = n.º da escuta nesta visita
+        const escuta = String(Math.min(999, Math.max(0, Math.round(Number(d.c) || 0)))), sessao = String(d.s || "").replace(/[^a-z0-9]/g, "").slice(0, 20);
+        if (env.VISITAS && ["botao", "cartao", "pagina", "revista"].includes(d.q) && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
+          env.VISITAS.writeDataPoint({ indexes: ["/radio-clique"], doubles: [1], blobs: ["/radio-clique", origemVivo({ origem: d.origem, marca: d.marca, c: d.k }).slice(0, 120), (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "clique", d.q + "|" + String(d.p || "").replace(/[^\w\/.-]/g, "").slice(0, 60), sessao, escuta] });
+        if (env.VISITAS && (n > 0 || d.f === 1) && /genialtarot\.com/.test(ref) && quemE(ua, request.cf) === "pessoa")
+          env.VISITAS.writeDataPoint({ indexes: ["/radio-escuta"], doubles: [Math.min(180, n)], blobs: ["/radio-escuta", "", (request.cf && request.cf.country) || "?", aparelhoDe(ua), "radio", "escuta", d.f === 1 ? "fim" : "", sessao, escuta] });
       } catch (e) { /* contar nunca pode estragar a rádio */ }
       return new Response(null, { status: 204 });
     }
@@ -1323,12 +1327,14 @@ const PRINCIPAL = {
       const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
       if (!env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false, erro: "chave" }, 403);
       const R = " FROM visitas_site WHERE blob1 = '/radio-escuta' AND timestamp > now() - INTERVAL ";
-      const [dias, visitas, paginas] = await Promise.all([
+      const [dias, visitas, paginas, cliques, fins] = await Promise.all([
         perguntarSQL(env, "SELECT toDate(timestamp) AS dia, count(DISTINCT blob8) AS ouvintes, sum(double1 * _sample_interval) AS seg" + R + "'30' DAY GROUP BY dia ORDER BY dia DESC"),
-        perguntarSQL(env, "SELECT blob8 AS s, blob3 AS pais, blob4 AS aparelho, min(timestamp) AS ini, max(timestamp) AS fim, sum(double1 * _sample_interval) AS seg" + R + "'2' DAY GROUP BY s, pais, aparelho ORDER BY fim DESC LIMIT 200"),
+        perguntarSQL(env, "SELECT blob8 AS s, blob9 AS c, blob3 AS pais, blob4 AS aparelho, min(timestamp) AS ini, max(timestamp) AS fim, sum(double1 * _sample_interval) AS seg" + R + "'7' DAY GROUP BY s, c, pais, aparelho ORDER BY fim DESC LIMIT 400"),
         perguntarSQL(env, "SELECT toDate(timestamp) AS dia, count(DISTINCT blob8) AS n FROM visitas_site WHERE blob1 = '/radio' AND blob6 = 'humano' AND timestamp > now() - INTERVAL '30' DAY GROUP BY dia ORDER BY dia DESC"),
+        perguntarSQL(env, "SELECT blob8 AS s, blob9 AS c, blob2 AS origem, blob3 AS pais, blob4 AS aparelho, blob7 AS onde, timestamp AS t FROM visitas_site WHERE blob1 = '/radio-clique' AND timestamp > now() - INTERVAL '7' DAY ORDER BY t DESC LIMIT 400"),
+        perguntarSQL(env, "SELECT blob8 AS s, blob9 AS c, max(timestamp) AS t" + R + "'7' DAY AND blob7 = 'fim' GROUP BY s, c LIMIT 400"),
       ]);
-      return J({ ok: true, agora: new Date().toISOString(), dias, visitas, paginas });
+      return J({ ok: true, agora: new Date().toISOString(), dias, visitas, paginas, cliques, fins });
     }
     if (url.pathname === "/api/vivo" || url.pathname.startsWith("/api/vivo/")) {
       if (!env.SALA) return new Response("{}", { status: 503 });

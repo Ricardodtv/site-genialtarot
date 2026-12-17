@@ -65,12 +65,13 @@ function poe(k,p){i=k;pre=null;a.src=som(G[k]);if(p>.25)a.addEventListener("load
  var q=a.play();if(q)q.then(function(){err=0}).catch(function(e){if(e&&e.name=="NotAllowedError"){on=false;avisa()}});media();avisa()}
 function liga(){on=true;R.falha=false;cala();avisa();if(MS){corrente();return}if(G){var n=agora();poe(n.i,n.p);return}
  return carrega().then(function(){if(!on)return;var n=agora();poe(n.i,n.p)}).catch(function(){on=false;R.falha=true;avisa()})}
-function para(){on=false;desliga();a.pause();try{sessionStorage.removeItem("gtradio")}catch(e){}avisa()}
+function para(){if(on)setTimeout(function(){manda(1)},0);on=false;desliga();a.pause();try{sessionStorage.removeItem("gtradio")}catch(e){}avisa()}
 a.addEventListener("ended",function(){if(on&&!C)segue()});
 a.addEventListener("timeupdate",function(){if(C){marca(C);bombeia(C);return}if(!pre&&G&&a.duration-a.currentTime<9){pre=new Audio();pre.preload="auto";pre.src=som(G[(i+1)%G.length])}});
 a.addEventListener("playing",function(){R.falha=false;if(C)C.tocou=true;try{sessionStorage.setItem("gtradio","1")}catch(e){}});
 a.addEventListener("error",function(){if(!on)return;if(C)return C.tocou&&Date.now()-C.t0>60000?corrente():antigo(C);if(++err<4)setTimeout(function(){if(on)segue()},800);else{on=false;R.falha=true;avisa()}});
-var R=window.GTRadio={liga:liga,para:para,troca:function(){on?para():liga()},ouve:function(f){ouv.push(f);f(R)},carrega:carrega,agora:agora,quando:quando,get grelha(){return G},som:a,falha:false,
+var clique=function(){},manda=function(){};
+var R=window.GTRadio={liga:liga,para:para,troca:function(o){if(on)return para();clique(typeof o=="string"?o:"pagina");return liga()},ouve:function(f){ouv.push(f);f(R)},carrega:carrega,agora:agora,quando:quando,get grelha(){return G},som:a,falha:false,
  get ligada(){return on},get pos(){return C?(C.at?Math.max(0,a.currentTime-C.at.t+C.at.p):0):a.currentTime},get faixa(){return G&&G[on&&i>=0?i:agora().i]},get seguinte(){return G&&G[((on&&i>=0?i:agora().i)+1)%G.length]}};
 /* as próximas horas: signos que se seguem e momentos especiais, pela ordem da hora (cartão da página principal) */
 var ES={"s2-rn0.mp3":["🌙","Música para relaxar"],"s2-rn0T.mp3":["🌙","Música para relaxar"],"s2-relax730.mp3":["🎧","Relaxamento profundo"],"s2-despertar.mp3":["🧠","Despertar o cérebro"],"s2-feast.mp3":["🎉","A hora surpresa"],"s2-superar.mp3":["💪","Superar"],"s2-es0.mp3":["⭐","A energia dos signos em estrelas"],"s2-rc0.mp3":["♈","Horóscopo completo dos 12 signos"]},SG="Carneiro,Touro,Gémeos,Caranguejo,Leão,Virgem,Balança,Escorpião,Sagitário,Capricórnio,Aquário,Peixes".split(",");
@@ -104,7 +105,7 @@ var c=document.createElement("style");c.textContent=`
 @media(max-width:560px){.gtc:not(.rv){grid-template-columns:1fr auto;gap:.7rem;padding:12px 16px 16px 14px;width:calc(100% - 4px)}.gtc:not(.rv)>img{grid-column:1/-1;width:100%;height:150px;object-position:50% 45%}}
 @media(prefers-reduced-motion:reduce){.gtc-ar i,.gtr *{animation:none!important}}.gtr.gtr-x{opacity:0;pointer-events:none;visibility:hidden}@media print{.gtr{display:none}}`;document.head.appendChild(c);
 var d=document.createElement("div");d.className="gtr";d.innerHTML='<span class="gtr-o"></span><span class="gtr-o"></span><button class="gtr-b" type="button"><span><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></span></button><a class="gtr-l" href="/radio"><b>Rádio Genial</b><small><i></i><span></span></small></a>';
-var mete=function(){document.body.appendChild(d);var b=d.querySelector("button"),t=d.querySelector("small span");b.addEventListener("click",R.troca);
+var mete=function(){document.body.appendChild(d);var b=d.querySelector("button"),t=d.querySelector("small span");b.addEventListener("click",function(){R.troca("botao")});
  R.ouve(function(){d.classList.toggle("on",on);b.setAttribute("aria-label",on?"Parar a Rádio Genial":"Ouvir a Rádio Genial");t.textContent=R.falha?"Sem ligação. Tente outra vez":on&&G&&G[i]?G[i].t:"No ar · toque para ouvir"})};
 document.body?mete():document.addEventListener("DOMContentLoaded",mete);
 /* ---- cartão: página inicial (antes do «O meu dia») e índice da Revista ---- */
@@ -114,15 +115,20 @@ var pr=k.querySelector(".gtc-p"),dl;
 if(pr)pr.querySelector(".gtc-i").onclick=function(){if(!dl){dl=document.createElement("dialog");dl.className="gtc-d";dl.innerHTML='<div><button type="button" class="gtc-x" aria-label="Fechar">✕</button><h2>A programação da Rádio Genial</h2><p>Horas do seu país. A cada hora certa, o sinal e as novidades da Joana. Entre os signos: mensagens do Mestre Alberto, música, o Almanaque e sketches.</p><div class="gtc-p"><ul></ul></div><a href="/radio">Abrir a rádio</a></div>';document.body.appendChild(dl);dl.onclick=function(e){if(e.target===dl||e.target.className=="gtc-x")dl.close()}}enche(dl.querySelector("ul"),proximas(24,4));if(dl.showModal)dl.showModal();else dl.setAttribute("open","")};function lista(){enche(pr.querySelector("ul"),proximas(3,3))}
 function enche(u,L){if(!L.length)return;u.innerHTML="";L.forEach(function(x){var i=document.createElement("li");i.innerHTML="<time></time>"+(x[1]?"<i>"+x[1]+"</i>":'<img src="/signos/'+("0"+x[3]).slice(-2)+'.webp" alt="" width="30" height="30" loading="lazy">')+"<span></span>";i.querySelector("time").textContent=x[0]?new Date(x[0]).toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}):"Agora";i.querySelector("span").textContent=x[2];u.appendChild(i)});pr.hidden=false}
 if(pr){var vi=function(){carrega().then(lista).catch(function(){});setInterval(lista,60000)};if("IntersectionObserver" in window){var ob=new IntersectionObserver(function(e){if(e[0].isIntersecting){ob.disconnect();vi()}},{rootMargin:"300px"});ob.observe(k)}else vi()}
-rev?alvo.insertBefore(k,alvo.firstChild):alvo.parentNode.insertBefore(k,alvo);if("IntersectionObserver" in window)new IntersectionObserver(function(e){d.classList.toggle("gtr-x",e[0].isIntersecting)}).observe(k);k.querySelector("button").addEventListener("click",function(e){e.stopPropagation();R.troca()});
+rev?alvo.insertBefore(k,alvo.firstChild):alvo.parentNode.insertBefore(k,alvo);if("IntersectionObserver" in window)new IntersectionObserver(function(e){d.classList.toggle("gtr-x",e[0].isIntersecting)}).observe(k);k.querySelector("button").addEventListener("click",function(e){e.stopPropagation();R.troca(rev?"revista":"cartao")});
 R.ouve(function(){k.classList.toggle("on",on);k.querySelector("button").setAttribute("aria-label",on?"Parar a Rádio Genial":"Ouvir a Rádio Genial");k.querySelector("em").textContent=on?"Está a ouvir":"No ar";k.querySelector("p").textContent=R.falha?"Sem ligação. Toque outra vez.":on&&G&&G[i]?(G[i].s&&G[i].tipo!="hor"?G[i].s+": ":"")+G[i].t:"O horóscopo dos 12 signos, a voz do Mestre Alberto e música calma, 24 horas por dia."});
-if(rev){document.documentElement.classList.add("gtr-rev");var s=document.querySelector(".leitura-barra span");if(s){var q=document.createElement("button");q.type="button";s.insertBefore(q,s.firstChild);q.addEventListener("click",function(e){e.stopPropagation();R.troca()});R.ouve(function(){q.textContent=on?"⏸ Rádio":"📻 Rádio";q.setAttribute("aria-pressed",on?"true":"false")})}}}
+if(rev){document.documentElement.classList.add("gtr-rev");var s=document.querySelector(".leitura-barra span");if(s){var q=document.createElement("button");q.type="button";s.insertBefore(q,s.firstChild);q.addEventListener("click",function(e){e.stopPropagation();R.troca("revista")});R.ouve(function(){q.textContent=on?"⏸ Rádio":"📻 Rádio";q.setAttribute("aria-pressed",on?"true":"false")})}}}
 document.readyState=="loading"?document.addEventListener("DOMContentLoaded",cartao):cartao()}
-/* tempo de escuta: só conta som que tocou mesmo; sinal aos 10 s e depois de 2 em 2 minutos (país e aparelho, sem nome) */
-(function(){if(navigator.webdriver)return;var sg=0,u=0,ja=false,s="";try{s=sessionStorage.getItem("gtrs")||"";ja=!!s;if(!s){s=Math.random().toString(36).slice(2,14);}}catch(e){s=Math.random().toString(36).slice(2,14)}
-function manda(){var n=Math.round(sg);if(n<1)return;sg=0;ja=true;try{sessionStorage.setItem("gtrs",s)}catch(e){}try{navigator.sendBeacon("/api/vivo/radio",JSON.stringify({s:s,n:n}))}catch(e){}}
-a.addEventListener("timeupdate",function(){var t=a.currentTime,d=t-u;u=t;if(d>0&&d<2)sg+=d;if(sg>=(ja?120:10))manda()});
-a.addEventListener("pause",function(){if(!on&&ja&&sg>=5)manda()});addEventListener("pagehide",function(){if(ja&&sg>=5)manda()})})();
+/* quem liga a rádio e quanto tempo ouve (ele, 17/12): o clique (botão, cartão, página ou revista), o sítio de onde a pessoa veio, o país e o aparelho; depois, um sinal aos 10 s e de minuto a minuto de som. Sem nome nem IP */
+(function(){if(navigator.webdriver){manda=clique=function(){};return}var sg=0,u=0,ja=false,s="",c=0,de="";
+function le(k){try{return sessionStorage.getItem(k)||""}catch(e){return ""}}function poe_(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+s=le("gtrs");ja=!!s;if(!s)s=Math.random().toString(36).slice(2,12);c=+le("gtrc")||0;de=le("gtro");
+if(!de){try{var h=document.referrer?new URL(document.referrer).hostname:"";if(h&&!/(^|\.)genialtarot\.com$/.test(h))de=h}catch(e){}if(de)poe_("gtro",de)}
+function envia(o){o.s=s;o.c=c;try{navigator.sendBeacon("/api/vivo/radio",JSON.stringify(o))}catch(e){}}
+clique=function(onde){c++;sg=0;ja=false;poe_("gtrs",s);poe_("gtrc",c);var g=null;try{g=JSON.parse(le("gt_marca")||"null")}catch(e){}envia({q:onde,p:location.pathname.slice(0,60),origem:de,marca:g?String(g[0]).slice(0,20):"",k:g?String(g[1]||"").slice(0,40):""})};
+manda=function(fim){var n=Math.round(sg);if(n<1&&fim!==1)return;sg=0;ja=true;poe_("gtrs",s);envia(fim===1?{n:n,f:1}:{n:n})};
+a.addEventListener("timeupdate",function(){var t=a.currentTime,d=t-u;u=t;if(d>0&&d<5)sg+=d;if(sg>=(ja?60:10))manda()});
+addEventListener("pagehide",function(){if(ja&&sg>=5)manda()})})();
 /* quem já vinha a ouvir continua na página seguinte, se o navegador deixar */
 try{if(sessionStorage.getItem("gtradio")){var volta=true,ev=["pointerup","keydown"],toque=function(e){ev.forEach(function(n){removeEventListener(n,toque,true)});if(!on&&volta&&!(e.target&&e.target.closest&&e.target.closest(".gtr,.gtc,#b,.leitura-barra,a")))liga()};
 ev.forEach(function(n){addEventListener(n,toque,true)});liga();R.ouve(function(){if(on&&!a.paused)volta=false})}}catch(e){}
