@@ -1378,7 +1378,7 @@ const PRINCIPAL = {
       const cru = await request.text(); if (cru.length > 3000) return J({ ok: false, erro: "longa" }, 413);
       let d; try { d = JSON.parse(cru); } catch (e) { return J({ ok: false, erro: "agora" }, 400); }
       const sid = String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40);
-      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 40), texto = String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 60), texto = String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
       if (d.site) return J({ ok: true });   // armadilha para robôs: o campo escondido veio preenchido
       if (nome.length < 2 || texto.length < 8) return J({ ok: false, erro: "curta" }, 400);
       if (/https?:|www\.|\.com\b/i.test(texto)) return J({ ok: false, erro: "ligacao" }, 400);
