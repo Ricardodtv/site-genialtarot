@@ -34,7 +34,7 @@ function fimb(c){try{var b=c.sb.buffered;return b.length?b.end(b.length-1):0}cat
 function onde(g,t){var p=((t-g.D0)%g.T+g.T)%g.T,k=0;while(k<g.G.length-1&&p>=g.G[k].d){p-=g.G[k].d;k++}return{i:k,p:p}}
 function quadro(u,o){for(;o<u.length-420;o++)if(u[o]==255&&(u[o+1]&224)==224&&(u[o+2]>>4)==9){var n=417+((u[o+2]>>1)&1);if(u[o+n]==255&&(u[o+n+1]&224)==224)return o}return 0}
 function dia1(x){return new Date(Date.parse(x+"T12:00:00Z")+864e5).toISOString().slice(0,10)}
-function desliga(){var c=C;C=null;if(c){clearInterval(c.rel);try{URL.revokeObjectURL(c.url)}catch(e){}}}
+function desliga(){var c=C;C=null;aoVivo=false;if(c){clearInterval(c.rel);try{URL.revokeObjectURL(c.url)}catch(e){}}}
 function corrente(){desliga();var c=C={ms:new MS(),fila:[],g:null,k:-1,buf:null,o:0,oc:false,t0:Date.now(),tocou:false,erros:0};i=-1;
  if(window.ManagedMediaSource&&MS===window.ManagedMediaSource)a.disableRemotePlayback=true;
  c.url=URL.createObjectURL(c.ms);a.src=c.url;
@@ -43,7 +43,17 @@ function corrente(){desliga();var c=C={ms:new MS(),fila:[],g:null,k:-1,buf:null,
  c.rel=setInterval(function(){if(C!==c)return;if(!c.tocou&&Date.now()-c.t0>15000)return antigo(c);bombeia(c);marca(c)},1000);avisa()}
 /* o navegador não aguentou o som contínuo: volta ao leitor antigo */
 function antigo(c){if(C!==c)return;desliga();MS=null;if(!on)return;carrega().then(function(){if(on){var n=agora();poe(n.i,n.p)}}).catch(function(){on=false;R.falha=true;avisa()})}
-function marca(c){var t=a.currentTime+.05,f=null;while(c.fila.length>1&&c.fila[1].t<=t)c.fila.shift();f=c.fila[0];if(!f||f.t>t||f===c.at)return;c.at=f;if(f.g.G!==G){G=f.g.G;T=f.g.T;D0=f.g.D0;DIA=f.g.dia}i=f.k;media();avisa()}
+/* 17/12/2026 (ele): EM DIRETO. Quando o Mestre liga o microfone na Mesa, quem está a ouvir passa para a voz dele, e no fim volta à emissão, sem trocar de som (o telemóvel não corta). */
+var LV={t:"O Mestre Alberto, em direto",tipo:"voz",l:"Em direto",d:3600},aoVivo=false,DR="/api/vivo/radio-direto"+(window.GTR_ENSAIO?"?e=1":"");
+function veVivo(){var c=C;if(!on||!c||!c.sb||c.vv||c.quer)return;fetch(DR).then(function(r){return r.json()}).then(function(j){if(C===c&&j.on&&j.id!==c.fimv&&c.tocou&&!c.vv){c.quer=j;bombeia(c)}}).catch(function(){})}
+setInterval(veVivo,window.GTR_V||20000);
+function vivo(c){if(ahead(c)>25)return;c.oc=true;var v=c.vv,u="/radio-dia/direto/"+v.id+"/"+v.n+".mp3";
+ var volta=function(){c.fimv=v.id;c.vv=null;c.buf=null;c.k=-1;c.oc=false;bombeia(c)},ja=function(s){setTimeout(function(){if(C===c){c.oc=false;bombeia(c)}},s)};
+ fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.arrayBuffer():null},function(){return null}).then(function(b){if(C!==c)return;
+  if(b){v.n++;v.f=0;try{c.sb.appendBuffer(new Uint8Array(b))}catch(e){if(e.name=="QuotaExceededError"){v.n--;ja(2000)}else volta()}return}
+  v.f=(v.f||0)+1;if(v.f%3)return ja(1000);
+  fetch(DR).then(function(r){return r.json()}).then(function(j){if(C!==c)return;if(j.id!==v.id||j.fim&&v.n>j.n||!j.fim&&!j.on)return volta();if(v.n<j.n-8)v.n=j.n-2;ja(700)}).catch(function(){if(v.f>30)volta();else ja(1500)})})}
+function marca(c){var t=a.currentTime+.05,f=null;while(c.fila.length>1&&c.fila[1].t<=t)c.fila.shift();f=c.fila[0];if(!f||f.t>t||f===c.at)return;c.at=f;aoVivo=!!f.vivo;if(aoVivo){if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:LV.t,artist:"Rádio Genial",album:"Rádio Genial",artwork:[{src:"/mestre-avatar@2x.jpg",sizes:"512x512",type:"image/jpeg"}]});avisa();return}if(f.g.G!==G){G=f.g.G;T=f.g.T;D0=f.g.D0;DIA=f.g.dia}i=f.k;media();avisa()}
 /* a peça seguinte: a da hora a que vai ouvir-se, para a emissão não se desencontrar */
 function proxima(c){var t=Date.now()/1000+ahead(c);
  if(!c.g){if(DIA!=hoje())return carrega().then(function(){c.g={G:G,T:T,D0:D0,dia:DIA};return proxima(c)});c.g={G:G,T:T,D0:D0,dia:DIA}}
@@ -56,6 +66,9 @@ function proxima(c){var t=Date.now()/1000+ahead(c);
  var x=g.G[k];if(x.tipo=="musica"&&at>1.5&&at<x.d-5)return{k:k,p:at};if(x.tipo=="sinal"&&at>.3)return{k:k,p:Math.min(at,5)};return{k:k,p:0}}
 function bombeia(c){if(C!==c||!c.sb||c.oc||c.ms.readyState!="open"||c.sb.updating)return;
  if(a.currentTime>90&&c.sb.buffered.length&&c.sb.buffered.start(0)<a.currentTime-60){c.oc=true;try{c.sb.remove(0,a.currentTime-20)}catch(e){c.oc=false}return}
+ if(c.quer&&c.sb.buffered.length){var j=c.quer;c.quer=null;c.vv={id:j.id,n:Math.max(0,j.n-3)};c.buf=null;c.vt=Math.min(a.currentTime+.5,fimb(c));c.corta=true;c.oc=true;try{c.sb.abort();c.sb.remove(c.vt,Infinity)}catch(e){c.oc=false;antigo(c)}return}
+ if(c.corta){c.corta=false;try{c.sb.timestampOffset=c.vt}catch(e){}c.fila=c.fila.filter(function(f){return f.t<=c.vt});c.fila.push({vivo:true,t:c.vt,p:0,k:c.k,g:c.g})}
+ if(c.vv)return vivo(c);
  if(ahead(c)>FRENTE)return;c.oc=true;
  if(c.buf&&c.o<c.buf.length){var z=Math.min(c.buf.length,c.o+262144);try{c.sb.appendBuffer(c.buf.subarray(c.o,z));c.o=z}catch(e){c.oc=false;if(e.name!="QuotaExceededError")antigo(c)}return}
  var P;Promise.resolve().then(function(){return proxima(c)}).then(function(n){P=n;return fetch(som(c.g.G[n.k]))}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){if(C!==c)return;var u=new Uint8Array(b),o=0;
@@ -70,11 +83,11 @@ function liga(){on=true;R.falha=false;cala();avisa();if(MS){corrente();return}if
 function para(){if(on)setTimeout(function(){manda(1)},0);on=false;desliga();a.pause();try{sessionStorage.removeItem("gtradio")}catch(e){}avisa()}
 a.addEventListener("ended",function(){if(on&&!C)segue()});
 a.addEventListener("timeupdate",function(){if(C){marca(C);bombeia(C);return}if(!pre&&G&&a.duration-a.currentTime<9){pre=new Audio();pre.preload="auto";pre.src=som(G[(i+1)%G.length])}});
-a.addEventListener("playing",function(){R.falha=false;if(C)C.tocou=true;try{sessionStorage.setItem("gtradio","1")}catch(e){}});
+a.addEventListener("playing",function(){R.falha=false;if(C&&!C.tocou){C.tocou=true;setTimeout(veVivo,300)}try{sessionStorage.setItem("gtradio","1")}catch(e){}});
 a.addEventListener("error",function(){if(!on)return;if(C)return C.tocou&&Date.now()-C.t0>60000?corrente():antigo(C);if(++err<4)setTimeout(function(){if(on)segue()},800);else{on=false;R.falha=true;avisa()}});
 var clique=function(){},manda=function(){};
 var R=window.GTRadio={liga:liga,para:para,troca:function(o){if(on)return para();clique(typeof o=="string"?o:"pagina");return liga()},ouve:function(f){ouv.push(f);f(R)},carrega:carrega,agora:agora,quando:quando,get grelha(){return G},som:a,falha:false,
- get ligada(){return on},get pos(){return C?(C.at?Math.max(0,a.currentTime-C.at.t+C.at.p):0):a.currentTime},get faixa(){return G&&G[on&&i>=0?i:agora().i]},get seguinte(){return G&&G[((on&&i>=0?i:agora().i)+1)%G.length]}};
+ get ligada(){return on},get pos(){return C?(C.at?Math.max(0,a.currentTime-C.at.t+C.at.p):0):a.currentTime},get faixa(){return aoVivo?LV:G&&G[on&&i>=0?i:agora().i]},get vivo(){return aoVivo},get seguinte(){return G&&G[((on&&i>=0?i:agora().i)+1)%G.length]}};
 if(PAI){var sinc=function(){var b=PAI.base(),era=on;G=PAI.grelha;T=b.T;D0=b.D0;DIA=b.DIA;on=PAI.ligada;i=on&&G?G.indexOf(PAI.faixa):-1;R.falha=PAI.falha;if(on&&!era)cala()};
 carrega=function(){return PAI.carrega().then(sinc)};liga=PAI.liga;para=PAI.para;
 R=window.GTRadio={liga:liga,para:para,troca:function(o){return PAI.troca(o)},ouve:function(f){ouv.push(f);f(R)},carrega:carrega,agora:agora,quando:quando,get grelha(){return G},get som(){return PAI.som},falha:false,get ligada(){return PAI.ligada},get pos(){return PAI.pos},get faixa(){return PAI.faixa},get seguinte(){return PAI.seguinte},nome:function(n){PAI.nome(n)}};

@@ -1165,6 +1165,13 @@ async function aniversariosNoHtml(url, env) {
 
 // 16/12/2026 — Rádio Genial: serve /radio-dia/AAAA-MM-DD/{grelha.json,ceu.mp3,h0..h11.mp3} da KV RADIO, com cache na Cloudflare e pedidos parciais (o iPhone exige 206).
 async function radioDia(request, url, env, ctx) {
+  const ao = url.pathname.match(/^\/radio-dia\/direto\/([a-z0-9]{6,16})\/(\d{1,5})\.mp3$/);   // 17/12/2026 (ele): o Mestre EM DIRETO ao microfone, em pedaços de 3 s
+  if (ao && env.SALA && request.method === "GET") {
+    const ch = new Request(url.origin + url.pathname), tem = await caches.default.match(ch); if (tem) return tem;
+    const q = await env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__direto?id=" + ao[1] + "&n=" + ao[2]));
+    if (!q.ok) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+    const s = new Response(await q.arrayBuffer(), { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=120" } }); ctx.waitUntil(caches.default.put(ch, s.clone())); return s;
+  }
   const m = url.pathname.match(/^\/radio-dia\/(\d{4}-\d\d-\d\d)\/(grelha\.json|ceu\.mp3|h(?:\d|1[01])\.mp3)$/);
   // os sons fixos (/radio-som/som/) também passam por aqui: os ficheiros do site não aceitam pedidos parciais, e sem isso não se entra a meio
   const fixo = !m && url.pathname.match(/^\/radio-dia\/som\/([\w-]+\.mp3)$/);
@@ -1327,6 +1334,20 @@ const PRINCIPAL = {
         if (env.SALA && d.apaga && /genialtarot\.com/.test(ref)) ctx.waitUntil(env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__radiomsg", { method: "POST", body: JSON.stringify({ esquece: 1, sid: String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40) }) })).catch(() => {}));   // «Apagar o meu nome» leva também as mensagens
       } catch (e) { /* contar nunca pode estragar a rádio */ }
       return new Response(null, { status: 204 });
+    }
+    // 17/12/2026 (ele): EM DIRETO. O cerebro manda o som do RØDE (com a chave); os leitores perguntam se há directo
+    if (url.pathname === "/api/vivo/radio-direto") {
+      const J = (o, st, cc) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": cc || "no-store" } });
+      if (!env.SALA) return J({ on: false });
+      const sala = (q, b) => env.SALA.get(env.SALA.idFromName("sala")).fetch(new Request("https://interno/__direto" + q, b ? { method: "POST", body: b } : undefined));
+      if (request.method === "POST") {
+        if (!env.STATS_KEY || request.headers.get("X-Chave") !== env.STATS_KEY) return J({ ok: false, erro: "chave" }, 403);
+        const id = request.headers.get("X-Id") || "", n = +request.headers.get("X-N"), b = await request.arrayBuffer();
+        if (!/^[a-z0-9]{6,16}$/.test(id) || !(n >= 0 && n < 100000) || b.byteLength > 400000) return J({ ok: false, erro: "dados" }, 400);
+        return J(await (await sala("?id=" + id + "&n=" + n + (request.headers.get("X-Fim") === "1" ? "&fim=1" : ""), b)).json());
+      }
+      const e = url.searchParams.get("e") === "1" ? "?e=1" : "", ch = new Request(url.origin + url.pathname + e), tem = await caches.default.match(ch); if (tem) return new Response(tem.body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      const o = await (await sala(e)).json(); ctx.waitUntil(caches.default.put(ch, J(o, 200, "public, max-age=3"))); return J(o);
     }
     // 17/12/2026 (ele): Hora das Mensagens / Pedidos ao Universo. A pessoa deixa o primeiro nome e um pedido; só vai para o ar o que o Mestre aprovar no HA
     if (url.pathname === "/api/vivo/radio-msg") {
@@ -2636,6 +2657,20 @@ export class Sala extends DurableObject {
       }
       const quem = this.linhas("SELECT s, sid, ip, cidade, nome, vip FROM radio WHERE visto >= ? ORDER BY visto DESC LIMIT 500", Date.now() - 8 * 864e5);
       this.conta("GET /__radio"); return new Response(JSON.stringify({ quem }), { headers: { "Content-Type": "application/json" } });
+    }
+    if (new URL(request.url).pathname === "/__direto") {   // 17/12/2026: o directo do microfone; só em memória, os últimos 20 pedaços (1 minuto)
+      const q = new URL(request.url).searchParams, id = q.get("id"), J = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
+      if (request.method === "POST") {
+        const n = +q.get("n"), b = await request.arrayBuffer();
+        if (!this.directo || this.directo.id !== id) this.directo = { id, n: -1, fim: false, m: new Map() };
+        const D = this.directo; D.t = Date.now();
+        if (q.get("fim")) { D.fim = true; D.ult = n; } else { D.m.set(n, b); if (n > D.n) D.n = n; for (const k of D.m.keys()) if (k < D.n - 20) D.m.delete(k); }
+        return J({ ok: true });
+      }
+      const D = this.directo;
+      if (q.get("n") !== null) { const b = D && D.id === id && D.m.get(+q.get("n")); return b ? new Response(b) : new Response("", { status: 404 }); }
+      // os ensaios (id que começa por «ens») só aparecem a quem pede com ?e=1
+      return J(D && D.n >= 0 && (q.get("e") || !D.id.startsWith("ens")) ? { on: !D.fim && Date.now() - D.t < 20000, id: D.id, n: D.n, fim: D.fim } : { on: false });
     }
     if (new URL(request.url).pathname === "/__radiomsg") {   // 17/12/2026: Hora das Mensagens, só por dentro do worker
       const J = (o) => { this.conta(request.method + " /__radiomsg"); return new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } }); };
