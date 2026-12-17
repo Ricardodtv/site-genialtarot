@@ -129,7 +129,7 @@
   "dia": {
    "id": "1nb2rps6sY4",
    "t": "Horóscopo Diário Capricórnio 17 e 18 Dezembro",
-   "d": "2026-12-17T21:23:47Z",
+   "d": "2026-12-17T21:24:54Z",
    "dur": "PT4M9S"
   },
   "anual": {
@@ -143,7 +143,7 @@
   "dia": {
    "id": "m2sQESECTwE",
    "t": "Horóscopo Diário Aquário 17 e 18 Dezembro",
-   "d": "2026-12-17T21:24:05Z",
+   "d": "2026-12-17T21:25:01Z",
    "dur": "PT4M31S"
   },
   "anual": {
@@ -157,8 +157,8 @@
   "dia": {
    "id": "ZfOIYbPC7W8",
    "t": "Horóscopo Diário Peixes 17 e 18 Dezembro",
-   "d": "2026-12-17T21:24:24Z",
-   "dur": "P0D"
+   "d": "2026-12-17T21:25:17Z",
+   "dur": "PT7M57S"
   },
   "anual": {
    "id": "60VId99VP8Y",
@@ -167,5 +167,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-17T21:24"
+ "_": "2026-12-17T21:42"
 }
