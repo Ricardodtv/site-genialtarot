@@ -1,6 +1,6 @@
 /* friso.js — 18/12/2026, pedido dele: a caixa de correio («Discos pedidos») e a etiqueta da Loja Online saem das margens, onde tapavam a página,
    e passam a uma faixa em baixo com botões no estilo da faixa de cima: rádio, Discos pedidos, Loja Online e WhatsApp direto.
-   No telemóvel a faixa de cima (menu.js) também fica presa: recolhe quando se desce a ler e volta mal se sobe.
+   No telemóvel a faixa de cima (menu.js) fica SEMPRE à vista, e o radinho também, mesmo com o cartão da rádio no ecrã (ele, 18/12 à tarde).
    No computador os dois botões ficam ao lado da bola do WhatsApp, sem faixa. Carregado pelo menu.js. */
 (function () {
   if (window.__friso) return; window.__friso = 1;
@@ -26,18 +26,16 @@
     "@media(max-width:760px){html.friso-on body{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}" +
     "#friso{left:0;right:0;bottom:0;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom)) 66px;background:#160b2bf7;border-top:1px solid #f2c96b73;box-shadow:0 -6px 20px #0008}" +
     "#friso a{flex:1 1 auto;min-width:0;padding:0 8px 0 5px;gap:4px;font-size:13px}#friso .fr-w{display:flex}" +
-    "html.friso-on .gtr.gtr-y:not(.gtr-x){opacity:1;visibility:visible;pointer-events:auto}html.friso-on .gtr{left:4px;bottom:calc(5px + env(safe-area-inset-bottom))}html.friso-on #duvidas-wa{right:10px;bottom:env(safe-area-inset-bottom)}html.friso-on #duvidas-wa .dwa-bola{display:none}" +
-    "html.gtm-preso{scroll-padding-top:66px}html.gtm-preso .gtm-barra{position:fixed;top:0;left:0;right:0;transition:transform .25s ease}html.gtm-preso #gtc-btn{position:fixed!important;transition:transform .25s ease}" +
-    "html.gtm-recolhe:not(.gtm-aberto) .gtm-barra,html.gtm-recolhe:not(.gtm-aberto) #gtc-btn{transform:translateY(-84px)}}" +
+    "html.friso-on .gtr.gtr-y,html.friso-on .gtr.gtr-x{opacity:1;visibility:visible;pointer-events:auto}html.friso-on .gtr{left:4px;bottom:calc(5px + env(safe-area-inset-bottom))}html.friso-on #duvidas-wa{right:10px;bottom:env(safe-area-inset-bottom)}html.friso-on #duvidas-wa .dwa-bola{display:none}" +
+    "html.gtm-preso{scroll-padding-top:66px}html.gtm-preso .gtm-barra{position:fixed;top:0;left:0;right:0}html.gtm-preso #gtc-btn{position:fixed!important}}" +
     "@media(max-width:385px){#friso{gap:4px;padding-left:60px;padding-right:5px}#friso a{font-size:11.5px;gap:3px;padding:0 6px 0 3px}#friso img{height:31px}#friso .fr-w img{width:28px;height:28px}}" +
-    "@media(prefers-reduced-motion:reduce){html.gtm-preso .gtm-barra,html.gtm-preso #gtc-btn{transition:none}}body.leitura #friso{display:none}html.friso-radio #friso{padding-left:8px}@media print{#friso{display:none}}";
+    "body.leitura #friso{display:none}html.friso-radio #friso{padding-left:8px}@media print{#friso{display:none}}";
   document.head.appendChild(css);
   var d = document.createElement("nav"); d.id = "friso"; d.setAttribute("aria-label", "Atalhos"); d.innerHTML = B.join("");
   function prende() {
     var b = document.querySelector(".gtm-barra"); if (!b || document.querySelector(".bf-faixa") || !matchMedia("(max-width:760px)").matches) return;
     var v = document.createElement("div"); v.setAttribute("aria-hidden", "true"); v.style.height = b.offsetHeight + "px"; b.parentNode.insertBefore(v, b);   // guarda o lugar, para a página não saltar
     H.classList.add("gtm-preso");
-    var u = scrollY; addEventListener("scroll", function () { var y = Math.max(0, scrollY); if (Math.abs(y - u) < 8) return; H.classList.toggle("gtm-recolhe", y > u && y > 120); u = y; }, { passive: true });
   }
   function por() { document.body.appendChild(d); H.classList.add("friso-on"); if (P === "/radio") H.classList.add("friso-radio"); prende(); }
   if (document.body) por(); else document.addEventListener("DOMContentLoaded", por);
