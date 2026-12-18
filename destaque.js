@@ -235,7 +235,8 @@
       R2.texto = "As luas, o céu do mês, os 12 signos e o seu Mês Pessoal. Folheie como uma revista, é grátis.";
       var D1 = D; D = R2; var gr = document.createElement("a"); gr.href = val(R2.link, R2).replace("destaque-revista", "casa-revista");
       gr.className = "dst dst-grande dst-revista-casa"; gr.innerHTML = conteudo(true) + '<span class="dn" aria-hidden="true">📖</span>'; D = D1;
-      anc.parentNode.insertBefore(gr, nvc ? nvc.nextSibling : anc);
+      var fundo = document.getElementById("revista-fundo");   // 18/12 (ele): a revista no fundo da página
+      if (fundo) fundo.appendChild(gr); else anc.parentNode.insertBefore(gr, nvc ? nvc.nextSibling : anc);
     }
     var temp = null;
     function esconde() { clearTimeout(temp); f.classList.add("sai"); setTimeout(function () { b.classList.add("ve"); }, 350); }
