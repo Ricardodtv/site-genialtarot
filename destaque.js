@@ -227,7 +227,8 @@
     // 11/12/2026 (ele: «por baixo do destaque da novela coloca a revista também em destaque»): cartão grande da revista do mês
     var RV = null; for (var k2 = 0; k2 < DESTAQUES.length; k2++) if (DESTAQUES[k2] && DESTAQUES[k2].id === "revista") RV = DESTAQUES[k2];
     var nvc = document.querySelector(".dst-novela-casa");
-    var anc = nvc || document.getElementById("meudia");   // 16/12: sem a novela, a revista fica no lugar dela
+    var anc = nvc || document.querySelector(".gtc") || document.getElementById("portal") || document.getElementById("meudia");   // 18/12: a revista fica antes da Rádio e do portal
+      // 16/12: sem a novela, a revista fica no lugar dela
     if (inicio && RV && anc && anc.parentNode && !document.querySelector(".dst-revista-casa")) {
       var R2 = Object.create(RV); R2.titulo = function () { return "Revista Genial de " + ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"][agora.getMonth()]; };
       R2.alvo = function () { return agora; }; R2.imagem = "/revista-casa.webp"; R2.fim = null;

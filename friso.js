@@ -27,7 +27,7 @@
     "#friso{left:0;right:0;bottom:0;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom)) 66px;background:#160b2bf7;border-top:1px solid #f2c96b73;box-shadow:0 -6px 20px #0008}" +
     "#friso a{flex:1 1 auto;min-width:0;padding:0 8px 0 5px;gap:4px;font-size:13px}#friso .fr-w{display:flex}" +
     "html.friso-on .gtr.gtr-y,html.friso-on .gtr.gtr-x{opacity:1;visibility:visible;pointer-events:auto}html.friso-on .gtr{left:4px;bottom:calc(5px + env(safe-area-inset-bottom))}html.friso-on #duvidas-wa{right:10px;bottom:env(safe-area-inset-bottom)}html.friso-on #duvidas-wa .dwa-bola{display:none}" +
-    "html.gtm-preso{scroll-padding-top:66px}html.gtm-preso .gtm-barra{position:fixed;top:0;left:0;right:0}html.gtm-preso #gtc-btn{position:fixed!important}}" +
+    "html.gtm-preso{scroll-padding-top:66px}html.gtm-preso .gtm-barra{position:fixed;top:0;left:0;right:0}html.gtm-preso #gtc-btn{position:fixed!important}}@media(min-width:385px) and (max-width:560px){html.gtm-preso #gtc-btn{top:8px!important;right:100px!important}}" +   // a conta nunca por cima da lupa, nem enquanto a página arranca
     "@media(max-width:385px){#friso{gap:4px;padding-left:60px;padding-right:5px}#friso a{font-size:11.5px;gap:3px;padding:0 6px 0 3px}#friso img{height:31px}#friso .fr-w img{width:28px;height:28px}}" +
     "body.leitura #friso{display:none}html.friso-radio #friso{padding-left:8px}@media print{#friso{display:none}}";
   document.head.appendChild(css);
