@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "zZJvZSmXMzU",
-   "t": "Horóscopo Fim de Semana Áries 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:42:38Z",
-   "dur": "PT2M34S"
-  },
   "anual": {
    "id": "sYvV52nILsg",
    "t": "2026 Carneiro: Tarot Revela Seu Destino Mensal",
@@ -14,12 +8,6 @@
   }
  },
  "touro": {
-  "dia": {
-   "id": "BetUz188_YQ",
-   "t": "Horóscopo Fim de Semana Touro 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:42:44Z",
-   "dur": "PT2M17S"
-  },
   "anual": {
    "id": "PBDNKmuCGjE",
    "t": "Previsão Anual 2026 Signo de Touro, 12 Meses",
@@ -167,5 +155,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-18T15:48"
+ "_": "2026-12-19T09:00"
 }
