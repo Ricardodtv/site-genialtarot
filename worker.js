@@ -1388,6 +1388,8 @@ const PRINCIPAL = {
         if (!/^(mae|pai|marido|mulher|namorado|namorada|filho|filha|avo|avoa|irmao|irma|amigo|amiga|familia|mim)$/.test(d.para || "") || !/^(me|ta)-[0-7]$/.test(d.musica || "")) return J({ ok: false, erro: "agora" }, 400);
         dedica = JSON.stringify({ para: d.para, signo: s >= 0 && s < 12 ? s : null, musica: d.musica });
       }
+      // 19/12/2026 (ele): o signo de quem escreve; quem o diz aceita que a mensagem apareça no horóscopo em directo (está escrito no formulário)
+      if (/^([0-9]|1[01])$/.test(String(d.meu ?? ""))) dedica = JSON.stringify({ ...(dedica ? JSON.parse(dedica) : {}), meu: Number(d.meu) });
       return J(await (await sala({ dedica, sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao", "dedica"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
     }
     if (url.pathname === "/api/vivo/radio-ouvintes") {
