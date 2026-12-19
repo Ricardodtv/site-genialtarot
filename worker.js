@@ -1647,6 +1647,27 @@ const PRINCIPAL = {
       return pagina(`<h1>Quer receber as novidades?</h1><p>Horóscopos, novidades e promoções do Mestre Alberto, de vez em quando, por email. Pode deixar de receber quando quiser.</p><form method="post"><button type="submit">Sim, quero receber novidades</button></form><p><a href="/">genialtarot.com</a></p>`);
     }
 
+    // 19/12/2026 (ele): avisar no site quem deixou um email que não existe (email-aviso.js). A chave «emails-invalidos» é escrita pelo
+    // cerebro (promocoes/respostas.py): { impressão SHA-256: código }. Aqui só se responde sim ou não; o email nunca vem na pergunta.
+    if (url.pathname === "/api/email-estado" || url.pathname === "/api/email-corrigir") {
+      const jr = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+      const maus = (env.CAPTURAS && (await env.CAPTURAS.get("emails-invalidos", "json").catch(() => null))) || {};
+      const tem = (h) => /^[0-9a-f]{40}$/.test(h) && Object.hasOwn(maus, h);
+      if (url.pathname === "/api/email-estado") return jr({ existe: !tem(url.searchParams.get("h") || "") });
+      if (request.method !== "POST") return jr({ ok: false }, 405);
+      try {
+        const { h, novo } = await request.json();
+        const em = String(novo || "").trim().toLowerCase();
+        if (!tem(String(h)) || em.length > 120 || !/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/.test(em)) return jr({ ok: false }, 400);
+        if (await env.CAPTURAS.get("email-corrigir-" + h)) return jr({ ok: true });   // um pedido por dia e por endereço
+        const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: `✉️ EMAIL CORRIGIDO NO SITE\n\n👤 Ficha: ${maus[h] || "fora da lista"}\n📧 Email certo: ${em}\n\nConfirma com a pessoa e muda o email na ficha: os envios voltam sozinhos.` }) });
+        if (!r.ok) return jr({ ok: false }, 502);
+        await env.CAPTURAS.put("email-corrigir-" + h, em, { expirationTtl: 86400 });
+        return jr({ ok: true });
+      } catch (e) { return jr({ ok: false }, 400); }
+    }
+
     if (url.pathname === "/notify") {
       if (request.method !== "POST") {
         // Modo diagnóstico: /notify?test=1 envia uma mensagem de teste ao Telegram
