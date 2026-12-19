@@ -1,6 +1,6 @@
 /* duvidas-wa.js — 16/11/2026, pedido dele: a chamada «Tire as suas Dúvidas» (foto + balão, canto inferior direito, aos 5 s)
    em todas as páginas. Carregada pelo vivo.js, fora do consultório, da app e do pagamento.
-   19/12/2026 (ele): o círculo está sempre à vista, a pulsar; a caixa aparece aos 3 s e some 5 s depois. No telemóvel o círculo vive na faixa de baixo, à direita (friso.js).
+   19/12/2026 (ele): o círculo está sempre à vista, a pulsar; a caixa aparece aos 8 s e some 4 s depois. No telemóvel o círculo vive na faixa de baixo, à direita (friso.js).
    O balão some sozinho ou quando a pessoa o fecha; a bolinha com a foto fica sempre. */
 (function () {
   if (window.__dwa || document.getElementById("duvidas-wa")) return; window.__dwa = 1;
@@ -37,8 +37,8 @@
     setTimeout(function () {
       var b = d.querySelector(".dwa-balao");
       if (b) b.classList.remove("dwa-esp");
-      if (b) setTimeout(function () { b.classList.add("dwa-sai"); setTimeout(function () { b.style.display = "none"; }, 700); }, 5000);
-    }, 3000);
+      if (b) setTimeout(function () { b.classList.add("dwa-sai"); setTimeout(function () { b.style.display = "none"; }, 700); }, 4000);
+    }, 8000);
   }
   if (document.body) por(); else document.addEventListener("DOMContentLoaded", por);
 })();
