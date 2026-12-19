@@ -1,8 +1,7 @@
-/* 19/12/2026 (ele): uma mãozinha a deslizar por cima dos «Em destaque», para se perceber que a fila anda para o lado. Mexe a fila com ela; pára para sempre assim que a pessoa desliza (ou toca) na fila. */
+/* 19/12/2026 (ele): uma mãozinha a deslizar por cima dos «Em destaque», para se perceber que a fila anda para o lado. Mexe a fila com ela; pára assim que a pessoa desliza (ou toca) na fila, e volta sempre que a página abre ou é atualizada (ele, 19/12). */
 (function () {
   var h = [].slice.call(document.querySelectorAll(".ptl h2")).filter(function (x) { return /Em destaque/.test(x.textContent); })[0], f = h && h.parentNode.querySelector(".ptl-fila");
   if (!f || !("IntersectionObserver" in window)) return;
-  try { if (localStorage.getItem("gt_deslizou")) return; } catch (e) {}
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches, s = h.parentNode, m, fim = false, voltas = 0, raf, rel;
   function monta() {
     var st = document.createElement("style");
@@ -12,7 +11,7 @@
     m.innerHTML = '<svg viewBox="0 0 64 64"><defs><linearGradient id="md-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffdf9c"/></linearGradient></defs><path d="M20 11.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2v15.2c.8-1.500 2.300-2.400 4.100-2.400 2.500 0 4.300 1.500 4.800 3.700.9-.9 2.100-1.400 3.500-1.400 2.600 0 4.500 1.700 4.800 4.200.7-.5 1.700-.8 2.700-.8 2.800 0 4.800 2.100 4.800 5v7.600c0 9.800-6.300 16.400-16.200 16.400-7.500 0-12-2.900-15.700-9.100L13.500 34.600c-1.500-2.500-1-5.300 1.200-6.600 1.900-1.100 4-.6 5.300 1.100z" fill="url(#md-g)" stroke="#5b2c9e" stroke-width="2.400" stroke-linejoin="round"/><path d="M30 27v9M39 29v8M47.400 32v6" stroke="#5b2c9e" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/></svg>';
     s.appendChild(m);
   }
-  function para(guarda) { if (guarda) try { localStorage.setItem("gt_deslizou", "1"); } catch (e) {} if (fim) return; fim = true; cancelAnimationFrame(raf); clearTimeout(rel); if (m) { m.style.transition = "opacity .3s"; m.style.opacity = 0; } f.style.scrollSnapType = ""; }
+  function para() { if (fim) return; fim = true; cancelAnimationFrame(raf); clearTimeout(rel); if (m) { m.style.transition = "opacity .3s"; m.style.opacity = 0; } f.style.scrollSnapType = ""; }
   ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (n) { f.addEventListener(n, function () { para(true); }, { passive: true }); });
   var suave = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); };
   function volta() {
