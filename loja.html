@@ -471,7 +471,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 const VERSAO_FOTOS = "7";
 const ICONES_CAT = { "Baralhos Oficiais": "🃏", "Promoção": "💗", "Consultas": "🔮", "Rituais": "🕯️", "Emergências": "🚨", "Amuletos": "🧿", "Mapas Astrais": "🌌", "Mais Vendidos": "🏆", "Também na Amazon": "📦", "Cursos": "📚" };
 const FRASES_CAT = {
-  "Baralhos Oficiais": "os baralhos oficiais do Mestre Alberto, em edição impressa",
+  "Baralhos Oficiais": "baralhos exclusivos, criados pelo Mestre Alberto, com apostilha a cores para aprender",
   "Promoção": "o seu céu, revelado pelo Mestre Alberto",
   "Consultas": "orientação dedicada, olhos nos olhos com o destino",
   "Rituais": "trabalhos realizados com devoção, um a um",
@@ -581,6 +581,7 @@ function montarLoja() {
   // agrupar por categoria, respeitando a ordem preferida
   const porCat = {};
   lista.forEach(p => {
+    if (p.soEuropa && LOJA === "brasil") return;   // 19/12/2026: os baralhos só se enviam para a UE
     const c = (p.categoria || "Outros").trim();
     (porCat[c] = porCat[c] || []).push(p);
     // 11/12/2026 (ele): as consultas mais vendidas repetem-se logo no início da loja, com o selo Top Vendas
@@ -672,7 +673,7 @@ function montarLoja() {
           <p class="desc">${esc(p.descricao)}</p>
           <div class="rodape-p">
             <span class="preco">${window.BF ? BF.precoHtml(p) : esc(p.preco)}</span>
-            <a class="btn-adquirir ${p.cor === "azul" ? "btn-astral" : p.cor === "verde" ? "btn-ano" : "btn-amor"}" href="${esc(p.pagina)}">${p.cor === "azul" ? "✨" : p.cor === "verde" ? "🔢" : "💗"} Comprar Aqui</a>
+            <a class="btn-adquirir ${p.cor === "azul" ? "btn-astral" : p.cor === "verde" ? "btn-ano" : "btn-amor"}" href="${esc(p.pagina)}">${p.soEuropa ? "🃏 Ver e comprar" : (p.cor === "azul" ? "✨" : p.cor === "verde" ? "🔢" : "💗") + " Comprar Aqui"}</a>
           </div>
           ${temCaixa(p) ? caixaPaginaHtml(p) : (p.pagamentos ? `<p class="pag-amor">${esc(LOJA === "portugal" ? p.pagamentos.replace(/\s*·\s*🇧🇷[^·]*/g, "") : p.pagamentos)}</p>` : "")}
         </div>

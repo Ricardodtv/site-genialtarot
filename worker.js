@@ -136,6 +136,16 @@ function buildMessage(type, d = {}) {
     ].join("\n");
   }
   // 29/11/2026 (ele): «Tenho interesse em comprar» num baralho oficial esgotado (loja) — é uma CAPTURA (ficha + lista de espera)
+  // 19/12/2026 (ele): encomenda de um baralho oficial. A morada NÃO vai na mensagem: segue só na fila, para o cofre (~/baralhos-loja/pedidos.py).
+  if (type === "baralho-pedido") {
+    return [
+      `🃏 PEDIDO DE BARALHO ${clean(d.pedido, 20)} — ${clean(d.baralho, 20)} — Genialtarot`,
+      "",
+      `💳 Cartão (myPOS, etiqueta) · ${clean(d.valor, 20)} · ${clean(d.country, 40)}`,
+      "",
+      "⏳ Ainda por pagar. Quando o pagamento entrar, a apostilha segue sozinha e aviso para encomendar na gráfica.",
+    ].join("\n");
+  }
   if (type === "interesse-baralho") {
     return [
       `🃏 INTERESSE NUM BARALHO — ${clean(d.baralho, 30)} — Genialtarot`,

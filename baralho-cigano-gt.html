@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- 19/12/2026 (ele): uma página por baralho oficial, com a parte da apostilha que mostra as cartas todas. Feita por ~/baralhos-loja/paginas.py.
+     Pedido → /notify «baralho-pedido» → ~/baralhos-loja/pedidos.py; paga-se pela etiqueta myPOS de valor único (pagar.html?c=baralho-cigano-gt). -->
+<title>Baralho Cigano GT: as 36 cartas oficiais do Mestre Alberto</title>
+<meta name="description" content="As 36 cartas do Baralho Cigano em português, com apostilha a cores em PDF incluída. Veja todas as cartas. 54,90 €, portes incluídos para a Europa." />
+<meta name="theme-color" content="#1b1740" />
+<link rel="icon" href="/favicon.ico" />
+<meta property="og:title" content="Baralho Cigano GT · Mestre Alberto" />
+<meta property="og:description" content="As 36 cartas do Baralho Cigano em português, com apostilha a cores em PDF incluída. Veja todas as cartas. 54,90 €, portes incluídos para a Europa." />
+<meta property="og:type" content="product" />
+<meta property="og:url" content="https://genialtarot.com/baralho-cigano-gt" />
+<meta property="og:image" content="https://genialtarot.com/baralho-cigano-gt-loja.jpg" />
+<link rel="canonical" href="https://genialtarot.com/baralho-cigano-gt" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Baralho Cigano GT", "description": "As 36 cartas do Baralho Cigano em português, com apostilha a cores em PDF incluída. Veja todas as cartas. 54,90 €, portes incluídos para a Europa.", "image": ["https://genialtarot.com/baralho-cigano-gt-loja.jpg"], "brand": {"@type": "Brand", "name": "Genial Tarot"}, "category": "Baralhos de tarot", "offers": {"@type": "Offer", "url": "https://genialtarot.com/baralho-cigano-gt", "price": "54.90", "priceCurrency": "EUR", "availability": "https://schema.org/MadeToOrder", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "EUR"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "PT"}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --fundo: oklch(0.16 0.06 280); --texto: oklch(0.97 0.012 290); --suave: oklch(0.83 0.04 285);
+  --ouro: oklch(0.85 0.13 88); --ouro-esc: oklch(0.72 0.14 75); --borda: oklch(0.85 0.13 88 / 0.35);
+  --vidro: oklch(0.27 0.08 280 / 0.6); --lilas: oklch(0.78 0.11 300);
+  --serifa: "Cormorant Garamond", Georgia, serif; --titulo: "Cinzel", "Cormorant Garamond", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--texto); font-family: Inter, system-ui, sans-serif; line-height: 1.55; min-height: 100vh; overflow-x: hidden;
+  background: radial-gradient(ellipse at top, oklch(0.34 0.13 285) 0%, oklch(0.18 0.07 280) 45%, oklch(0.11 0.04 280) 100%) fixed, var(--fundo); }
+a { color: var(--ouro); }
+.caixa { width: min(62rem, 100% - 2rem); margin: 0 auto; position: relative; z-index: 1; }
+.topo { padding: 1rem 0; }
+.backlink { display: inline-flex; align-items: center; gap: .375rem; border-radius: 9999px; padding: .5rem .875rem; background: oklch(0.23 0.06 290 / 0.7);
+  border: 1px solid var(--borda); font-size: .8rem; color: var(--texto); text-decoration: none; }
+.heroi { text-align: center; padding: 1.5rem 0 1rem; }
+.eti { display: inline-block; font: 700 .72rem/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #1b1740;
+  background: linear-gradient(135deg, oklch(0.90 0.11 92), oklch(0.75 0.15 75)); padding: .45rem .8rem; border-radius: 999px; }
+h1 { font-family: var(--titulo); font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.4rem); margin: .8rem 0 .3rem; color: var(--ouro); line-height: 1.1; }
+.sub { font-family: var(--serifa); font-size: clamp(1.15rem, 2.6vw, 1.45rem); color: var(--suave); max-width: 40rem; margin: 0 auto; }
+.leque { display: flex; justify-content: center; margin: 1.8rem 0 .6rem; height: 15rem; }
+.leque img { width: 9.5rem; height: auto; border-radius: 6px; box-shadow: 0 14px 40px #0009; border: 1px solid var(--borda); margin: 0 -1.6rem; transition: transform .35s; }
+.leque img:nth-child(1) { transform: rotate(-12deg) translateY(1.2rem); } .leque img:nth-child(2) { transform: rotate(-4deg); z-index: 1; }
+.leque img:nth-child(3) { transform: rotate(4deg); z-index: 2; } .leque img:nth-child(4) { transform: rotate(12deg) translateY(1.2rem); }
+.leque img:hover { transform: translateY(-.6rem) scale(1.04); z-index: 5; }
+.cx { background: var(--vidro); border: 1px solid var(--borda); border-radius: 1.2rem; padding: 1.4rem; margin: 1.4rem 0; backdrop-filter: blur(8px); }
+h2 { font-family: var(--titulo); font-weight: 600; color: var(--ouro); font-size: 1.25rem; margin: 0 0 1rem; text-align: center; }
+.tem { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; margin: 0; padding: 0; list-style: none; }
+.tem li { background: oklch(0.22 0.06 285 / .7); border-radius: .8rem; padding: .7rem .9rem; font-size: .95rem; }
+.signos { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .6rem; }
+.signos button { all: unset; cursor: pointer; text-align: center; border-radius: .8rem; padding: .4rem .3rem .55rem; border: 2px solid transparent;
+  background: oklch(0.22 0.06 285 / .7); font-size: .85rem; font-weight: 600; transition: border-color .2s, transform .2s; }
+.signos button img { width: 100%; height: auto; border-radius: 5px; display: block; margin-bottom: .35rem; }
+.signos button small { display: block; color: var(--suave); font-weight: 400; font-size: .7rem; }
+.signos button:hover { transform: translateY(-2px); } .signos button[aria-pressed="true"] { border-color: var(--ouro); background: oklch(0.32 0.09 290 / .8); }
+.signos button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+label { display: block; font-size: .85rem; color: var(--suave); margin: .9rem 0 .3rem; }
+input[type=text], input[type=email] { width: 100%; font: 500 1rem Inter, sans-serif; padding: .8rem 1rem; border-radius: .7rem; border: 1px solid var(--borda);
+  background: oklch(0.13 0.04 280); color: var(--texto); }
+.pagar { display: block; width: 100%; margin-top: 1.2rem; font: 800 1.1rem/1.2 Inter, sans-serif; padding: 1rem; border: 0; border-radius: 999px; cursor: pointer;
+  color: #1b1740; background: linear-gradient(135deg, oklch(0.90 0.11 92), oklch(0.75 0.15 75)); box-shadow: 0 10px 30px oklch(0.75 0.15 75 / .35); }
+.pagar:hover { filter: brightness(1.06); }
+.preco { text-align: center; font-family: var(--titulo); font-size: 2.2rem; color: var(--ouro); margin: .2rem 0 0; }
+.preco small { display: block; font-family: Inter, sans-serif; font-size: .8rem; color: var(--suave); }
+.erro { color: oklch(0.78 0.15 25); font-weight: 600; margin-top: .8rem; display: none; } .erro.ver { display: block; }
+.info { display: none; margin-top: 1.1rem; padding: 1rem; border-radius: .9rem; background: oklch(0.24 0.07 150 / .5); border: 1px solid oklch(0.75 0.13 150 / .5); }
+.info.ver { display: block; } .info a { display: inline-block; margin-top: .6rem; padding: .6rem 1rem; border-radius: 999px; background: #4a2fa0; color: #fff; text-decoration: none; font-weight: 700; }
+.nota { font-size: .8rem; color: var(--suave); text-align: center; margin-top: 1rem; }
+.completo { text-align: center; font-size: .95rem; }
+.faq details { border-top: 1px solid var(--borda); padding: .75rem .2rem; } .faq details:first-of-type { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 600; } .faq p { margin: .55rem 0 0; color: var(--suave); }
+footer { text-align: center; font-size: .8rem; color: var(--suave); padding: 2rem 0 3rem; }
+@media (max-width: 30rem) { .leque { height: 11rem; } .leque img { width: 7rem; margin: 0 -1.4rem; } }
+.oferta{display:grid;gap:1.4rem;align-items:center}@media(min-width:52rem){.oferta{grid-template-columns:1.05fr 1fr}}.oferta>img{width:100%;height:auto;border-radius:1rem;border:1px solid var(--borda)}
+.rec{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}.rec li{background:oklch(0.22 0.06 285/.7);border-radius:.8rem;padding:.7rem .9rem}.entrega{margin:1rem 0 0;padding:.8rem 1rem;border-radius:.8rem;border:1px solid oklch(0.75 0.13 150/.5);background:oklch(0.24 0.07 150/.5);text-align:center}.entrega b{display:block;font-size:1.08rem}
+a.pagar{text-align:center;text-decoration:none}.apo{background:#fdf8ec;color:#2a1c18;border-radius:1rem;padding:1.4rem 1rem 1.6rem;margin:1.4rem 0;border:1px solid #a8741a;outline:1px solid #a8741a;outline-offset:-9px}.apo h2{font-family:var(--serifa);font-weight:700;font-size:1.9rem;color:#8a3b12;margin:.5rem 0 .2rem}.apo>p{text-align:center;max-width:40rem;margin:.3rem auto 1rem}.apo h3{font-family:var(--serifa);font-size:1.35rem;color:#8a3b12;text-align:center;margin:1.6rem 0 .7rem;border-bottom:1px solid #a8741a;padding-bottom:.35rem}
+.folha{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.3rem,1fr));gap:.8rem .6rem;padding:0 .4rem}@media(min-width:48rem){.folha{grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));gap:1rem .8rem;padding:0 .8rem}}.folha{align-items:start}.ct{all:unset;display:block;cursor:zoom-in;text-align:center;font:600 .8rem/1.15 var(--serifa);color:#2a1c18}.ct span{display:block;font-size:.95rem;margin-top:.3rem}.ct img{width:100%;height:auto;border-radius:5px;display:block;box-shadow:0 3px 9px #0005;transition:transform .2s}.ct:hover img{transform:translateY(-3px)}.ct:focus-visible{outline:3px solid #8a3b12;outline-offset:3px;border-radius:6px}
+dialog.ver{border:0;background:none;padding:0;max-width:94vw;text-align:center;color:#fff}dialog.ver::backdrop{background:#0b0416e6}dialog.ver img{width:min(330px,78vw);height:auto;border-radius:12px;box-shadow:0 12px 50px #000}dialog.ver p{font:600 1.4rem var(--serifa);margin:.7rem 0}dialog.ver button{font:700 1rem Inter,sans-serif;padding:.65rem 1.1rem;border-radius:999px;border:1px solid var(--ouro);background:#2a1245;color:#fff;margin:0 .25rem;cursor:pointer}
+.texto p{margin:.2rem 0 .9rem}.dois{display:grid;gap:0 1rem}@media(min-width:40rem){.dois{grid-template-columns:1fr 1fr}}input[type=tel],select{width:100%;font:500 1rem Inter,sans-serif;padding:.8rem 1rem;border-radius:.7rem;border:1px solid var(--borda);background:oklch(0.13 0.04 280);color:var(--texto)}
+.irmaos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem}.irmao{text-align:center;text-decoration:none;color:var(--texto);background:oklch(0.22 0.06 285/.7);border-radius:.9rem;padding:.8rem .6rem}.irmao img{width:5.2rem;height:auto;border-radius:6px;display:block;margin:0 auto .5rem}.irmao small{display:block;color:var(--suave);margin:.2rem 0}.irmao i{font-style:normal;font-weight:700;color:var(--ouro)}
+</style>
+</head>
+<body>
+<div class="caixa">
+  <div class="topo"><a class="backlink" href="/loja#cat-baralhos-oficiais">‹ Todos os baralhos</a></div>
+  <section class="heroi">
+    <span class="eti">Baralho oficial · exclusivo do Mestre Alberto</span>
+    <h1>Baralho Cigano GT</h1>
+    <p class="sub">36 cartas com as respostas do dia a dia. O baralho das perguntas do dia a dia, com respostas diretas.</p>
+  </section>
+  <section class="cx oferta">
+    <img src="/baralho-cigano-gt-loja.jpg?v=2" alt="Cartas e costas do Baralho Cigano GT" width="900" height="900" fetchpriority="high" />
+    <div>
+      <ul class="rec">
+        <li>🃏 <b>O baralho impresso</b>: 36 cartas a cores, 70 × 121 mm, com os nomes em português</li>
+        <li>📖 <b>A apostilha a cores em PDF</b>: um livrinho de 79 páginas com todas as cartas explicadas. É praticamente um curso deste baralho</li>
+        <li>🚚 <b>Portes incluídos</b> para Portugal e União Europeia</li>
+      </ul>
+      <p class="preco">54,90 €<small>baralho + apostilha + portes</small></p>
+      <div class="entrega">📅 Se encomendar hoje, chega<b class="datas">3 a 5 semanas depois do pagamento</b><small>A apostilha chega por email no dia do pagamento</small></div>
+      <a class="pagar" href="#comprar">🛒 Comprar o Baralho Cigano GT</a>
+    </div>
+  </section>
+  <section class="cx texto">
+    <h2>Um baralho criado por mim</h2>
+    <p>Os baralhos GT são exclusivos. Criei cada um com uma intenção, escolhi as cenas, as cores e os símbolos, e sinto neles uma alta energia de acerto. Não os encontra em mais lado nenhum.</p>
+    <p>O <a class="li-gt" href="/tarot-cigano">Baralho Cigano</a> fala por imagens que todos conhecem: uma casa, um navio, uma chave, um cão. Cada carta tem um sentido próprio e é direta na resposta, por isso se aprende depressa.</p><p>O segredo está nas combinações. Uma carta sozinha é uma palavra; duas ou três juntas formam uma frase. Leia primeiro a carta do assunto e depois as que estão ao lado, que dizem como ele corre.</p><p>Fora de Portugal e do Brasil, este baralho é conhecido por Lenormand. As 36 cartas vêm de um jogo alemão publicado por volta de 1799. Aqui não se usam cartas invertidas.</p>
+    <p><img src="/assinatura-mestre.png" alt="Mestre Alberto" width="190" height="70" style="width:190px;height:auto;background:#fdf8ec;border-radius:.6rem;padding:.4rem .8rem" loading="lazy" /></p>
+  </section>
+  <section class="apo" id="cartas">
+    <h2>Espreite a apostilha</h2>
+    <p>Estas são as páginas que mostram as 36 cartas. Toque numa para a ver maior. Na apostilha completa, cada carta tem a sua explicação.</p>
+    <h3>As 36 cartas</h3><div class="folha"><button type="button" class="ct" data-i="0"><img src="/baralhos/cigano/01.webp" alt="Cavaleiro, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>1. Cavaleiro</span></button><button type="button" class="ct" data-i="1"><img src="/baralhos/cigano/02.webp" alt="Trevo, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>2. Trevo</span></button><button type="button" class="ct" data-i="2"><img src="/baralhos/cigano/03.webp" alt="Navio, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>3. Navio</span></button><button type="button" class="ct" data-i="3"><img src="/baralhos/cigano/04.webp" alt="Casa, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>4. Casa</span></button><button type="button" class="ct" data-i="4"><img src="/baralhos/cigano/05.webp" alt="Árvore, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>5. Árvore</span></button><button type="button" class="ct" data-i="5"><img src="/baralhos/cigano/06.webp" alt="Nuvens, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>6. Nuvens</span></button><button type="button" class="ct" data-i="6"><img src="/baralhos/cigano/07.webp" alt="Serpente, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>7. Serpente</span></button><button type="button" class="ct" data-i="7"><img src="/baralhos/cigano/08.webp" alt="Caixão, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>8. Caixão</span></button><button type="button" class="ct" data-i="8"><img src="/baralhos/cigano/09.webp" alt="Buquê, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>9. Buquê</span></button><button type="button" class="ct" data-i="9"><img src="/baralhos/cigano/10.webp" alt="Foice, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>10. Foice</span></button><button type="button" class="ct" data-i="10"><img src="/baralhos/cigano/11.webp" alt="Chicote, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>11. Chicote</span></button><button type="button" class="ct" data-i="11"><img src="/baralhos/cigano/12.webp" alt="Pássaros, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>12. Pássaros</span></button><button type="button" class="ct" data-i="12"><img src="/baralhos/cigano/13.webp" alt="Criança, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>13. Criança</span></button><button type="button" class="ct" data-i="13"><img src="/baralhos/cigano/14.webp" alt="Raposa, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>14. Raposa</span></button><button type="button" class="ct" data-i="14"><img src="/baralhos/cigano/15.webp" alt="Urso, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>15. Urso</span></button><button type="button" class="ct" data-i="15"><img src="/baralhos/cigano/16.webp" alt="Estrela, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>16. Estrela</span></button><button type="button" class="ct" data-i="16"><img src="/baralhos/cigano/17.webp" alt="Cegonha, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>17. Cegonha</span></button><button type="button" class="ct" data-i="17"><img src="/baralhos/cigano/18.webp" alt="Cão, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>18. Cão</span></button><button type="button" class="ct" data-i="18"><img src="/baralhos/cigano/19.webp" alt="Torre, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>19. Torre</span></button><button type="button" class="ct" data-i="19"><img src="/baralhos/cigano/20.webp" alt="Jardim, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>20. Jardim</span></button><button type="button" class="ct" data-i="20"><img src="/baralhos/cigano/21.webp" alt="Montanha, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>21. Montanha</span></button><button type="button" class="ct" data-i="21"><img src="/baralhos/cigano/22.webp" alt="Caminhos, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>22. Caminhos</span></button><button type="button" class="ct" data-i="22"><img src="/baralhos/cigano/23.webp" alt="Ratos, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>23. Ratos</span></button><button type="button" class="ct" data-i="23"><img src="/baralhos/cigano/24.webp" alt="Coração, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>24. Coração</span></button><button type="button" class="ct" data-i="24"><img src="/baralhos/cigano/25.webp" alt="Anel, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>25. Anel</span></button><button type="button" class="ct" data-i="25"><img src="/baralhos/cigano/26.webp" alt="Livro, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>26. Livro</span></button><button type="button" class="ct" data-i="26"><img src="/baralhos/cigano/27.webp" alt="Carta, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>27. Carta</span></button><button type="button" class="ct" data-i="27"><img src="/baralhos/cigano/28.webp" alt="Cigano, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>28. Cigano</span></button><button type="button" class="ct" data-i="28"><img src="/baralhos/cigano/29.webp" alt="Cigana, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>29. Cigana</span></button><button type="button" class="ct" data-i="29"><img src="/baralhos/cigano/30.webp" alt="Lírios, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>30. Lírios</span></button><button type="button" class="ct" data-i="30"><img src="/baralhos/cigano/31.webp" alt="Sol, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>31. Sol</span></button><button type="button" class="ct" data-i="31"><img src="/baralhos/cigano/32.webp" alt="Lua, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>32. Lua</span></button><button type="button" class="ct" data-i="32"><img src="/baralhos/cigano/33.webp" alt="Chave, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>33. Chave</span></button><button type="button" class="ct" data-i="33"><img src="/baralhos/cigano/34.webp" alt="Peixes, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>34. Peixes</span></button><button type="button" class="ct" data-i="34"><img src="/baralhos/cigano/35.webp" alt="Âncora, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>35. Âncora</span></button><button type="button" class="ct" data-i="35"><img src="/baralhos/cigano/36.webp" alt="Cruz, carta do Baralho Cigano GT" width="300" height="503" loading="lazy" decoding="async"><span>36. Cruz</span></button></div>
+  </section>
+  <section class="cx texto">
+    <h2>O que aprende na apostilha</h2>
+    <ul class="tem"><li>✨ O que cada carta quer dizer, em linguagem simples</li><li>💬 O conselho e a resposta de <a class="li-gt" href="/tiragem-sim-ou-nao">sim ou não</a></li><li>🃏 Três tiragens prontas a usar: «Sim ou não», «A frase», «A cruz»</li><li>🔎 Como se preparar e baralhar. Não se usam cartas invertidas.</li></ul>
+  </section>
+  <section class="cx" id="comprar">
+    <h2>Comprar o Baralho Cigano GT</h2>
+    <p class="preco">54,90 €<small>baralho + apostilha em PDF + portes · chega <span class="datas">3 a 5 semanas depois do pagamento</span></small></p>
+    <form id="ped" novalidate>
+      <label for="nome">Nome e apelido de quem recebe</label><input type="text" id="nome" autocomplete="name" maxlength="80" />
+      <div class="dois"><div><label for="email">Email (para a apostilha)</label><input type="email" id="email" autocomplete="email" maxlength="120" /></div>
+      <div><label for="tel">Telefone (para a entrega)</label><input type="tel" id="tel" autocomplete="tel" maxlength="30" /></div></div>
+      <label for="morada">Morada, número da porta e andar</label><input type="text" id="morada" autocomplete="street-address" maxlength="160" />
+      <div class="dois"><div><label for="postal">Código postal</label><input type="text" id="postal" autocomplete="postal-code" maxlength="16" /></div>
+      <div><label for="localidade">Localidade</label><input type="text" id="localidade" autocomplete="address-level2" maxlength="60" /></div></div>
+      <label for="pais">País</label><select id="pais" autocomplete="country-name"><option>Portugal</option><option>Alemanha</option><option>Áustria</option><option>Bélgica</option><option>Bulgária</option><option>Chéquia</option><option>Chipre</option><option>Croácia</option><option>Dinamarca</option><option>Eslováquia</option><option>Eslovénia</option><option>Espanha</option><option>Estónia</option><option>Finlândia</option><option>França</option><option>Grécia</option><option>Hungria</option><option>Irlanda</option><option>Itália</option><option>Letónia</option><option>Lituânia</option><option>Luxemburgo</option><option>Malta</option><option>Países Baixos</option><option>Polónia</option><option>Roménia</option><option>Suécia</option></select>
+      <button class="pagar" id="pagar" type="submit">💳 Continuar para o pagamento de 54,90 €</button>
+      <div class="erro" id="erro" role="alert"></div>
+      <div class="info" id="info"><b>Pedido <span id="pid"></span> guardado.</b><br>A abrir o pagamento seguro com cartão, Apple Pay ou Google Pay…<br><a href="/pagar.html?c=baralho-cigano-gt">💳 Abrir o pagamento</a></div>
+    </form>
+    <p class="nota">A morada serve só para lhe entregar o baralho e é dada à gráfica que o imprime e envia. <a href="/privacidade">Privacidade</a>.<br>Prefere MB WAY ou transferência, ou quer mais do que um baralho? <a href="https://wa.me/351914920427?text=Ol%C3%A1%20Mestre%20Alberto%2C%20quero%20comprar%20o%20Baralho%20Cigano%20GT." target="_blank" rel="noopener noreferrer">Fale comigo pelo WhatsApp</a>.</p>
+  </section>
+  <section class="cx"><h2>Os outros baralhos oficiais</h2><div class="irmaos"><a class="irmao" href="/baralho-tarot-gt"><img src="/baralhos/tarot/verso.webp" alt="Costas do Tarot GT" width="300" height="500" loading="lazy"><b>Tarot GT</b><small>Para quem quer o tarot clássico, para todas as perguntas.</small><i>59,90 €</i></a><a class="irmao" href="/tarot-dos-navegadores"><img src="/baralhos/navegadores/verso.webp" alt="Costas do Tarot dos Navegadores GT" width="300" height="500" loading="lazy"><b>Tarot dos Navegadores GT</b><small>Para negócios, viagens e grandes decisões.</small><i>64,90 €</i></a><a class="irmao" href="/baralho-dos-amantes"><img src="/baralhos/amantes/verso.webp" alt="Costas do Baralho dos Amantes GT" width="300" height="500" loading="lazy"><b>Baralho dos Amantes GT</b><small>Para o amor, os casais e os regressos.</small><i>55,90 €</i></a><a class="irmao" href="/baralho-da-fortuna"><img src="/baralhos/fortuna/verso.webp" alt="Costas do Baralho da Fortuna GT" width="300" height="500" loading="lazy"><b>Baralho da Fortuna GT</b><small>Para dinheiro, negócios e oportunidades.</small><i>56,90 €</i></a></div></section>
+  <section class="cx faq"><h2>Perguntas frequentes</h2><details><summary>Quando chega o baralho?</summary><p>Entre 3 e 5 semanas depois do pagamento. O baralho é impresso para si e sai da gráfica diretamente para a sua morada. As datas previstas aparecem no topo desta página e vão também no email de confirmação.</p></details><details><summary>O que recebo?</summary><p>O Baralho Cigano GT impresso, com 36 cartas, e a apostilha a cores em PDF, com 79 páginas. O baralho vai protegido em plástico, sem caixa rígida.</p></details><details><summary>Quando recebo a apostilha?</summary><p>No dia em que o pagamento entrar, por email. Assim começa a aprender enquanto o baralho vem a caminho.</p></details><details><summary>Preciso de saber ler cartas?</summary><p>Não. A apostilha explica cada carta e traz tiragens simples para começar no primeiro dia.</p></details><details><summary>As cartas leem-se invertidas?</summary><p>Não se usam cartas invertidas.</p></details><details><summary>Enviam para o Brasil?</summary><p>Para já, não. Enviamos para Portugal e para os países da União Europeia, com os portes incluídos no preço.</p></details><details><summary>E se vier com defeito ou eu mudar de ideias?</summary><p>Se vier com defeito, enviamos outro sem custos. Se mudar de ideias, tem 14 dias a contar da entrega para nos avisar e devolver o baralho sem uso.</p></details></section>
+</div>
+<dialog class="ver" id="ver" aria-label="Carta em grande"><img alt="" width="300" height="500" /><p></p><button type="button" id="ant" aria-label="Carta anterior">‹</button><button type="button" id="fec">Fechar</button><button type="button" id="seg" aria-label="Carta seguinte">›</button></dialog>
+<!-- gt-casa:inicio -->
+<aside class="gt-casa" aria-label="Genial Tarot — o site do Mestre Alberto"><style>
+.gt-casa{max-width:900px;margin:2.6rem auto 1.6rem;padding:0 14px;font-family:inherit}
+.gt-casa .gc-cx{position:relative;border-radius:22px;padding:1.6rem 1.4rem 1.4rem;overflow:hidden;color:#f7f0fb;text-align:center;
+ background:radial-gradient(120% 90% at 50% 0%,rgba(242,201,107,.20),transparent 60%),linear-gradient(160deg,#2a1245 0%,#1a0b30 55%,#120722 100%);
+ border:1px solid rgba(242,201,107,.45);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 0 40px rgba(242,201,107,.06)}
+.gt-casa .gc-cx::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(242,201,107,.16) 80%,transparent 90%);animation:gc-gira 14s linear infinite;pointer-events:none}
+@keyframes gc-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gt-casa .gc-cx::before{animation:none}}
+.gt-casa .gc-in{position:relative}
+.gt-casa .gc-foto{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #f2c96b;box-shadow:0 0 0 6px rgba(242,201,107,.15),0 8px 24px rgba(0,0,0,.4);display:block;margin:0 auto .7rem}
+.gt-casa .gc-sel{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#f2c96b;opacity:.9}
+.gt-casa .gc-tit{font-family:Cinzel,Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3.6vw,1.75rem);margin:.35rem 0 .45rem;color:#ffe2a0;line-height:1.25}
+.gt-casa .gc-txt{margin:0 auto 1.1rem;max-width:560px;color:#e7dcf3;line-height:1.55;font-size:1rem}
+.gt-casa .gc-portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:.2rem 0 1.4rem}
+/* 04/12/2026 (ele, GT·0788): «coloca os cartões com mais destaque e mais bonitos assim como os botões» */
+.gt-casa .gc-portas a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:1.25rem .8rem 1.05rem;border-radius:18px;text-decoration:none;color:#f7f0fb;overflow:hidden;
+ background:linear-gradient(165deg,rgba(255,226,160,.16) 0%,rgba(142,90,216,.20) 50%,rgba(26,11,48,.72) 100%);border:1px solid rgba(242,201,107,.5);
+ box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,box-shadow .25s,border-color .25s}
+.gt-casa .gc-portas a::before{content:"";position:absolute;left:16%;right:16%;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#ffe2a0,transparent)}
+.gt-casa .gc-portas a:hover,.gt-casa .gc-portas a:focus-visible{transform:translateY(-6px);border-color:#f2c96b;box-shadow:0 18px 36px rgba(0,0,0,.45),0 0 26px rgba(242,201,107,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.gt-casa .gc-portas i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;margin:0 0 .5rem;font-style:normal;font-size:1.9rem;line-height:1;
+ background:radial-gradient(circle at 35% 30%,rgba(255,226,160,.42),rgba(242,201,107,.10) 70%);border:1px solid rgba(242,201,107,.6);box-shadow:0 0 20px rgba(242,201,107,.28)}
+.gt-casa .gc-portas i img{width:42px;height:42px;object-fit:contain}
+.gt-casa .gc-portas b{font-family:Cinzel,Georgia,serif;font-size:1.06rem;color:#ffe2a0;letter-spacing:.02em}
+.gt-casa .gc-portas small{font-size:.84rem;color:#d6c8e8;line-height:1.35}
+.gt-casa .gc-portas em{margin-top:.7rem;font-style:normal;font-size:.82rem;font-weight:700;color:#2a1245;padding:.32rem .9rem;border-radius:999px;
+ background:linear-gradient(135deg,#fff1c7,#f2c96b 55%,#d9a441);box-shadow:0 4px 12px rgba(242,201,107,.3)}
+.gt-casa .gc-jardim{display:block;margin:0 auto 1.1rem;max-width:620px;padding:.75rem 1rem;border-radius:16px;text-decoration:none;color:#f7f0fb;
+ background:linear-gradient(135deg,rgba(242,201,107,.16),rgba(142,90,216,.18));border:1px solid rgba(242,201,107,.55);transition:transform .2s}
+.gt-casa .gc-jardim:hover{transform:translateY(-2px)}
+.gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
+.gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
+.gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
+.gt-casa .gc-sobre{display:block;width:fit-content;max-width:100%;margin:0 auto 1.1rem;padding:.6rem .4rem;color:#ffe2a0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.gt-casa .gc-bot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gt-casa .gc-bot a{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.45rem;padding:1rem 1.9rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.08rem;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
+.gt-casa .gc-casa{background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);color:#2a1245;box-shadow:0 10px 26px rgba(242,201,107,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+.gt-casa .gc-wa{background:linear-gradient(135deg,#2bd775,#169a4c);color:#fff;border:0;box-shadow:0 10px 26px rgba(37,211,102,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.gt-casa .gc-bot a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%);animation:gc-brilho 4s ease-in-out infinite}
+.gt-casa .gc-wa::after{animation-delay:2s}
+@keyframes gc-brilho{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.gt-casa .gc-bot a:hover,.gt-casa .gc-bot a:focus-visible{transform:translateY(-3px);filter:brightness(1.05)}
+.gt-casa .gc-casa:hover{box-shadow:0 14px 32px rgba(242,201,107,.55)}.gt-casa .gc-wa:hover{box-shadow:0 14px 32px rgba(37,211,102,.5)}
+@media (max-width:520px){.gt-casa .gc-bot a{width:100%;justify-content:center}.gt-casa .gc-portas{grid-template-columns:1fr 1fr;gap:10px}.gt-casa .gc-portas a{padding:1rem .5rem .9rem}}
+@media (prefers-reduced-motion:reduce){.gt-casa .gc-bot a::after{animation:none}.gt-casa .gc-portas a,.gt-casa .gc-bot a{transition:none}}
+</style><div class="gc-cx"><div class="gc-in"><img class="gc-foto" src="/mestre-avatar.jpg" srcset="/mestre-avatar.jpg 1x, /mestre-avatar@2x.jpg 2x" width="92" height="92" alt="Mestre Alberto, tarólogo e astrólogo do Genial Tarot" loading="lazy" decoding="async"><div class="gc-sel">✦ Genial Tarot ✦</div><p class="gc-tit">Há 18 anos a ler o Tarot e os astros</p><p class="gc-txt">Este é o site do Mestre Alberto, tarólogo com consultório em Fafe e professor de Tarot desde 2012. Aqui pode tirar as cartas e ler o seu signo. Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p><div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div><a class="gc-sobre" href="/sobre">Quem é o Mestre Alberto: percurso, formação e imprensa →</a><a class="gc-jardim" href="/comunidade"><span class="gj-t">🌸 O nosso jardim de almas</span><b class="gj-n">266 059</b><span class="gj-r">👥 220,7 mil nos grupos · ▶️ 27,1 mil no YouTube · 📘 9,2 mil no Facebook · 🎵 5,9 mil no TikTok · 📸 3,2 mil no Instagram</span></a><nav class="gc-portas"><a href="/tarot-gratis"><i aria-hidden="true">🃏</i><b>Tarot Grátis</b><small>Tire as suas cartas agora</small><em>Abrir →</em></a><a href="/horoscopo-do-dia"><i aria-hidden="true">🔮</i><b>Horóscopo de Hoje</b><small>O seu signo, com o céu real</small><em>Abrir →</em></a><a href="/signos-do-zodiaco"><i aria-hidden="true">♈︎</i><b>Os 12 Signos</b><small>Personalidade, amor e datas</small><em>Abrir →</em></a><a href="/sonhos"><i aria-hidden="true">🌙</i><b>Sonhos</b><small>O que o seu sonho quer dizer</small><em>Abrir →</em></a></nav><div class="gc-bot"><a class="gc-casa" href="/">✨ Ir para a página inicial</a><a class="gc-wa" href="https://wa.me/351914920427" rel="noopener">💬 Marcar consulta</a></div></div></div></aside>
+<!-- gt-casa:fim -->
+<footer>© Mestre Alberto · genialtarot.com · Imagens e textos exclusivos, reprodução proibida</footer>
+<script>(()=>{const $=i=>document.getElementById(i),dd=n=>{const x=new Date(Date.now()+n*864e5);return x.toLocaleDateString("pt-PT",{day:"numeric",month:"long",timeZone:"Europe/Lisbon"})};
+document.querySelectorAll(".datas").forEach(x=>x.textContent="entre "+dd(21)+" e "+dd(35));
+const C=[...document.querySelectorAll(".ct")],D=$("ver");let i=0;const abre=n=>{i=(n+C.length)%C.length;const m=C[i].querySelector("img"),g=D.querySelector("img");g.src=m.src;g.alt=m.alt;D.querySelector("p").textContent=C[i].textContent;if(!D.open)D.showModal()};
+C.forEach((c,n)=>c.addEventListener("click",()=>abre(n)));$("ant").onclick=()=>abre(i-1);$("seg").onclick=()=>abre(i+1);$("fec").onclick=()=>D.close();D.onclick=v=>{if(v.target===D)D.close()};D.onkeydown=v=>{if(v.key=="ArrowLeft")abre(i-1);if(v.key=="ArrowRight")abre(i+1)};
+const v=n=>$(n).value.trim(),erro=(t,n)=>{$("erro").textContent=t;$("erro").classList.add("ver");if(n)$(n).focus()};let foi="";
+$("ped").addEventListener("submit",async ev=>{ev.preventDefault();$("erro").classList.remove("ver");
+if(v("nome").replace(/[^A-Za-zÀ-ÿ]/g,"").length<4||!/\s/.test(v("nome")))return erro("Escreva o nome e o apelido de quem recebe, por favor.","nome");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v("email")))return erro("Escreva um email válido: é para lá que vai a apostilha.","email");
+if(v("tel").replace(/\D/g,"").length<9)return erro("Escreva o telefone: a transportadora pode precisar dele na entrega.","tel");
+if(v("morada").length<6)return erro("Escreva a morada completa, com o número da porta.","morada");
+if(v("pais")=="Portugal"&&!/^\d{4}-?\d{3}$/.test(v("postal").replace(/\s/g,"")))return erro("O código postal tem 7 algarismos, por exemplo 1000-001.","postal");
+if(v("postal").length<3)return erro("Escreva o código postal.","postal");if(v("localidade").length<2)return erro("Escreva a localidade.","localidade");
+const b=$("pagar");b.disabled=true;b.textContent="A guardar o seu pedido…";const id=foi||"GT-"+Date.now().toString(36).slice(-5).toUpperCase();
+try{if(!foi){const r=await fetch("/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"baralho-pedido",data:{pedido:id,baralho:"cigano",name:v("nome"),email:v("email"),phone:v("tel"),morada:v("morada"),postal:v("postal"),localidade:v("localidade"),country:v("pais"),valor:"54,90 €"}})});if(!r.ok)throw 0;foi=id}}
+catch(x){b.disabled=false;b.textContent=TXT;return erro("Não consegui guardar o seu pedido. Tente outra vez daqui a um minuto.")}
+$("info").classList.add("ver");$("pid").textContent=id;b.textContent="Pedido guardado ✓";$("info").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{location.href="/pagar.html?c=baralho-cigano-gt"},1600)});
+const TXT=$("pagar").textContent;addEventListener("pageshow",()=>{$("pagar").disabled=false;$("pagar").textContent=TXT})})();</script>
+<script src="/vivo.js" defer></script>
+</body>
+</html>

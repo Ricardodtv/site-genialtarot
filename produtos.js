@@ -213,24 +213,72 @@ const PRODUTOS = [
   /* 29/11/2026 (ele): os baralhos OFICIAIS do Mestre, impressos — aparecem ESGOTADOS (escassez) com o preço e o botão
      «Tenho interesse em comprar», que leva à lista de espera (loja.html → cartaEsgotado). Preços dele: 42 € e 39 €.
      Quando chegarem: tirar «esgotado» e pôr o link de pagamento; avisar a lista (Central Tarot/Baralhos — lista de espera). */
+  /* 19/12/2026 (ele): os 5 baralhos oficiais à venda, cada um com a sua página; impressos por encomenda e enviados pela gráfica à morada da pessoa.
+     Preço único por baralho (junta o pagamento ao pedido em ~/baralhos-loja/pedidos.py): não repetir estes valores noutro produto. */
   {
-    nome: "🃏 Tarot GT — o Baralho Oficial do Mestre Alberto (78 cartas)",
+    nome: "🃏 Tarot GT: o baralho oficial do Mestre Alberto (78 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
-    preco: "59 €",   // 14/12 (ele): custo por envio ~44 € → 59 € com portes
-    foto: "baralho-tarot-gt-loja-v2.jpg",
-    baralho: "Tarot GT (78 cartas)",
-    esgotado: true,
-    destaque: true,
-    descricao: "Envio só para Portugal e Europa, portes incluídos. As 78 cartas do baralho com que o Mestre Alberto lê todos os dias: os 22 Arcanos Maiores e os 56 Menores, no sistema clássico Rider-Waite, com cores vivas e o nome de cada carta em português. Verso com o selo GT, reversível, que não denuncia as cartas invertidas. Tamanho de tarot: 70 × 121 mm.",
+    preco: "59,90 €",
+    foto: "baralho-tarot-gt-loja.jpg?v=2",
+    pagina: "baralho-tarot-gt",
+    etiqueta: "Mais usado",
+    cor: "azul",
+    soEuropa: true,   // não aparece na loja do Brasil
+    caixaPag: false,
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay · 📅 chega em 3 a 5 semanas",
+    descricao: "As 78 cartas com que leio todos os dias, no sistema clássico, com os nomes em português. Inclui a apostilha a cores em PDF, com 166 páginas: é praticamente um curso deste baralho. Exclusivo do Mestre Alberto. Portes incluídos para Portugal e União Europeia.",
   },
   {
-    nome: "🃏 Baralho Cigano GT — o Baralho Cigano Oficial do Mestre Alberto (36 cartas)",
+    nome: "⛵ Tarot dos Navegadores GT (78 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
-    preco: "54 €",   // 14/12 (ele): custo por envio ~41,6 € → 54 € com portes
-    foto: "baralho-cigano-gt-loja-v2.jpg",
-    baralho: "Baralho Cigano GT (36 cartas)",
-    esgotado: true,
-    descricao: "Envio só para Portugal e Europa, portes incluídos. As 36 cartas do Baralho Cigano oficial do Mestre Alberto, com o número e o nome em português em cada carta, ilustradas a cores. Verso com o selo GT, reversível, igual ao do Tarot. O baralho das perguntas do dia a dia: amor, trabalho, família e caminhos.",
+    preco: "64,90 €",
+    foto: "tarot-dos-navegadores-loja.jpg?v=2",
+    pagina: "tarot-dos-navegadores",
+    etiqueta: "Novo",
+    cor: "azul",
+    soEuropa: true,   // não aparece na loja do Brasil
+    caixaPag: false,
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay · 📅 chega em 3 a 5 semanas",
+    descricao: "Um tarot português, do tempo das caravelas, para negócios, viagens e grandes decisões. Inclui a apostilha a cores em PDF, com 88 páginas e versos d'Os Lusíadas. Exclusivo do Mestre Alberto. Portes incluídos para Portugal e União Europeia.",
+  },
+  {
+    nome: "🃏 Baralho Cigano GT (36 cartas + apostilha)",
+    categoria: "Baralhos Oficiais",
+    preco: "54,90 €",
+    foto: "baralho-cigano-gt-loja.jpg?v=2",
+    pagina: "baralho-cigano-gt",
+    etiqueta: "Oficial",
+    cor: "verde",
+    soEuropa: true,   // não aparece na loja do Brasil
+    caixaPag: false,
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay · 📅 chega em 3 a 5 semanas",
+    descricao: "O baralho das perguntas do dia a dia: amor, trabalho, família e caminhos. Inclui a apostilha a cores em PDF, com 79 páginas e as combinações entre cartas. Exclusivo do Mestre Alberto. Portes incluídos para Portugal e União Europeia.",
+  },
+  {
+    nome: "💘 Baralho dos Amantes GT (36 cartas + apostilha)",
+    categoria: "Baralhos Oficiais",
+    preco: "55,90 €",
+    foto: "baralho-dos-amantes-loja.jpg?v=2",
+    pagina: "baralho-dos-amantes",
+    etiqueta: "Novo",
+    cor: "rosa",
+    soEuropa: true,   // não aparece na loja do Brasil
+    caixaPag: false,
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay · 📅 chega em 3 a 5 semanas",
+    descricao: "Uma história de amor contada em 36 cartas, para ler o amor, os casais e os regressos. Inclui a apostilha a cores em PDF, com 43 páginas. Exclusivo do Mestre Alberto. Portes incluídos para Portugal e União Europeia.",
+  },
+  {
+    nome: "💰 Baralho da Fortuna GT (36 cartas + apostilha)",
+    categoria: "Baralhos Oficiais",
+    preco: "56,90 €",
+    foto: "baralho-da-fortuna-loja.jpg?v=2",
+    pagina: "baralho-da-fortuna",
+    etiqueta: "Novo",
+    cor: "verde",
+    soEuropa: true,   // não aparece na loja do Brasil
+    caixaPag: false,
+    pagamentos: "💳 Cartão · Apple Pay · Google Pay · 📅 chega em 3 a 5 semanas",
+    descricao: "36 cartas para o dinheiro, os negócios e as oportunidades, com pinturas ao estilo do Renascimento. Inclui a apostilha a cores em PDF, com 43 páginas. Exclusivo do Mestre Alberto. Portes incluídos para Portugal e União Europeia.",
   },
 
   /* 10/10/2026 — o degrau de entrada barato (ponto 3 do plano do funil).
