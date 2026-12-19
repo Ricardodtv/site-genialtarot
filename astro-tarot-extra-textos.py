@@ -122,7 +122,8 @@ CASAS = [
   "significado": "A Casa 12 é a última do mapa e fala daquilo que não se vê à primeira. É a casa do inconsciente, dos sonhos, dos medos guardados e das memórias que parecem vir de longe. Fala também do retiro, do silêncio, dos hospitais, dos mosteiros e de todos os lugares onde nos afastamos do mundo. Tem fama de casa difícil, mas é também a casa da compaixão, da intuição e da ligação ao sagrado.",
   "na_vida": "Nota-se na necessidade de estar sozinho(a) para recarregar, nos sonhos que se repetem e nos padrões que voltam sem saber porquê. Aparece também na vontade de ajudar quem sofre e numa sensibilidade que nem sempre se sabe explicar. Quando se lhe dá atenção, através do silêncio, da oração ou da meditação, esta casa torna-se uma fonte de paz.",
   "planetas": "Planetas aqui trabalham muitas vezes nos bastidores: Neptuno ou a Lua dão uma intuição forte, e Júpiter é tradicionalmente visto como um «anjo da guarda» escondido. Com Saturno ou Marte nesta casa, convém olhar para o que se reprime, porque o que se reconhece deixa de pesar tanto.",
-  "signo_natural": "O signo natural da Casa 12 é Peixes, regido por Neptuno e, na tradição antiga, por Júpiter, ambos ligados à fé, à imaginação e à entrega."},
+  "signo_natural": "O signo natural da Casa 12 é Peixes, regido por Neptuno e, na tradição antiga, por Júpiter, ambos ligados à fé, à imaginação e à entrega.",
+  "extra": "<h2>Quíron na Casa 12</h2><p>Quem tem Quíron aqui traz uma sensibilidade antiga, difícil de explicar, e costuma ser bom ouvinte de quem sofre em silêncio. Veja <a href=\"/quiron-astrologia#quiron-casas\">o que diz Quíron em cada casa</a> e em que signo está o seu.</p>"},
 ]
 
 PLANETAS = [
