@@ -1378,11 +1378,12 @@ const PRINCIPAL = {
       const cru = await request.text(); if (cru.length > 3000) return J({ ok: false, erro: "longa" }, 413);
       let d; try { d = JSON.parse(cru); } catch (e) { return J({ ok: false, erro: "agora" }, 400); }
       const sid = String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40);
-      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 60), texto = String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 60), REZA = d.tipo === "reza" ? { 1: "Peço o Responso a Santo António.", 2: "Peço a reza para proteger a casa.", 3: "Peço a reza da paz no coração." }[d.reza] : "", texto = REZA || String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
       if (d.site) return J({ ok: true });   // armadilha para robôs: o campo escondido veio preenchido
       if (nome.length < 2 || texto.length < 8) return J({ ok: false, erro: "curta" }, 400);
       if (/https?:|www\.|\.com\b/i.test(texto)) return J({ ok: false, erro: "ligacao" }, 400);
-      let dedica = "";
+      if (d.tipo === "reza" && !REZA) return J({ ok: false, erro: "agora" }, 400);
+      let dedica = REZA ? JSON.stringify({ reza: Number(d.reza) }) : "";   // 19/12/2026 (ele): rezas a pedido; o texto é sempre um destes três, a pessoa não conta o motivo
       if (d.tipo === "dedica") {
         const s = d.signo === "" || d.signo == null ? null : Math.round(Number(d.signo));
         if (!/^(mae|pai|marido|mulher|namorado|namorada|filho|filha|avo|avoa|irmao|irma|amigo|amiga|familia|mim)$/.test(d.para || "") || !/^(me|ta)-[0-7]$/.test(d.musica || "")) return J({ ok: false, erro: "agora" }, 400);
@@ -1390,7 +1391,7 @@ const PRINCIPAL = {
       }
       // 19/12/2026 (ele): o signo de quem escreve; quem o diz aceita que a mensagem apareça no horóscopo em directo (está escrito no formulário)
       if (/^([0-9]|1[01])$/.test(String(d.meu ?? ""))) dedica = JSON.stringify({ ...(dedica ? JSON.parse(dedica) : {}), meu: Number(d.meu) });
-      return J(await (await sala({ dedica, sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao", "dedica"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
+      return J(await (await sala({ dedica, sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao", "dedica", "reza"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
     }
     if (url.pathname === "/api/vivo/radio-ouvintes") {
       const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
