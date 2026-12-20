@@ -136,5 +136,5 @@
   if (document.body) monta(); else document.addEventListener("DOMContentLoaded", monta);
 })();
 /* 18/12/2026 (ele: «publica as duas faixas em todo o site»): faixa de baixo com Discos pedidos, Loja e WhatsApp, e esta barra presa no telemóvel (friso.js). Para tirar: apagar a linha seguinte. */
-(function () { var f = document.createElement("script"); f.src = "/friso.js?v=4"; f.async = false; document.head.appendChild(f); })();
+(function () { var f = document.createElement("script"); f.src = "/friso.js?v=3"; f.async = false; document.head.appendChild(f); })();
 /* 18/12/2026 (ele): o botão «Loja Online» saiu da faixa de cima; está na de baixo (friso.js). */
