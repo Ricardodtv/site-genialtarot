@@ -16,12 +16,6 @@
   }
  },
  "gemeos": {
-  "dia": {
-   "id": "08QvTyWqdYU",
-   "t": "Horóscopo Fim de Semana Gémeos 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:42:52Z",
-   "dur": "PT2M36S"
-  },
   "anual": {
    "id": "EdzVicTufXw",
    "t": "Previsão Anual 2026 Signo Gémeos, 12 Meses",
@@ -30,12 +24,6 @@
   }
  },
  "caranguejo": {
-  "dia": {
-   "id": "9bEs2F36mvg",
-   "t": "Horóscopo Fim de Semana Caranguejo (Câncer) 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:43:14Z",
-   "dur": "PT2M18S"
-  },
   "anual": {
    "id": "G_Ox4x7wl_M",
    "t": "Signo Caranguejo Previsão anual 2026 Todos os Meses",
@@ -155,5 +143,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-19T09:00"
+ "_": "2026-12-20T09:00"
 }
