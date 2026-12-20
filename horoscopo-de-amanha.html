@@ -95,6 +95,14 @@ h2 { font-family: var(--titulo); font-weight: 600; font-size: clamp(1.35rem, 3.4
 footer { position: relative; z-index: 1; text-align: center; font-size: .8rem; color: var(--suave); padding: 2rem 1rem 3rem; }
 footer a { color: inherit; }
 /* 13/11/2026 (SEO «horóscopo de amanhã»): os trânsitos datados, o ranking, o elemento do dia e as 12 páginas de signo */
+.signo h3.nome { margin: 0; line-height: 1.25; }
+/* 20/12/2026 (O-949): resumo, céu explicado, signos com mais energia, áreas de cada signo e as outras previsões */
+.am-resumo { max-width: 44rem; margin: 0 auto 1.4rem; font-family: var(--serifa); font-size: 1.2rem; line-height: 1.5; color: var(--lavanda); }
+.ceu .quer { display: block; color: var(--suave); font-size: .85rem; }
+.am-top { list-style: none; max-width: 40rem; margin: 0 auto 1.6rem; padding: 0; display: grid; gap: .45rem; }
+.am-top a { font-weight: 800; color: var(--texto); } .am-top .est { color: var(--ouro); font-size: .85rem; letter-spacing: .08em; }
+.signo .areas { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .4rem; font-size: .93rem; color: var(--lavanda); }
+.signo .areas b { color: var(--ouro); }
 .signo .mais { display: inline-block; margin-top: .7rem; font-size: .85rem; font-weight: 700; color: var(--ouro); text-decoration: none; }
 .signo .mais:hover { text-decoration: underline; }
 .am-dia h2 { margin-top: 1.4rem; } .am-dia h2:first-child { margin-top: 0; }
@@ -169,9 +177,17 @@ footer a { color: inherit; }
       <div class="data" id="data"></div>
       <button type="button" id="seg" aria-label="Dia seguinte">›</button>
     </div>
+    <nav class="atalhos" id="atalhos" aria-label="Ir para o seu signo"><a href="#s0"><img src="signos/00.webp" alt="" width="28" height="28">Carneiro (Áries)</a><a href="#s1"><img src="signos/01.webp" alt="" width="28" height="28">Touro</a><a href="#s2"><img src="signos/02.webp" alt="" width="28" height="28">Gémeos (Gêmeos)</a><a href="#s3"><img src="signos/03.webp" alt="" width="28" height="28">Caranguejo (Câncer)</a><a href="#s4"><img src="signos/04.webp" alt="" width="28" height="28">Leão</a><a href="#s5"><img src="signos/05.webp" alt="" width="28" height="28">Virgem</a><a href="#s6"><img src="signos/06.webp" alt="" width="28" height="28">Balança (Libra)</a><a href="#s7"><img src="signos/07.webp" alt="" width="28" height="28">Escorpião</a><a href="#s8"><img src="signos/08.webp" alt="" width="28" height="28">Sagitário</a><a href="#s9"><img src="signos/09.webp" alt="" width="28" height="28">Capricórnio</a><a href="#s10"><img src="signos/10.webp" alt="" width="28" height="28">Aquário</a><a href="#s11"><img src="signos/11.webp" alt="" width="28" height="28">Peixes</a></nav>
+    <p class="am-resumo" id="am-resumo"><a class="li-gt" href="/lua">A Lua</a> muda de signo a cada dois dias e meio, e é ela que mais mexe com o ambiente de cada dia. Veja por onde passa amanhã e depois leia o seu signo.</p>
+    <h2 id="am-ceu-t">O céu de amanhã</h2>
     <ul class="ceu" id="ceu"></ul>
-    <nav class="atalhos" id="atalhos" aria-label="Ir para o seu signo"></nav>
-    <div class="grelha" id="grelha"><p class="aviso">A ler o céu de hoje…</p></div>
+    <div id="am-top-caixa" hidden><h2 id="am-top-t">Os signos com mais energia amanhã</h2><div id="am-top"></div></div>
+    <h2 id="am-12-t">Os 12 signos amanhã: amor, trabalho e dinheiro</h2>
+    <div class="grelha" id="grelha"><p class="aviso">A ler o céu de amanhã…</p></div>
+  </section>
+  <section class="cartao" id="outras-previsoes" style="text-align:center">
+    <h2>Hoje, a semana e o ano</h2>
+    <nav class="atalhos" aria-label="Outras previsões" style="margin:0"><a href="/horoscopo-do-dia" style="padding-left:.75rem">☀️ Horóscopo de hoje</a><a href="#data" id="am-depois" style="padding-left:.75rem">🌙 Depois de amanhã</a><a href="/horoscopo-semanal" style="padding-left:.75rem">📅 Horóscopo da semana</a><a href="/horoscopo-2027" style="padding-left:.75rem">✨ Horóscopo 2027</a><a href="/compatibilidade-entre-signos" style="padding-left:.75rem">❤️ Compatibilidade entre signos</a><a href="/tarot-do-dia" style="padding-left:.75rem">🃏 Tarot do dia</a></nav>
   </section>
 <!-- salmo-dia:inicio -->
 <!--gancho--><aside class="gancho-google" style="margin:1.2rem auto;max-width:44rem;padding:1rem 1.2rem;border:2px solid #f2c96b;border-radius:16px;background:linear-gradient(135deg,rgba(242,201,107,.16),rgba(58,34,87,.35));box-shadow:0 0 18px rgba(242,201,107,.25)"><p style="margin:0 0 .6rem;font-size:1.12rem;line-height:1.5">🌙 <b>Horóscopo de amanhã</b> para os 12 signos, feito com o céu real de amanhã: a Lua, os aspetos dos planetas, o melhor momento do dia e uma dica. Escolha o seu signo e prepare o dia antes de ele começar.</p><p style="margin:.2rem 0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8">📖 Nesta página</p><ul style="margin:.2rem 0 0;padding-left:1.2rem;columns:2 14rem;font-size:.95rem"><li><a href="#o-salmo-do-dia" style="color:#f2c96b">📖 O salmo do dia</a></li><li><a href="#os-transitos-de-amanha" style="color:#f2c96b">Os trânsitos de amanhã</a></li><li><a href="#o-horoscopo-de-amanha-de-cada-signo" style="color:#f2c96b">O horóscopo de amanhã de cada signo</a></li><li><a href="#quer-a-sua-resposta" style="color:#f2c96b">Quer a sua resposta?</a></li><li><a href="#horoscopo-amanha-como-e-feito-para-os-12-signos" style="color:#f2c96b">Horóscopo amanhã: como é feito para os 12 signos</a></li><li><a href="#perguntas-frequentes" style="color:#f2c96b">Perguntas frequentes</a></li></ul></aside><!--/gancho-->
@@ -193,7 +209,7 @@ footer a { color: inherit; }
   </section>
   <section class="cartao chamada">
     <h2 id="quer-a-sua-resposta">Quer a sua <span class="az">resposta</span>?</h2>
-    <p>Este é o <a class="li-gt" href="/horoscopo">horóscopo</a> de todo o signo. No vídeo de hoje passo signo a signo pelo trabalho, o amor, as finanças e a família, e numa consulta olho para a sua vida em particular.</p>
+    <p>Este é o horóscopo de todo o signo. No vídeo de hoje passo signo a signo pelo trabalho, o amor, as finanças e a família, e numa consulta olho para a sua vida em particular.</p>
     <div class="botoes"><a class="btn" href="/horoscopo-do-dia">☀️ O horóscopo de hoje</a><a class="btn" href="/horoscopo-semanal">📅 A semana</a><a class="btn ouro" href="loja.html#cat-consultas">🔮 Marcar uma consulta</a></div>
   </section>
   <p class="fonte">O céu é calculado com o Swiss Ephemeris (zodíaco tropical), para o dia de Portugal. As casas contam-se a partir do seu signo solar. Muda à meia-noite: amanhã passa a ser o dia seguinte. São leituras simbólicas, para inspirar o seu dia.</p>
@@ -293,8 +309,10 @@ window.GT = (function () {
   return G;
 })();
 </script>
+<script src="/amanha-dia.js"></script><!-- 20/12/2026 (O-949) -->
 <script>
 (function () {
+  const A = window.GT_AM;
   const $ = (id) => document.getElementById(id);
   const G = window.GT, cache = {};
   const ESC = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -316,26 +334,33 @@ window.GT = (function () {
     const rot = desvio === 0 ? "Hoje · " : desvio === 1 ? "Amanhã · " : desvio === -1 ? "Ontem · " : "";
     $("data").innerHTML = `<small>${rot}${G.SEMANA[q.dw]}</small>${q.d} de ${G.MESES[q.m]}`;
     $("ant").disabled = desvio <= 0; $("seg").disabled = desvio >= 4;
-    $("atalhos").innerHTML = G.nomes().map((n, s) => `<a href="#s${s}"><img src="signos/${String(s).padStart(2,"0")}.webp" alt="" width="28" height="28">${n}</a>`).join("");
+    const br = G.tz !== "Europe/Lisbon", nome = (s) => A.nome(s, br);
+    const quando = desvio === 0 ? "hoje" : desvio === 1 ? "amanhã" : `${q.d} de ${G.MESES[q.m]}`;
+    // as frases do ficheiro do dia foram escritas para «hoje»: aqui dizem o dia que está à vista (igual ao worker.js)
+    const dia = (t) => desvio === 0 ? por(t) : por(desvio === 1 ? t.replace(/\bhoje\b/g, "amanhã").replace(/\bHoje\b/g, "Amanhã") : t.replace(/\bhoje\b/g, "neste dia").replace(/\bHoje\b/g, "Neste dia"));
+    $("am-ceu-t").textContent = `O céu de ${quando}`;
+    $("am-top-t").textContent = desvio > 1 ? `Os signos com mais energia a ${quando}` : `Os signos com mais energia ${quando}`;
+    $("am-12-t").textContent = `Os 12 signos ${desvio > 1 ? "a " : ""}${quando}: amor, trabalho e dinheiro`;
+    $("atalhos").innerHTML = G.nomes().map((n, s) => `<a href="#s${s}"><img src="signos/${String(s).padStart(2,"0")}.webp" alt="" width="28" height="28">${nome(s)}</a>`).join("");
     let x;
     try { x = await ler(q.iso); } catch (e) {
-      $("ceu").innerHTML = ""; $("grelha").innerHTML = `<p class="aviso">O horóscopo deste dia ainda não está disponível.</p>`; return;
+      $("ceu").innerHTML = ""; $("am-resumo").textContent = ""; $("am-top-caixa").hidden = true; $("grelha").innerHTML = `<p class="aviso">O horóscopo deste dia ainda não está disponível.</p>`; return;
     }
-    const ceu = x.ceu.map(l => `<li>${por(l)}</li>`);
-    if (x.melhor) ceu.push(`<li class="mom">✨ Melhor momento: por volta das ${G.hora(x.melhor.t)} (${ESC(x.melhor.txt)})</li>`);
-    if (x.cuidado) ceu.push(`<li class="mom">⚠️ Mais cuidado por volta das ${G.hora(x.cuidado.t)} (${ESC(x.cuidado.txt)})</li>`);
-    $("ceu").innerHTML = ceu.join("");
+    $("am-resumo").textContent = A.resumo(x, desvio === 0 ? "Hoje" : desvio === 1 ? "Amanhã" : "", br);
+    $("ceu").innerHTML = A.ceu(x, br);
+    $("am-top").innerHTML = A.destaque(x, br); $("am-top-caixa").hidden = false;
     $("grelha").innerHTML = x.s.map((y, s) =>
-      `<article class="signo" id="s${s}"><div class="cab"><img class="gli" src="signos/${String(s).padStart(2,"0")}.webp" alt="${G.nomes()[s]}" width="72" height="72" loading="lazy"><div><div class="nome">${G.nomes()[s]}</div>`
+      `<article class="signo" id="s${s}"><div class="cab"><img class="gli" src="signos/${String(s).padStart(2,"0")}.webp" alt="${G.nomes()[s]}" width="72" height="72" loading="lazy"><div><h3 class="nome">${nome(s)} ${desvio > 1 ? "a " : ""}${quando}</h3>`
       + `<div class="ene" aria-label="Energia ${y.e} de 5">${"★".repeat(y.e)}${"☆".repeat(5 - y.e)}<span>energia</span></div></div></div>`
-      + `<div class="chave">${por(y.k)}</div>${y.t.map(t => `<p>${por(t)}</p>`).join("")}`
-      + `<div class="dica"><b>👉 A dica do dia</b>${por(y.d)}</div>`
+      + `<div class="chave">${dia(y.k)}</div>${y.t.map(t => `<p>${dia(t)}</p>`).join("")}${A.areas(y.h)}`
+      + `<div class="dica"><b>👉 ${desvio === 1 ? "A dica de amanhã" : "A dica do dia"}</b>${dia(y.d)}</div>`
       + (desvio === 1 ? `<a class="mais" href="/horoscopo-de-amanha/${SLUGS[s]}">${G.nomes()[s]} amanhã, em detalhe →</a>` : "") + `</article>`).join("");
     const alvo = location.hash && document.querySelector(location.hash);
     document.querySelectorAll(".signo").forEach(a => a.classList.toggle("alvo", a === alvo));
   }
   $("ant").onclick = () => { desvio--; desenhar(); };
   $("seg").onclick = () => { desvio++; desenhar(); };
+  $("am-depois").onclick = (e) => { e.preventDefault(); desvio = 2; desenhar(); $("data").scrollIntoView({ block: "center" }); };
   window.addEventListener("hashchange", desenhar);
   G.ligarFuso(desenhar); desenhar();
 })();
