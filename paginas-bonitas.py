@@ -36,8 +36,8 @@ ALT_SIGNO = {
 PAGINAS = {
     "index.html": {"caixas": [".glass", ".qs-cartao", ".atalho", ".porta", ".caminho"], "figs": [
         ("<!-- ===== Social bar ===== -->", "index-bela-2", "Mãos a virar uma carta de tarot sobre veludo roxo, à luz das velas"),
-        ("<!-- ===== ♈ Qual é o meu signo? (28/10/2026, pedido dele", "index-bela-3", "A Via Láctea sobre o mar, vista de um terraço de pedra com uma esfera armilar e uma lanterna"),
-        ("<!-- ===== Marcação CTA ===== -->", "index-bela-1", "Mesa de leitura ao anoitecer com um baralho de tarot em leque sobre veludo roxo e velas acesas")]},
+        ("<!-- ===== ♈ Qual é o meu signo? (28/10/2026, pedido dele", "index-bela-3", "A Via Láctea sobre o mar, vista de um terraço de pedra com uma esfera armilar e uma lanterna", "/radio?de=site&c=imagem-inicio", "Ouvir a Rádio Genial"),   # 20/12/2026 (ele, com captura): a de cima leva à Rádio Genial
+        ("<!-- ===== Marcação CTA ===== -->", "index-bela-1", "Mesa de leitura ao anoitecer com um baralho de tarot em leque sobre veludo roxo e velas acesas", "/loja?de=site&c=imagem-inicio", "Abrir a Loja Online")]},   # 20/12/2026 (ele): a de baixo leva à Loja Online
     "tarot-gratis.html": {"caixas": [".form-box", ".mesa-box", ".exp-banner-card"], "figs": [
         ("<!-- Experiência -->", "tarot-gratis-bela-1", "Três cartas de tarot viradas para baixo sobre veludo roxo, com uma vela acesa e alfazema"),
         (">Perguntas frequentes</h2>", "tarot-gratis-bela-2", "Livro antigo aberto ao lado de um baralho de tarot em leque, alfazema e uma vela acesa")]},
@@ -151,13 +151,14 @@ def ponto(h, ancora):
 
 def main():
     tirar = "--tirar" in sys.argv
+    so = [a for a in sys.argv[1:] if a.endswith(".html")]   # 20/12: «paginas-bonitas.py index.html» mexe só nessa
     for f, cfg in PAGINAS.items():
-        if not os.path.exists(f): continue
-        h = open(f, encoding="utf-8").read(); novo = tira(h)
+        if not os.path.exists(f) or (so and f not in so): continue
+        h = open(os.environ.get("BELA_DE", f), encoding="utf-8").read(); novo = tira(h)
         if not tirar:
-            figs = [(a, img, alt) for a, img, alt in cfg["figs"] if os.path.exists(img + ".webp")]
+            figs = [x for x in cfg["figs"] if os.path.exists(x[1] + ".webp")]   # (âncora, imagem, alt[, link, texto do link])
             # de trás para a frente, para as posições não mudarem
-            for a, img, alt in sorted(figs, key=lambda x: -ponto(novo, x[0])):
+            for a, img, alt, *lk in sorted(figs, key=lambda x: -ponto(novo, x[0])):
                 p = ponto(novo, a)
                 if p < 0: print(f"! {f}: âncora não encontrada: {a}", file=sys.stderr); continue
                 if os.path.exists(img + ".mp4"):   # 13/12/2026: animada no Muse do Fold
@@ -165,6 +166,7 @@ def main():
                           f'width="1200" height="800" aria-label="{alt}"></video>')
                 else:
                     el = f'<img src="/{img}.webp" alt="{alt}" width="1200" height="800" loading="lazy" decoding="async">'
+                if lk: el = f'<a href="{lk[0]}" aria-label="{lk[1]}" style="display:block">{el}</a>'
                 novo = (novo[:p] + f'<!-- bela:{img.replace("-", "_")}:inicio --><figure class="bela-fig">{el}</figure>'
                         f'<!-- bela:{img.replace("-", "_")}:fim -->\n' + novo[p:])
             for pf, a, nome, bloco in EXTRA:
@@ -176,7 +178,7 @@ def main():
             k = novo.find("</head>")
             if k > 0: novo = novo[:k] + "<!-- bela:css:inicio -->" + (CSS % sel) + "<!-- bela:css:fim -->\n" + novo[k:]
         if novo != h:
-            open(f, "w", encoding="utf-8").write(novo); print(f)
+            open(os.environ.get("BELA_PARA", f), "w", encoding="utf-8").write(novo); print(f)
 
 
 if __name__ == "__main__":
