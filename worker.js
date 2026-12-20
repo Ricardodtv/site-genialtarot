@@ -2051,18 +2051,30 @@ const SEGURANCA = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
-function comSeguranca(r) {
+// 20/12/2026 (ele: «tens de melhorar esses saltos»): a barra do menu (menu.js) entra depois de a página estar à vista e empurrava tudo
+// (CLS 0,3 a 0,6; o Google quer até 0,1). Guarda-se aqui o lugar dela, com a mesma altura; o menu.js tira-o no momento em que põe a barra.
+// O CSS esconde já o que a barra substitui («‹ genialtarot.com»). Mudou a altura da barra ou da linha «Início › …» no menu.js → mudar aqui.
+const SEM_MENU = /^\/(api|consultorio|painel-consultorio|o-teu-ceu|pagar|30-dias|gerar-pix|o-seu-estudo|radio)(\/|-|\.html|$)/;
+const LUGAR_CSS = "#gtm-lugar{height:61.4px;box-sizing:border-box;padding:.75rem .9rem 0;background:#160b2bf2;border-bottom:1px solid #f2c96b73;position:relative;z-index:5}#gtm-lugar a{font:700 1.05rem Cinzel,Georgia,serif;color:#ffe2a0;text-decoration:none}#gtm-lugar2{height:28px}@media(max-width:560px){#gtm-lugar{height:58.6px}}@media(max-width:384px){#gtm-lugar{height:55px}}"
+  + ".gtp-topo,#loja-etq,.topo .backlink,.voltar-barra .voltar,a.voltar,body>header:has(>nav.container.nav){display:none!important}header.topo{min-height:0!important}.heroi .selo{white-space:nowrap}header.topo:not(.topo-arcano){padding:0!important}";
+function comLugarDoMenu(r, caminho) {
+  return new HTMLRewriter().on("head", { element(e) { e.append(`<style id="gtm-lugar-css">${LUGAR_CSS}</style>`, { html: true }); } })
+    .on("body", { element(e) { e.prepend(`<div id="gtm-lugar"><a href="/">Genial Tarot</a></div>${caminho === "/" || caminho === "/index" ? "" : '<div id="gtm-lugar2"></div>'}`, { html: true }); } }).transform(r);
+}
+function comSeguranca(r, request) {
   if (!r || r.status === 101 || r.webSocket) return r;          // ligações de chat ao vivo: nunca mexer
   const h = new Headers(r.headers), html = (h.get("content-type") || "").includes("text/html");
   for (const [k, v] of Object.entries(SEGURANCA)) if (!h.has(k) && (html || k !== "X-Content-Type-Options")) h.set(k, v);
   if (!h.has("Content-Security-Policy")) h.set("Content-Security-Policy", MOLDURA_OK);   // respeita as CSP próprias (ex.: ficheiros em sandbox)
   // 13/12/2026 (ele): autorizar o Google a mostrar a imagem GRANDE das páginas no resultado (telemóvel e Discover); junta-se a um noindex que já exista, nunca o apaga
   if (html) { const x = h.get("X-Robots-Tag") || ""; if (!/max-image-preview/i.test(x)) h.set("X-Robots-Tag", x ? x + ", max-image-preview:large" : "max-image-preview:large"); }
-  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  const fora = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  const cam = request ? new URL(request.url).pathname : "/api";
+  return html && r.status === 200 && request.method === "GET" && !SEM_MENU.test(cam) ? comLugarDoMenu(fora, cam) : fora;
 }
 export default {
   ...PRINCIPAL,
-  async fetch(request, env, ctx) { return comSeguranca(await PRINCIPAL.fetch(request, env, ctx)); },
+  async fetch(request, env, ctx) { return comSeguranca(await PRINCIPAL.fetch(request, env, ctx), request); },
 };
 
 // ===== Web Analytics (o contador que vive nas paginas) =====
