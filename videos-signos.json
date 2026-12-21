@@ -48,12 +48,6 @@
   }
  },
  "balanca": {
-  "dia": {
-   "id": "Ig3hFETMP2A",
-   "t": "Horóscopo Fim de Semana Balança (Libra) 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:43:56Z",
-   "dur": "PT4M1S"
-  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -62,12 +56,6 @@
   }
  },
  "escorpiao": {
-  "dia": {
-   "id": "69-IzHED3_A",
-   "t": "Horóscopo Fim de Semana Escorpião 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:44:13Z",
-   "dur": "PT4M35S"
-  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -131,5 +119,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-20T16:45"
+ "_": "2026-12-21T09:00"
 }
