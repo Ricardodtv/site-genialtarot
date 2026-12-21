@@ -30,7 +30,7 @@ GANCHOS = {
     "anjo/daniel": "🗣️ <b>Oração ao anjo Daniel</b> (n.º 50 dos 72 Nomes): para dizer o que sente sem ferir. Não é o profeta: veja quem é, as datas em Sagitário e a oração.",
     "anjo/hahahel": "🌟 <b>Anjo Hahahel</b>, o anjo da missão (n.º 41 dos 72 Nomes): a oração para descobrir para que veio, as datas em Balança e um gesto para hoje.",
     "escorpiao-no-tarot": "🦂 <b>O arcano de Escorpião</b> é A Morte, o arcano XIII. Calma: quase nunca fala de morte física. Veja porque é a carta do signo e a lição que traz.",
-    "arcano-18-a-lua": "🌙 <b>O arcano A Lua</b> (XVIII): «nem tudo é o que parece». O que quer dizer em pé e ao contrário, e as respostas às perguntas que mais nos fazem.",
+    "arcano-18-a-lua": "🌙 <b>A Lua, arcano 18 do Tarot</b>: «nem tudo é o que parece». É a carta das dúvidas, dos medos e da intuição. Veja o que quer dizer em pé, ao contrário, no amor, no trabalho e numa pergunta de sim ou não.",
     "ano-pessoal-4-2027": "🧱 <b>Ano pessoal 4 em 2027</b>: o ano das bases sólidas. O que esperar no amor, no dinheiro e na saúde, e porque cada esforço conta a dobrar.",
     "ano-pessoal-5-2027": "🧳 <b>Ano pessoal 5 em 2027</b>: o ano da mudança. Viagens, novidades e portas que se abrem de repente; veja o que esperar mês a mês.",
     "ano-pessoal-6-2027": "💞 <b>Ano pessoal 6 em 2027</b>: o ano do amor e da família. Bom para casar, reconciliar ou mudar de casa; veja o que esperar e o desafio do ano.",
