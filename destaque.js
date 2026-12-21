@@ -8,7 +8,7 @@
    Para ver um destaque fora do dia: ?destaque=<id>  (a sexta-feira 13 aceita também ?sexta13=hoje|amanha) */
 (function () {
   if (window.__destaque) return; window.__destaque = 1;
-  { var gnt = document.createElement("script"); gnt.src = "/natal.js?v=2"; gnt.async = true; document.head.appendChild(gnt); }   // 20/12/2026 (ele): toque de Natal até 31/12 à meia-noite (natal.js desliga-se sozinho)
+  { var gnt = document.createElement("script"); gnt.src = "/natal.js?v=3"; gnt.async = true; document.head.appendChild(gnt); }   // 20/12/2026 (ele): toque de Natal até 31/12 à meia-noite (natal.js desliga-se sozinho)
   if (/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) return;
   var SEGUNDOS = 8;
   var agora = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Lisbon" }));

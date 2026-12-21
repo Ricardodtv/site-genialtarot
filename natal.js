@@ -25,7 +25,7 @@
     ".gtn-votos{max-width:720px;margin:2.2rem auto 1.6rem;padding:1.6rem 1.4rem 1.2rem;text-align:center;border-radius:1.2rem;" +
     "background:radial-gradient(120% 140% at 50% 0%,#3a1660 0%,#1c0a33 70%);border:1px solid #e9c46a;box-shadow:0 0 28px rgba(233,196,106,.22);color:#fff6e3;font-family:inherit}" +
     ".gtn-votos .s{font-size:2rem;line-height:1;margin-bottom:.4rem}.gtn-votos h2{font-family:Cinzel,Georgia,serif;color:#f3d58e;font-size:1.45rem;margin:.2rem 0 .6rem;letter-spacing:.02em}" +
-    ".gtn-votos p{margin:.3rem 0;font-size:1.04rem;line-height:1.55}.gtn-votos img{width:210px;max-width:60%;height:auto;margin:.6rem auto 0;display:block;filter:invert(1) sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.05)}" +
+    ".gtn-votos p{margin:.3rem 0;font-size:1.04rem;line-height:1.55}.gtn-votos img{width:210px;max-width:60%;height:auto;margin:.6rem auto 0;display:block}" +
     ".gtn-grin{position:relative;z-index:3;height:74px;margin:0 -8px -30px;pointer-events:none}.gtn-grin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}" +
     ".gtn-grin .z{animation:gtnPisca 2s infinite ease-in-out}.gtn-grin .z:nth-of-type(2n){animation-delay:.7s}.gtn-grin .z:nth-of-type(3n){animation-delay:1.3s}" +
     ".gtn-lg{position:relative;width:min(220px,60%);margin:0 auto 1rem}.gtn-lg>img{width:100%!important;margin:0!important}.gtn-lg svg{position:absolute;width:62%;left:-13%;top:-19%;transform:rotate(-20deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}" +
@@ -80,7 +80,7 @@
       v.innerHTML = '<div class="s" aria-hidden="true">🎄✨</div><h2>Feliz Natal, meu querido Jardim de Almas</h2>' +
         "<p>Que esta quadra lhe traga paz no coração, saúde em casa e luz para os caminhos de 2027.</p>" +
         "<p>Obrigado por estar deste lado. Um abraço de Boas Festas.</p>" +
-        '<img src="/assinatura-mestre-480.png" alt="Mestre Alberto" loading="lazy" width="210" height="70">';
+        '<img src="/assinatura-mestre-ouro-480.png" alt="Mestre Alberto" loading="lazy" width="210" height="48">';
       if (RADIO) { v.querySelector("h2").textContent = "Um Natal com boa companhia"; v.querySelectorAll("p")[0].textContent = "A Bárbara, a Joana, a Ingrid, a Marta e o Mestre Alberto desejam-lhe um Feliz Natal, com a casa cheia de paz."; v.querySelectorAll("p")[1].textContent = "Ligue a rádio, ponha a mesa e deixe-se ficar connosco."; }
       r.parentNode.insertBefore(v, r);
     }

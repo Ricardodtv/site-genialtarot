@@ -53,7 +53,7 @@ CSS = """<style>
 .gt-casa .gj-t{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c96b}
 .gt-casa .gj-n{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffe2a0;line-height:1.15}
 .gt-casa .gj-r{display:block;font-size:.84rem;color:#e7dcf3;line-height:1.5}
-.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .9rem;padding:.35rem 1.1rem .25rem;border-radius:10px;transform:rotate(-1.5deg);background:linear-gradient(135deg,#f7ecd2,#efdfb8);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(138,90,28,.35)}
+.gt-casa .gc-assina{display:inline-block;margin:.1rem auto .7rem;transform:rotate(-1.5deg)}
 .gt-casa .gc-assina img{display:block;width:240px;max-width:62vw;height:auto}
 .gt-casa .gc-sobre{display:block;width:fit-content;max-width:100%;margin:0 auto 1.1rem;padding:.6rem .4rem;color:#ffe2a0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .gt-casa .gc-bot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -97,7 +97,7 @@ def bloco(pagina):
             '<p class="gc-txt">Este é o site do Mestre Alberto, tarólogo com consultório em Fafe e professor de Tarot desde 2012. Aqui pode tirar as cartas e ler o seu signo. '
             'Quando precisar de uma resposta só para si, fale com ele numa consulta por videochamada.</p>'
             # 28/11/2026 (ele): «adorei a assinatura — usa essa caligrafia como a minha assinatura digital em tudo no site»
-            '<div class="gc-assina"><img src="/assinatura-mestre-480.png" srcset="/assinatura-mestre-480.png 1x, /assinatura-mestre.png 2x" '
+            '<div class="gc-assina"><img src="/assinatura-mestre-ouro-480.png" srcset="/assinatura-mestre-ouro-480.png 1x, /assinatura-mestre-ouro.png 2x" '
             'width="240" height="55" alt="Assinatura do Mestre Alberto" loading="lazy" decoding="async"></div>'
             # 16/12/2026 (ele: «adaptar o site à nova atualização do Google»): só 20 das 1050 páginas diziam quem escreve e levavam a /sobre
             + ('' if pagina == 'sobre.html' else '<a class="gc-sobre" href="/sobre">Quem é o Mestre Alberto: percurso, formação e imprensa →</a>')
