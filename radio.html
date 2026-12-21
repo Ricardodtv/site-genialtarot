@@ -52,7 +52,8 @@ $("b").onclick=function(){R.troca("pagina")};R.ouve(m);R.ola($("ola"));R.carrega
 setInterval(function(){var f=R.faixa;if(!f)return;if(!R.ligada)m();var s=R.ligada?R.pos:R.agora().p;$("p").style.width=Math.min(100,s/f.d*100)+"%"},500);
 /* 17/12 (ele): a foto do estúdio saiu do cabeçalho; a de entrada é a da equipa */
 fetch("/radio-som/hoje.json").then(function(r){return r.json()}).then(function(j){var d=new Date(),x=j[d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)];if(!x)return;$("dh").textContent=d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});$("sa").textContent=x[0];$("lu").textContent="Lua em "+N[x[2]];$("lf").textContent=x[1];$("li").src="/signos/"+("0"+x[2]).slice(-2)+".webp";$("dt").textContent=x[3];$("dx").textContent=x[4];$("al").hidden=false})})();
-</script><!-- gt-casa:inicio -->
+</script><script src="/natal.js?v=2" defer></script><!-- 21/12/2026 (ele): enfeites de Natal até 31/12 à meia-noite; desliga-se sozinho -->
+<!-- gt-casa:inicio -->
 <aside class="gt-casa" aria-label="Genial Tarot — o site do Mestre Alberto"><style>
 .gt-casa{max-width:900px;margin:2.6rem auto 1.6rem;padding:0 14px;font-family:inherit}
 .gt-casa .gc-cx{position:relative;border-radius:22px;padding:1.6rem 1.4rem 1.4rem;overflow:hidden;color:#f7f0fb;text-align:center;
