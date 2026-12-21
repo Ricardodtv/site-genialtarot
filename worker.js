@@ -136,6 +136,16 @@ function buildMessage(type, d = {}) {
     ].join("\n");
   }
   // 29/11/2026 (ele): «Tenho interesse em comprar» num baralho oficial esgotado (loja) — é uma CAPTURA (ficha + lista de espera)
+  // 19/12/2026 (ele): encomenda de um baralho oficial. A morada NÃO vai na mensagem: segue só na fila, para o cofre (~/baralhos-loja/pedidos.py).
+  if (type === "baralho-pedido") {
+    return [
+      `🃏 PEDIDO DE BARALHO ${clean(d.pedido, 20)} — ${clean(d.baralho, 20)} — Genialtarot`,
+      "",
+      `💳 Cartão (myPOS, etiqueta) · ${clean(d.valor, 20)} · ${clean(d.country, 40)}`,
+      "",
+      "⏳ Ainda por pagar. Quando o pagamento entrar, a apostilha segue sozinha e aviso para encomendar na gráfica.",
+    ].join("\n");
+  }
   if (type === "interesse-baralho") {
     return [
       `🃏 INTERESSE NUM BARALHO — ${clean(d.baralho, 30)} — Genialtarot`,
@@ -1378,11 +1388,12 @@ const PRINCIPAL = {
       const cru = await request.text(); if (cru.length > 3000) return J({ ok: false, erro: "longa" }, 413);
       let d; try { d = JSON.parse(cru); } catch (e) { return J({ ok: false, erro: "agora" }, 400); }
       const sid = String(d.v_ || "").replace(/[^a-z0-9]/g, "").slice(0, 40);
-      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 60), texto = String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+      const nome = String(d.nome || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").trim().slice(0, 60), REZA = d.tipo === "reza" ? { 1: "Peço o Responso a Santo António.", 2: "Peço a reza para proteger a casa.", 3: "Peço a reza da paz no coração." }[d.reza] : "", texto = REZA || String(d.texto || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
       if (d.site) return J({ ok: true });   // armadilha para robôs: o campo escondido veio preenchido
       if (nome.length < 2 || texto.length < 8) return J({ ok: false, erro: "curta" }, 400);
       if (/https?:|www\.|\.com\b/i.test(texto)) return J({ ok: false, erro: "ligacao" }, 400);
-      let dedica = "";
+      if (d.tipo === "reza" && !REZA) return J({ ok: false, erro: "agora" }, 400);
+      let dedica = REZA ? JSON.stringify({ reza: Number(d.reza) }) : "";   // 19/12/2026 (ele): rezas a pedido; o texto é sempre um destes três, a pessoa não conta o motivo
       if (d.tipo === "dedica") {
         const s = d.signo === "" || d.signo == null ? null : Math.round(Number(d.signo));
         if (!/^(mae|pai|marido|mulher|namorado|namorada|filho|filha|avo|avoa|irmao|irma|amigo|amiga|familia|mim)$/.test(d.para || "") || !/^(me|ta)-[0-7]$/.test(d.musica || "")) return J({ ok: false, erro: "agora" }, 400);
@@ -1390,7 +1401,7 @@ const PRINCIPAL = {
       }
       // 19/12/2026 (ele): o signo de quem escreve; quem o diz aceita que a mensagem apareça no horóscopo em directo (está escrito no formulário)
       if (/^([0-9]|1[01])$/.test(String(d.meu ?? ""))) dedica = JSON.stringify({ ...(dedica ? JSON.parse(dedica) : {}), meu: Number(d.meu) });
-      return J(await (await sala({ dedica, sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao", "dedica"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
+      return J(await (await sala({ dedica, sid, ip: request.headers.get("CF-Connecting-IP") || "", pais: (request.cf && request.cf.country) || "", nome, tipo: ["mestre", "bencao", "dedica", "reza"].includes(d.tipo) ? d.tipo : "universo", texto, local: [d.cidade, d.terra].map((x) => String(x || "").replace(/[^A-Za-zÀ-ÿ' .-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean).join(", ") })).json());
     }
     if (url.pathname === "/api/vivo/radio-ouvintes") {
       const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -1645,6 +1656,27 @@ const PRINCIPAL = {
         return pagina(`<h1>Obrigado ✨</h1><p>A partir de agora recebe de vez em quando os horóscopos, as novidades e as promoções do Mestre Alberto. Pode deixar de receber quando quiser, com o link no fim de cada email.</p><p><a class="botao" href="/novidades">Ver as novidades do site</a></p>`);
       }
       return pagina(`<h1>Quer receber as novidades?</h1><p>Horóscopos, novidades e promoções do Mestre Alberto, de vez em quando, por email. Pode deixar de receber quando quiser.</p><form method="post"><button type="submit">Sim, quero receber novidades</button></form><p><a href="/">genialtarot.com</a></p>`);
+    }
+
+    // 19/12/2026 (ele): avisar no site quem deixou um email que não existe (email-aviso.js). A chave «emails-invalidos» é escrita pelo
+    // cerebro (promocoes/respostas.py): { impressão SHA-256: código }. Aqui só se responde sim ou não; o email nunca vem na pergunta.
+    if (url.pathname === "/api/email-estado" || url.pathname === "/api/email-corrigir") {
+      const jr = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+      const maus = (env.CAPTURAS && (await env.CAPTURAS.get("emails-invalidos", "json").catch(() => null))) || {};
+      const tem = (h) => /^[0-9a-f]{40}$/.test(h) && Object.hasOwn(maus, h);
+      if (url.pathname === "/api/email-estado") return jr({ existe: !tem(url.searchParams.get("h") || "") });
+      if (request.method !== "POST") return jr({ ok: false }, 405);
+      try {
+        const { h, novo } = await request.json();
+        const em = String(novo || "").trim().toLowerCase();
+        if (!tem(String(h)) || em.length > 120 || !/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/.test(em)) return jr({ ok: false }, 400);
+        if (await env.CAPTURAS.get("email-corrigir-" + h)) return jr({ ok: true });   // um pedido por dia e por endereço
+        const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: `✉️ EMAIL CORRIGIDO NO SITE\n\n👤 Ficha: ${maus[h] || "fora da lista"}\n📧 Email certo: ${em}\n\nConfirma com a pessoa e muda o email na ficha: os envios voltam sozinhos.` }) });
+        if (!r.ok) return jr({ ok: false }, 502);
+        await env.CAPTURAS.put("email-corrigir-" + h, em, { expirationTtl: 86400 });
+        return jr({ ok: true });
+      } catch (e) { return jr({ ok: false }, 400); }
     }
 
     if (url.pathname === "/notify") {
@@ -2019,18 +2051,32 @@ const SEGURANCA = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
-function comSeguranca(r) {
+// 20/12/2026 (ele: «tens de melhorar esses saltos»): a barra do menu (menu.js) entra depois de a página estar à vista e empurrava tudo
+// (CLS 0,3 a 0,6; o Google quer até 0,1). Guarda-se aqui o lugar dela, com a mesma altura; o menu.js tira-o no momento em que põe a barra.
+// O CSS esconde já o que a barra substitui («‹ genialtarot.com»). Mudou a altura da barra ou da linha «Início › …» no menu.js → mudar aqui.
+const SEM_MENU = /^\/(api|consultorio|painel-consultorio|o-teu-ceu|pagar|30-dias|gerar-pix|o-seu-estudo|radio)(\/|-|\.html|$)/;
+const LUGAR_CSS = "#gtm-lugar{height:61.4px;box-sizing:border-box;padding:.75rem .9rem 0;background:#160b2bf2;border-bottom:1px solid #f2c96b73;position:relative;z-index:5}#gtm-lugar a{font:700 1.05rem Cinzel,Georgia,serif;color:#ffe2a0;text-decoration:none}#gtm-lugar2{height:28px}@media(max-width:560px){#gtm-lugar{height:58.6px}}@media(max-width:384px){#gtm-lugar{height:55px}}"
+  + ".gtp-topo,#loja-etq,.topo .backlink,.voltar-barra .voltar,a.voltar,body>header:has(>nav.container.nav){display:none!important}header.topo{min-height:0!important}.heroi .selo{white-space:nowrap}header.topo:not(.topo-arcano){padding:0!important}";
+// as cartas vivas: o mesmo estilo do tarot-vivo.js, já no início da página (antes só chegava com o JavaScript e a página saltava). Mudar nos dois.
+const TV_CSS = ".tv-par{display:flex;gap:.9rem;justify-content:center;align-items:flex-start;margin:.4rem auto 1rem;max-width:24rem}.tv-f{flex:1;margin:0;max-width:11.5rem;text-align:center}.tv-q{position:relative;aspect-ratio:3/5;border-radius:.9rem;overflow:hidden;border:2px solid #f2c96b;box-shadow:0 0 22px rgba(242,201,107,.35),0 10px 30px #0008;background:#12081f}.tv-q img,.tv-q video{width:100%!important;height:100%!important;object-fit:cover;display:block;margin:0!important;border-radius:0!important;box-shadow:none!important}.tv-f figcaption{font:600 .8rem/1.3 Inter,system-ui,sans-serif;color:#f2dba0;margin-top:.45rem;letter-spacing:.3px}.tv-viva .tv-q{border-color:#ffe2a0;animation:tvbrilho 3s ease-in-out infinite}@keyframes tvbrilho{50%{box-shadow:0 0 34px rgba(255,226,160,.6),0 10px 30px #0008}}.tv-som{position:absolute;left:50%;bottom:.55rem;transform:translateX(-50%);white-space:nowrap;font:700 .78rem Inter,system-ui,sans-serif;color:#2a1245;background:linear-gradient(135deg,#ffe2a0,#f2c96b);border:0;border-radius:999px;padding:.45rem .8rem;cursor:pointer;box-shadow:0 4px 14px #0009}.tv-selo{position:absolute;top:.45rem;left:.45rem;font:700 .62rem Inter,system-ui,sans-serif;letter-spacing:1px;color:#2a1245;background:#ffe2a0;border-radius:999px;padding:.2rem .5rem}.tv-mais{text-align:center;margin:0 0 1.2rem}.tv-mais a{display:inline-block;font:700 .88rem Inter,system-ui,sans-serif;color:#ffe2a0;border:1px dashed #f2c96b99;border-radius:.8rem;padding:.55rem .9rem;text-decoration:none}.topo-arcano.tem-viva{display:block;text-align:center}.topo-arcano.tem-viva .romano,.topo-arcano.tem-viva h1,.topo-arcano.tem-viva .nome-en{text-align:center}.topo-arcano.tem-viva .chaves{justify-content:center}.topo-arcano.tem-viva .essencia{text-align:center}";
+function comLugarDoMenu(r, caminho) {
+  return new HTMLRewriter().on("head", { element(e) { e.append(`<style id="gtm-lugar-css">${LUGAR_CSS}${/^\/(arcano|carta)-/.test(caminho) ? TV_CSS : ""}</style>`, { html: true }); } })
+    .on("body", { element(e) { e.prepend(`<div id="gtm-lugar"><a href="/">Genial Tarot</a></div>${caminho === "/" || caminho === "/index" ? "" : '<div id="gtm-lugar2"></div>'}`, { html: true }); } }).transform(r);
+}
+function comSeguranca(r, request) {
   if (!r || r.status === 101 || r.webSocket) return r;          // ligações de chat ao vivo: nunca mexer
   const h = new Headers(r.headers), html = (h.get("content-type") || "").includes("text/html");
   for (const [k, v] of Object.entries(SEGURANCA)) if (!h.has(k) && (html || k !== "X-Content-Type-Options")) h.set(k, v);
   if (!h.has("Content-Security-Policy")) h.set("Content-Security-Policy", MOLDURA_OK);   // respeita as CSP próprias (ex.: ficheiros em sandbox)
   // 13/12/2026 (ele): autorizar o Google a mostrar a imagem GRANDE das páginas no resultado (telemóvel e Discover); junta-se a um noindex que já exista, nunca o apaga
   if (html) { const x = h.get("X-Robots-Tag") || ""; if (!/max-image-preview/i.test(x)) h.set("X-Robots-Tag", x ? x + ", max-image-preview:large" : "max-image-preview:large"); }
-  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  const fora = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  const cam = request ? new URL(request.url).pathname : "/api";
+  return html && r.status === 200 && request.method === "GET" && !SEM_MENU.test(cam) ? comLugarDoMenu(fora, cam) : fora;
 }
 export default {
   ...PRINCIPAL,
-  async fetch(request, env, ctx) { return comSeguranca(await PRINCIPAL.fetch(request, env, ctx)); },
+  async fetch(request, env, ctx) { return comSeguranca(await PRINCIPAL.fetch(request, env, ctx), request); },
 };
 
 // ===== Web Analytics (o contador que vive nas paginas) =====

@@ -794,4 +794,26 @@ FAQ = {
   ("Capricórnio é signo de que elemento?",
    "Capricórnio é um signo de Terra, de modalidade cardinal, regido por Saturno. Partilha o elemento Terra com Touro e Virgem. O signo oposto é Caranguejo (Câncer)."),
  ],
+ # 20/12/2026 (O-944/O-945, Search Console: «16 de junho signo» 10,5, «24 de junho qual signo», «27/06 signo», «signo 27 de maio»;
+ # «28 março signo» 12, «20/03 signo», «signo 19 de março»). Dias da mudança calculados (Swiss Ephemeris, 1950–2030, hora de Greenwich).
+ "signo/gemeos": [
+  ("Quem nasce em junho é de que signo?",
+   "Junho tem dois signos. De 1 a 20 de junho é Gémeos (Gêmeos): os dias 5, 9, 16 e 18, por exemplo. A partir de 21 de junho é Caranguejo (Câncer), por isso quem faz anos a 24, a 27 ou a 29 de junho já não é de Gémeos."),
+  ("Quem nasce a 20 ou a 21 de junho é de Gémeos ou de Caranguejo?",
+   "Depende do ano e da hora. Entre 1950 e 2030, o Sol entra em Caranguejo (Câncer) quase sempre a 21 de junho, mas em alguns anos a 20 (como em 2020 e 2024) ou a 22 (como em 1971 e 1975). Com o ano, a hora e o local de nascimento, o cálculo grátis do Ascendente tira a dúvida."),
+  ("Quem nasce no fim de maio é de que signo?",
+   "É de Gémeos (Gêmeos). O signo começa a 21 de maio, por isso os dias 27 e 31 de maio, por exemplo, são de Gémeos. Até 20 de maio ainda é Touro. Em alguns anos o Sol muda de signo logo a 20, e quem nasceu nesse dia deve confirmar com a hora."),
+  ("Gémeos é signo de que elemento?",
+   "Gémeos é um signo de Ar, de modalidade mutável, regido por Mercúrio. Partilha o elemento Ar com Balança (Libra) e Aquário. O signo oposto é Sagitário."),
+ ],
+ "signo/peixes": [
+  ("Quem nasce em março é de que signo?",
+   "Março tem dois signos. De 1 a 20 de março é Peixes. A partir de 21 de março é Carneiro (Áries), por isso quem faz anos a 28 de março é de Carneiro."),
+  ("Quem nasce a 19, 20 ou 21 de março é de Peixes ou de Carneiro?",
+   "Quem nasce a 19 de março é de Peixes. O dia 20 é o da dúvida: entre 1950 e 2030, o Sol passa para Carneiro (Áries) a 20 ou a 21 de março, conforme o ano. Em 2026 passou a 20, a meio da tarde. Quem nasceu a 20 ou a 21 deve confirmar com o ano e a hora de nascimento, no cálculo grátis do Ascendente."),
+  ("Quem nasce a 18 ou a 19 de fevereiro é de Aquário ou de Peixes?",
+   "As datas habituais dão o dia 18 a Aquário e o dia 19 a Peixes. Mas o Sol entra em Peixes a 18 em muitos anos, como em 2026 e 2027, e nesses anos quem nasce ao fim desse dia já pode ser de Peixes. A hora de nascimento é que decide."),
+  ("Peixes é signo de que elemento?",
+   "Peixes é um signo de Água, de modalidade mutável, regido por Neptuno e, na tradição antiga, por Júpiter. Partilha o elemento Água com Caranguejo (Câncer) e Escorpião. O signo oposto é Virgem."),
+ ],
 }

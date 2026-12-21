@@ -31,7 +31,7 @@
     ".gtm-esp{flex:1}.gtm-bt{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;border:1.5px solid #f2c96b;background:transparent;color:#f2c96b;font-size:1.1rem;cursor:pointer;text-decoration:none}" +
     ".gtm-cons{display:none;text-decoration:none;font-weight:800;color:#2a1245;background:linear-gradient(135deg,#ffe2a0,#f2c96b 55%,#d9a441);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;white-space:nowrap}" +
     "@media (min-width:1310px){.gtm-links{display:flex}.gtm-bt.ham{display:none}}@media (min-width:1460px){.gtm-cons{display:flex}}" +
-    ".gtm-migalhas{position:relative;z-index:2;max-width:72rem;margin:.6rem auto 0;padding:0 1rem;font:500 .82rem/1.4 Inter,system-ui,sans-serif;color:#bfaed3}.gtm-migalhas a{color:#e7dcf3;text-decoration:none}.gtm-migalhas b{color:#f2c96b;font-weight:600}" +
+    ".gtm-migalhas{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2;max-width:72rem;margin:.6rem auto 0;padding:0 1rem;font:500 .82rem/1.4 Inter,system-ui,sans-serif;color:#bfaed3}.gtm-migalhas a{color:#e7dcf3;text-decoration:none}.gtm-migalhas b{color:#f2c96b;font-weight:600}" +
     ".gtm-veu{position:fixed;inset:0;background:#0009;z-index:99998;display:none}.gtm-gaveta{position:fixed;top:0;bottom:0;right:0;width:min(23rem,88vw);z-index:99999;background:linear-gradient(170deg,#2a1245,#120722);border-left:1px solid #f2c96b88;box-shadow:-20px 0 50px #000c;overflow-y:auto;padding:1rem 1rem 2rem;transform:translateX(105%);transition:transform .3s ease;font-family:Inter,system-ui,sans-serif}" +
     "html.gtm-aberto .gtm-veu{display:block}html.gtm-aberto .gtm-gaveta{transform:none}html.gtm-aberto{overflow:hidden}" +
     ".gtm-g-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}" +
@@ -100,6 +100,7 @@
     var mig = document.createElement("nav"); mig.className = "gtm-migalhas"; mig.setAttribute("aria-label", "Onde está");
     mig.innerHTML = '<a href="/">Início</a> › ' + (meu >= 0 && TEMAS[meu][2] !== P ? '<a href="' + TEMAS[meu][2] + '">' + esc(TEMAS[meu][1]) + "</a> › " : "") + "<b>" + esc(nome.slice(0, 70)) + "</b>";
     if (!inicio) barra.parentNode.insertBefore(mig, barra.nextSibling);
+    ["gtm-lugar", "gtm-lugar2"].forEach(function (i) { var l = document.getElementById(i); if (l) l.remove(); });   // 20/12/2026: o lugar que o worker.js guardou para a barra (sem saltos)
     // a gaveta
     var veu = document.createElement("div"); veu.className = "gtm-veu";
     var g = document.createElement("aside"); g.className = "gtm-gaveta"; g.setAttribute("aria-label", "Menu");
@@ -136,5 +137,5 @@
   if (document.body) monta(); else document.addEventListener("DOMContentLoaded", monta);
 })();
 /* 18/12/2026 (ele: «publica as duas faixas em todo o site»): faixa de baixo com Discos pedidos, Loja e WhatsApp, e esta barra presa no telemóvel (friso.js). Para tirar: apagar a linha seguinte. */
-(function () { var f = document.createElement("script"); f.src = "/friso.js?v=3"; f.async = false; document.head.appendChild(f); })();
+(function () { var f = document.createElement("script"); f.src = "/friso.js?v=4"; f.async = false; document.head.appendChild(f); })();
 /* 18/12/2026 (ele): o botão «Loja Online» saiu da faixa de cima; está na de baixo (friso.js). */
