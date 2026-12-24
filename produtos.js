@@ -333,6 +333,7 @@ const PRODUTOS = [
     categoria: "Consultas",
     preco: "65 €",
     foto: "consulta-30min.jpg",
+    video: "/videos-loja/tarot-30-minutos.mp4", videoBrasil: "/videos-loja/tarot-30-minutos-brasil.mp4", videoSeg: 23,   // 24/12/2026: vídeo do Mestre no lugar da foto, só ao carregar
     descricao: "Meia hora a sós com as cartas e com o Mestre. Ideal para uma ou duas questões objetivas — amor, trabalho, decisões — com resposta clara e orientação prática, por chamada ou vídeo, no conforto da sua casa.",
     link: "https://mypos.com/vmp/btn/BTSGROA5LPZ61",
     topvendas: true,
@@ -345,6 +346,7 @@ const PRODUTOS = [
     categoria: "Consultas",
     preco: "85 €",
     foto: "consulta-1hora.jpg",
+    video: "/videos-loja/tarot-1-hora.mp4", videoBrasil: "/videos-loja/tarot-1-hora-brasil.mp4", videoSeg: 25,   // 24/12/2026: vídeo do Mestre no lugar da foto, só ao carregar
     descricao: "Uma hora completa para abrir o jogo da sua vida: amor, carreira, família, dinheiro, caminhos. Tempo para aprofundar cada tema, fazer todas as perguntas e sair com um rumo definido.",
     link: "https://mypos.com/vmp/btn/B35PHJ9OQMU04",
     etiqueta: "A MAIS COMPLETA", cor: "vermelho", estrelas: 5,
