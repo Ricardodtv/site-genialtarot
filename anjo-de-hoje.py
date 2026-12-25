@@ -157,7 +157,7 @@ else:
 if t2 != t:
     open(F, "w", encoding="utf-8").write(t2); print(f"{F}: {nome} ({periodo(a, b)})")
     if "--publicar" in sys.argv:
-        g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=120)
+        g = lambda *x: subprocess.run(["git", *x], capture_output=True, text=True, timeout=480)   # 25/12/2026: o pre-commit passa dos 120 s com o cerebro carregado; morto a meio deixava o index.lock e prendia as rotinas
         if g("pull", "-q", "--rebase", "--autostash").returncode: g("rebase", "--abort")   # 16/12/2026: sem isto, um conflito deixava a pasta do site presa
         g("add", "--", F)
         r = g("commit", "-q", "-m", f"Anjo de hoje: {nome} ({periodo(a, b)}), {hoje.strftime('%d/%m/%Y')}", "--", F)
