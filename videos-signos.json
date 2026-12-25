@@ -64,12 +64,6 @@
   }
  },
  "sagitario": {
-  "dia": {
-   "id": "nGX-i6mPyRw",
-   "t": "Horóscopo Fim de Semana Sagitário 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:44:29Z",
-   "dur": "PT5M33S"
-  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -78,12 +72,6 @@
   }
  },
  "capricornio": {
-  "dia": {
-   "id": "MNelxG5X4Yo",
-   "t": "Horóscopo Fim de Semana Capricórnio 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:44:45Z",
-   "dur": "PT4M28S"
-  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -92,12 +80,6 @@
   }
  },
  "aquario": {
-  "dia": {
-   "id": "wndCcRLZnCs",
-   "t": "Horóscopo Fim de Semana Aquário 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:44:58Z",
-   "dur": "PT4M43S"
-  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -106,12 +88,6 @@
   }
  },
  "peixes": {
-  "dia": {
-   "id": "R2tVlSpx2Rc",
-   "t": "Horóscopo Fim de Semana Peixes 19, 20 e 21 Dezembro",
-   "d": "2026-12-18T15:45:11Z",
-   "dur": "PT4M58S"
-  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -119,5 +95,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-21T09:00"
+ "_": "2026-12-25T22:15"
 }
