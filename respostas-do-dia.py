@@ -37,6 +37,60 @@ def cuspide(d):
     return amanha if amanha != s else (ontem if ontem != s else None)
 
 
+# 26/12/2026 (O-979): «Como é quem nasce a <dia>» + ontem/amanhã + a carta do signo. (elemento, regentes, endereço, carta, texto)
+CARTAS = {4: ("04-o-imperador", "O Imperador"), 5: ("05-o-hierofante", "O Hierofante"), 6: ("06-os-enamorados", "Os Enamorados"), 7: ("07-o-carro", "O Carro"),
+          8: ("08-a-forca", "A Força"), 9: ("09-o-eremita", "O Eremita"), 11: ("11-a-justica", "A Justiça"), 13: ("13-a-morte", "A Morte"),
+          14: ("14-a-temperanca", "A Temperança"), 15: ("15-o-diabo", "O Diabo"), 17: ("17-a-estrela", "A Estrela"), 18: ("18-a-lua", "A Lua")}
+PERFIL = {
+ "Carneiro": ("Fogo", [("Marte", "marte")], "carneiro", 4, "Gosta de começar. Decide depressa, diz o que pensa e prefere tentar a ficar à espera. A pressa também lhe traz sarilhos, sobretudo quando responde antes de ouvir até ao fim."),
+ "Touro": ("Terra", [("Vénus", "venus")], "touro", 5, "Faz as coisas ao seu ritmo e gosta de as ver bem feitas. Dá valor à boa mesa, à casa arrumada e às pessoas de sempre. Quando se agarra a uma ideia, custa-lhe largá-la."),
+ "Gémeos": ("Ar", [("Mercúrio", "mercurio")], "gemeos", 6, "Faz perguntas, conta histórias e tem sempre duas conversas abertas. Aprende depressa e cansa-se do que é sempre igual. Precisa de gente à volta e de assunto novo."),
+ "Caranguejo": ("Água", [("Lua", "lua")], "caranguejo", 7, "Guarda datas, fotografias e mágoas antigas. Cuida de quem ama com gestos pequenos, como uma sopa feita ou uma chamada a saber se chegou bem. Só se abre com quem já provou ser de confiança."),
+ "Leão": ("Fogo", [("Sol", "sol")], "leao", 8, "Gosta que reparem em si e de ver os outros felizes. É generoso com o tempo e com os elogios, e nota quando ninguém agradece. Numa festa, costuma ser quem puxa pelos outros."),
+ "Virgem": ("Terra", [("Mercúrio", "mercurio")], "virgem", 9, "Repara no que falta e trata de o resolver. É de confiança e gosta de ser útil. Costuma exigir mais de si do que dos outros, e custa-lhe descansar com coisas por fazer."),
+ "Balança": ("Ar", [("Vénus", "venus")], "balanca", 11, "Procura o acordo e ouve os dois lados. Gosta de coisas bonitas e de boa companhia. Decidir pode levar-lhe tempo, porque encontra razões em toda a gente."),
+ "Escorpião": ("Água", [("Marte", "marte"), ("Plutão", "plutao")], "escorpiao", 13, "Sente muito e diz pouco. Percebe o que os outros tentam esconder e é leal a quem o merece. Uma traição fica-lhe na memória durante anos."),
+ "Sagitário": ("Fogo", [("Júpiter", "jupiter")], "sagitario", 14, "Precisa de horizonte: uma viagem, um curso, uma conversa até tarde. Diz a verdade com boa disposição, às vezes sem medir o efeito. Custa-lhe viver preso a rotinas."),
+ "Capricórnio": ("Terra", [("Saturno", "saturno")], "capricornio", 15, "Pensa a longo prazo e cumpre o que promete. Sobe devagar, com trabalho, e não gosta de pedir ajuda. Por trás do ar sério há um humor seco que só os amigos conhecem."),
+ "Aquário": ("Ar", [("Saturno", "saturno"), ("Urano", "urano")], "aquario", 17, "Pensa pela própria cabeça e gosta de grupos, desde que não lhe digam como ser. Interessa-se pelo que ainda está para vir. Nos afetos pode parecer distante, mesmo quando gosta muito."),
+ "Peixes": ("Água", [("Júpiter", "jupiter"), ("Neptuno", "neptuno")], "peixes", 18, "Apanha o ambiente de uma sala sem ninguém falar. Tem imaginação e compaixão, e uma certa dificuldade em dizer que não. Precisa de momentos a sós para recuperar."),
+}
+CALMA = {13: " Não fala de morte física: fala de mudar de fase.", 15: " Não é uma carta má: fala de ambição, de desejo e do que nos prende."}
+POR = {"Lua": "pela ", "Sol": "pelo "}   # «regido pela Lua», «pelo Sol», «por Marte»
+
+
+def datas(s):
+    """«22 de dezembro a 19 de janeiro»"""
+    i = [x for x in SIG].index(s); p = SIG[(i + 1) % 12]
+    fim = datetime.date(2027, p[3], p[4]) - datetime.timedelta(days=1)
+    return f"{s[4]} de {MESES[s[3] - 1]} a {fim.day} de {MESES[fim.month - 1]}"
+
+
+def dia(d): return f"{d.day} de {MESES[d.month - 1]}"
+
+
+def bloco_dia(h):
+    s = signo(h); el, reg, sl, n, txt = PERFIL[s[0]]; img, carta = CARTAS[n]; viz = cuspide(h)
+    um = datetime.timedelta(days=1); so, sa = signo(h - um), signo(h + um); A = 'style="color:#f2c96b"'
+    regs = POR.get(reg[0][0], "por ") + " e ".join(f'<a href="/planeta-{e}" {A}>{p}</a>' for p, e in reg)
+    lua = f" Como hoje o Sol muda de signo, quem nasceu a esta data pode ser de {nome(viz)}: a <a href=\"/datas-dos-signos\" {A}>hora da mudança</a> decide." if viz else ""
+    # O Diabo e A Morte ficam só no texto, com a nota de CALMA: em grande, assustavam quem vem ver o aniversário
+    foto = "" if n in CALMA else f"""<figure style="margin:0"><a href="/arcano-{img}"><img src="/cartas/{img}.webp" alt="{carta}, a carta de Tarot de {nome(s)}, no baralho do Mestre Alberto" width="480" height="804" loading="lazy" decoding="async"></a><figcaption style="font-size:.85rem;text-align:center;margin-top:.4rem;opacity:.85">A carta do signo: {carta}</figcaption></figure>"""
+    cls = ' class="dsg"' if foto else ""
+    return f"""<!-- dia-signo:inicio (respostas-do-dia.py) -->
+<style>.dsg{{display:grid;grid-template-columns:minmax(8rem,11rem) 1fr;gap:1.3rem;align-items:start;text-align:left}}.dsg img{{width:100%;height:auto;border-radius:.8rem}}#quem-nasce-hoje p{{margin:0 0 .8rem}}@media(max-width:560px){{.dsg{{grid-template-columns:1fr}}.dsg figure{{max-width:10rem;margin:0 auto!important}}}}</style>
+<section class="cartao" id="quem-nasce-hoje" style="max-width:760px;margin:1.5rem auto"><h2>Como é quem nasce a {dia(h)}</h2>
+<div{cls}>{foto}
+<div><p>Quem nasce a {dia(h)} tem o Sol em <a href="/signo/{sl}" {A}>{nome(s)}</a>, o signo de {datas(s)}.{lua} É um signo de <a href="/elemento-{el.lower().replace("á", "a")}" {A}>{el}</a>, regido {regs}.</p>
+<p>{txt}</p>
+<p>No Tarot, a carta deste signo é <a href="/arcano-{img}" {A}>{carta}</a>.{CALMA.get(n, "")} Veja <a href="/{sl}-no-tarot" {A}>porque é a carta de {s[0]}</a>, ou descubra a sua <a href="/carta-de-tarot" {A}>carta de nascimento</a>.</p>
+<p>O signo é só o Sol. Para conhecer também a sua Lua e o seu Ascendente, faça o <a href="/mapa-astral" {A}>mapa astral grátis</a>. Se tiver uma pergunta sobre o novo ano de vida, pode pô-la ao Mestre numa <a href="/consultas-a-distancia" {A}>consulta à distância</a>.</p></div></div>
+<h3 style="font-size:1.05rem;margin:1rem 0 .3rem">E quem fez anos ontem ou faz amanhã?</h3>
+<p style="margin:0">Ontem, {dia(h - um)}, fez anos quem é de {nome(so)}. Amanhã, {dia(h + um)}, é a vez de {"mais gente de " if sa == s else ""}{nome(sa)}. Com as setas da <a href="#famosos" {A}>lista de famosos</a> pode andar para trás e para a frente.</p>
+<p style="margin:1rem 0 0;font-size:.85rem;opacity:.75">Atualizado a {dia(h)} de {h.year}.</p></section>
+<!-- dia-signo:fim -->"""
+
+
 def meta(s, attr, val):
     v = html.escape(val, quote=True)
     return re.sub(r'(<meta\s+' + attr + r'\s+content=")[^"]*(")', lambda m: m.group(1) + v + m.group(2), s, count=1)
@@ -59,8 +113,8 @@ mudou = []
 # ── /aniversarios
 f = "aniversarios.html"; s = open(f, encoding="utf-8").read(); a = s
 sg = signo(hoje); viz = cuspide(hoje); data = f"{hoje.day} de {MESES[hoje.month - 1]}"
-resp = (f"Quem faz anos hoje, {data}, é do signo de <b>{sg[2]}︎ {html.escape(nome(sg))}</b>"
-        + (f" (ou de {html.escape(nome(viz))}, conforme a hora do nascimento, porque hoje o Sol muda de signo)" if viz else "") + "." + ' <a href="/datas-dos-signos" style="font-size:.9rem">Ver o signo de cada dia do ano</a>')
+resp = (f"Quem faz anos hoje, {data}, é do signo de <b>{sg[2]}︎ {html.escape(nome(sg))}</b> ({datas(sg)})"
+        + (f", ou de {html.escape(nome(viz))}, conforme a hora do nascimento, porque hoje o Sol muda de signo" if viz else "") + "." + ' <a href="/datas-dos-signos" style="font-size:.9rem">Ver o signo de cada dia do ano</a>')
 bloco = (f'<p class="resposta-hoje" id="resposta-hoje" style="font-size:1.15rem;margin:.6rem auto 0;max-width:40rem;'
          f'color:var(--ouro,#f2c96b)">{resp}</p>')
 if 'id="resposta-hoje"' in s:
@@ -71,6 +125,8 @@ JS = """<script id="resposta-hoje-js">(function(){var M=%s,S=%s,d=new Date(),k=(
 S.forEach(function(x){if(k>=x[3]*100+x[4])r=x});if(k<120||k>=1222)r=S[0];var e=document.getElementById('resposta-hoje');
 if(e&&e.dataset.d!=k){e.innerHTML='Quem faz anos hoje, '+d.getDate()+' de '+M[d.getMonth()]+', é do signo de <b>'+r[2]+'\\uFE0E '+r[0]+(r[1]?' ('+r[1]+')':'')+'</b>.'}})();</script>"""
 import json
+s = re.sub(r"<!-- dia-signo:inicio.*?dia-signo:fim -->", lambda m: bloco_dia(hoje), s, count=1, flags=re.S)
+s = re.sub(r'("@type": "WebPage", )(?:"dateModified": "[^"]*", )?', lambda m: f'{m.group(1)}"dateModified": "{hoje.isoformat()}", ', s, count=1)
 js = JS % (json.dumps(MESES, ensure_ascii=False), json.dumps([list(x) for x in SIG], ensure_ascii=False))
 s = s.replace('id="resposta-hoje" style', f'id="resposta-hoje" data-d="{hoje.month * 100 + hoje.day}" style', 1) if 'data-d=' not in s else re.sub(r'(id="resposta-hoje" )data-d="\d+"', lambda m: m.group(1) + f'data-d="{hoje.month * 100 + hoje.day}"', s, count=1)
 s = re.sub(r'<script id="resposta-hoje-js">.*?</script>\n?', '', s, flags=re.S)
