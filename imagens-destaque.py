@@ -383,9 +383,7 @@ IMAGENS = [
     ('N029', 'tarot-rider-waite', 'tarot-rider-waite',
      'Tarot Rider-Waite: baralho de tarot em leque sobre uma mesa com velas e um livro antigo',
      'O Tarot Rider-Waite: o baralho de referência.'),
-    ('N030', 'tarot-dos-gatos', 'tarot-dos-gatos',
-     'Tarot dos gatos: um gato preto deitado junto a cartas de tarot e a uma vela',
-     'O Tarot dos gatos e o gato preto da Rainha de Paus.'),
+    # N030 (tarot-dos-gatos) retirada a pedido dele, 26/12/2026: a página abre com a foto do gato ruivo
     ('N031', 'tarot-com-inteligencia-artificial', 'tarot-com-inteligencia-artificial',
      'Tarot com inteligência artificial: um portátil aberto ao lado de cartas de tarot e de uma vela',
      'Tarot com ChatGPT e inteligência artificial: o que faz e o que não faz.'),
