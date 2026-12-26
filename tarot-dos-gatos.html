@@ -144,9 +144,43 @@ footer a { color: inherit; }
 .faq p { margin: 0; font-family: var(--serifa); font-size: 1.1rem; color: var(--lavanda); }
 @media (max-width: 34rem) { .tabela { font-size: .86rem; } .tabela th, .tabela td { padding: .4rem .35rem; } }
 .passos li { margin: 0 0 .5rem; }
+/* 26/12/2026 (ele, GT·0935): «imagens a condizer com o tema e a página mais bonita, com as caixas com destaque». Só visual: o texto é o mesmo. */
+.cartao { position: relative; background: radial-gradient(120% 70% at 50% 0%, rgba(242,201,107,.13), transparent 60%), linear-gradient(160deg, #2a1245, #1a1238 60%, #120a26);
+  border: 1px solid rgba(242,201,107,.6); border-radius: 22px; box-shadow: 0 14px 40px rgba(5,2,12,.6), 0 0 22px -6px rgba(242,201,107,.35); }
+.cartao.texto { max-width: 56rem; margin: 0 auto 2.6rem; }
+.cartao.texto > p, .cartao.texto > h3 { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.cartao h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.cartao h2::after { content: "🐾"; display: block; font-size: .95rem; margin-top: .35rem; filter: sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.5); }
+.az { background: linear-gradient(135deg, #fff1c7, #f2c96b 55%, #d9a441); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gx-foto { margin: 1.4rem 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(242,201,107,.55); box-shadow: 0 10px 28px rgba(5,2,12,.6); }
+.gx-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; transition: transform 1.2s; }
+.gx-foto:hover img, .gx-cartas li:hover img { transform: scale(1.04); }
+.gx-topo { margin: calc(-1 * clamp(1rem, 3vw, 2rem)) calc(-1 * clamp(1rem, 3vw, 2rem)) 1.5rem; border: 0; border-bottom: 1px solid rgba(242,201,107,.55); border-radius: 21px 21px 0 0; }
+.gx-topo img { aspect-ratio: 5/3; object-position: 50% 10%; }
+.texto .gx-tracos, .texto .passos { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .9rem; }
+.gx-tracos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.gx-tracos li, .passos li, .gx-q, .gx-ex, .gx-cartas li { background: linear-gradient(165deg, rgba(255,226,160,.13), rgba(142,90,216,.16) 55%, rgba(26,11,48,.7)); border: 1px solid rgba(242,201,107,.42); border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1); }
+.gx-tracos li { display: flex; gap: .85rem; align-items: center; padding: .95rem 1rem; }
+.gx-tracos i { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; font-style: normal; font-size: 1.4rem; background: radial-gradient(circle at 35% 30%, rgba(255,226,160,.42), rgba(242,201,107,.1) 70%); border: 1px solid rgba(242,201,107,.6); }
+.gx-tracos b, .passos b, .gx-ex b { color: #ffe2a0; }
+.texto .passos { counter-reset: gx; }
+.passos li { counter-increment: gx; position: relative; margin: 0; padding: 1rem 1.1rem 1rem 4.3rem; min-height: 4.4rem; }
+.passos li::before { content: counter(gx); position: absolute; left: .95rem; top: .95rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; font-family: var(--titulo); font-weight: 700; color: #2a1245; background: linear-gradient(135deg, #fff1c7, #f2c96b 55%, #d9a441); }
+.texto .gx-cartas { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.gx-cartas li { overflow: hidden; text-align: center; }
+.gx-cartas img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; transition: transform 1.2s; }
+.gx-cartas li > div { position: relative; padding: 1.7rem 1rem 1.1rem; background: #1d1036; }
+.gx-cartas em { position: absolute; top: -1.3rem; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font: 700 1.1rem var(--titulo); color: #2a1245; background: linear-gradient(135deg, #fff1c7, #f2c96b 55%, #d9a441); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.texto .gx-cartas b { font-family: var(--titulo); font-size: 1.2rem; color: #ffe2a0; }
+.gx-cartas p { margin: .4rem 0 0; }
+.gx-ex { padding: 1rem 1.2rem; border-left: 4px solid #f2c96b; }
+.gx-qs { display: grid; gap: .9rem; margin-top: 1.2rem; }
+.gx-q { padding: 1rem 1.2rem; }
+.faq .gx-q h3 { margin: 0 0 .4rem; }
+@media (prefers-reduced-motion: reduce) { .gx-foto img, .gx-cartas img { transition: none; } }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tarot dos Gatos: significado da carta do gato e baralhos", "name": "Tarot dos Gatos: significado da carta do gato · Mestre Alberto", "description": "Tarot dos gatos: o que são os baralhos de gatos, o gato preto da Rainha de Paus, o gato no folclore e uma tiragem simples de 3 cartas.", "url": "https://genialtarot.com/tarot-dos-gatos", "mainEntityOfPage": "https://genialtarot.com/tarot-dos-gatos", "inLanguage": "pt", "image": "https://genialtarot.com/og-image.jpg", "isPartOf": {"@type": "WebSite", "name": "Genial Tarot", "url": "https://genialtarot.com/"}, "author": {"@type": "Person", "name": "Mestre Alberto", "url": "https://genialtarot.com/sobre"}, "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": "https://genialtarot.com/"}, "datePublished": "2026-11-03", "dateModified": "2026-12-13"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://genialtarot.com/"}, {"@type": "ListItem", "position": 2, "name": "Tarot dos Gatos", "item": "https://genialtarot.com/tarot-dos-gatos"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tarot dos Gatos: significado da carta do gato e baralhos", "name": "Tarot dos Gatos: significado da carta do gato · Mestre Alberto", "description": "Tarot dos gatos: o que são os baralhos de gatos, o gato preto da Rainha de Paus, o gato no folclore e uma tiragem simples de 3 cartas.", "url": "https://genialtarot.com/tarot-dos-gatos", "mainEntityOfPage": "https://genialtarot.com/tarot-dos-gatos", "inLanguage": "pt", "image": "https://genialtarot.com/og-image.jpg", "isPartOf": {"@type": "WebSite", "name": "Genial Tarot", "url": "https://genialtarot.com/"}, "author": {"@type": "Person", "name": "Mestre Alberto", "url": "https://genialtarot.com/sobre"}, "publisher": {"@type": "Organization", "name": "Genial Tarot", "url": "https://genialtarot.com/"}, "datePublished": "2026-11-03", "dateModified": "2026-12-26"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://genialtarot.com/"}, {"@type": "ListItem", "position": 2, "name": "Tarot dos Gatos", "item": "https://genialtarot.com/tarot-dos-gatos"}]}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o significado da carta do gato no tarot?", "acceptedAnswer": {"@type": "Answer", "text": "No tarot clássico não há uma carta só do gato: o gato mais conhecido é o gato preto aos pés da Rainha de Paus, e fala de intuição, independência e proteção. Nos baralhos de gatos, cada carta mantém o significado da carta tradicional que substitui."}}, {"@type": "Question", "name": "O tarot dos gatos é diferente do tarot normal?", "acceptedAnswer": {"@type": "Answer", "text": "No método, não: tem as mesmas 78 cartas e os mesmos significados de base. Muda a ilustração, que usa gatos em vez de pessoas. Alguns baralhos mudam nomes ou cenas, e aí convém ler o livro que vem com eles."}}, {"@type": "Question", "name": "Que gato aparece no tarot Rider-Waite?", "acceptedAnswer": {"@type": "Answer", "text": "O gato preto sentado aos pés da Rainha de Paus. Costuma ser lido como sinal de intuição, independência e do lado reservado da rainha, que é calorosa mas sabe proteger-se."}}, {"@type": "Question", "name": "O gato preto dá azar no tarot?", "acceptedAnswer": {"@type": "Answer", "text": "Não. No tarot, o gato preto é lido como intuição e proteção. A ideia de azar vem de superstições europeias e não é universal: em algumas regiões do Reino Unido, um gato preto à porta é sinal de sorte."}}, {"@type": "Question", "name": "Posso usar um tarot de gatos se estou a começar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Se o baralho seguir o desenho do Rider-Waite, aprende os significados de sempre com imagens de que gosta, o que ajuda a memorizar as cartas."}}]}
@@ -171,6 +205,7 @@ footer a { color: inherit; }
 <!-- img-destaque:fim -->
 
   <section class="cartao texto">
+    <figure class="gx-foto gx-topo"><img src="/tarot-dos-gatos-baralho.webp" alt="Gato ruivo a dormir sobre veludo roxo ao lado de um baralho de tarot e de uma vela acesa" width="1200" height="800" loading="lazy" decoding="async"></figure>
     <h2>O que é o <span class="az">tarot dos gatos</span></h2>
     <p>Quando se fala em «tarot dos gatos» (ou «tarot gatos», como muita gente pesquisa), fala-se quase sempre de <b>baralhos de tarot em que as figuras humanas foram trocadas por gatos</b>. A estrutura mantém-se: 78 cartas, 22 Arcanos Maiores e 56 <a class="li-gt" href="/arcanos-menores">Arcanos Menores</a>, divididos nos quatro naipes de Paus, Copas, Espadas e Ouros. O que muda é a ilustração: o Louco pode ser um gatinho à beira de um muro, a Imperatriz uma gata deitada entre almofadas, o Eremita um gato velho de lanterna na pata.</p>
     <p>Há vários no mercado, de autores e editoras diferentes. Alguns exemplos conhecidos são o <i>Tarot of the Cat People</i>, de Karen Kuykendall, um dos mais antigos, o <i>Tarot of Pagan Cats</i>, o <i>Mystical Cats Tarot</i> e o <i>Cat's Eye Tarot</i>. A maioria segue de perto o desenho do tarot <a class="li-gt" href="/tarot-rider-waite">Rider-Waite</a>, o que ajuda muito: quem conhece esse baralho reconhece logo cada carta. Outros são mais livres, mudam cenas ou nomes, e aí convém ter à mão o livro que vem com o baralho.</p>
@@ -178,21 +213,24 @@ footer a { color: inherit; }
   </section>
 
   <section class="cartao texto">
+    <figure class="gx-foto gx-topo"><img src="/tarot-dos-gatos-rainha.webp" alt="Gato preto sentado junto a um trono antigo com leões esculpidos e um girassol, como na carta da Rainha de Paus" width="1200" height="800" loading="lazy" decoding="async"></figure>
     <h2>O gato como <span class="az">símbolo</span> no tarot</h2>
     <h3>O gato preto da Rainha de Paus</h3>
     <p>No tarot Rider-Waite, desenhado por Pamela Colman Smith e publicado em 1909, há um gato muito conhecido: o <b>gato preto sentado aos pés da Rainha de Paus</b>. A rainha segura um girassol, tem leões no trono, e o gato, à frente, olha para quem vê a carta. A leitura mais comum é que ele mostra o lado da rainha que não está à vista: a intuição, a independência, alguma reserva e a capacidade de se proteger. É uma mulher, ou uma energia, calorosa e confiante, mas que não se entrega a qualquer um. O significado completo está na página da <a href="/carta-rainha-de-paus">Rainha de Paus</a>.</p>
     <h3>O que o gato costuma representar</h3>
-    <ul>
-      <li><b>Intuição</b>: o gato pressente antes de ver.</li>
-      <li><b>Independência</b>: vai e vem quando quer, mas escolhe a quem se liga.</li>
-      <li><b>Mistério</b>: anda à vontade de noite, o que o aproxima da Lua e do que está escondido.</li>
-      <li><b>Proteção e limites</b>: afasta-se do que não lhe faz bem e mostra as garras quando é preciso.</li>
-      <li><b>Curiosidade</b>: explora, testa, recua e volta a tentar.</li>
+    <figure class="gx-foto "><img src="/tarot-dos-gatos-noite.webp" alt="Gato preto num telhado antigo a olhar a Lua cheia sobre uma vila portuguesa" width="1200" height="800" loading="lazy" decoding="async"></figure>
+    <ul class="gx-tracos">
+      <li><i aria-hidden="true">👁️</i><span><b>Intuição</b>: o gato pressente antes de ver.</span></li>
+      <li><i aria-hidden="true">🐾</i><span><b>Independência</b>: vai e vem quando quer, mas escolhe a quem se liga.</span></li>
+      <li><i aria-hidden="true">🌙</i><span><b>Mistério</b>: anda à vontade de noite, o que o aproxima da Lua e do que está escondido.</span></li>
+      <li><i aria-hidden="true">🛡️</i><span><b>Proteção e limites</b>: afasta-se do que não lhe faz bem e mostra as garras quando é preciso.</span></li>
+      <li><i aria-hidden="true">🔎</i><span><b>Curiosidade</b>: explora, testa, recua e volta a tentar.</span></li>
     </ul>
     <p>Num baralho de gatos, estes traços estão em todas as cartas, mas cada uma acentua um. Na <a href="/arcano-02-a-sacerdotisa">Sacerdotisa</a>, o silêncio e a intuição; na <a href="/arcano-08-a-forca">Força</a>, a doçura que domina sem violência; no <a href="/arcano-05-o-hierofante">Hierofante</a>, as rotinas e os rituais da casa que o gato defende como lei; na <a href="/arcano-10-a-roda-da-fortuna">Roda da Fortuna</a>, a sorte de quem cai sempre de pé; na <a href="/arcano-18-a-lua">Lua</a>, o caminho feito às escuras.</p>
   </section>
 
   <section class="cartao texto">
+    <figure class="gx-foto gx-topo"><img src="/tarot-dos-gatos-bastet.webp" alt="Estátua egípcia de um gato em bronze, em honra de Bastet, ao lado de um gato verdadeiro" width="1200" height="800" loading="lazy" decoding="async"></figure>
     <h2>O gato na <span class="az">adivinhação</span> e no folclore</h2>
     <p>O gato anda ligado à magia e aos presságios há muito tempo. No antigo Egito era associado à deusa <b>Bastet</b>, protetora da casa e da família, e era um animal muito respeitado. Na mitologia nórdica, conta-se que o carro da deusa Freya era puxado por gatos. Na Europa da Idade Média, pelo contrário, o gato preto passou a ser visto como companheiro das bruxas, e daí vem a superstição de que dá azar quando nos atravessa o caminho, uma ideia que ainda se ouve em Portugal e no Brasil.</p>
     <p>Mas não é assim em todo o lado. Em algumas regiões do Reino Unido, um gato preto que aparece à porta é sinal de sorte, e no Japão o gato que acena, o <i>maneki-neko</i>, é um amuleto de boa sorte nas lojas. O mesmo animal tem leituras opostas, porque os símbolos dependem de quem os olha.</p>
@@ -200,6 +238,7 @@ footer a { color: inherit; }
   </section>
 
   <section class="cartao texto">
+    <figure class="gx-foto gx-topo"><img src="/tarot-dos-gatos-leitura.webp" alt="Gato cinzento a observar três cartas de tarot enquanto mãos de homem viram uma delas" width="1200" height="800" loading="lazy" decoding="async"></figure>
     <h2>Como ler com um <span class="az">tarot de gatos</span></h2>
     <ol class="passos">
       <li><b>Comece pelo que já sabe.</b> Se o baralho segue o Rider-Waite, cada carta tem o significado de sempre. Os <a href="/arcanos">22 Arcanos Maiores</a> explicados no site servem de base.</li>
@@ -213,19 +252,18 @@ footer a { color: inherit; }
   <section class="cartao texto">
     <h2>Uma tiragem simples: <span class="az">os três sentidos do gato</span></h2>
     <p>Para começar, chegam três cartas, de qualquer baralho. Pense numa pergunta ou numa situação concreta, baralhe com calma e tire três cartas, da esquerda para a direita:</p>
-    <div class="rolar"><table class="tabela">
-      <tr><th>Posição</th><th>Nome</th><th>O que mostra</th></tr>
-      <tr><td>1</td><td><b>Os bigodes</b></td><td>O que está a sentir sem ver: a sua intuição sobre a situação.</td></tr>
-      <tr><td>2</td><td><b>As garras</b></td><td>O que precisa de proteger, ou o limite que deve pôr.</td></tr>
-      <tr><td>3</td><td><b>A cauda</b></td><td>Para onde se inclina o caminho: o passo seguinte mais sensato.</td></tr>
-    </table></div>
-    <p><b>Um exemplo.</b> Saem o Cavaleiro de Copas nos bigodes, o Quatro de Ouros nas garras e <a class="li-gt" href="/arcano-17-a-estrela">a Estrela</a> na cauda. A leitura pode ser: há uma proposta afetiva no ar, que sente antes de ela ser dita; o cuidado está em não fechar a porta só por medo de perder o que já tem; e o caminho aponta para a confiança e a esperança. Uma tiragem destas mostra tendências e ajuda a pensar; não decide por si.</p>
+    <ol class="gx-cartas">
+      <li><img src="/tarot-dos-gatos-bigodes.webp" alt="Bigodes de um gato preto vistos de muito perto, em contraluz dourada" width="1200" height="800" loading="lazy" decoding="async"><div><em aria-hidden="true">1</em><b>Os bigodes</b><p>O que está a sentir sem ver: a sua intuição sobre a situação.</p></div></li>
+      <li><img src="/tarot-dos-gatos-garras.webp" alt="Pata de gato com as garras de fora sobre uma carta de tarot virada para baixo" width="1200" height="800" loading="lazy" decoding="async"><div><em aria-hidden="true">2</em><b>As garras</b><p>O que precisa de proteger, ou o limite que deve pôr.</p></div></li>
+      <li><img src="/tarot-dos-gatos-cauda.webp" alt="Gato a afastar-se por um caminho de pedra ao pôr do sol, com a cauda erguida" width="1200" height="800" loading="lazy" decoding="async"><div><em aria-hidden="true">3</em><b>A cauda</b><p>Para onde se inclina o caminho: o passo seguinte mais sensato.</p></div></li>
+    </ol>
+    <p class="gx-ex"><b>Um exemplo.</b> Saem o Cavaleiro de Copas nos bigodes, o Quatro de Ouros nas garras e <a class="li-gt" href="/arcano-17-a-estrela">a Estrela</a> na cauda. A leitura pode ser: há uma proposta afetiva no ar, que sente antes de ela ser dita; o cuidado está em não fechar a porta só por medo de perder o que já tem; e o caminho aponta para a confiança e a esperança. Uma tiragem destas mostra tendências e ajuda a pensar; não decide por si.</p>
     <p>Se quer experimentar já, sem baralho em casa, pode tirar cartas no <a href="/tarot-gratis">Tarot Grátis</a> do site, ou fazer a clássica <a href="/tiragem-tres-cartas">tiragem de três cartas</a>: passado, presente e futuro.</p>
   </section>
 
   <section class="cartao texto faq" id="perguntas">
     <h2>Perguntas <span class="az">frequentes</span></h2>
-    <h3>Qual é o significado da carta do gato no tarot?</h3><p>No tarot clássico não há uma carta só do gato: o gato mais conhecido é o gato preto aos pés da Rainha de Paus, e fala de intuição, independência e proteção. Nos baralhos de gatos, cada carta mantém o significado da carta tradicional que substitui.</p><h3>O tarot dos gatos é diferente do tarot normal?</h3><p>No método, não: tem as mesmas 78 cartas e os mesmos significados de base. Muda a ilustração, que usa gatos em vez de pessoas. Alguns baralhos mudam nomes ou cenas, e aí convém ler o livro que vem com eles.</p><h3>Que gato aparece no tarot Rider-Waite?</h3><p>O gato preto sentado aos pés da Rainha de Paus. Costuma ser lido como sinal de intuição, independência e do lado reservado da rainha, que é calorosa mas sabe proteger-se.</p><h3>O gato preto dá azar no tarot?</h3><p>Não. No tarot, o gato preto é lido como intuição e proteção. A ideia de azar vem de superstições europeias e não é universal: em algumas regiões do Reino Unido, um gato preto à porta é sinal de sorte.</p><h3>Posso usar um tarot de gatos se estou a começar?</h3><p>Pode. Se o baralho seguir o desenho do Rider-Waite, aprende os significados de sempre com imagens de que gosta, o que ajuda a memorizar as cartas.</p>
+    <div class="gx-qs"><div class="gx-q"><h3>Qual é o significado da carta do gato no tarot?</h3><p>No tarot clássico não há uma carta só do gato: o gato mais conhecido é o gato preto aos pés da Rainha de Paus, e fala de intuição, independência e proteção. Nos baralhos de gatos, cada carta mantém o significado da carta tradicional que substitui.</p></div><div class="gx-q"><h3>O tarot dos gatos é diferente do tarot normal?</h3><p>No método, não: tem as mesmas 78 cartas e os mesmos significados de base. Muda a ilustração, que usa gatos em vez de pessoas. Alguns baralhos mudam nomes ou cenas, e aí convém ler o livro que vem com eles.</p></div><div class="gx-q"><h3>Que gato aparece no tarot Rider-Waite?</h3><p>O gato preto sentado aos pés da Rainha de Paus. Costuma ser lido como sinal de intuição, independência e do lado reservado da rainha, que é calorosa mas sabe proteger-se.</p></div><div class="gx-q"><h3>O gato preto dá azar no tarot?</h3><p>Não. No tarot, o gato preto é lido como intuição e proteção. A ideia de azar vem de superstições europeias e não é universal: em algumas regiões do Reino Unido, um gato preto à porta é sinal de sorte.</p></div><div class="gx-q"><h3>Posso usar um tarot de gatos se estou a começar?</h3><p>Pode. Se o baralho seguir o desenho do Rider-Waite, aprende os significados de sempre com imagens de que gosta, o que ajuda a memorizar as cartas.</p></div></div>
   </section>
   <section class="cartao chamada">
     <h2>Uma leitura para o <span class="az">seu</span> momento</h2>
