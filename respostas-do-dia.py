@@ -23,7 +23,8 @@ def signo(d):
     melhor = SIG[0]
     for s in SIG:
         if (d.month, d.day) >= (s[3], s[4]): melhor = s
-    if (d.month, d.day) < (1, 20): melhor = SIG[0]
+    # 26/12/2026: Capricórnio atravessa o ano; sem o «>= 22/12» a página dizia Sagitário de 22 a 31 de dezembro
+    if (d.month, d.day) < (1, 20) or (d.month, d.day) >= (12, 22): melhor = SIG[0]
     return melhor
 
 
@@ -67,7 +68,7 @@ if 'id="resposta-hoje"' in s:
 else:
     s = re.sub(r'(<h1>Quem faz aniversário <span class="lil">hoje</span>\?</h1>\s*<p class="sub">.*?</p>)', lambda m: m.group(1) + "\n    " + bloco, s, count=1, flags=re.S)
 JS = """<script id="resposta-hoje-js">(function(){var M=%s,S=%s,d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),r=S[0];
-S.forEach(function(x){if(k>=x[3]*100+x[4])r=x});if(k<120)r=S[0];var e=document.getElementById('resposta-hoje');
+S.forEach(function(x){if(k>=x[3]*100+x[4])r=x});if(k<120||k>=1222)r=S[0];var e=document.getElementById('resposta-hoje');
 if(e&&e.dataset.d!=k){e.innerHTML='Quem faz anos hoje, '+d.getDate()+' de '+M[d.getMonth()]+', é do signo de <b>'+r[2]+'\\uFE0E '+r[0]+(r[1]?' ('+r[1]+')':'')+'</b>.'}})();</script>"""
 import json
 js = JS % (json.dumps(MESES, ensure_ascii=False), json.dumps([list(x) for x in SIG], ensure_ascii=False))
