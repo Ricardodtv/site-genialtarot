@@ -173,6 +173,8 @@ FAQ = {
    "Ao contrário, é o excesso: gastar, exigir ou trabalhar de mais. Ou a impaciência que estraga o que ia a caminho, querendo em três semanas o que leva três meses. Também surge em conflitos em que nenhuma das partes cede. O conselho é baixar a dose."),
   ("Qual é o signo da Temperança?",
    "Pela Golden Dawn, A Temperança é a carta de Sagitário. Parece curioso ligar o signo mais aventureiro à moderação, mas a ligação está na procura: juntar mundos e ideias diferentes até nascer um sentido maior."),
+  ("O que significa A Temperança ao lado de A Morte ou de O Diabo?",
+   "Com A Morte, fala do tempo a seguir a um fim: acabou uma fase e agora refaz-se a vida com calma, sem querer substituir logo o que se perdeu. Com O Diabo, costuma apontar para um hábito ou uma relação que prende, e o conselho é ir reduzindo com passos que consiga manter."),
  ],
  "arcano-15-o-diabo": [
   ("O que significa O Diabo no Tarot?",
