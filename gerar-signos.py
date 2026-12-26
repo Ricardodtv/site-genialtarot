@@ -1009,6 +1009,8 @@ if os.path.exists("decanatos-2027-textos.py"):
 """
         pagina(f"decanatos-{s0['slug']}", t["titulo"], t["desc"], f"{SITE}/signos/{SIGIMG[i]}", [("Os 12 Signos", "/signos-do-zodiaco")], corpo)
     for t in D7["PAGINAS_2027"]:
+        # 26/12/2026 (ele, GT·0674): página com fotos e caixas montadas à mão; não a reescrever
+        if os.path.exists(t["slug"] + ".html") and 'class="gx-foto' in open(t["slug"] + ".html", encoding="utf-8").read(): continue
         per = "".join(f"<h2>{E(a)}</h2><p><b>{E(b)}</b></p><p>{E(c)}</p>" for a, b, c in t["periodos"])
         cons = "".join(f"<li>{E(c)}</li>" for c in t.get("conselhos", []))
         corpo = f"""  <section class="heroi"><h1><span class="az">{E(t['titulo'].split(':')[0])}</span></h1></section>
