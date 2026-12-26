@@ -3,7 +3,9 @@
    Serve a caixa da página principal (lista por baixo da caixa) e a página /pesquisa (lista completa na página).
    O índice (pesquisa-indice.json, gerado pelo gerar-pesquisa.py no pre-commit) só se carrega quando a pessoa foca ou escreve.
    Sem acentos e sem maiúsculas; várias palavras = todas têm de aparecer; o título pesa mais do que a descrição;
-   nomes do Brasil (câncer, libra, áries) encontram os de Portugal e ao contrário. */
+   nomes do Brasil (câncer, libra, áries) encontram os de Portugal e ao contrário.
+   26/12/2026, pedido dele: o número da página (GT-0674, GT_0674, GT·0674, gt674, 0674) leva à página desse código
+   (codigos-paginas.json, o mesmo que o id-pagina.js mostra no fundo). Com os 4 algarismos abre logo; com menos, no Enter. As páginas reservadas não se mostram. */
 (function () {
   "use strict";
   var INDICE = "/pesquisa-indice.json", dados = null, aCarregar = null;
@@ -28,6 +30,36 @@
     });
     aCarregar.catch(function () { aCarregar = null; });
     return aCarregar;
+  }
+
+  // Pesquisa pelo número da página: GT-0674, GT_0674, GT·674, gt674, «página 674», «nº 674», ou só 674. Devolve { n, so } ou null.
+  // so = veio só o número: pode ser também «91» (salmo) ou «1111» (horas iguais), por isso junta-se aos resultados em vez de abrir sozinho.
+  var CODIGOS = "/codigos-paginas.json", porNumero = null, aCarregarCod = null;
+  var RESERVADAS = /^(404$|painel-|consultorio-sala|o-seu-estudo|gerar-pix|pagar|promo$|assinatura$|30-dias-autorizacao)/;
+  function codigo(q) {
+    var m = /^\s*#?\s*(\d{1,5})\s*$/.exec(q);
+    if (m) return { n: parseInt(m[1], 10), so: true };
+    if (!/[a-z]/i.test(q)) return null;                       // «02:02» são horas iguais, não a página 202
+    m = /^(?:pagina|pag|numero|num|n|codigo|cod)*(gt)?(\d{0,5})$/.exec(norm(q).replace(/ /g, ""));
+    return m && (m[2] || m[1]) ? { n: m[2] ? parseInt(m[2], 10) : 0, so: false } : null;
+  }
+  function carregarCodigos() {
+    if (porNumero) return Promise.resolve(porNumero);
+    if (aCarregarCod) return aCarregarCod;
+    aCarregarCod = fetch(CODIGOS).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+      var inv = {}; Object.keys(R).forEach(function (k) { inv[R[k]] = k; });
+      return (porNumero = inv);
+    });
+    aCarregarCod.catch(function () { aCarregarCod = null; });
+    return aCarregarCod;
+  }
+  function paginaDoCodigo(n) {
+    var c = porNumero[n]; if (c == null) return null;
+    if (RESERVADAS.test(c)) return { reservada: true };
+    var u = "/" + c, x = null;
+    dados.p.some(function (p) { if (p[0] === u) { x = p; return true; } });
+    var nome = c.replace(/[\/]/g, " · ").replace(/(\D)-|-(?=\D)/g, "$1 ");
+    return { url: u, titulo: x ? x[1] : c === "" ? "Página inicial" : nome.charAt(0).toUpperCase() + nome.slice(1), desc: x ? x[2] : "genialtarot.com" + u };
   }
 
   function palavras(q) {
@@ -117,12 +149,15 @@
     function desenhar() {
       var q = inp.value.trim();
       if (limpa) limpa.hidden = !q;
-      if (pagina) { try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {} }
+      if (pagina) { try { history.replaceState(null, "", q && (!codigo(q) || codigo(q).so) ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {} }
       if (norm(q).length < 2) { lista.innerHTML = ""; ops = []; abrir(false); estado.textContent = ""; ultima = ""; return; }
       if (!dados) { carregar().then(desenhar, function () { lista.innerHTML = '<div class="gtp-nada">Não foi possível carregar a pesquisa. Tente outra vez daqui a pouco.</div>'; abrir(true); }); return; }
+      if (codigo(q) && !porNumero) { carregarCodigos().then(desenhar, function () { lista.innerHTML = '<div class="gtp-nada">Não foi possível carregar os números das páginas. Tente outra vez daqui a pouco.</div>'; abrir(true); }); return; }
       if (q === ultima && lista.innerHTML) { abrir(true); return; }
       ultima = q;
-      var r = procurar(q), h = "", n = 0, id = 0, mostrados = 0;
+      var num = codigo(q);
+      if (num && !num.so) { desenharCodigo(num.n); return; }
+      var r = procurar(q), pg = num && num.n ? paginaDoCodigo(num.n) : null, h = pg && pg.url ? grupoCodigo(num.n, pg) : "", n = 0, id = h ? 1 : 0, mostrados = 0, cod = h;
       r.grupos.forEach(function (g) {
         if (n >= MAX) return;
         var itens = g.itens.slice(0, Math.min(POR_GRUPO, MAX - n)); n += itens.length;
@@ -134,11 +169,29 @@
         h += "</div>"; mostrados += itens.length;
       });
       if (!pagina && r.total > mostrados) h += '<a class="gtp-todos" role="option" id="gtp-o' + (id++) + '" href="/pesquisa?q=' + encodeURIComponent(q) + '">Ver todos os ' + r.total + " resultados →</a>";
-      if (!r.total) h = '<div class="gtp-nada">Nada encontrado para «' + esc(q) + '». Experimente outra palavra (por exemplo: o seu signo, um sonho, um anjo, uma carta) ou veja o <a href="/mapa-do-site">mapa do site</a>.</div>';
+      if (!r.total && !cod) h = '<div class="gtp-nada">Nada encontrado para «' + esc(q) + '». Experimente outra palavra (por exemplo: o seu signo, um sonho, um anjo, uma carta) ou veja o <a href="/mapa-do-site">mapa do site</a>.</div>';
       lista.innerHTML = h;
       ops = [].slice.call(lista.querySelectorAll(".gtp-op,.gtp-todos")); ativo = -1; inp.removeAttribute("aria-activedescendant");
       abrir(true);
-      estado.textContent = r.total ? r.total + (r.total === 1 ? " resultado" : " resultados") + " em " + r.grupos.length + (r.grupos.length === 1 ? " secção" : " secções") : "Nenhum resultado";
+      estado.textContent = !r.total && cod ? "Página encontrada pelo número" : r.total ? r.total + (r.total === 1 ? " resultado" : " resultados") + " em " + r.grupos.length + (r.grupos.length === 1 ? " secção" : " secções") : "Nenhum resultado";
+    }
+    function etiqueta(num) { return "GT·" + ("000" + num).slice(-Math.max(4, String(num).length)); }
+    function grupoCodigo(num, pg) {
+      var gt = etiqueta(num);
+      return '<div class="gtp-grupo" role="group" aria-labelledby="gtp-gcod"><div class="gtp-gtit" id="gtp-gcod">Página ' + gt + '</div><a class="gtp-op" role="option" id="gtp-o0" href="' + esc(pg.url) + '"><b>' + esc(pg.titulo) + "</b><span>" + esc(pagina ? pg.desc : corta(pg.desc, 115)) + "</span></a></div>";
+    }
+    function desenharCodigo(num) {
+      var pg = num ? paginaDoCodigo(num) : null, gt = etiqueta(num), h;
+      if (!num) h = '<div class="gtp-nada">Escreva o número da página, por exemplo GT-0674. Está no fundo de cada página.</div>';
+      else if (!pg) h = '<div class="gtp-nada">Não há nenhuma página com o número ' + gt + ".</div>";
+      else if (pg.reservada) h = '<div class="gtp-nada">A página ' + gt + " é reservada e não se abre pela pesquisa.</div>";
+      else h = grupoCodigo(num, pg);
+      lista.innerHTML = h;
+      ops = [].slice.call(lista.querySelectorAll(".gtp-op")); ativo = -1; inp.removeAttribute("aria-activedescendant");
+      abrir(true);
+      estado.textContent = !num ? "" : ops.length ? "A abrir a página " + gt : "Nenhum resultado";
+      if (ops.length && /\d{4}\s*$/.test(inp.value)) location.href = pg.url;
+      else if (ops.length) estado.textContent = "Página " + gt + " encontrada: carregue em Enter para abrir";
     }
     function agenda() { clearTimeout(tm); tm = setTimeout(desenhar, 160); }
     function ir(i) { var a = ops[i]; if (a) location.href = a.getAttribute("href"); }
@@ -154,7 +207,7 @@
         e.preventDefault(); clearTimeout(tm);
         var q = inp.value.trim(); if (norm(q).length < 2) return;
         if (ativo >= 0) return ir(ativo);
-        carregar().then(function () { if (q !== ultima) desenhar(); ir(0); });
+        carregar().then(function () { return codigo(q) ? carregarCodigos() : null; }).then(function () { if (q !== ultima) desenhar(); ir(0); }).catch(function () { desenhar(); });
       } else if (e.key === "Escape") {
         if (!lista.hidden && !pagina) { e.preventDefault(); abrir(false); } else if (inp.value) { e.preventDefault(); inp.value = ""; desenhar(); }
       }
