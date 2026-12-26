@@ -169,9 +169,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .foto-video .foto { display: block; }
 .foto-video [hidden] { display: none !important; }
 .foto-video video.foto { background: #12081f; }
-.ver-video { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .4rem 1.05rem .4rem .5rem; border: 1px solid #f2c96b; border-radius: 999px; background: rgba(26,11,48,.88); color: #ffe2a0; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
-.ver-video:hover, .ver-video:focus-visible { background: #2a1245; outline: 2px solid #ffe2a0; outline-offset: 2px; }
-.vv-play { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #f2c96b; color: #2a1245; font-size: .85rem; }
+/* 26/12/2026 (ele): «algo a chamar a atenção para as pessoas verem o vídeo» — toda a foto é botão: play grande a pulsar e faixa dourada */
+.foto-video { border-radius: inherit; overflow: hidden; box-shadow: inset 0 0 0 3px #f2c96b; }
+.foto-video::after { content: ""; position: absolute; inset: 0; border: 3px solid #f2c96b; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 26px rgba(242,201,107,.55); }
+.ver-video { position: absolute; inset: 0; width: 100%; display: block; padding: 0; border: 0; border-radius: inherit; background: linear-gradient(to top, rgba(18,8,31,.72), rgba(18,8,31,.05) 45%); color: #2a1245; font: inherit; cursor: pointer; }
+.ver-video:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.vv-play { position: absolute; left: 50%; top: 46%; width: 78px; height: 78px; margin: -39px 0 0 -39px; display: grid; place-items: center; padding-left: 6px; border-radius: 50%; background: linear-gradient(135deg, #fff1c7, #f2c96b 50%, #d9a441); color: #2a1245; font-size: 1.9rem; line-height: 1; box-shadow: 0 8px 26px rgba(0,0,0,.55); transition: transform .25s; animation: vv-pulsa 1.9s ease-out infinite; }
+.ver-video:hover .vv-play { transform: scale(1.12); }
+.vv-txt { position: absolute; left: 50%; bottom: .9rem; transform: translateX(-50%); max-width: calc(100% - 1.4rem); padding: .55rem 1.15rem; border-radius: 999px; background: linear-gradient(135deg, #fff1c7, #f2c96b 50%, #d9a441); font-weight: 800; font-size: 1rem; line-height: 1.25; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+@keyframes vv-pulsa { 0% { box-shadow: 0 8px 26px rgba(0,0,0,.55), 0 0 0 0 rgba(242,201,107,.85); } 70%, 100% { box-shadow: 0 8px 26px rgba(0,0,0,.55), 0 0 0 28px rgba(242,201,107,0); } }
+@media (prefers-reduced-motion: reduce) { .vv-play { animation: none; box-shadow: 0 0 0 8px rgba(242,201,107,.35); transition: none; } }
 .produto .foto-simbolo { aspect-ratio: 1 / 1; display: grid; place-items: center; font-size: 4rem; background: radial-gradient(ellipse at 50% 40%, oklch(0.3 0.08 285), oklch(0.18 0.04 265)); border-bottom: 1px solid oklch(0.82 0.11 85 / 0.25); text-shadow: 0 0 30px oklch(0.82 0.11 85 / 0.8); }
 .produto .corpo { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.2rem; }
 .produto h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--ouro-suave); line-height: 1.25; }
@@ -628,7 +635,7 @@ function montarLoja() {
         : `<div class="foto-simbolo">${ICONES_CAT[c] || "✦"}</div>`;
       // 24/12/2026: produto com vídeo — a foto fica com um botão; o vídeo só se descarrega (e só dá som) quando a pessoa carrega.
       const vid = (LOJA === "brasil" && p.videoBrasil) || p.video;
-      const foto = vid ? `<div class="foto-video">${fotoSo}<button type="button" class="ver-video" data-video="${esc(vid)}" aria-label="Ver o vídeo: ${esc(p.nome)}"><span class="vv-play" aria-hidden="true">▶</span><span class="vv-txt">Ver o vídeo${p.videoSeg ? " · " + Number(p.videoSeg) + " s" : ""}</span></button></div>` : fotoSo;
+      const foto = vid ? `<div class="foto-video">${fotoSo}<button type="button" class="ver-video" data-video="${esc(vid)}" aria-label="Ver o vídeo: ${esc(p.nome)}"><span class="vv-play" aria-hidden="true">▶</span><span class="vv-txt">Veja o vídeo do Mestre${p.videoSeg ? " · " + Number(p.videoSeg) + " s" : ""}</span></button></div>` : fotoSo;
       if (p.esgotado) return cartaEsgotado(p, foto);
       // 11/12/2026 (ele): produto vendido na Amazon — sem pagamento aqui, o botão leva à Amazon / página do produto.
       if (p.soAmazon) return `<article class="produto">
