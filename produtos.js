@@ -51,6 +51,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "35 €",
     foto: "loja-portal.jpg",
+    video: "/videos-loja/pack-3-mapas.mp4", videoBrasil: "/videos-loja/pack-3-mapas-brasil.mp4", videoSeg: 23, videoSegBrasil: 18,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "Os três mapas feitos à medida com os seus dados de nascimento: o Ano 2027 numerológico (com a Linha do Tempo mês a mês), o Mapa Astral completo com a sua Mandala e o Mapa do Amor e da Sedução. Em separado custam 50 €; no pack poupa 15 €. Chegam ao seu email.",
     link: "",
     pagina: "/promo?p=pack-3-mapas",
@@ -68,6 +69,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "10 €",
     foto: "mapa-amor-loja.jpg",
+    video: "/videos-loja/mapa-amor.mp4", videoBrasil: "/videos-loja/mapa-amor-brasil.mp4", videoSeg: 22,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "O seu céu do amor lido em 9 capítulos: Vénus, Marte, Lilith, a Lua, a Casa 7 e a Casa 8 — o que deseja, como seduz, o que precisa para se sentir amado(a) e o parceiro que procura. Calculado ao minuto a partir do seu nascimento e enviado para o seu email.",
     link: "",
     pagina: "/mapa-amor",
@@ -102,6 +104,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "8,90 €",
     foto: "previsao-3-meses-loja.jpg",
+    video: "/videos-loja/previsao-3-meses.mp4", videoBrasil: "/videos-loja/previsao-3-meses-brasil.mp4", videoSeg: 21,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "Os próximos três meses comparados, dia a dia, com o céu do seu nascimento: as suas datas explicadas uma a uma, um calendário de cada mês com os dias a favor e os de calma, o amor, o trabalho, as Luas, os eclipses e os retrógrados. Veja primeiro o resumo grátis; depois paga com cartão e o PDF chega ao seu email.",
     link: "",
     pagina: "/previsao-3-meses",
@@ -166,6 +169,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "15 €",
     foto: "mapa-astral-loja.jpg",
+    video: "/videos-loja/mapa-astral.mp4", videoBrasil: "/videos-loja/mapa-astral-brasil.mp4", videoSeg: 22,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "O seu céu inteiro lido em 9 capítulos: Sol e Ascendente, Lua, Vénus, Mercúrio, Marte, Júpiter, Saturno e os planetas da evolução — e a sua Mandala de nascimento desenhada, com os 10 planetas, as 12 casas e os aspectos. Calculado ao minuto a partir do seu nascimento e enviado para o seu email.",
     link: "",
     pagina: "/mapa-astral",
@@ -182,6 +186,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "25 €",
     foto: "numerologia-2027-loja.jpg",
+    video: "/videos-loja/ano-2027.mp4", videoBrasil: "/videos-loja/ano-2027-brasil.mp4", videoSeg: 23,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "O seu 2027 lido pela Numerologia: o seu Ano Pessoal, as oportunidades e os obstáculos, o amor, a carreira e o dinheiro, a família e a vida social — e a Linha do Tempo com os 12 meses do seu ano, cada um com o seu número e a sua energia. Calculado pelo seu nome e pela sua data de nascimento e enviado para o seu email.",
     link: "",
     pagina: "/numerologia-2027",
@@ -503,6 +508,7 @@ const PRODUTOS = [
     categoria: "Emergências",
     preco: "110 €",
     foto: "consulta-emergencia.jpg",
+    video: "/videos-loja/consulta-emergencia.mp4", videoBrasil: "/videos-loja/consulta-emergencia-brasil.mp4", videoSeg: 21,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "Para quando a alma não pode esperar: resposta garantida no máximo numa hora. 40 minutos inteiramente dedicados ao seu caso urgente, com prioridade absoluta na agenda do Mestre.",
     link: "https://mypos.com/vmp/btn/BKXKXFVMT7M49",
     etiqueta: "CONSULTA DE EMERGÊNCIA", cor: "vermelho", estrelas: 5,
@@ -537,6 +543,7 @@ const PRODUTOS = [
     categoria: "Mapas Astrais",
     preco: "10 €",
     foto: "revolucao-solar-loja.jpg",
+    video: "/videos-loja/revolucao-solar.mp4", videoBrasil: "/videos-loja/revolucao-solar-brasil.mp4", videoSeg: 23,   // 26/12/2026: vídeo do Mestre, textos aprovados por ele
     descricao: "O céu do momento exato em que o Sol volta ao lugar onde estava quando nasceu: os temas do seu ano pessoal, de aniversário a aniversário. Calculado a partir dos seus dados de nascimento.",
     link: "",
     pagina: "/revolucao-solar",
