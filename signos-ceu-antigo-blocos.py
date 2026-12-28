@@ -17,6 +17,8 @@ def bloco(n, slug, nome):
 def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "ver"
     if modo == "aplicar" and datetime.date.today() < datetime.date(2026, 12, 27): raise SystemExit("ainda no congelamento SEO (até 26/12)")
+    # 28/12/2026: o pull era feito depois de editar os ficheiros e o git recusa-o com a pasta mexida → vem antes
+    if modo == "aplicar": subprocess.run(["git", "pull", "--rebase", "-q"], check=True)
     mud = []
     for n, slug, nome in S:
         f = f"signo/{slug}.html"; t = open(f, encoding="utf-8").read()
@@ -26,7 +28,6 @@ def main():
         if modo == "aplicar": open(f, "w", encoding="utf-8").write(t)
     print("a mudar:", mud)
     if modo != "aplicar" or not mud: return
-    subprocess.run(["git", "pull", "--rebase", "-q"], check=True)
     subprocess.run(["git", "add", *mud], check=True)
     subprocess.run(["git", "commit", "-q", "-m", "Signos: bloco «no céu antigo» nas 12 páginas (decisão dele 11/12, depois do congelamento)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], check=True)
     r = subprocess.run(["git", "push", "-q"])

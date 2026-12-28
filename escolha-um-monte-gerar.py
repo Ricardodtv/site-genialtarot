@@ -51,10 +51,7 @@ def slug_semana(seg):
 ref = open("horoscopo-do-dia.html", encoding="utf-8").read().split("\n")
 CSS_BASE = "\n".join(ref[23:59]) + "\n" + "\n".join(ref[87:116])
 assert CSS_BASE.lstrip().startswith(":root") or ":root" in CSS_BASE[:400], "os blocos da referência mudaram de sítio (CSS)"
-i0 = next(i for i, l in enumerate(ref) if l.startswith("<script>") and "audio" in "\n".join(ref[i:i + 15]).lower())
-i1 = next(i for i in range(i0, len(ref)) if ref[i].startswith("</script>"))
-MUSICA = "\n".join(ref[i0:i1 + 1])
-BOTAO_SOM = [l for l in ref if l.startswith('<button id="audio-fab"')][0]
+MUSICA = ""; BOTAO_SOM = next((l for l in ref if 'id="audio-toggle"' in l), "")   # 28/12/2026: os altifalantes e a música própria saíram de todas as páginas (3f7d635c); o radinho vem do vivo.js
 
 CSS = r"""
 /* ============ Escolha um Monte (04/11/2026) ============ */
