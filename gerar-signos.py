@@ -586,17 +586,18 @@ if os.path.exists("arcanos-menores-textos.py"):
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Arcanos Menores", "item": SITE + "/arcanos-menores"}, {"@type": "ListItem", "position": 3, "name": c["nome"], "item": url}]}]}
         mesmo = [x for x in MEN if x["naipe"] == c["naipe"] and x["slug"] != c["slug"]]
-        corpo = f"""  <section class="heroi">
-    <img src="/cartas/menores/{c['img']}" alt="Carta {E(c['nome'])} do baralho do Mestre Alberto" width="200" style="border-radius:.8rem;box-shadow:0 10px 40px #0008" />
-    <h1><span class="az">{E(c['nome'])}</span></h1>
-    <p class="sub">Arcano Menor · naipe de {NOME_N[c['naipe']]} · {E(", ".join(c['palavras']))}</p>
-  </section>
-  <section class="cartao texto">
-    <h2>O significado do {E(c['nome'])}</h2><p>{E(c['geral'])}</p>
+        corpo_c = AM.get("CORPO", {}).get(c["slug"]) or f"""<h2>O significado do {E(c['nome'])}</h2><p>{E(c['geral'])}</p>
     <h2>No amor</h2><p>{E(c['amor'])}</p>
     <h2>No trabalho e no dinheiro</h2><p>{E(c['trabalho'])}</p>
     <h2>Invertida</h2><p>{E(c['invertida'])}</p>
-    <h2>O conselho da carta</h2><p>{E(c['conselho'])}</p>{"".join(f"<h2>{E(h)}</h2><p>{p}</p>" for h, p in AM.get("EXTRA", {}).get(c["slug"], []))}
+    <h2>O conselho da carta</h2><p>{E(c['conselho'])}</p>{"".join(f"<h2>{E(h)}</h2><p>{p}</p>" for h, p in AM.get("EXTRA", {}).get(c["slug"], []))}"""   # O-980: cartas com o corpo escrito à medida
+        corpo = f"""  <section class="heroi">
+    <img src="/cartas/menores/{c['img']}" alt="Carta {E(c['nome'])} do baralho do Mestre Alberto" width="200" style="border-radius:.8rem;box-shadow:0 10px 40px #0008" />
+    <h1><span class="az">{E(c['nome'])}</span></h1>
+    <p class="sub">Arcano Menor · naipe de {NOME_N[c['naipe']]} · {E(", ".join(c['palavras']))}</p>{AM.get("TOPO", {}).get(c["slug"], "")}
+  </section>
+  <section class="cartao texto">
+    {corpo_c}
     <p style="color:var(--suave)">{E(NAI[c['naipe']])}</p>
   </section>
   <section class="cartao" style="text-align:center">
