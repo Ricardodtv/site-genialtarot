@@ -318,7 +318,7 @@ footer a { color: inherit; }
   fetch("/videos-signos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) {
     var v = x["carneiro"] || {};
     if (v.dia) { vid(document.getElementById("v-dia"), v.dia); ld(v.dia); }
-    if (v.anual) { vid(document.getElementById("v-anual"), v.anual); document.getElementById("c-anual").hidden = false; ld(v.anual); }
+    if (v.anual) { vid(document.getElementById("v-anual"), v.anual); var ca = document.getElementById("c-anual"); ca.hidden = false; ld(v.anual); if (v.anual.ano) ca.querySelector("h2").textContent = "🔮 Previsões " + v.anual.ano + " para Carneiro"; if (location.hash === "#c-anual") setTimeout(function () { ca.scrollIntoView({ block: "center" }); }, 300); }
   }).catch(function () {});
 })();
 </script>

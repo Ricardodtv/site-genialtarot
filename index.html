@@ -855,6 +855,16 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
 @media (max-width: 639px) { .qs-lista li { grid-template-columns: 1.7rem 1fr; gap: .4rem; padding: .5rem .55rem; } .qs-lista .g { font-size: 1.35rem; } .qs-lista b { font-size: .92rem; } .qs-lista small { font-size: .74rem; white-space: nowrap; } .qs-lista b em { display: block; } .qs-cuspide-campos { grid-template-columns: 1fr 1fr; } }
 .qs-nota { font-size: .82rem; color: oklch(0.80 0.05 310); margin-top: 1.1rem; }
 
+/* 🔮 28/12/2026 (ele): «na primeira página um destaque das previsões 2027» */
+.prev27 { position: relative; z-index: 5; display: block; max-width: 60rem; margin: 0 auto 1.4rem; border-radius: 1.4rem; overflow: hidden; text-decoration: none; color: #fff; text-align: center;
+  background: linear-gradient(150deg, oklch(0.30 0.12 20), oklch(0.18 0.08 300)); border: 2px solid oklch(0.86 0.13 88 / .85); box-shadow: 0 18px 50px #0008, 0 0 36px oklch(0.85 0.13 88 / .25); transition: transform .25s; }
+.prev27:hover { transform: translateY(-3px); }
+.prev27 img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.prev27 .p-tx { display: block; padding: 1rem 1.1rem 1.2rem; }
+.prev27 strong { display: block; font-family: "Cinzel", Georgia, serif; font-size: clamp(1.4rem, 5vw, 2rem); color: oklch(0.90 0.12 88); line-height: 1.15; }
+.prev27 small { display: block; margin: .4rem 0 .9rem; font-size: 1rem; line-height: 1.45; }
+.prev27 .p-bt { display: inline-block; font-weight: 800; color: #1b1740; padding: .7rem 1.3rem; border-radius: 999px; background: linear-gradient(135deg, oklch(0.90 0.11 92), oklch(0.75 0.15 75)); }
+@media (min-width: 760px) { .prev27 { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; text-align: left; } }
 /* 🌟 20/11/2026 (pedido dele, R-137): «O Seu 2027» em destaque — cartão com o leque das capas */
 .s27 { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; margin: 1.4rem auto 0; max-width: 40rem; padding: 1.1rem 1.2rem;
   border-radius: 1.3rem; text-decoration: none; color: inherit; position: relative; overflow: hidden;
@@ -1163,6 +1173,11 @@ footer { position: relative; z-index: 10; border-top: 1px solid oklch(0.55 0.10 
       <a class="caminho" href="/horoscopo-do-dia"><img class="caminho-img" src="/horoscopo-do-dia-portal.jpg" alt="O horóscopo de hoje ao nascer do sol" width="240" height="240" decoding="async"/><span><b>Quero saber do meu signo</b><small>O horóscopo de hoje</small></span></a>
       <a class="caminho mestre" href="#marcacao"><img class="caminho-img" src="/caminho-mestre.webp" alt="Mestre Alberto" width="240" height="240" decoding="async"/><span><b>Quero falar com o Mestre</b><small>Marcar uma consulta</small></span></a>
     </nav>
+    <!-- 🔮 28/12/2026 (ele): destaque das Previsões 2027; a frase diz os signos já gravados -->
+    <a class="prev27" href="/anual" aria-label="Previsões Anuais 2027 em vídeo, por signo">
+      <img src="/previsoes-2027/carneiro.webp" alt="Previsões 2027 com o Mestre Alberto" width="640" height="360" decoding="async">
+      <span class="p-tx"><strong>Previsões 2027</strong><small id="prev27-ja">O seu ano em vídeo, signo a signo, com a carta de cada mês.</small><span class="p-bt">Escolher o meu signo →</span></span>
+    </a><script>fetch("/videos-signos.json").then(function(r){return r.json()}).then(function(x){var N={carneiro:"Carneiro",touro:"Touro",gemeos:"Gémeos",caranguejo:"Caranguejo",leao:"Leão",virgem:"Virgem",balanca:"Balança",escorpiao:"Escorpião",sagitario:"Sagitário",capricornio:"Capricórnio",aquario:"Aquário",peixes:"Peixes"},j=Object.keys(N).filter(function(k){return x[k]&&x[k].anual&&x[k].anual.ano===2027});if(!j.length)return;var f=j.map(function(k){return N[k]}),u=f.pop();document.getElementById("prev27-ja").textContent="O seu ano em vídeo, com a carta de cada mês. "+(j.length===12?"Os 12 signos já estão disponíveis.":"Já disponível: "+(f.length?f.join(", ")+" e ":"")+u+". Os outros signos, brevemente.")}).catch(function(){});</script>
     <!-- ⭐ 19/12/2026 (ele): os destaques primeiro, por cima do «Explore o portal» -->
     <!-- portal-destaques:inicio --><div class="ptl ptl-casa-b"><section class="ptl-sec"><h2>⭐ Em destaque</h2><div class="ptl-fila"><a class="ptl-c" href="/tarot-vivo"><img src="/cartas-vivas/arcano-17-a-estrela.jpg" alt="" width="122" height="122" loading="lazy" decoding="async" style="object-position:50% 20%"><span>✨ Tarot Vivo: as cartas falam</span></a><a class="ptl-c" href="/leia-o-tarot-sem-decorar"><img src="/leia-o-tarot-portal.jpg" alt="" width="122" height="122" loading="lazy" decoding="async"><span>Leia o Tarot Sem Decorar</span></a><a class="ptl-c" href="/o-seu-2027"><img src="/o-seu-2027-portal.jpg" alt="" width="122" height="122" loading="lazy" decoding="async"><span>O Seu 2027</span></a><a class="ptl-c" href="/horoscopo-2027"><img src="/mini/horoscopo-2027.webp" alt="" width="122" height="122" loading="lazy" decoding="async"><span>Horóscopo 2027</span></a><a class="ptl-c" href="/revista"><img src="/revista-portal.webp" alt="" width="122" height="122" loading="lazy" decoding="async"><span>Revista Genial</span></a><a class="ptl-c" href="/numerologia-2027"><img src="/mini/numerologia-2027.webp" alt="" width="122" height="122" loading="lazy" decoding="async"><span>O seu Ano 2027</span></a><a class="ptl-c" href="/carta-da-semana"><img src="/carta-do-dia-portal.jpg" alt="" width="122" height="122" loading="lazy" decoding="async"><span>A Carta da Semana</span></a></div></section></div><!-- portal-destaques:fim --><script src="/mao-destaques.js?v=2" defer></script>
     <!-- 🧭 18/12/2026 (ele): «Explore o portal»; 19/12/2026 (ele): trocaram de lugar, o portal primeiro e a Rádio logo a seguir (radio-botao.js) -->
@@ -1805,7 +1820,7 @@ background:linear-gradient(135deg,#2a1245,#170830);border:1px solid #f2c96b99;bo
       </a>
       <a href="anual.html" class="atalho">
         <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Previsão Anual 2026</span>
+        <span>Previsões Anuais 2027</span>
       </a>
       <a href="fimdesemana.html" class="atalho">
         <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M17 14h-6"/><path d="M13 18H7"/></svg>
