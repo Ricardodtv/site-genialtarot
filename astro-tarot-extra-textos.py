@@ -380,6 +380,7 @@ CARTAS_TEMA = [
     ["A Estrela", "Pende para o sim, com esperança e protecção. Mostra que há razões para acreditar e seguir em frente."],
     ["O Mundo", "Indica sim, pela realização e pela conclusão feliz. É a carta do objectivo alcançado."],
     ["Ás de Copas", "Pende para o sim, sobretudo em temas afectivos. Fala de abertura, de começo e de coração disponível."],
+    ["Ás de Espadas", "Indica sim, quando se trata de decidir, falar ou esclarecer. Pede que se diga a verdade com cuidado."],
     ["Dez de Copas", "Indica sim, com felicidade e harmonia. É uma das cartas mais positivas dos arcanos menores."],
     ["Dois de Copas", "Pende para o sim, sobretudo no amor, nas amizades e nos acordos. Indica que há reciprocidade e vontade dos dois lados."],
     ["A Torre", "Pende para o não, ou para uma mudança súbita que altera os planos. Mostra que aquilo que se pergunta pode não se sustentar."],

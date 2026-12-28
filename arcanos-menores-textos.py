@@ -576,6 +576,19 @@ MENORES = [
 # 14/11/2026 (O-419, «lida pelo Google mas não aceite»): secções extra de texto próprio, em HTML (podem levar ligações).
 # Lido por gerar-signos.py e posto depois do «conselho». As perguntas frequentes destas cartas estão em faq-textos-tarot.py.
 EXTRA = {
+ # 28/12/2026 (ronda SEO): «as de espadas tarot» e «page of swords»
+ "carta-as-de-espadas": [
+  ('O que se vê na carta',
+   'Uma mão sai da nuvem e agarra a espada pelo punho, com um clarão à volta. A lâmina vai direita ao céu e passa pelo meio de uma coroa. De um lado pende um ramo com frutos, do outro uma palma: a paz e a vitória. As pequenas chamas douradas que caem são a inspiração a chegar. Em baixo, no baralho do Mestre Alberto, há montanhas, um rio e um castelo, tudo pequeno, porque quem tem uma ideia clara vê o assunto de cima. No <a class="li-gt" href="/tarot-de-marselha">Tarot de Marselha</a> a carta é parecida: a mão, a espada, a coroa e os dois ramos.'),
+  ('Ás de Espadas: sim ou não?',
+   'É um <b>sim</b>, quando a pergunta é sobre decidir, falar, estudar, assinar ou esclarecer. Se pergunta se alguém lhe está a dizer a verdade, a carta aconselha a perguntar directamente. Invertida, passa a «ainda não»: falta uma informação e convém tê-la antes de responder. Veja também <a class="li-gt" href="/cartas-do-tarot-sim-ou-nao">as outras cartas do sim ou não</a>.'),
+  ('O Ás de Espadas no amor, caso a caso',
+   '<b>Numa relação</b>, há um assunto que os dois conhecem e em que ninguém toca. A carta pede que se fale dele com calma e sem lista de culpas. <b>Se está só</b>, ajuda a dizer cedo o que procura, em vez de esperar que o outro adivinhe. <b>Depois de uma separação</b>, pede uma conversa clara, que tanto pode reabrir a porta como fechá-la de vez. Uma carta sozinha não diz qual das duas será: isso vê-se nas que saem ao lado.'),
+  ('O Ás de Espadas ao lado de outras cartas',
+   'Com <a class="li-gt" href="/arcano-11-a-justica">A Justiça</a>, aponta para contratos, papéis e decisões tomadas com factos. Com <a class="li-gt" href="/carta-dois-de-espadas">o Dois de Espadas</a>, a venda sai dos olhos e a escolha adiada faz-se. Com <a class="li-gt" href="/carta-tres-de-espadas">o Três de Espadas</a>, a verdade custa a ouvir, mas acaba com a dúvida. Com <a class="li-gt" href="/arcano-18-a-lua">A Lua</a>, ainda há coisas por saber e é cedo para concluir.'),
+  ('Ace, Page e Knight of Swords: qual é qual?',
+   'Nos baralhos em inglês, o Ás de Espadas chama-se <i>Ace of Swords</i>. O <i>Page of Swords</i> é outra carta, <a class="li-gt" href="/carta-valete-de-espadas">o Valete de Espadas</a> (ou Pajem): a curiosidade e as notícias. O <i>Knight of Swords</i> é <a class="li-gt" href="/carta-cavaleiro-de-espadas">o Cavaleiro de Espadas</a>: a pressa de avançar. O Ás é a ideia, o Valete faz perguntas sobre ela e o Cavaleiro parte a galope.'),
+ ],
  "carta-dois-de-copas": [
   ("Dois de Copas como sim ou não",
    'Nas perguntas de sim ou não, o Dois de Copas pende claramente para o <b>sim</b>, sobretudo quando a pergunta é sobre amor, amizade ou um acordo a dois. A condição é a que a própria carta mostra: o sim vale quando há vontade dos dois lados. Se a pergunta depende só de si, ou de alguém que ainda não deu sinais, leia-a como «sim, se houver reciprocidade». Veja também <a href="/cartas-do-tarot-sim-ou-nao">as outras cartas do sim ou não</a>.'),
