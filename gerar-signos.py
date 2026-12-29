@@ -590,7 +590,7 @@ if os.path.exists("arcanos-menores-textos.py"):
     <h2>No amor</h2><p>{E(c['amor'])}</p>
     <h2>No trabalho e no dinheiro</h2><p>{E(c['trabalho'])}</p>
     <h2>Invertida</h2><p>{E(c['invertida'])}</p>
-    <h2>O conselho da carta</h2><p>{E(c['conselho'])}</p>{"".join(f"<h2>{E(h)}</h2><p>{p}</p>" for h, p in AM.get("EXTRA", {}).get(c["slug"], []))}"""   # O-980: cartas com o corpo escrito à medida
+    <h2>O conselho da carta</h2><p>{E(c['conselho'])}{AM.get('LIGA', {}).get(c['slug'], '')}</p>{"".join(f"<h2>{E(h)}</h2><p>{p}</p>" for h, p in AM.get("EXTRA", {}).get(c["slug"], []))}"""   # O-980: cartas com o corpo escrito à medida
         corpo = f"""  <section class="heroi">
     <img src="/cartas/menores/{c['img']}" alt="Carta {E(c['nome'])} do baralho do Mestre Alberto" width="200" style="border-radius:.8rem;box-shadow:0 10px 40px #0008" />
     <h1><span class="az">{E(c['nome'])}</span></h1>

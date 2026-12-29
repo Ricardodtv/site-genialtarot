@@ -387,6 +387,7 @@ CARTAS_TEMA = [
     ["Dez de Espadas", "Indica não, pelo fim de uma situação. Lembra, ainda assim, que depois do fundo só se pode subir."],
     ["Três de Espadas", "Pende para o não, com desilusão ou mágoa. Pede que proteja o coração antes de avançar."],
     ["Cinco de Copas", "Indica não, pela perda e pelo arrependimento. Mostra que o momento pede aceitação antes de uma nova tentativa."],
+    ["Cinco de Paus", "Pende para o «ainda não», porque há um desacordo por resolver. Mostra que convém falar primeiro com quem está do outro lado."],
   ],
   "nota": "O Tarot fala mais de caminhos do que de respostas secas, e cartas como A Lua, O Enforcado ou o Dois de Espadas costumam pedir mais tempo antes de um sim ou um não. A pergunta bem feita e o contexto da tiragem contam sempre mais do que uma carta sozinha."},
 ]
