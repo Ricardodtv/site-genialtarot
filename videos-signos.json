@@ -1,5 +1,11 @@
 {
  "carneiro": {
+  "dia": {
+   "id": "NMKde1oWfOc",
+   "t": "Horóscopo Diário Áries 29 e 30 Dezembro",
+   "d": "2026-12-29T15:02:35Z",
+   "dur": "PT6M29S"
+  },
   "anual": {
    "id": "csMyKq4mAhM",
    "t": "Previsão Anual 2027 Carneiro (Áries): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -9,6 +15,12 @@
   }
  },
  "touro": {
+  "dia": {
+   "id": "2MhG4vfJo7o",
+   "t": "Horóscopo Diário Touro 29 e 30 Dezembro",
+   "d": "2026-12-29T15:03:00Z",
+   "dur": "PT3M34S"
+  },
   "anual": {
    "id": "9oHEAsR6KFw",
    "t": "Previsão Anual 2027 Touro: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -18,6 +30,12 @@
   }
  },
  "gemeos": {
+  "dia": {
+   "id": "5K-ZCuP-B8s",
+   "t": "Horóscopo Diário Gémeos 29 e 30 Dezembro",
+   "d": "2026-12-29T15:03:07Z",
+   "dur": "PT5M47S"
+  },
   "anual": {
    "id": "CG3GUQNa1bA",
    "t": "Previsão Anual 2027 Gémeos (Gêmeos): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -27,6 +45,12 @@
   }
  },
  "caranguejo": {
+  "dia": {
+   "id": "30SWCl3_ogo",
+   "t": "Horóscopo Diário Caranguejo (Câncer) 29 e 30 Dezembro",
+   "d": "2026-12-29T15:03:23Z",
+   "dur": "PT5M34S"
+  },
   "anual": {
    "id": "a9n5ZEY1j_U",
    "t": "Previsão Anual 2027 Caranguejo (Câncer): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -36,6 +60,12 @@
   }
  },
  "leao": {
+  "dia": {
+   "id": "9l-hj_pnofE",
+   "t": "Horóscopo Diário Leão 29 e 30 Dezembro",
+   "d": "2026-12-29T15:03:41Z",
+   "dur": "PT6M20S"
+  },
   "anual": {
    "id": "EpqCS5S0zLo",
    "t": "Previsão Anual 2027 Leão: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -45,6 +75,12 @@
   }
  },
  "virgem": {
+  "dia": {
+   "id": "jvrO5-HIV30",
+   "t": "Horóscopo Diário Virgem 29 e 30 Dezembro",
+   "d": "2026-12-29T15:03:55Z",
+   "dur": "PT4M15S"
+  },
   "anual": {
    "id": "7xFnnShmakI",
    "t": "Previsão Anual 2027 Virgem: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -54,6 +90,12 @@
   }
  },
  "balanca": {
+  "dia": {
+   "id": "7prWsb2OE4A",
+   "t": "Horóscopo Diário Balança (Libra) 29 e 30 Dezembro",
+   "d": "2026-12-29T15:04:16Z",
+   "dur": "PT4M17S"
+  },
   "anual": {
    "id": "_596jwAtBl0",
    "t": "Previsão anual 2026, Signo Balança",
@@ -62,6 +104,12 @@
   }
  },
  "escorpiao": {
+  "dia": {
+   "id": "UWv3BiFaRVM",
+   "t": "Horóscopo Diário Escorpião 29 e 30 Dezembro",
+   "d": "2026-12-29T15:04:45Z",
+   "dur": "PT4M13S"
+  },
   "anual": {
    "id": "vDhtOX8kixs",
    "t": "Previsão Anual 2026 Signo Escorpião, 12 Meses",
@@ -70,6 +118,12 @@
   }
  },
  "sagitario": {
+  "dia": {
+   "id": "fqvUl0IeTMU",
+   "t": "Horóscopo Diário Sagitário 29 e 30 Dezembro",
+   "d": "2026-12-29T15:04:49Z",
+   "dur": "PT4M31S"
+  },
   "anual": {
    "id": "SPco2eROtps",
    "t": "Previsão Sagitário, ano 2026 Todos os Meses",
@@ -78,6 +132,12 @@
   }
  },
  "capricornio": {
+  "dia": {
+   "id": "zc50ILBCkH0",
+   "t": "Horóscopo Diário Capricórnio 29 e 30 Dezembro",
+   "d": "2026-12-29T15:05:07Z",
+   "dur": "PT8M17S"
+  },
   "anual": {
    "id": "hrTjuSE8VmM",
    "t": "Previsão 2026 Signo Capricórnio, 12 Meses",
@@ -86,6 +146,12 @@
   }
  },
  "aquario": {
+  "dia": {
+   "id": "7hzCHkVsT8o",
+   "t": "Horóscopo Diário Aquário 29 e 30 Dezembro",
+   "d": "2026-12-29T15:05:21Z",
+   "dur": "PT5M12S"
+  },
   "anual": {
    "id": "iXnf_orBfDs",
    "t": "Previsão Anual 2026 Aquário 12 Meses",
@@ -94,6 +160,12 @@
   }
  },
  "peixes": {
+  "dia": {
+   "id": "bQWIW1cNV0Y",
+   "t": "Horóscopo Diário Peixes 29 e 30 Dezembro",
+   "d": "2026-12-29T15:05:33Z",
+   "dur": "PT4M31S"
+  },
   "anual": {
    "id": "60VId99VP8Y",
    "t": "Previsão Anual 2026, Signo Peixes, 12 Meses",
@@ -101,5 +173,5 @@
    "dur": "PT9M41S"
   }
  },
- "_": "2026-12-28T18:22"
+ "_": "2026-12-29T15:05"
 }
