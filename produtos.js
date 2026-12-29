@@ -382,6 +382,7 @@ const PRODUTOS = [
     categoria: "Consultas",
     preco: "125 €",
     foto: "parecer-cartas.jpg",
+    video: "/videos-loja/as-correntes.mp4", videoSeg: 33,   // 29/12/2026: «As correntes que ninguém vê» (R11), pedido dele
     descricao: "Vai tomar uma decisão importante — um negócio, uma mudança, uma proposta? O Mestre Alberto consulta as cartas sobre o seu assunto e envia-lhe um parecer escrito, claro e fundamentado, para decidir com segurança.",
     link: "https://mypos.com/vmp/btn/BLQ1NIUDJ2K11",
   },
