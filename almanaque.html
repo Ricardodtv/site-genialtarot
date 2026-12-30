@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Almanaque 2027 do Mestre Alberto: o santo, a Lua e a dica de cada dia</title>
+<meta name="description" content="Folheie o Almanaque 2027 do Mestre Alberto: uma página para cada dia do ano, com o santo do dia, a Lua, o nascer e o pôr do Sol, o céu e uma dica diferente." />
+<meta name="theme-color" content="#2a1245" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="canonical" href="https://genialtarot.com/almanaque" />
+<meta property="og:title" content="Almanaque 2027 do Mestre Alberto" />
+<meta property="og:description" content="Uma página para cada dia do ano: o santo, a Lua, o Sol, o céu e uma dica diferente. Para folhear." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://genialtarot.com/almanaque" />
+<meta property="og:image" content="https://genialtarot.com/almanaque-og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f7f0fb;font-family:Inter,system-ui,sans-serif;line-height:1.5;background:radial-gradient(ellipse at top,#4a2370 0%,#24103f 45%,#120722 100%) #120722;min-height:100vh;overflow-x:hidden}
+.caixa{width:min(60rem,100% - 1.4rem);margin:0 auto}
+.topo{padding:1rem 0 .4rem}.topo a{display:inline-block;color:#f7f0fb;text-decoration:none;font-size:.85rem;border:1px solid #f2c96b66;background:#1a0b30b0;border-radius:99px;padding:.5rem .95rem}
+.cab{text-align:center;margin:.2rem 0 1rem}.cab h1{font:700 clamp(1.7rem,7vw,2.8rem)/1.1 "Cinzel Decorative",Georgia,serif;color:#ffe2a0;margin:.2rem 0}.cab p{font:1.12rem/1.4 "IM Fell English",Georgia,serif;color:#e7dcf3;margin:0 auto;max-width:34rem}
+.acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+.acoes button,.cmd button{cursor:pointer;font:700 .95rem Inter,system-ui,sans-serif;border-radius:99px;border:1px solid #f2c96b;padding:.7rem 1.15rem;background:#2a1245;color:#ffe2a0}
+.acoes .hoje{background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);color:#2a1245}
+.livro{position:relative;width:min(30rem,100%);margin:0 auto;perspective:2200px;container-type:inline-size;touch-action:pan-y;display:grid}
+.livro::before,.livro::after{content:"";position:absolute;top:6px;bottom:-5px;right:-5px;width:12px;border-radius:0 10px 10px 0;background:repeating-linear-gradient(90deg,#f3e2bd 0 1px,#cdb27c 1px 3px);z-index:0}
+.livro::after{top:auto;height:8px;bottom:-7px;left:8px;right:-3px;width:auto;border-radius:0 0 10px 4px;background:repeating-linear-gradient(0deg,#f3e2bd 0 1px,#cdb27c 1px 3px)}
+.fl{grid-area:1/1;position:relative;z-index:2;min-height:158cqw;border-radius:4px 10px 10px 4px;padding:8.5cqw 8.5cqw 12cqw;color:#2c1420;font:4.35cqw/1.3 "IM Fell English",Georgia,serif;transform-origin:left center;box-shadow:0 18px 44px #000a;
+ background:linear-gradient(90deg,#e9d3a6 0,#fbefd6 5%,#fffaf0 18%,#fffaf0 86%,#f8ead0)}
+.fl.sai{z-index:3;transition:transform .65s cubic-bezier(.4,.1,.5,1),opacity .65s;transform:rotateY(-112deg);opacity:.15;pointer-events:none}
+.fl.volta{z-index:3;animation:volta .65s cubic-bezier(.3,.7,.3,1)}@keyframes volta{from{transform:rotateY(-112deg);opacity:.15}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.fl.sai{display:none}.fl.volta{animation:none}}
+.fl.cp{min-height:0;align-self:start;padding:0;overflow:hidden;background:#2a1030;cursor:pointer}.fl.cp img{display:block;width:100%;height:100%;object-fit:cover}
+.mo{position:absolute;inset:2.6cqw;pointer-events:none;border:.55cqw solid #b8862b;outline:.22cqw solid #7d1230;outline-offset:-1.5cqw;border-radius:2px}
+.fl>svg.ct{position:absolute;width:12.5cqw;height:12.5cqw;pointer-events:none;background:#fffaf0;border-radius:0 0 60% 0}
+.ct.a{left:1.6cqw;top:1.6cqw}.ct.b{right:1.6cqw;top:1.6cqw;transform:scaleX(-1)}.ct.c{left:1.6cqw;bottom:1.6cqw;transform:scaleY(-1)}.ct.d{right:1.6cqw;bottom:1.6cqw;transform:scale(-1)}
+.fl h2{font:400 8cqw/1.1 "Cinzel Decorative",Georgia,serif;color:#7d1230;text-align:center;margin:1cqw 0 1cqw}
+.dia{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;margin:2cqw 0 3cqw}
+.num{font:700 23cqw/.86 "Cinzel Decorative",Georgia,serif;color:#1d5a47;min-width:27cqw;text-align:center}.fer .num{color:#a3122f}
+.mes{font:400 7.2cqw/1.05 "Cinzel Decorative",Georgia,serif;color:#7d1230}.sem{font:4.6cqw "IM Fell English SC",Georgia,serif;color:#6b4a2a}.fst{display:inline-block;margin-top:1cqw;font-size:4.3cqw;line-height:1.2;color:#a3122f;font-style:italic}
+.im{display:block;width:100%;margin-top:4.6cqw;height:28cqw;object-fit:cover;border:.5cqw solid #b8862b;outline:.5cqw solid #7d1230}
+.st{text-align:center;margin:3.4cqw 0 2.4cqw}.st small,.rot{font:3.7cqw "IM Fell English SC",Georgia,serif;color:#6b4a2a;letter-spacing:.06em;display:block}.st b{display:block;font:400 5.6cqw/1.2 "Cinzel Decorative",Georgia,serif;color:#7d1230}.st i{display:block;font-size:4.2cqw;line-height:1.25}
+.cx .ms{width:8.5cqw!important;height:8.5cqw!important;margin-left:auto}.cx span{min-width:0}.lua{display:grid;grid-template-columns:1.32fr 1fr;gap:2.4cqw}.cx{border:.35cqw solid #b8862b;background:#fffdf6;padding:2.2cqw 2.4cqw;display:flex;align-items:center;gap:2.4cqw;font-size:3.75cqw;line-height:1.22}.cx img,.cx svg{width:11cqw;height:11cqw;flex:none;border-radius:50%}
+.ceu{margin:2.6cqw 0 0;font-size:4cqw;line-height:1.28;text-align:center;font-style:italic;color:#3a1f6e}
+.fita{background:#1d5a47;color:#ffe7b0;font:400 4.7cqw/1.15 "Cinzel Decorative",Georgia,serif;text-align:center;padding:2cqw 2cqw 1.7cqw;margin:4cqw .6cqw 2.6cqw;border:.45cqw solid #d9a52e;outline:.6cqw solid #1d5a47}.fita.v{background:#7d1230;outline-color:#7d1230}.fita.r{background:#3a1f6e;outline-color:#3a1f6e}
+.dica{text-align:center;font-size:4.7cqw;line-height:1.32;margin:0;white-space:pre-line}.dica.lg{font-size:4.05cqw}.dsg{display:block;width:15cqw;height:15cqw;border-radius:50%;margin:0 auto 1.6cqw;box-shadow:0 0 0 .5cqw #b8862b,0 0 0 1cqw #7d1230}
+.resp{display:block;margin:2.4cqw auto 0;font:italic 4.2cqw "IM Fell English",Georgia,serif;border:.3cqw solid #b8862b;background:#fff6df;color:#7d1230;border-radius:99px;padding:1.6cqw 5cqw;cursor:pointer}
+.pe{position:absolute;left:12cqw;right:12cqw;bottom:4.6cqw;text-align:center;font:3.4cqw "IM Fell English SC",Georgia,serif;color:#7d1230;background:linear-gradient(#fffaf0,#fffaf0) center/70% 100% no-repeat}
+.vira{position:absolute;right:0;bottom:0;width:15cqw;height:15cqw;border:0;padding:0;cursor:pointer;z-index:4;background:linear-gradient(315deg,#24103f 0 49%,#0004 50%,#f3dfb4 51%,#fff6df 66%,#e4cb95 72%,transparent 73%);border-radius:0 0 10px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1cqw;margin:2.6cqw 1cqw 0;text-align:center;font-size:4.4cqw}.cal i{font:3.6cqw "IM Fell English SC",Georgia,serif;color:#b8862b}
+.cal button{font:inherit;border:0;background:#fff3d6;color:#2c1420;border-radius:1.4cqw;padding:1.7cqw 0;cursor:pointer}.cal .f{color:#a3122f;font-weight:700}.cal .h{background:#7d1230;color:#ffe7b0}
+.meses{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:4cqw}.meses button{font:4.2cqw/1.1 "Cinzel Decorative",Georgia,serif;color:#7d1230;background:#fff3d6;border:.3cqw solid #b8862b;border-radius:1.4cqw;padding:3cqw .5cqw;cursor:pointer}
+.fl ul{margin:2cqw 0;padding:0;list-style:none}.fl li{padding:.7cqw 0 .7cqw 6cqw;position:relative}.fl li::before{content:"✦";position:absolute;left:0;color:#b8862b}
+.cta{display:block;text-align:center;text-decoration:none;margin:3cqw auto 0;font:700 4.4cqw/1.2 Inter,system-ui,sans-serif;color:#2a1245;background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);border-radius:99px;padding:3.2cqw 4cqw;border:1px solid #b8862b}
+.cmd{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.5rem 0 .6rem}.cmd button{width:3.4rem;height:3.4rem;padding:0;font-size:1.9rem;line-height:1}.cmd button:disabled{opacity:.3}#pag{min-width:9rem;text-align:center;font:1.1rem "IM Fell English",Georgia,serif;color:#ffe2a0}
+.venda{margin:1.6rem auto;max-width:34rem;display:grid;grid-template-columns:7rem 1fr;gap:1.1rem;align-items:center;background:linear-gradient(160deg,#2a1245,#160a2c);border:1px solid #f2c96b80;border-radius:1.1rem;padding:1rem}.venda img{width:100%;height:auto;border-radius:4px;display:block}.venda h2{font:400 1.25rem/1.2 "Cinzel Decorative",Georgia,serif;color:#ffe2a0;margin:0 0 .3rem}.venda p{margin:0 0 .7rem;font-size:.95rem;color:#e7dcf3}.venda a{display:inline-block;font-weight:800;text-decoration:none;color:#2a1245;background:linear-gradient(135deg,#fff1c7,#f2c96b 45%,#d9a441);border-radius:99px;padding:.65rem 1.1rem}
+.sobre{max-width:38rem;margin:2rem auto;color:#e7dcf3}.sobre h2{font:400 1.35rem "Cinzel Decorative",Georgia,serif;color:#ffe2a0}.sobre a{color:#ffe2a0}
+footer{text-align:center;font-size:.8rem;color:#cbb9de;padding:1.5rem 1rem 6rem}footer a{color:inherit}
+</style>
+</head>
+<body><div class="caixa">
+<header class="topo"><a href="/">← genialtarot.com</a></header>
+<div class="cab"><h1>Almanaque 2027</h1><p>Uma página para cada dia do ano. Passe o dedo para folhear.</p></div>
+<div class="acoes"><button class="hoje" id="hoje" type="button">📖 A página de hoje</button><button id="dias" type="button">📅 Escolher o dia</button><button id="som" type="button" aria-pressed="true">🔊 Som</button></div>
+<main class="livro" id="livro" aria-live="polite"><section class="fl cp"><img src="/almanaque-capa.webp" width="900" height="1359" alt="Capa do Almanaque 2027 do Mestre Alberto"></section></main>
+<div class="cmd"><button id="ant" type="button" aria-label="Página anterior">‹</button><span id="pag">Capa</span><button id="seg" type="button" aria-label="Página seguinte">›</button></div>
+<section class="venda" id="livro-completo"><img src="/almanaque-capa.webp" width="900" height="1359" alt="Almanaque 2027, o livro" loading="lazy"><div><h2>O livro completo</h2><p>178 páginas a cores, com as receitas de cada mês, os segredos, o livro dos sonhos, as ervas e espaço para as suas notas. Vai estar à venda em breve: 17,90 € em papel e 7,99 € em Kindle.</p><a href="https://wa.me/351914920427?text=Ol%C3%A1%21%20Quero%20saber%20quando%20sair%20o%20livro%20Almanaque%202027." target="_blank" rel="noopener">Avisem-me quando sair</a></div></section>
+<section class="sobre"><h2>O que traz cada página</h2><p>O santo do dia, as festas e os feriados de Portugal, o signo e a fase da Lua, a hora a que o Sol nasce e se põe em Lisboa, o que muda no céu e uma dica: da horta, da casa, dos sonhos, uma reza, uma adivinha ou uma palavra para um dos doze signos. A Lua, o Sol e os planetas foram calculados para a hora oficial de Lisboa.</p><p>Veja também a <a href="/anual">previsão de 2027 para o seu signo</a> e a <a href="/revista">Revista Genial</a>.</p><p><small>Este almanaque é de tradição, fé e boa disposição. Não substitui o conselho de um médico ou de outro profissional.</small></p></section>
+<footer>Genial Tarot · Mestre Alberto<br><a href="/privacidade">Política de Privacidade</a> · <a href="/termos">Termos de Serviço</a></footer>
+</div>
+<script>
+(function(){
+var L=document.getElementById('livro'),ant=document.getElementById('ant'),seg=document.getElementById('seg'),pag=document.getElementById('pag'),btS=document.getElementById('som');
+var CT='<path d="M4 64C4 30 30 4 64 4M12 66c0-16 8-26 18-26 8 0 13 6 11 12-2 6-9 6-11 1M66 12c-16 0-26 8-26 18 0 8 6 13 12 11 6-2 6-9 1-11" fill="none" stroke="#b8862b" stroke-width="2.3" stroke-linecap="round"/><path d="M15 15c11-8 21-3 20 9-11 4-18-1-20-9z" fill="#1d5a47"/><path d="M15 15c-8 11-3 21 9 20 4-11-1-18-9-20z" fill="#3a1f6e"/><circle cx="13" cy="13" r="5.6" fill="#7d1230" stroke="#d9a52e" stroke-width="1.8"/>',SW=['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'],D,P=[],i=0,ocup=false,WA='https://wa.me/351914920427?text=Ol%C3%A1%21%20Quero%20saber%20quando%20sair%20o%20livro%20Almanaque%202027.';
+var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')},mi=function(t){return t.toLowerCase()};
+function mold(){return '<div class="mo"></div>'+['a','b','c','d'].map(function(c){return '<svg class="ct '+c+'" viewBox="0 0 70 70" aria-hidden="true">'+CT+'</svg>'}).join('')+'<button class="vira" type="button" aria-label="Virar a página"></button>'}
+/* a Lua desenhada com a fase verdadeira: e = distância ao Sol, 0 nova, 180 cheia */
+function lua(e){var k=Math.cos(e*Math.PI/180),r=46,x=Math.abs(k)*r,cres=e<180,g=k<0;
+ var p='M50 4A46 46 0 0 '+(cres?1:0)+' 50 96A'+x.toFixed(1)+' 46 0 0 '+((cres?g:!g)?1:0)+' 50 4Z';
+ return '<svg viewBox="0 0 100 100" role="img" aria-label="Fase da Lua"><circle cx="50" cy="50" r="49" fill="#1a1030"/><circle cx="50" cy="50" r="46" fill="#3a3157"/><path d="'+p+'" fill="#fff3cf"/></svg>'}
+var SOL='<svg viewBox="0 0 100 100" aria-hidden="true" style="border-radius:0"><g stroke="#d9a52e" stroke-width="5" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(function(a){return '<path d="M50 5V17" transform="rotate('+a+' 50 50)"/>'}).join('')+'</g><circle cx="50" cy="50" r="25" fill="#f2c14e" stroke="#b8862b" stroke-width="3"/></svg>';
+function hoje(){var n=new Date();return n.getFullYear()===2027?[n.getMonth()+1,n.getDate()]:null}
+function idx(m,g){for(var k=0;k<P.length;k++)if(P[k].t==='d'&&P[k].d.m===m&&P[k].d.g===g)return k;return 0}
+function calend(m){var h=hoje(),c=D.dias.filter(function(o){return o.m===m}),s='<div class="cal">'+['S','T','Q','Q','S','S','D'].map(function(x){return '<i>'+x+'</i>'}).join('');for(var k=0;k<c[0].w;k++)s+='<span></span>';
+ return s+c.map(function(o){return '<button type="button" data-ir="'+m+'-'+o.g+'" class="'+(o.f||o.w===6?'f ':'')+(h&&h[0]===m&&h[1]===o.g?'h':'')+'">'+o.g+'</button>'}).join('')+'</div>'}
+function html(p){
+ if(p.t==='capa')return ['cp','<img src="/almanaque-capa.webp" width="900" height="1359" alt="Capa do Almanaque 2027 do Mestre Alberto">'];
+ if(p.t==='ind')return ['',mold()+'<h2 style="font-size:6.8cqw">O ano inteiro</h2><p class="dica lg">Escolha o mês e toque no dia.\nOu passe o dedo e folheie, como num livro.</p><div class="meses">'+D.meses.map(function(m,k){return '<button type="button" data-mes="'+(k+1)+'">'+m.n+'</button>'}).join('')+'</div><div class="fita v">Duas palavras</div><p class="dica lg">Houve um tempo em que cada casa tinha um almanaque pendurado na cozinha. Sabia-se por ele quando plantar os alhos, a que santo pedir e que Lua estava. Não o leia de seguida: abra-o no dia de hoje. Que 2027 lhe seja leve.\nMestre Alberto</p>'];
+ if(p.t==='mes'){var m=D.meses[p.m-1];return ['',mold()+'<h2>'+m.n+'</h2><p class="dica lg"><i>'+esc(m.l)+'</i></p><img class="im" style="height:46cqw;margin-top:3cqw" src="/almanaque-mes'+('0'+p.m).slice(-2)+'.webp" alt="'+m.n+'">'+calend(p.m)+'<p class="dica lg" style="margin-top:3cqw">«'+esc(m.p)+'»</p>']}
+ if(p.t==='fim')return ['',mold()+'<h2 style="font-size:6.4cqw">O livro completo</h2><img class="im" style="height:auto;width:52cqw;margin:2cqw auto 3cqw" src="/almanaque-capa.webp" alt="Almanaque 2027"><ul><li>178 páginas a cores</li><li>uma receita para cada mês</li><li>o segredo de cada mês</li><li>o livro dos sonhos, inteiro</li><li>as ervas, os sinais e os santos a quem se pede</li><li>espaço para as suas notas</li></ul><p class="dica lg">Em breve: 17,90 € em papel, 7,99 € em Kindle.</p><a class="cta" href="'+WA+'" target="_blank" rel="noopener">Avisem-me quando sair</a>'];
+ var o=p.d,M=D.meses[o.m-1].n,sg=D.signos[o.l],n=1;D.dias.some(function(x,k){n=k+1;return x===o});
+ var fase=o.q||(o.e<180?'a crescer':'a minguar'),hh=(o.h||'').replace(' Feriado.',''),q0=hh.split('.')[0],st='';
+ if(hh){if(o.d&&o.d.split(' · ').indexOf(q0)>=0||o.s===q0||o.s.indexOf(q0)===0)hh=hh.slice(q0.length+1).trim();else if(hh.indexOf(o.s+',')===0){hh=hh.slice(o.s.length+1).trim();hh=hh.charAt(0).toUpperCase()+hh.slice(1)}if(hh)st='<i>'+esc(hh)+'</i>'}
+ return [o.f||o.w===6?'fer':'',mold()+'<img class="im" src="/almanaque-mes'+('0'+o.m).slice(-2)+'.webp" alt=""><div class="dia"><div class="num">'+o.g+'</div><div><div class="mes">'+M+'</div><div class="sem">'+SW[o.w]+'</div>'+(o.d?'<span class="fst">'+esc(o.d)+'</span>':'')+'</div></div>'
+ +'<div class="st"><small>O santo do dia</small><b>'+esc(o.s)+'</b>'+st+'</div>'
+ +'<div class="lua"><div class="cx">'+lua(o.e)+'<span>'+(o.q?'<b>'+esc(o.q)+'</b>':'Lua '+fase)+'<br>em '+esc(sg.split(' (')[0])+'</span><img class="ms" src="/almanaque-s'+o.l+'.webp" alt=""></div><div class="cx">'+SOL+'<span>Sol em Lisboa<br>nasce '+o.n+'<br>põe-se '+o.p+'</span></div></div>'
+ +(o.c?'<p class="ceu">'+o.c.map(esc).join('<br>')+'</p>':'')
+ +'<div class="fita '+['','v','r'][n%3]+'">'+esc(o.t)+'</div>'+(o.si!==undefined?'<img class="dsg" src="/almanaque-s'+o.si+'.webp" alt="">':'')+'<p class="dica'+(o.x.length>150?' lg':'')+'">'+esc(o.x)+'</p>'+(o.r?'<button class="resp" type="button" data-r="'+esc(o.r).replace(/"/g,'&quot;')+'">Ver a resposta</button>':'')+'<div class="pe">'+n+' de 365</div>']}
+function faz(k){var h=html(P[k]),s=document.createElement('section');s.className='fl '+h[0];s.innerHTML=h[1];return s}
+function nome(p){return p.t==='capa'?'Capa':p.t==='ind'?'O ano inteiro':p.t==='fim'?'O livro completo':p.t==='mes'?D.meses[p.m-1].n:p.d.g+' de '+mi(D.meses[p.d.m-1].n)}
+var ligS=true,somF;try{ligS=localStorage.getItem('revista-som')!=='0'}catch(e){}
+function pintaS(){btS.textContent=ligS?'🔊 Som':'🔇 Sem som';btS.setAttribute('aria-pressed',ligS)}pintaS();
+btS.onclick=function(){ligS=!ligS;try{localStorage.setItem('revista-som',ligS?'1':'0')}catch(e){}pintaS();if(ligS)toca()};
+function toca(){if(!ligS)return;try{somF=somF||new Audio('/revista-folha.mp3');somF.volume=.55;somF.currentTime=0;var q=somF.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+function vai(n,anima){n=Math.max(0,Math.min(P.length-1,n));if(ocup||(n===i&&anima))return;var velha=L.querySelector('.fl:not(.sai)'),nova=faz(n),frente=n>i;i=n;
+ if(!anima){L.innerHTML='';L.appendChild(nova)}else{ocup=true;toca();if(frente){L.insertBefore(nova,velha);velha.getBoundingClientRect();velha.classList.add('sai')}else{nova.classList.add('volta');L.appendChild(nova)}
+  setTimeout(function(){if(velha.parentNode)velha.remove();nova.classList.remove('volta');ocup=false},660);var t=L.getBoundingClientRect().top;if(t<-40)scrollTo({top:scrollY+t-12,behavior:'smooth'})}
+ ant.disabled=i===0;seg.disabled=i===P.length-1;pag.textContent=nome(P[i]);
+ var p=P[i];try{history.replaceState(null,'',p.t==='d'?'#'+p.d.g+'-'+p.d.m:p.t==='mes'?'#mes-'+p.m:p.t==='capa'?location.pathname:'#'+p.t)}catch(e){}
+ var v=P[i+1];if(v&&v.t==='mes'){new Image().src='/almanaque-mes'+('0'+v.m).slice(-2)+'.webp'}}
+function deHash(){var h=location.hash.slice(1),a=h.match(/^(\d+)-(\d+)$/),b=h.match(/^mes-(\d+)$/);if(a)return idx(+a[2],+a[1]);if(b)return P.findIndex(function(p){return p.t==='mes'&&p.m===+b[1]});return Math.max(0,P.findIndex(function(p){return p.t===h}))}
+function hojeIr(){var h=hoje();return h?idx(h[0],h[1]):idx(1,1)}
+fetch('/almanaque-dias.json?v=5b38de').then(function(r){return r.json()}).then(function(j){D=j;P=[{t:'capa'},{t:'ind'}];var m=0;D.dias.forEach(function(o){if(o.m!==m){m=o.m;P.push({t:'mes',m:m})}P.push({t:'d',d:o})});P.push({t:'fim'});
+ var k=deHash();vai(k,false);if(!hoje())document.getElementById('hoje').textContent='📖 1 de Janeiro';
+ if(!k&&hoje())setTimeout(function(){if(i===0)vai(hojeIr(),true)},1500);
+ document.getElementById('hoje').onclick=function(){vai(hojeIr(),true)};document.getElementById('dias').onclick=function(){vai(P[i].t==='d'?P.findIndex(function(p){return p.t==='mes'&&p.m===P[i].d.m}):1,true)};
+ ant.onclick=function(){vai(i-1,true)};seg.onclick=function(){vai(i+1,true)};
+ L.addEventListener('click',function(e){var t=e.target,b=t.closest('[data-ir]');if(b){var a=b.getAttribute('data-ir').split('-');return vai(idx(+a[0],+a[1]),true)}b=t.closest('[data-mes]');if(b)return vai(P.findIndex(function(p){return p.t==='mes'&&p.m===+b.getAttribute('data-mes')}),true);b=t.closest('.resp');if(b){b.textContent=b.getAttribute('data-r');return}if(t.closest('.vira')||t.closest('.cp'))vai(i+1,true)});
+ document.addEventListener('keydown',function(e){if(/input|textarea|select/i.test(e.target.tagName||''))return;if(e.key==='ArrowRight')vai(i+1,true);if(e.key==='ArrowLeft')vai(i-1,true)});
+ var x0=null,y0;L.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});L.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)vai(i+(dx<0?1:-1),true)},{passive:true});
+ addEventListener('hashchange',function(){vai(deHash(),true)})});
+})();
+</script>
+<script src="/vip-faixa.js" defer></script>
+<script src="/vivo.js" defer></script>
+</body>
+</html>

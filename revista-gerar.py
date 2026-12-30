@@ -286,6 +286,7 @@ arq = arq.replace("</head>", '<script type="application/ld+json">' + json.dumps(
 arq += f"""<body><div class="estrelas" aria-hidden="true"></div><div class="caixa"><header class="topo"><a class="backlink" href="/">genialtarot.com</a></header>
 <section class="heroi"><span class="selo">Revista do mês</span><h1><span class="az">Revista Genial</span></h1><p class="sub">Uma edição por mês, três dias antes de o mês começar: o céu, as luas, os 12 signos, os números e a carta do Mestre Alberto. Abre num separador só para ela.</p></section>
 <section class="cartao"><div class="eds">{lista}</div></section>
+<section class="cartao" id="almanaque" style="text-align:center"><a href="/almanaque" style="display:inline-block;text-decoration:none;color:inherit"><img src="/almanaque-capa.webp" width="180" height="270" alt="Almanaque 2027 do Mestre Alberto" loading="lazy" style="width:180px;height:auto;border-radius:.3rem .8rem .8rem .3rem;box-shadow:0 10px 24px #000a"><br><b style="font-size:1.3rem;color:#ffe2a0">Almanaque 2027</b><br><small>Uma página para cada dia do ano: folhear →</small></a></section>
 <style>.eds{{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(13rem,15rem));justify-content:center}}
 .ed{{display:flex;flex-direction:column;gap:.25rem;text-decoration:none;color:var(--texto);padding:.8rem;border-radius:1rem;border:1px solid #f2c96b99;background:linear-gradient(160deg,#2a1245,#160a2c);box-shadow:0 14px 30px #0008;transition:transform .25s}}
 .ed:hover{{transform:translateY(-4px) rotate(-1deg)}}
