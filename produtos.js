@@ -138,6 +138,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "7 €",
     foto: "o-seu-2027-loja.jpg",
+    video: "/videos-loja/o-seu-2027.mp4", videoBrasil: "/videos-loja/o-seu-2027-brasil.mp4", videoSeg: 21,   // 30/12/2026: vídeo do Mestre, texto aprovado por ele a 30/12/2026
     descricao: "O ano do seu signo, mês a mês, com o céu real calculado ao minuto: o amor e as datas de Vénus, o dinheiro, o trabalho, a saúde, as datas-chave e os eclipses, os meses mais favoráveis e os de cautela, e o conselho do Mestre Alberto. Escolhe o signo, paga com cartão e o PDF chega ao seu email.",
     link: "",
     pagina: "/o-seu-2027",
@@ -154,6 +155,7 @@ const PRODUTOS = [
     categoria: "Promoção",
     preco: "19 €",
     foto: "astrologia-2027-guia-loja.jpg",
+    video: "/videos-loja/astrologia-2027.mp4", videoBrasil: "/videos-loja/astrologia-2027-brasil.mp4", videoSeg: 20,   // 30/12/2026: vídeo do Mestre, texto aprovado por ele a 30/12/2026
     fotoBrasil: "astrologia-2027-guia-loja-br.jpg",
     descricao: "O seu 2027 signo a signo, com o céu real calculado ao minuto: os cinco eclipses, os retrógrados, o calendário lunar completo e, para cada signo, o amor, o dinheiro, o trabalho, a saúde, as datas do amor, os meses mais favoráveis e os de cautela, e a tabela do ano mês a mês. Escrito pelo Mestre Alberto e enviado para o seu email em PDF.",
     link: "https://mypos.com/vmp/btn/BTY99VSJMLA69",
@@ -367,6 +369,7 @@ const PRODUTOS = [
     categoria: "Consultas",
     preco: "185 €",
     foto: "previsao-anual.jpg",
+    video: "/videos-loja/previsao-anual.mp4", videoBrasil: "/videos-loja/previsao-anual-brasil.mp4", videoSeg: 19,   // 30/12/2026: vídeo do Mestre, texto aprovado por ele a 30/12/2026
     descricao: "Os seus próximos 12 meses, mês a mês, escritos pelo Mestre Alberto: amor, dinheiro, saúde e os caminhos a abraçar ou evitar. Um documento para guardar e consultar durante todo o ano.",
     link: "https://mypos.com/vmp/btn/B5IA82S63VN50",
     etiqueta: "SEU FUTURO", cor: "azul", estrelas: 3,
