@@ -32,6 +32,7 @@ GANCHOS = {
     "escorpiao-no-tarot": "🦂 <b>O arcano de Escorpião</b> é A Morte, o arcano XIII. Calma: quase nunca fala de morte física. Veja porque é a carta do signo e a lição que traz.",
     "arcano-18-a-lua": "🌙 <b>A Lua, arcano 18 do Tarot</b>: «nem tudo é o que parece». É a carta das dúvidas, dos medos e da intuição. Veja o que quer dizer em pé, ao contrário, no amor, no trabalho e numa pergunta de sim ou não.",
     "arcano-19-o-sol": "☀️ <b>O Sol, arcano 19 do Tarot</b>: a carta mais luminosa do baralho, a da alegria e das coisas às claras. Veja o que significa em pé, ao contrário, no amor, no trabalho, no dinheiro e numa pergunta de sim ou não.",
+    "arcano-04-o-imperador": "👑 <b>O Imperador, arcano 4 do Tarot</b>: a carta de quem põe ordem, assume e constrói para durar. Veja o que significa em pé, ao contrário, no amor, no trabalho, no dinheiro e numa pergunta de sim ou não.",
     "arcano-09-o-eremita": "🏮 <b>O Eremita, arcano 9 do Tarot</b>: a carta de quem se afasta do barulho para conseguir pensar. Veja o que significa em pé, ao contrário, no amor, no trabalho, no dinheiro e numa pergunta de sim ou não.",
     "arcano-20-o-julgamento": "🎺 <b>O Julgamento, arcano 20 do Tarot</b>: a carta do chamado, do balanço e do perdão. Veja o que significa em pé, ao contrário, no amor, no trabalho, no dinheiro e numa pergunta de sim ou não.",
     "ano-pessoal-4-2027":"🧱 <b>Ano pessoal 4 em 2027</b>: o ano das bases sólidas. O que esperar no amor, no dinheiro e na saúde, e porque cada esforço conta a dobrar.",
