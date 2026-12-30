@@ -224,9 +224,9 @@ const PRODUTOS = [
     nome: "🃏 Tarot GT: o baralho oficial do Mestre Alberto (78 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
     preco: "",
-    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Nova edição em preparação» (~/baralhos-loja/edicao.py)
+    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Encomendas encerradas» (~/baralhos-loja/edicao.py)
     baralho: "Tarot GT (78 cartas)",
-    foto: "baralho-tarot-gt-loja.jpg?v=3",
+    foto: "baralho-tarot-gt-loja.jpg?v=4",
     pagina: "baralho-tarot-gt",
     etiqueta: "Mais usado",
     cor: "azul",
@@ -238,9 +238,9 @@ const PRODUTOS = [
     nome: "⛵ Tarot dos Navegadores GT (78 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
     preco: "",
-    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Nova edição em preparação» (~/baralhos-loja/edicao.py)
+    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Encomendas encerradas» (~/baralhos-loja/edicao.py)
     baralho: "Tarot dos Navegadores GT (78 cartas)",
-    foto: "tarot-dos-navegadores-loja.jpg?v=3",
+    foto: "tarot-dos-navegadores-loja.jpg?v=4",
     pagina: "tarot-dos-navegadores",
     etiqueta: "Novo",
     cor: "azul",
@@ -252,9 +252,9 @@ const PRODUTOS = [
     nome: "🃏 Baralho Cigano GT (36 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
     preco: "",
-    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Nova edição em preparação» (~/baralhos-loja/edicao.py)
+    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Encomendas encerradas» (~/baralhos-loja/edicao.py)
     baralho: "Baralho Cigano GT (36 cartas)",
-    foto: "baralho-cigano-gt-loja.jpg?v=3",
+    foto: "baralho-cigano-gt-loja.jpg?v=4",
     pagina: "baralho-cigano-gt",
     etiqueta: "Oficial",
     cor: "verde",
@@ -266,9 +266,9 @@ const PRODUTOS = [
     nome: "💘 Baralho dos Amantes GT (36 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
     preco: "",
-    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Nova edição em preparação» (~/baralhos-loja/edicao.py)
+    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Encomendas encerradas» (~/baralhos-loja/edicao.py)
     baralho: "Baralho dos Amantes GT (36 cartas)",
-    foto: "baralho-dos-amantes-loja.jpg?v=3",
+    foto: "baralho-dos-amantes-loja.jpg?v=4",
     pagina: "baralho-dos-amantes",
     etiqueta: "Novo",
     cor: "rosa",
@@ -280,9 +280,9 @@ const PRODUTOS = [
     nome: "💰 Baralho da Fortuna GT (36 cartas + apostilha)",
     categoria: "Baralhos Oficiais",
     preco: "",
-    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Nova edição em preparação» (~/baralhos-loja/edicao.py)
+    novaEdicao: true,   // 30/12/2026 (ele): sem preço, «Encomendas encerradas» (~/baralhos-loja/edicao.py)
     baralho: "Baralho da Fortuna GT (36 cartas)",
-    foto: "baralho-da-fortuna-loja.jpg?v=3",
+    foto: "baralho-da-fortuna-loja.jpg?v=4",
     pagina: "baralho-da-fortuna",
     etiqueta: "Novo",
     cor: "verde",
