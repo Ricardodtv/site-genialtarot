@@ -87,14 +87,14 @@
     if (calmo) return;
     // a neve: pouca, leve, pára com o separador escondido
     var c = document.createElement("canvas"); c.className = "gtn-neve"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
-    var g = c.getContext("2d"), W, H, F = [], N = (innerWidth < 700 ? 28 : 55) * (RADIO ? 1.6 : 1), dpr = Math.min(2, devicePixelRatio || 1);
+    var g = c.getContext("2d"), W, H, F = [], N = (innerWidth < 700 ? 28 : 55) * (RADIO ? 1.6 : 1), dpr = 1, par = 0;   // 30/12: tela a 1× e metade dos desenhos (pesava nos telemóveis)
     function tam() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
     tam(); addEventListener("resize", tam);
     for (var k = 0; k < N; k++) F.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, v: .35 + Math.random() * .8, o: Math.random() * 6.28 });
     function passo() {
-      if (!document.hidden) {
+      if (!document.hidden && (par ^= 1)) {
         g.clearRect(0, 0, W, H); g.fillStyle = "rgba(255,255,255,.85)";
-        for (var i = 0; i < F.length; i++) { var f = F[i]; f.y += f.v; f.o += .012; f.x += Math.sin(f.o) * .35; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (RADIO && i % 5 === 0) { g.font = 12 + f.r * 5 + "px serif"; g.fillText("❄", f.x, f.y); } else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); } }
+        for (var i = 0; i < F.length; i++) { var f = F[i]; f.y += f.v * 2; f.o += .024; f.x += Math.sin(f.o) * .7; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (RADIO && i % 5 === 0) { g.font = 12 + f.r * 5 + "px serif"; g.fillText("❄", f.x, f.y); } else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); } }
       }
       if (ver || Date.now() < FIM) requestAnimationFrame(passo); else { c.remove(); }
     }

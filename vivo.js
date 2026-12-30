@@ -3,6 +3,9 @@
    abrir uma conversa no painel dele; aí aparece o chat, com a foto dele, como na aplicação. */
 (function () {
   if (window.__vivo) return; window.__vivo = 1;
+  // 30/12/2026 (vídeo dele, Fold: o painel «Jardim de Almas» apagava-se e voltava em /horoscopo-chines): a luz a rodar por trás do painel
+  // (destaque-casa.py, .gc-cx::before) media 1,8× o painel, ~3400×5300 px, e redesenhava-se sem parar. Fica a mesma luz dourada, parada e do tamanho do painel.
+  var gtl = document.createElement("style"); gtl.textContent = ".gt-casa .gc-cx::before{animation:none!important;inset:0!important;background:radial-gradient(60% 45% at 78% 12%,rgba(242,201,107,.14),transparent 70%)!important}"; document.head.appendChild(gtl);
   // 05/11/2026: o botão «Entrar» em todas as páginas. O vivo.js já está em todas (757, menos a app), incluindo as que os geradores
   // ainda vão criar; por isso carrega-se daqui, sem tocar em cada ficheiro. Fora do consultório, da app e do pagamento.
   if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gtc = document.createElement("script"); gtc.src = "/conta.js"; gtc.async = true; document.head.appendChild(gtc); }
