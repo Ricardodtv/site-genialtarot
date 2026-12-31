@@ -3,25 +3,27 @@
    abrir uma conversa no painel dele; aí aparece o chat, com a foto dele, como na aplicação. */
 (function () {
   if (window.__vivo) return; window.__vivo = 1;
+  // 31/12/2026 (ele): página FOCADA na compra (promo.html põe window.GT_FOCO): sem menu, rádio, discos, loja, WhatsApp nem «Entrar»; só conta a visita
+  var FOCO = !!window.GT_FOCO;
   // 30/12/2026 (vídeo dele, Fold: o painel «Jardim de Almas» apagava-se e voltava em /horoscopo-chines): a luz a rodar por trás do painel
   // (destaque-casa.py, .gc-cx::before) media 1,8× o painel, ~3400×5300 px, e redesenhava-se sem parar. Fica a mesma luz dourada, parada e do tamanho do painel.
   var gtl = document.createElement("style"); gtl.textContent = ".gt-casa .gc-cx::before{animation:none!important;inset:0!important;background:radial-gradient(60% 45% at 78% 12%,rgba(242,201,107,.14),transparent 70%)!important}"; document.head.appendChild(gtl);
   // 05/11/2026: o botão «Entrar» em todas as páginas. O vivo.js já está em todas (757, menos a app), incluindo as que os geradores
   // ainda vão criar; por isso carrega-se daqui, sem tocar em cada ficheiro. Fora do consultório, da app e do pagamento.
-  if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gtc = document.createElement("script"); gtc.src = "/conta.js"; gtc.async = true; document.head.appendChild(gtc); }
-  if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gts = document.createElement("script"); gts.src = "/signos-imagem.js"; gts.async = true; document.head.appendChild(gts); }   // 06/11 (ele): imagem do signo em vez do símbolo, em todo o site
-  if (!/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gbf = document.createElement("script"); gbf.src = "/black-friday.js"; gbf.async = false; document.head.appendChild(gbf); var g13 = document.createElement("script"); g13.src = "/destaque.js"; g13.async = false; document.head.appendChild(g13); }   // 13/11 (ele): os destaques do site (destaque.js; o 1.º é a sexta-feira 13: véspera e dia), 8 s ao abrir cada página
-  if (!/^\/(consultorio|o-teu-ceu|pagar|pesquisa)(\/|\.html|-sala|$)/.test(location.pathname) && document.querySelector(".topo .backlink, .voltar-barra .voltar, a.voltar")) { var gtp = document.createElement("script"); gtp.src = "/pesquisa-topo.js"; gtp.async = true; document.head.appendChild(gtp); }   // 16/11 (ele): «Pesquisar» no topo, ao lado do «genialtarot.com» (pesquisa-topo.js)
-  if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|radio)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var grd = document.createElement("script"); grd.src = "/radio-botao.js?v=27"; grd.async = true; document.head.appendChild(grd); }   // 16/12/2026 (ele): Rádio Privada, botão 3D em todo o site (radio-botao.js)
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gtc = document.createElement("script"); gtc.src = "/conta.js"; gtc.async = true; document.head.appendChild(gtc); }
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gts = document.createElement("script"); gts.src = "/signos-imagem.js"; gts.async = true; document.head.appendChild(gts); }   // 06/11 (ele): imagem do signo em vez do símbolo, em todo o site
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar)(\/|\.html|-sala|$)/.test(location.pathname)) { var gbf = document.createElement("script"); gbf.src = "/black-friday.js"; gbf.async = false; document.head.appendChild(gbf); var g13 = document.createElement("script"); g13.src = "/destaque.js"; g13.async = false; document.head.appendChild(g13); }   // 13/11 (ele): os destaques do site (destaque.js; o 1.º é a sexta-feira 13: véspera e dia), 8 s ao abrir cada página
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar|pesquisa)(\/|\.html|-sala|$)/.test(location.pathname) && document.querySelector(".topo .backlink, .voltar-barra .voltar, a.voltar")) { var gtp = document.createElement("script"); gtp.src = "/pesquisa-topo.js"; gtp.async = true; document.head.appendChild(gtp); }   // 16/11 (ele): «Pesquisar» no topo, ao lado do «genialtarot.com» (pesquisa-topo.js)
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar|gerar-pix|radio)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var grd = document.createElement("script"); grd.src = "/radio-botao.js?v=27"; grd.async = true; document.head.appendChild(grd); }   // 16/12/2026 (ele): Rádio Privada, botão 3D em todo o site (radio-botao.js)
   // 29/11/2026, pedido dele: código discreto «GT·0417» no fundo + caminho «Início › …» no topo, em todas as páginas (id-pagina.js)
-  { var gid = document.createElement("script"); gid.src = "/id-pagina.js?v=3"; gid.async = true; document.head.appendChild(gid); }
+  if (!FOCO) { var gid = document.createElement("script"); gid.src = "/id-pagina.js?v=3"; gid.async = true; document.head.appendChild(gid); }
   // 27/11/2026, pedido dele (maquete aprovada no Telegram): o MENU ÚNICO em todas as páginas — menu.js (fora do início, consultório, app e pagamento, decide lá dentro)
-  { var gtm = document.createElement("script"); gtm.src = "/menu.js"; gtm.async = false; document.head.appendChild(gtm); }
+  if (!FOCO) { var gtm = document.createElement("script"); gtm.src = "/menu.js"; gtm.async = false; document.head.appendChild(gtm); }
   // 16/11/2026, pedido dele: a chamada «Tire as suas Dúvidas» (WhatsApp) em todas as páginas, menos consultório, app e pagamento.
   // 30/11/2026 (ponto 5 da análise imacursos): código de origem «(ref. SECÇÃO · GT·NNNN)» em todas as mensagens de WhatsApp para o Mestre
   { var gwo = document.createElement("script"); gwo.src = "/wa-origem.js"; gwo.async = true; document.head.appendChild(gwo); }
   if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var gea = document.createElement("script"); gea.src = "/email-aviso.js"; gea.async = true; document.head.appendChild(gea); }   // 19/12: o email que deixou não existe
-  if (!/^\/(consultorio|o-teu-ceu|pagar|gerar-pix)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var gdw = document.createElement("script"); gdw.src = "/duvidas-wa.js"; gdw.async = true; document.head.appendChild(gdw); }
+  if (!FOCO && !/^\/(consultorio|o-teu-ceu|pagar|gerar-pix)(\/|\.html|-sala|-pix|$)/.test(location.pathname)) { var gdw = document.createElement("script"); gdw.src = "/duvidas-wa.js"; gdw.async = true; document.head.appendChild(gdw); }
   var A = "/api/vivo", sid;
   // 17/11/2026 (ele: «contar visitas só a partir de um número de segundos aceitável»): medir AO MILISSEGUNDO o tempo com a
   // página à vista, se a pessoa mexeu (toque, clique, tecla, roda) e até onde desceu. Vai em cada «olá» (o que se juntou

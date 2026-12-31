@@ -94,7 +94,8 @@
   // Os dados NUNCA vêm no endereço: o cerebro junta-os a partir da ficha. Aqui só se pede o que falta.
   var tok = /^[0-9a-f]{16,40}$/.test(q.get("t") || "") ? q.get("t") : "", tem = tok ? (q.get("tem") || "") : "";
   var falta = { d: tem.indexOf("d") < 0, c: tem.indexOf("c") < 0, h: tem.indexOf("h") < 0 };
-  var h = '<a class="voltar" href="/">← genialtarot.com</a>'
+  window.GT_FOCO = 1;   // 31/12/2026 (ele): página só da compra, sem saídas para o resto do site (vivo.js lê isto)
+  var h = ''
     + '<div class="hero"' + (P.alta ? ' style="max-width:22rem;margin:0 auto"' : '') + '><img src="' + esc(P.imagem) + '" alt="' + esc(P.titulo) + '" width="900" height="' + (P.alta ? 1125 : 600) + '"></div>'
     + '<h1>' + esc(P.titulo) + '</h1><p class="sub">' + esc(P.subtitulo) + '</p>'
     + (P.fixo ? '' : '<div class="contagem" aria-label="Tempo até ao fim da promoção"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>seg</small></div></div>')
@@ -195,11 +196,11 @@
     dados.pack = base;
     try { fetch("/notify", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ type: "pack-pedido", data: dados }) }); } catch (e) {}
     var link = "https://mypos.com/@genialtarot/" + P.valor;
-    location.href = "/pagar.html?u=" + encodeURIComponent(link) + "&n=" + encodeURIComponent(P.titulo + " · pedido " + base) + "&v=" + encodeURIComponent(P.preco);
+    location.href = "/pagar.html?u=" + encodeURIComponent(link) + "&n=" + encodeURIComponent(P.titulo + " · pedido " + base) + "&v=" + encodeURIComponent(P.preco) + "&foco=1";
   });
 })();
 </script>
 <script src="/data-facil.js" defer></script>
-<script src="/vivo.js" defer></script>
+<script src="/vivo.js?v=foco1" defer></script>
 </body>
 </html>

@@ -92,6 +92,7 @@ const SERVICOS = {
     "curso-de-tarot-online-3-meses-com-mest": { nome: "Curso de Tarot Online 3 Meses com Mestre Alberto – Aprenda a Ler Cartas e Ganhar Confiança", preco: "2450 €", link: "https://mypos.com/vmp/btn/B8Q8NUM8CSD06" },};
 
 const p = new URLSearchParams(location.search);
+if (p.get("foco")) { window.GT_FOCO = 1; document.querySelector(".backlink").remove(); }   // 31/12/2026 (ele): vindo do pack, nada de saídas para o site
 let s = SERVICOS[(p.get("c") || "").toLowerCase()];
 
 /* Tambem se aceita ?u=<link do myPOS>, para a propria loja poder mandar
@@ -208,6 +209,6 @@ if (s && s.pedirInfo) {
   }
 }
 </script>
-<script src="/vivo.js" defer></script>
+<script src="/vivo.js?v=foco1" defer></script>
 </body>
 </html>
