@@ -76,6 +76,10 @@
   var agora = Date.now();
   var dentro = P && agora >= Date.parse(P.inicio) && agora <= Date.parse(P.fim);
   if (q.get("promo") === "ver" && P) dentro = true;                 // para conferir o aspecto fora do prazo
+  if (P && P.esgotado && q.get("promo") !== "ver") {   // 31/12/2026: limite real de packs
+    app.innerHTML = '<a class="voltar" href="/">← genialtarot.com</a><div class="fim"><div style="font-size:3rem">✨</div><h1>Os packs esgotaram</h1><p class="sub">Obrigado pelo carinho! Na loja encontra o Mapa Astral, O Seu 2027 e todos os outros trabalhos do Mestre Alberto.</p><a href="/loja?de=promo-esgotada&c=' + encodeURIComponent(id) + '">Ver a loja →</a></div>';
+    return;
+  }
   if (!dentro) {
     app.innerHTML = '<a class="voltar" href="/">← genialtarot.com</a><div class="fim"><div style="font-size:3rem">🌙</div>'
       + '<h1>' + (P ? "Esta promoção já terminou" : "Promoção não encontrada") + '</h1>'
@@ -91,7 +95,7 @@
   var tok = /^[0-9a-f]{16,40}$/.test(q.get("t") || "") ? q.get("t") : "", tem = tok ? (q.get("tem") || "") : "";
   var falta = { d: tem.indexOf("d") < 0, c: tem.indexOf("c") < 0, h: tem.indexOf("h") < 0 };
   var h = '<a class="voltar" href="/">← genialtarot.com</a>'
-    + '<div class="hero"><img src="' + esc(P.imagem) + '" alt="' + esc(P.titulo) + '" width="900" height="600"></div>'
+    + '<div class="hero"' + (P.alta ? ' style="max-width:22rem;margin:0 auto"' : '') + '><img src="' + esc(P.imagem) + '" alt="' + esc(P.titulo) + '" width="900" height="' + (P.alta ? 1125 : 600) + '"></div>'
     + '<h1>' + esc(P.titulo) + '</h1><p class="sub">' + esc(P.subtitulo) + '</p>'
     + (P.fixo ? '' : '<div class="contagem" aria-label="Tempo até ao fim da promoção"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>seg</small></div></div>')
     + '<div class="itens">';
@@ -100,7 +104,8 @@
       + '<div class="pr">' + (it.oferta ? '<span class="of">🎁 OFERTA</span><s>' + esc(it.preco) + '</s>' : esc(it.preco)) + '</div></div>';
   });
   h += '</div><div class="total">' + (P.antes ? 'Os ' + P.itens.length + ' valem <s>' + esc(P.antes) + '</s>' : '') + '<span class="agora">' + esc(P.preco) + '</span>'
-    + (P.poupa ? '<span class="poupa">' + esc(P.poupa) + '</span>' : '') + '</div>'
+    + (P.poupa ? '<span class="poupa">' + esc(P.poupa) + '</span>' : '') + (P.limite ? '<p class="sub" style="margin:.7rem 0 0">🎁 ' + esc(P.limite) + '</p>' : '') + '</div>'
+    + (P.entrega ? '<p class="sub" style="font-size:.95rem">📩 ' + esc(P.entrega) + '</p>' : '')
     + '<form id="f" novalidate>' + (tok ? '<h2>👑 Cliente VIP</h2><p class="ajuda">Já temos os seus dados e enviamos os mapas para o email onde recebeu este convite.'
         + (pedeNasc && (falta.d || falta.c) ? ' Só falta:' : (pedeNasc && falta.h ? ' Se souber a hora de nascimento, acrescente-a (deixa os mapas mais certos).' : ' Basta carregar no botão.')) + '</p>'
       : '<h2>Os seus dados</h2><p class="ajuda">' + (pedeNasc ? 'Os mapas são feitos à medida com os seus dados de nascimento e chegam-lhe por email.' : 'Enviamos tudo para o seu email.') + '</p>'
@@ -111,7 +116,7 @@
     + (pedeNasc && falta.c ? '<label for="cidade">Cidade onde nasceu <small>(escreva e escolha na lista)</small></label><div class="rel"><input id="cidade" required maxlength="80" autocomplete="off">'
       + '<div class="lista-cid" id="lista-cid" role="listbox"></div></div><div class="ok" id="cidade-ok"></div>' : '')
     + (tok ? '' : '<label for="tel">WhatsApp <small>(opcional, só se houver alguma dúvida)</small></label><input id="tel" type="tel" maxlength="30" autocomplete="tel">')
-    + '<button class="btn" type="submit">🖤 Quero aproveitar — ' + esc(P.preco) + '</button>'
+    + '<button class="btn" type="submit">' + (P.icone || "🖤") + ' Quero aproveitar — ' + esc(P.preco) + '</button>'
     + '<div class="erro" id="erro"></div><p class="seguro">🔒 Pagamento seguro com cartão (myPOS)' + (P.fixo ? '' : ' · ⏳ termina a ' + new Date(P.fim).toLocaleString("pt-PT", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" })) + '</p></form>';
   app.innerHTML = h;
 

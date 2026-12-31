@@ -9,6 +9,24 @@
    · pede: "nascimento" = data + hora + cidade + país (os mapas feitos à medida precisam).
    · entra: endereços que, durante a promoção, vêm dar aqui (ex.: o botão do email). */
 window.PROMOS = {
+  /* 31/12/2026 (ele): oferta de Ano Novo à lista VIP. 22 € em separado (15 + 7) por 9,99 € (10,00 é o Mapa do Amor). Limite real de 27 packs:
+     ao 27.º pago o pack.py põe «esgotado: true». O número de vendidos NÃO se mostra ao público (ordem dele). */
+  "ano-novo-2027": {
+    titulo: "O Meu Céu e o Meu 2027",
+    subtitulo: "O seu Mapa Astral completo e o guia do seu signo para 2027, juntos no meu presente de Ano Novo",
+    inicio: "2026-12-31T00:00:00Z",
+    fim: "2027-01-01T23:59:59Z",
+    valor: "9.99", preco: "9,99 €", antes: "22 €", poupa: "Poupa mais de 50%",
+    limite: "Apenas 27 packs", icone: "✨",
+    imagem: "/feliz-2027.jpg", alta: true,
+    itens: [
+      { nome: "Mapa Astral completo", nota: "9 capítulos e a sua Mandala, calculados com a data, a hora e a cidade em que nasceu", preco: "15 €", pedido: "mapa-astral-pedido", prefixo: "MAS-" },
+      { nome: "O Seu 2027", nota: "O guia do seu signo, mês a mês: amor, dinheiro, trabalho e as datas-chave (PDF, 12 páginas)", preco: "7 €" }
+    ],
+    entrega: "Depois do pagamento recebe logo a confirmação. Preparo os seus documentos e envio-os para o seu email cerca de 2 horas depois (de madrugada, seguem de manhã).",
+    pede: ["nascimento"],
+    entra: []
+  },
   "black-friday-3-mapas": {
     titulo: "Black Friday: 3 mapas pelo preço de 1",
     subtitulo: "Compre o Ano 2027 e receba de oferta o Mapa Astral e o Mapa do Amor",
