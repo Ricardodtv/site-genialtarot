@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "NMKde1oWfOc",
-   "t": "Horóscopo Diário Áries 29 e 30 Dezembro",
-   "d": "2026-12-29T15:02:35Z",
-   "dur": "PT6M29S"
-  },
   "anual": {
    "id": "csMyKq4mAhM",
    "t": "Previsão Anual 2027 Carneiro (Áries): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -15,12 +9,6 @@
   }
  },
  "touro": {
-  "dia": {
-   "id": "2MhG4vfJo7o",
-   "t": "Horóscopo Diário Touro 29 e 30 Dezembro",
-   "d": "2026-12-29T15:03:00Z",
-   "dur": "PT3M34S"
-  },
   "anual": {
    "id": "9oHEAsR6KFw",
    "t": "Previsão Anual 2027 Touro: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -179,5 +167,5 @@
    "dur": "PT27M1S"
   }
  },
- "_": "2026-12-30T19:46"
+ "_": "2026-12-31T09:01"
 }
