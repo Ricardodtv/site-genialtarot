@@ -15,6 +15,9 @@ SITE = "https://genialtarot.com"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 e = lambda s: html.escape(str(s), quote=True)
 
+# 31/12/2026 (ele: nenhuma página nova até 13/01): na pausa a página da semana muda, mas não se criam páginas de arquivo
+try: EM_PAUSA = datetime.date.today().isoformat() < open("/home/ricardo/site-painel/paginas-novas-pausa.txt").read().strip()
+except OSError: EM_PAUSA = False
 T = {}; exec(open("escolha-um-monte-textos.py", encoding="utf-8").read(), T)
 SEMANAS = T["SEMANAS"]
 
@@ -170,7 +173,7 @@ def pagina(seg, atual_pag):
     <p class="conselho"><b>O conselho da semana:</b> {e(m['conselho'])}</p>
     <div class="outros">{outros}<a class="btn ouro" href="/tarot-gratis">🃏 Tirar as minhas cartas</a></div>
   </section>"""
-    passadas = [s for s in segs if s < atual]
+    passadas = [s for s in segs if s < atual and (not EM_PAUSA or os.path.exists(f"{slug_semana(s)}.html"))]
     arquivo = "".join(f'<a href="/{slug_semana(s)}">{e(intervalo(s).split(" de 20")[0])}</a>' for s in reversed(passadas) if s != seg)
     arquivo_html = (f'<section class="cartao"><h2>Semanas anteriores</h2><div class="arquivo">{arquivo}</div></section>' if arquivo else "")
     if not atual_pag:
@@ -299,6 +302,7 @@ for seg in segs:
     if seg > atual: break
     slug, h = pagina(seg, False) if seg < atual else pagina(seg, True)
     f = f"{slug}.html"
+    if EM_PAUSA and seg < atual and not os.path.exists(f): continue   # o arquivo nasce no fim da pausa
     if not os.path.exists(f) or open(f, encoding="utf-8").read() != h:
         open(f, "w", encoding="utf-8").write(h); feitas.append(f)
 for f in feitas: print(f)

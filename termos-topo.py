@@ -51,7 +51,7 @@ BLOCOS = {
 
 # ── «tarot online», «tarot grátis», «tarot online grátis», «tarot do dia», «leitura de tarot», «tarot free / reading»
 "tarot-gratis": """<h2>Tarot online grátis: como fazer a sua leitura de tarot</h2>
-<p>Este <b>tarot online grátis</b> não pede registo nem e-mail. Pense na sua pergunta com calma, baralhe e escolha as cartas: a leitura de tarot aparece logo, com o significado de cada carta na posição em que saiu.</p>
+<p>Este <b>tarot online grátis</b> não pede registo nem pagamento: basta preencher os seus dados, com um e-mail válido. Pense na sua pergunta com calma, baralhe e escolha as cartas: a leitura de tarot aparece logo, com o significado de cada carta na posição em que saiu.</p>
 <ul>
 <li><b>Tarot do dia:</b> uma só carta para o dia de hoje, na <a href="/tiragem-carta-do-dia">carta do dia</a>.</li>
 <li><b>Pergunta de sim ou não:</b> a <a href="/tiragem-sim-ou-nao">tiragem sim ou não</a>.</li>
