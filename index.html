@@ -2290,14 +2290,22 @@ window.addEventListener("DOMContentLoaded", function () {
 //  porque o site tem scroll-behavior: smooth, que anulava cada passo pequeno.)
 (function () {
   if (!new URLSearchParams(location.search).has("tour")) return;
-  var ESPERA = 1500, DURA = 20000;
+  // 31/12/2026 (ele): «com mais calma e pares até ao cartão que diz as previsões anuais» — desce a ~70 px por segundo e
+  // fica com o cartão das Previsões Anuais ao centro. Sem cartão, faz como antes (meio da página).
+  var ESPERA = 2500, PX_S = 70;
+  function destino() {
+    var c = document.querySelector("a.prev27");
+    if (!c) return (document.documentElement.scrollHeight - window.innerHeight) * 0.5;
+    var r = c.getBoundingClientRect();
+    return Math.max(0, r.top + window.scrollY - Math.max(0, (window.innerHeight - r.height) / 2));
+  }
   function ir(v) { window.scrollTo({ top: v, behavior: "instant" }); }
   window.addEventListener("load", function () {
     setTimeout(function () {
-      var alvo = (document.documentElement.scrollHeight - window.innerHeight) * 0.5, t0 = Date.now();
+      var DURA = Math.min(45000, Math.max(15000, destino() / PX_S * 1000)), t0 = Date.now();
       var id = setInterval(function () {
         var k = Math.min(1, (Date.now() - t0) / DURA);
-        ir(alvo * (0.5 - Math.cos(Math.PI * k) / 2));   // começa e acaba devagar
+        ir(destino() * (0.5 - Math.cos(Math.PI * k) / 2));   // começa e acaba devagar
         if (k >= 1) clearInterval(id);
       }, 30);
     }, ESPERA);
