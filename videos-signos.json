@@ -1,5 +1,11 @@
 {
  "carneiro": {
+  "dia": {
+   "id": "A6gxgsW1v_Q",
+   "t": "Horóscopo Fim de Semana Áries 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:26:05Z",
+   "dur": "PT7M48S"
+  },
   "anual": {
    "id": "csMyKq4mAhM",
    "t": "Previsão Anual 2027 Carneiro (Áries): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -9,6 +15,12 @@
   }
  },
  "touro": {
+  "dia": {
+   "id": "tVfvowMy_6Q",
+   "t": "Horóscopo Fim de Semana Touro 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:26:44Z",
+   "dur": "PT5M4S"
+  },
   "anual": {
    "id": "9oHEAsR6KFw",
    "t": "Previsão Anual 2027 Touro: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -18,6 +30,12 @@
   }
  },
  "gemeos": {
+  "dia": {
+   "id": "DplKf3GS6W0",
+   "t": "Horóscopo Fim de Semana Gémeos 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:27:12Z",
+   "dur": "PT6M49S"
+  },
   "anual": {
    "id": "CG3GUQNa1bA",
    "t": "Previsão Anual 2027 Gémeos (Gêmeos): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -27,6 +45,12 @@
   }
  },
  "caranguejo": {
+  "dia": {
+   "id": "0W4qbmY2MN8",
+   "t": "Horóscopo Fim de Semana Caranguejo (Câncer) 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:27:27Z",
+   "dur": "PT2M28S"
+  },
   "anual": {
    "id": "a9n5ZEY1j_U",
    "t": "Previsão Anual 2027 Caranguejo (Câncer): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -37,10 +61,10 @@
  },
  "leao": {
   "dia": {
-   "id": "9l-hj_pnofE",
-   "t": "Horóscopo Diário Leão 29 e 30 Dezembro",
-   "d": "2026-12-29T15:03:41Z",
-   "dur": "PT6M20S"
+   "id": "Uwr0CKrNrZo",
+   "t": "Horóscopo Fim de Semana Leão 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:27:47Z",
+   "dur": "PT7M2S"
   },
   "anual": {
    "id": "EpqCS5S0zLo",
@@ -52,10 +76,10 @@
  },
  "virgem": {
   "dia": {
-   "id": "jvrO5-HIV30",
-   "t": "Horóscopo Diário Virgem 29 e 30 Dezembro",
-   "d": "2026-12-29T15:03:55Z",
-   "dur": "PT4M15S"
+   "id": "iEM1yu5XTnw",
+   "t": "Horóscopo Fim de Semana Virgem 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:28:00Z",
+   "dur": "PT3M24S"
   },
   "anual": {
    "id": "7xFnnShmakI",
@@ -67,10 +91,10 @@
  },
  "balanca": {
   "dia": {
-   "id": "7prWsb2OE4A",
-   "t": "Horóscopo Diário Balança (Libra) 29 e 30 Dezembro",
-   "d": "2026-12-29T15:04:16Z",
-   "dur": "PT4M17S"
+   "id": "l4tp1yUyQL0",
+   "t": "Horóscopo Fim de Semana Balança (Libra) 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:28:11Z",
+   "dur": "PT2M39S"
   },
   "anual": {
    "id": "yHV1o5WQHwA",
@@ -82,10 +106,10 @@
  },
  "escorpiao": {
   "dia": {
-   "id": "UWv3BiFaRVM",
-   "t": "Horóscopo Diário Escorpião 29 e 30 Dezembro",
-   "d": "2026-12-29T15:04:45Z",
-   "dur": "PT4M13S"
+   "id": "87ReyPQ_lL8",
+   "t": "Horóscopo Fim de Semana Escorpião 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:28:46Z",
+   "dur": "PT7M34S"
   },
   "anual": {
    "id": "825BNIPVV4w",
@@ -97,10 +121,10 @@
  },
  "sagitario": {
   "dia": {
-   "id": "fqvUl0IeTMU",
-   "t": "Horóscopo Diário Sagitário 29 e 30 Dezembro",
-   "d": "2026-12-29T15:04:49Z",
-   "dur": "PT4M31S"
+   "id": "4zuCi2sBwGw",
+   "t": "Horóscopo Fim de Semana Sagitário 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:29:01Z",
+   "dur": "PT6M14S"
   },
   "anual": {
    "id": "9fZTLEulkwY",
@@ -112,10 +136,10 @@
  },
  "capricornio": {
   "dia": {
-   "id": "zc50ILBCkH0",
-   "t": "Horóscopo Diário Capricórnio 29 e 30 Dezembro",
-   "d": "2026-12-29T15:05:07Z",
-   "dur": "PT8M17S"
+   "id": "nWDKO71CHuA",
+   "t": "Horóscopo Fim de Semana Capricórnio 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:29:41Z",
+   "dur": "PT8M32S"
   },
   "anual": {
    "id": "RAZZctAROuI",
@@ -127,10 +151,10 @@
  },
  "aquario": {
   "dia": {
-   "id": "7hzCHkVsT8o",
-   "t": "Horóscopo Diário Aquário 29 e 30 Dezembro",
-   "d": "2026-12-29T15:05:21Z",
-   "dur": "PT5M12S"
+   "id": "iURaUa2eLmk",
+   "t": "Horóscopo Fim de Semana Aquário 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:29:53Z",
+   "dur": "PT7M2S"
   },
   "anual": {
    "id": "GlaYsYFlfoQ",
@@ -142,10 +166,10 @@
  },
  "peixes": {
   "dia": {
-   "id": "bQWIW1cNV0Y",
-   "t": "Horóscopo Diário Peixes 29 e 30 Dezembro",
-   "d": "2026-12-29T15:05:33Z",
-   "dur": "PT4M31S"
+   "id": "M2ub8Q71SrM",
+   "t": "Horóscopo Fim de Semana Peixes 31 Dezembro, 1, 2 e 3 Janeiro",
+   "d": "2026-12-31T15:30:05Z",
+   "dur": "PT3M7S"
   },
   "anual": {
    "id": "v2u1OBSxX20",
@@ -155,5 +179,5 @@
    "dur": "PT27M1S"
   }
  },
- "_": "2026-12-31T14:31"
+ "_": "2026-12-31T15:30"
 }
