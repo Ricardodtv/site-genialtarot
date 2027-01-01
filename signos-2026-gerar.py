@@ -97,7 +97,7 @@ cabeca = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\g<1>Signos 202
 FAQ = [("Quais foram os melhores signos de 2026?", f"Pela regra clássica de Júpiter, os signos de Água (Caranguejo, Escorpião e Peixes) na primeira metade do ano e os de Fogo (Leão, Carneiro e Sagitário) desde {dt(JUP['t'])}. Peixes, Escorpião, Leão e Sagitário juntam isso a um Saturno sem tensão, e por isso aparecem no topo."),
        ("O que marcou a astrologia de 2026?", f"A entrada de Neptuno ({dt(NEP['t'])}) e de Saturno ({dt(SAT['t'])}) em Carneiro, a de Úrano em Gémeos ({dt(URA['t'])}) e a passagem de Júpiter para Leão ({dt(JUP['t'])}). São planetas lentos: ficam anos no mesmo signo, por isso 2026 abriu um ciclo novo."),
        ("Quantos eclipses houve em 2026?", "Quatro: " + "; ".join(f"{dt(x[0])}, eclipse {x[2]} {x[1]} em {PT[x[3]]}" for x in ecl) + "."),
-       ("O que falta acontecer até ao fim de 2026?", f"Marte entra em Virgem a {dt(MARTE_VIR['t'])}, Saturno volta a andar para a frente a {dt(SAT_D['t'])}, Neptuno a {dt(NEP_D['t'])}, e Júpiter fica retrógrado em Leão a {dt(JUP_R['t'])}, a preparar 2027."),
+       ("O que aconteceu no céu no fim de 2026?", f"Marte entrou em Virgem a {dt(MARTE_VIR['t'])}, Saturno voltou a andar para a frente a {dt(SAT_D['t'])}, Neptuno a {dt(NEP_D['t'])}, e Júpiter ficou retrógrado em Leão a {dt(JUP_R['t'])}, a preparar 2027."),
        ("Como é que estas datas foram calculadas?", "Com o Swiss Ephemeris, o mesmo cálculo usado pelos astrónomos, em hora de Portugal. As leituras de cada signo contam as casas a partir do signo solar; para uma leitura pessoal é preciso o mapa com a hora de nascimento.")]
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "name": TIT, "description": DESC, "url": URL, "inLanguage": "pt", "dateModified": datetime.date.today().isoformat(),
@@ -125,7 +125,7 @@ html = cabeca + estilo + "\n" + f'<script type="application/ld+json">\n{json.dum
     <img class="foto-mestre" src="mestre-horoscopo.jpg" alt="Mestre Alberto" width="120" height="120" />
     <div><span class="selo">✦ Os 12 signos ✦ 2026</span></div>
     <h1>Os <span class="az">Signos</span> em 2026</h1>
-    <p class="sub">O que o céu verdadeiro de 2026 trouxe a cada signo, os melhores signos do ano e o que ainda falta até dezembro.</p>
+    <p class="sub">O que o céu verdadeiro de 2026 trouxe a cada signo e os melhores signos do ano.</p>
   </section>
   <section class="cartao">
     <h2>O céu de 2026 em datas</h2>
@@ -144,9 +144,9 @@ html = cabeca + estilo + "\n" + f'<script type="application/ld+json">\n{json.dum
     <div class="grelha">''' + "".join(cards) + f'''</div>
   </section>
   <section class="cartao">
-    <h2>O que ainda falta de 2026</h2>
-    <ul class="ceu"><li><b>{dt(MARTE_VIR['t'])}</b> · ♂ Marte entra em Virgem</li><li><b>{dt(SAT_D['t'])}</b> · ♄ Saturno volta a andar para a frente</li><li><b>{dt(NEP_D['t'])}</b> · ♆ Neptuno volta a andar para a frente</li><li><b>{dt(JUP_R['t'])}</b> · ♃ Júpiter fica retrógrado em Leão, até 2027</li></ul>
-    <p class="fonte">Veja o dia a dia no <a href="/horoscopo-do-dia">Horóscopo do Dia</a> e a semana no <a href="/horoscopo-semanal">Horóscopo Semanal</a>; o ano que vem em <a href="/horoscopo-2027">Horóscopo 2027</a> e <a href="/cor-do-ano-2027">a cor do ano 2027</a>.</p>
+    <h2>Como acabou 2026 no céu</h2>
+    <ul class="ceu"><li><b>{dt(MARTE_VIR['t'])}</b> · ♂ Marte entrou em Virgem</li><li><b>{dt(SAT_D['t'])}</b> · ♄ Saturno voltou a andar para a frente</li><li><b>{dt(NEP_D['t'])}</b> · ♆ Neptuno voltou a andar para a frente</li><li><b>{dt(JUP_R['t'])}</b> · ♃ Júpiter ficou retrógrado em Leão, até 2027</li></ul>
+    <p class="fonte">Veja o dia a dia no <a href="/horoscopo-do-dia">Horóscopo do Dia</a> e a semana no <a href="/horoscopo-semanal">Horóscopo Semanal</a>; o ano de 2027 em <a href="/horoscopo-2027">Horóscopo 2027</a> e <a href="/cor-do-ano-2027">a cor do ano 2027</a>.</p>
   </section>
   <section class="cartao chamada">
     <h2>E o <span class="az">seu</span> 2027?</h2>
