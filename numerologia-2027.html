@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<!-- Ano 2027 · Numerologia (21/10/2026) — publicado a pedido dele a 21/10. Inspirado no «Mapa do Ano» da Personare
-     (amostra grátis + 9 capítulos pagos + Linha do Tempo). Venda: 25 € (myPOS BXHAKT4BHSD02 · MB WAY); PIX pelo WhatsApp
-     até haver valor em R$. ?ver-completo-mestre mostra a pré-visualização da versão paga (para o Mestre e para provas). -->
 <title>O seu Ano 2027 — Numerologia Grátis · Genial Tarot</title>
 <meta name="description" content="Descubra o seu Ano Pessoal de 2027 pela Numerologia: a motivação do seu ano e as oportunidades mais fortes. Amostra grátis do Mestre Alberto." />
 <link rel="canonical" href="https://genialtarot.com/numerologia-2027" />
@@ -385,14 +382,6 @@ body { background: radial-gradient(ellipse at top, oklch(0.36 0.10 185) 0%, oklc
     <p class="dados-nasc" id="dados-nasc"></p>
   </section>
 
-  <!-- Pré-visualização do que a pessoa recebe (só com ?ver-completo-mestre) -->
-  <section id="previa" class="cartao previa">
-    <span class="selo">🎁 Assim é a sua versão completa</span>
-    <h2 id="previa-titulo">A sua <span class="lil">Linha do Tempo 2027</span></h2>
-    <p class="int">Cada mês tem a sua própria energia. O mês com ★ é aquele em que a energia do seu ano fica no auge.</p>
-    <div class="linha-tempo" id="linha-completa"></div>
-  </section>
-
   <section id="completo" class="cartao completo">
     <span class="selo">🔢 Versão completa · 9 capítulos + Linha do Tempo</span>
     <h2>O seu Ano 2027 <span class="lil">completo</span></h2>
@@ -614,11 +603,6 @@ body { background: radial-gradient(ellipse at top, oklch(0.36 0.10 185) 0%, oklc
     $("fecho-titulo").textContent = `${primeiro}, a sua Linha do Tempo de 2027 está pronta`;
     linhaDoTempo(anoP, $("linha-teaser"));
     $("dados-nasc").textContent = `Nascimento: ${String(D).padStart(2, "0")}/${String(M).padStart(2, "0")}/${A}`;
-    if (vem.has("ver-completo-mestre")) {
-      $("previa-titulo").innerHTML = `${esc(primeiro)}, a sua <span class="lil">Linha do Tempo 2027</span>`;
-      linhaDoTempo(anoP, $("linha-completa"));
-      $("previa").classList.add("ver");
-    }
     $("gancho").textContent = `${primeiro}, 2027 é o seu Ano Pessoal ${anoP}: ${TITULO[anoP].toLowerCase()}. Numa consulta online, o Mestre Alberto junta os seus números e as cartas do Tarot para olhar para o seu ano: o que vem aí, o que preparar e o caminho que se abre.`;
     $("wa-consulta").href = "https://wa.me/351914920427?text=" + encodeURIComponent(`Olá Mestre Alberto, fiz o Ano 2027 no site: sou Ano Pessoal ${anoP}. Gostava de marcar uma consulta.`);
     ultimo = { name: nome, date_of_birth: `${String(D).padStart(2, "0")}/${String(M).padStart(2, "0")}/${A}`, ano_pessoal: anoP, caminho };

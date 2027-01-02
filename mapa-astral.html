@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<!-- Mapa Astral (21/10/2026) — aprovado e publicado por ele a 21/10. Inspirado na página do Mapa Astral da Personare
-     (amostra grátis Sol + Lua + Ascendente; 9 capítulos pagos + Mandala). Venda: 15 € (myPOS BQMNGTHSAHA83 · MB WAY); PIX por WhatsApp
-     até haver valor em R$. ?ver-completo-mestre mostra a pré-visualização da versão paga (para o Mestre e para provas). -->
 <title>Mapa Astral Grátis — Genial Tarot · Mestre Alberto</title>
 <meta name="description" content="Descubra o seu Sol, a sua Lua e o seu Ascendente, calculados ao minuto. Amostra grátis do Mapa Astral do Mestre Alberto, com a Mandala completa." />
 <link rel="canonical" href="https://genialtarot.com/mapa-astral" />
@@ -416,19 +413,6 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
     <p class="dados-nasc" id="dados-nasc"></p>
   </section>
 
-  <!-- Pré-visualização do que a pessoa recebe (só com ?ver-completo-mestre) -->
-  <section id="previa" class="cartao previa">
-    <span class="selo">🎁 Assim é a sua versão completa</span>
-    <h2 id="previa-titulo">A sua <span class="lil">Mandala de nascimento</span></h2>
-    <p class="int" id="previa-int">O céu no minuto em que nasceu, desenhado só para si.</p>
-    <svg id="mandala-completa" class="mandala grande" viewBox="0 0 600 600" role="img" aria-label="A sua Mandala de nascimento"></svg>
-    <div class="legenda"><span><i class="l-har"></i> aspectos de harmonia (trígonos e sextis)</span><span><i class="l-ten"></i> aspectos de tensão (quadraturas e oposições)</span></div>
-    <h3 class="sub-previa" id="h-elem">O equilíbrio dos elementos</h3>
-    <div class="elementos" id="elementos"></div>
-    <h3 class="sub-previa">Os seus planetas</h3>
-    <table class="planetas" id="planetas"></table>
-  </section>
-
   <section id="completo" class="cartao completo">
     <span class="selo">✨ Versão completa · 9 capítulos + Mandala</span>
     <h2 id="o-mapa-astral-completo">O Mapa Astral <span class="lil">completo</span></h2>
@@ -836,22 +820,6 @@ body { background: radial-gradient(ellipse at top, oklch(0.38 0.14 275) 0%, oklc
     $("dados-nasc").textContent = `Nascimento: ${String(D).padStart(2, "0")}/${String(M).padStart(2, "0")}/${A} às ${semhora ? "hora desconhecida" : hora} · ${inpCid.value}`;
 
     desenharMandala($("mandala-teaser"), pos, asc, mc, false);
-    // a pré-visualização da versão paga (só para o Mestre / provas)
-    if (vem.has("ver-completo-mestre")) {
-      $("previa-titulo").innerHTML = `${esc(primeiro)}, a sua <span class="lil">Mandala de nascimento</span>`;
-      desenharMandala($("mandala-completa"), pos, asc, mc, true);
-      const conta = [0, 0, 0, 0];
-      pos.forEach((p) => conta[idx(p.lon) % 4]++);
-      if (asc != null) conta[iA % 4]++;
-      const total = conta.reduce((a, b) => a + b, 0), forte = conta.indexOf(Math.max(...conta)), fraco = conta.indexOf(Math.min(...conta));
-      $("elementos").innerHTML = conta.map((n, e) => `<div class="el"><span>${["🔥", "🌿", "💨", "💧"][e]} ${ELEMENTOS[e]}</span><span class="barra"><i style="width:${Math.round(n / total * 100)}%;background:${COR_EL[e]}"></i></span><span class="pct">${Math.round(n / total * 100)}%</span></div>`).join("")
-        + `<p class="resumo">${esc(primeiro)}, o seu elemento mais forte é o <b>${ELEMENTOS[forte]}</b>, e o que mais lhe falta é o <b>${ELEMENTOS[fraco]}</b>.</p>`;
-      $("planetas").innerHTML = pos.map((p) => {
-        const i = idx(p.lon), casa = asc == null ? "" : "Casa " + (Math.floor(norm(p.lon - asc) / 30) + 1);
-        return `<tr><td><span class="g">${p.g}${T}</span>${p.n}</td><td>${GLIFOS[i]} ${esc(curto(i))} ${AstroAsc.grau(p.lon)}</td><td class="casa">${casa}</td></tr>`;
-      }).join("") + (asc == null ? "" : `<tr><td><span class="g">↑</span>Ascendente</td><td>${GLIFOS[iA]} ${esc(curto(iA))} ${AstroAsc.grau(asc)}</td><td class="casa"></td></tr><tr><td><span class="g">⌃</span>Meio do Céu</td><td>${GLIFOS[idx(mc)]} ${esc(curto(idx(mc)))} ${AstroAsc.grau(mc)}</td><td class="casa"></td></tr>`);
-      $("previa").classList.add("ver");
-    }
     $("gancho").textContent = `${primeiro}, com o Sol em ${curto(iS)}, a Lua em ${curto(iL)}${iA < 0 ? "" : " e o Ascendente em " + curto(iA)}, o seu céu já diz muito sobre quem você é. Numa consulta online, o Mestre Alberto junta o seu Mapa Astral e as cartas do Tarot para olhar para a sua vida de agora.`;
     $("wa-consulta").href = "https://wa.me/351914920427?text=" + encodeURIComponent(`Olá Mestre Alberto, fiz o Mapa Astral no site: Sol em ${NOMES[iS]}, Lua em ${NOMES[iL]}${iA < 0 ? "" : ", Ascendente em " + NOMES[iA]}. Gostava de marcar uma consulta.`);
     ultimo = { name: nome, date_of_birth: `${String(D).padStart(2, "0")}/${String(M).padStart(2, "0")}/${A}`, birth_time: semhora ? "desconhecida" : hora,
