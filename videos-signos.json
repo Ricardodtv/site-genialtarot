@@ -1,11 +1,5 @@
 {
  "carneiro": {
-  "dia": {
-   "id": "A6gxgsW1v_Q",
-   "t": "Horóscopo Fim de Semana Áries 31 Dezembro, 1, 2 e 3 Janeiro",
-   "d": "2026-12-31T15:26:05Z",
-   "dur": "PT7M48S"
-  },
   "anual": {
    "id": "csMyKq4mAhM",
    "t": "Previsão Anual 2027 Carneiro (Áries): Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -15,12 +9,6 @@
   }
  },
  "touro": {
-  "dia": {
-   "id": "tVfvowMy_6Q",
-   "t": "Horóscopo Fim de Semana Touro 31 Dezembro, 1, 2 e 3 Janeiro",
-   "d": "2026-12-31T15:26:44Z",
-   "dur": "PT5M4S"
-  },
   "anual": {
    "id": "9oHEAsR6KFw",
    "t": "Previsão Anual 2027 Touro: Amor, Dinheiro, Trabalho e a Carta de Cada Mês",
@@ -179,5 +167,5 @@
    "dur": "PT27M1S"
   }
  },
- "_": "2026-12-31T15:30"
+ "_": "2027-01-02T09:00"
 }
